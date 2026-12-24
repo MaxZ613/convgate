@@ -3,7 +3,8 @@
 Write a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.
 
 Use Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be
-independent of the others. A call may take at most 5 seconds.
+independent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write
+files.
 
 ## Input
 
