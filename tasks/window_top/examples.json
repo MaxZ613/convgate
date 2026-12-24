@@ -1,0 +1,38 @@
+[
+  {
+    "input": {
+      "events": [
+        {"t": 2, "key": "apple", "value": 5},
+        {"t": 4, "key": "pear", "value": 3},
+        {"t": 7, "key": "apple", "value": 2},
+        {"t": 12, "key": "pear", "value": 6},
+        {"t": 15, "key": "plum", "value": 1}
+      ],
+      "start": 0, "width": 10, "count": 2, "k": 2
+    },
+    "output": [[["apple", 7], ["pear", 3]], [["pear", 6], ["plum", 1]]]
+  },
+  {
+    "input": {
+      "events": [
+        {"t": 130, "key": "b", "value": 4},
+        {"t": 105, "key": "a", "value": 10},
+        {"t": 118, "key": "c", "value": 7},
+        {"t": 112, "key": "b", "value": 8}
+      ],
+      "start": 100, "width": 25, "count": 3, "k": 1
+    },
+    "output": [[["a", 10]], [["b", 4]], []]
+  },
+  {
+    "input": {
+      "events": [
+        {"t": -8, "key": "x", "value": -2},
+        {"t": -3, "key": "y", "value": 9},
+        {"t": 3, "key": "x", "value": 4}
+      ],
+      "start": -10, "width": 10, "count": 2, "k": 3
+    },
+    "output": [[["y", 9], ["x", -2]], [["x", 4]]]
+  }
+]
