@@ -23,3 +23,12 @@ often enough to study?
 - **What follows from the result** is fixed in `rules.md` section 3: distinct convention mistakes over both models,
   divided by the 3 tasks. At least 1 on average, go on; fewer, make the specs harder once.
 - Authors of sets A and B and of the graders never see this folder or a description of what is in it.
+
+## Round 2 (written 2026-12-24, before its first call)
+
+Round 1 gave 0 mistakes in 60 (`pilot-result.md`). Round 2 changes only the tasks: `invoice_run`, `loan_schedule`,
+`shift_pay`, `cohort_retention`, `sensor_rollup` and `season_table`, 10 attempts per model and task, 120 calls. Models,
+effort, prompt, longest reply and verdict stay as above, and round 1's replies are kept as they are.
+
+**What follows:** distinct convention mistakes over both models, divided by the 6 new tasks. At least 1 on average, go on.
+Fewer: the same six tasks with an older model (`rules.md` section 3), after a new yes from the user.

@@ -2,8 +2,8 @@
 
 ```progress
 stage: 2
-step: Pilot round 2: building six harder tasks
-state: building
+step: Pilot round 2 is ready; waiting for a yes to its 120 paid calls
+state: blocked
 updated: 2026-12-24
 ```
 

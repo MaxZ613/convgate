@@ -15,7 +15,9 @@ from convgate.runner import NOT_RUN
 from convgate.task import TASKS, Task
 from convgate.truth import Truth
 
-TASK_NAMES = ("window_top", "utc_days", "daily_z")
+ROUND_1 = ("window_top", "utc_days", "daily_z")
+ROUND_2 = ("invoice_run", "loan_schedule", "shift_pay", "cohort_retention", "sensor_rollup", "season_table")
+TASK_NAMES = ROUND_1 + ROUND_2
 EFFORT = {"claude-haiku-5-5": "medium", "claude-sonnet-5-5": "high"}
 PRICE = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}  # dollars per million tokens, in and out
 ATTEMPTS = 10
@@ -106,10 +108,10 @@ def check():
             with ThreadPoolExecutor(CONTAINERS) as pool:
                 found = list(pool.map(lambda path: verdict(truth, path), paths))
             for path, (kind, note) in zip(paths, found):
-                print(f"{name:<11} {model:<18} {path.stem}  {kind:<9} {note}", flush=True)
+                print(f"{name:<16} {model:<18} {path.stem}  {kind:<9} {note}", flush=True)
             kinds = Counter(kind for kind, _ in found)
             counts = "  ".join(f"{kind} {kinds[kind]}" for kind in ("right", "wrong", "unusable"))
-            summary.append(f"{name:<11} {model:<18} {counts}")
+            summary.append(f"{name:<16} {model:<18} {counts}")
     print("", *summary, sep="\n")
 
 
