@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Local state and data
+.mc/
+data/
+*.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Editors and agents
+.vscode/
+.idea/
+.claude/settings.local.json
+.claude/worktrees/
