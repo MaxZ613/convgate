@@ -12,7 +12,7 @@ def random_inputs(task, seed=SEED, n=N):
     return [task.generate(rng) for _ in range(n)]
 
 
-def grade(task, path, seed=SEED, n=N, command=runner.LOCAL):
+def grade(task, path, seed=SEED, n=N, command=None):
     """{grader: why it rejects the solution, or None if it passes}."""
     naive = [example["input"] for example in task.examples]
     inputs = naive + random_inputs(task, seed, n)

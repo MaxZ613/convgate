@@ -46,7 +46,7 @@ class Truth:
             )
         return first
 
-    def failures(self, path, command=runner.LOCAL):
+    def failures(self, path, command=None):
         """Every truth input the solution gets wrong, and how many were not run. No failures means it is right."""
         found, not_run = [], 0
         for index, (data, result) in enumerate(zip(self.inputs, runner.run(path, self.inputs, command))):
