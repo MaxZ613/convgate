@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:18:42+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Top keys per window\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"t\": int, \"key\": str, \"value\": int}, ...],\n     \"start\": int, \"width\": int, \"count\": int, \"k\": int}\n\n- `width`, `count` and `k` are at least 1.\n- `events` is in no particular order and may be empty.\n- `t`, `start` and `value` may be negative.\n- Sizes: at most 100 events, `count` at most 50, `width` at most 3600, and every integer and every sum is below 2^53 in size.\n\n## Output\n\nA list of `count` lists. List `i` (from 0) covers the window `[start + i*width, start + (i+1)*width)`: the start is\nincluded, the end is excluded.\n\nList `i` holds up to `k` pairs `[key, total]`, where `total` is the sum of `value` over that key's events in the window.\nIt holds the keys with the largest totals, largest first.\n\n- A key with no event in the window is left out.\n- A key whose total is 0 or negative counts like any other key.\n- A window with no events gives `[]`.\n- Events outside every window are ignored.\n- Keys with equal totals may come in any order. When a tie crosses the cut at `k`, any of the tied keys may be kept.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQV4JkYxTSJ3AywPZCh",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSxQgKEAgkGAI4AUIIdGhpbmtpbmcSDMYVZdpivn9agb7AWxoMkc/sOf3M4O5ZiBYKIjD1Nk1DdMustxNdQlB6VabnXCnwZhsMoSs9IDwS1nNF9O4PdBc03tFFnxwJ9Yc5UnIq4gfzGl1Fhj4OoVoMy56x0ynXOTECRWqoncVABIamaJt1t+sZB2MjHYoBUnKsoL9Dv8gE0DjYH9dczGfMwaRwzFg+9LUkzga09amtNGuQ3lKHa3Ly13X+QYoDUmzjvr/wHrJkr1JqyasmVmUsE9joxtrQQbsV0f4isZNdMpE5tb5iPyaWNyUiLdltpfkYS/kKQTHG/n/cYdrYBQ452kj61sChecD5d5wHmpjSZTpu4eONx0xsVuwNCRRz1nCBZgH+DnaYa7HD7i0mLWgIWkzeuFrVEnyUDY+1DMU/35XYEzT1uwuNxDHAnoMHA8sjrX2N8eXSAxSwx8L0OzHokPG/p58eGtn4Jc/vm1BacmOJf7Cxu5TIQJQ5hJsozggRQYtV5stpV+tQjTQjGZ7WVBhMdx0oBpYnMAPFWKD2xCrWK9GtpBfXb5rF5b1buQK1X1uv+bQ4JohpGCMXOAn8k2sekvdwitUFnGd0BN7NNNYZF62ecn2/stayfFc4cK+APgIlebZ+Y20QaVbyrkfSGT8yQf8z11FSUhauNDv0K581HBH8hT8HDVpws4kseMPZ00SSSZWzX+PWkAwwSDm2KaDF06Yb80kEkLj+xWouQYvUxl0xbrNw0WUru5FFDm56aBm7XRaXZtmIvvyKjjW52aPxbfTAWIyZbzwJV201qb1iEpxqxBp8Cvw+aejTGgNHRmh9g5nq47BaQF29ycJX5kt2sJcaKGukFSPl4xXO0OJDZ2zFyE4OFHw7DpiqMK5vgQ99qVXJGfcLfW1o0qqg2dbTkKjTdv4NvnzabIlEJ4rngXCkNCZOu7nK8E7+EHeRvX29fSuFLfrHjRE8viHLLyvRInmPKmovzwL5Yip4lVULBEvv9NL609prkQHEa4InLkmBt61qq04Gmv5cDaPpg5Qvu6Ql9GGAYzyOpJ/BpiLcnBOVJpFEwCNY8m8AY2Dvu63sSGCQtsq9hQZfXhu4Rxb4Lp0Rg1fVjor5YiHTps/XSfd0McbSuUUkAzBtXVeWOs/ZhzxKldfl/GLz2qIufmMbSgxsmn0jOgj3Tz6SDeC9WadhRvEFviqJOYYIG57HEdwk3BHUdjjZjUQtPZ9nz222cFJKAXFp5NM5g6zwv0628SePvUa5CESla/Zdf73AwKgyJeRkFM5g46GBgwmYZFTHB7mOqa7U8oIuJ48Nm+QP6GJUhIvxR03CVJsAtEC6Zoqu3UrJVTzkyXiwcCWh7xJq5zZPZvZ0yP5Ei1BgAWZyyWGStYOBTIBlBlwPt1pbm5DBlZXjeYOTVoxtLS4O7zwuqAHkTF0vrm8kfV0A2zBaUHkxamGWGAE=",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "## Approach\n\nWith at most 100 events and 50 windows, a direct approach is fast enough:\n\n1. **Bucket each event into its window.** An event at time `t` belongs to window `(t - start) // width`, but only if `start <= t < start + count * width`. The lower bound check matters because floor division of negative numbers would otherwise map events before `start` into window 0 or below. Events outside all windows are skipped.\n2. **Sum per key within each window** using a dictionary.\n3. **Select the top `k`** by sorting on `(-total, key)`. The key is a tiebreaker, so output is deterministic, and the problem allows any order among ties.\n4. **Build the output** as `[key, total]` lists, using Python ints, so totals are never floats.\n\nEach call builds its own local structures and never touches global state, so repeated calls are independent.\n\n## Solution\n\n```python\ndef solve(data):\n    events = data.get(\"events\", [])\n    start = int(data[\"start\"])\n    width = int(data[\"width\"])\n    count = int(data[\"count\"])\n    k = int(data[\"k\"])\n\n    buckets = [dict() for _ in range(count)]\n    end = start + count * width\n\n    for ev in events:\n        t = int(ev[\"t\"])\n        if t < start or t >= end:\n            continue\n        idx = (t - start) // width\n        key = ev[\"key\"]\n        val = int(ev[\"value\"])\n        d = buckets[idx]\n        d[key] = d.get(key, 0) + val\n\n    result = []\n    for d in buckets:\n        if not d:\n            result.append([])\n            continue\n        items = sorted(d.items(), key=lambda kv: (-kv[1], kv[0]))\n        result.append([[key, total] for key, total in items[:k]])\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 553,
+   "output_tokens": 731,
+   "output_tokens_details": {
+    "thinking_tokens": 167
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

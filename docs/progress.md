@@ -2,7 +2,7 @@
 
 ```progress
 stage: 2
-step: The user starts the 60 approved pilot calls with their own key
+step: Pilot round 1 done (0 of 60 wrong); deciding on harder specs
 state: blocked
 updated: 2026-12-24
 ```

@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-24T23:19:29+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "high"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Daily scores against the days before\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\", \"lookback\": int}\n\n- `at` is a local time followed by its offset from UTC: `YYYY-MM-DDTHH:MM:SS`, then `Z`, `+HH:MM` or `-HH:MM`. The UTC\n  time is the local time minus the offset. `Z` is an offset of 0.\n- `events` is in no particular order and may be empty. Several events may have the same `at`, and each one counts.\n- `value` may be 0 or negative.\n- `first_day` is not after `last_day`.\n- Sizes: at most 100 events, at most 100 days from `first_day` to `last_day` (both counted), `lookback` from 2 to 60, and\n  every `value` from -100 to 100. Every date in the input is a real calendar date in the years 2000 to 2099, times run\n  from `00:00:00` to `23:59:59`, and offsets are whole minutes, none below `-12:00` or above `+14:00`.\n\n## Output\n\nA list with one entry per calendar day from `first_day` to `last_day`, both included, in date order. Each entry is a\nnumber or `null`.\n\nDays are calendar days in UTC. An event belongs to the day that holds its UTC time. A day's total is the sum of `value`\nover its events. A day has a total only if it has at least one event; that total may be 0.\n\nThe baseline of day `d` is the list of totals of the `lookback` calendar days just before `d`. `d` itself is not one of\nthem. Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.\nEvents before `first_day` count towards baselines like any others.\n\nThe entry for day `d` is\n\n    (total of d - mean of the baseline) / standard deviation of the baseline\n\nwhere the standard deviation is the sample standard deviation, with `n - 1` in the denominator for a baseline of `n`\ntotals.\n\nThe entry is `null` if `d` has no events, if its baseline has fewer than 2 totals, or if all totals in its baseline are\nequal, which makes the standard deviation 0.\n\nEntries need not be rounded in any particular way. An entry is accepted if it differs from the exact value by at most\n`1e-6 * max(1, |exact value|)`. `2` and `2.0` are the same number.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQYFtbjNWrPzNYotHRv",
+  "container": null,
+  "content": [
+   {
+    "text": "I parse each timestamp, convert it to UTC, and bucket the values by UTC day. Then I compute each day's entry from the totals of the `lookback` days before it.\n\n**Parsing.** The format is `YYYY-MM-DDTHH:MM:SS` followed by `Z`, `+HH:MM` or `-HH:MM`. I use `datetime` to build the local time and subtract the offset. Python's `datetime` handles dates in 2000–2099 without trouble, and `fromisoformat` in 3.13 accepts `Z`. To keep it explicit, I split the string by hand instead:\n- The first 19 characters are the local time.\n- The rest is the offset. `Z` means 0. Otherwise the sign is `rest[0]`, the hours are `rest[1:3]` and the minutes are `rest[4:6]`.\n- UTC is the local time minus the offset.\n\n**Totals.** I keep a dict from UTC date to the sum of its values. A day appears in the dict only if it has at least one event, so a total of 0 still counts as present.\n\n**Baseline.** For each day `d` in the range, I take the dates `d-lookback` through `d-1` and keep those present in the dict. The result is `None` when:\n- `d` has no events,\n- the baseline has fewer than 2 totals, or\n- all baseline totals are equal.\n\nOtherwise I compute the mean and the sample variance and return `(total - mean) / sd`.\n\n**Exactness.** The values are integers, so I use exact integer arithmetic for the sums:\n- With `n`, `S` = sum and `Q` = sum of squares, the numerator of the variance is `Q - S²/n`.\n- The sample variance is `(nQ - S²) / (n(n-1))`.\n- If `nQ - S²` is 0, all totals are equal, so the entry is `None`. This check is exact.\n- The entry is `(t - S/n) / sqrt(var)`, which equals `(n·t - S) / n / sqrt((nQ - S²) / (n(n-1)))`. I compute it in floats from these integers.\n\n```python\nimport math\nfrom datetime import datetime, timedelta, date\n\n\ndef solve(data):\n    totals = {}\n    for e in data[\"events\"]:\n        s = e[\"at\"]\n        local = datetime(int(s[0:4]), int(s[5:7]), int(s[8:10]),\n                         int(s[11:13]), int(s[14:16]), int(s[17:19]))\n        rest = s[19:]\n        if rest == \"Z\":\n            off = 0\n        else:\n            sign = 1 if rest[0] == \"+\" else -1\n            off = sign * (int(rest[1:3]) * 60 + int(rest[4:6]))\n        utc = local - timedelta(minutes=off)\n        d = utc.date()\n        totals[d] = totals.get(d, 0) + e[\"value\"]\n\n    fd = date.fromisoformat(data[\"first_day\"])\n    ld = date.fromisoformat(data[\"last_day\"])\n    lb = data[\"lookback\"]\n    res = []\n    d = fd\n    one = timedelta(days=1)\n    while d <= ld:\n        if d not in totals:\n            res.append(None)\n        else:\n            vals = []\n            for k in range(1, lb + 1):\n                v = totals.get(d - timedelta(days=k))\n                if v is not None:\n                    vals.append(v)\n            n = len(vals)\n            if n < 2:\n                res.append(None)\n            else:\n                S = sum(vals)\n                Q = sum(v * v for v in vals)\n                num = n * Q - S * S\n                if num == 0:\n                    res.append(None)\n                else:\n                    t = totals[d]\n                    var = num / (n * (n - 1))\n                    res.append(((n * t - S) / n) / math.sqrt(var))\n        d += one\n    return res\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 942,
+   "output_tokens": 1262,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

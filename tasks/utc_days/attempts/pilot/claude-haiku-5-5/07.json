@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:18:54+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Totals per UTC day\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\"}\n\n- `at` is `YYYY-MM-DDTHH:MM:SS` followed by `Z` or by an offset, `+HH:MM` or `-HH:MM`. The time runs from `00:00:00` to\n  `23:59:59`.\n- The date and time in `at` are local time, which is UTC plus the offset. `Z`, `+00:00` and `-00:00` all mean an offset\n  of zero.\n- `+HH:MM` is an offset of HH hours and MM minutes, and `-HH:MM` is minus that. An offset is at most 14 hours in either\n  direction, and its minutes run from 00 to 59.\n- `events` is in no particular order and may be empty.\n- `first_day` is never after `last_day`.\n- `value` may be negative.\n- Dates are in the Gregorian calendar, and every date in the input is from 1900-01-01 to 2100-12-31.\n- Sizes: at most 100 events, at most 400 days in the output, and every value and every sum is below 2^53 in size.\n\n## Output\n\nA list of pairs `[day, total]`, one for every calendar day from `first_day` to `last_day`, both included, in date order.\n`day` is written `YYYY-MM-DD`. `total` is the sum of `value` over all events on that day.\n\n- An event belongs to its calendar day in UTC, and `first_day` and `last_day` are days in UTC.\n- A day with no events is listed with total 0.\n- Events on other days are ignored.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQVrGjFkhTFoRDR2yRK",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS7Q0KEAgkGAI4AUIIdGhpbmtpbmcSDFhDwLWD4GKFTIJTtRoMvnA7jDaYGqjF5caFIjBL3hQgwrO/4rj2QX+oQsfGYB1w5bPFe5y6RTRP4nl+avcmUxB0Dhw7KtrHJQYj01gqig2hlMxh02LSBuL57Gha/K+CaOKCx66UEwzr9QnI8yEPFsZHzQrKG36o3ocuCFx6AeEZqtHR4zNio8v56Jpe7bDUS35VCJVZFYqudkj3ImR5i57VaVZDc8antqHSotC5EMSQqEZLdKSxAPC+SnvQm8UQavUArNRO48eNQmYoqommxzkQHG7B9GeZI0QpujLnU4kJ+FMs79kXsw4QBoeXSUYeighu+Rm/u2I5BQRytAl4InJxNkxerT3vjAvT/v92qFoRqeXguyi8nlNdazMy4hg6E0GtgFOUyv/tl/M7KzRaMkSLewMVbhFZLDJCUFF7596WQjYg4avRuBGANjeb5NY3FDgnkaCD3cm2cQX24yArncml/8RJGq5WQByCPHCXc20U/AfnbRsLOi6vTcI6jWLbLRaxW/Ys48Vn5YWM1Pw8rlU2FJKzPwxIAVFELlswlLgAoXe/K5KG87r1CnN8tiA+eBU5pyFdonr/A8LwA6fl0NdMzUZB65BGkpoFiyjWgRYHhNN7YOJbzi/fz9Sa6krf6lJUkzAy0MmkS2u7FQ5VGuV5u2GuiWw97nuLkVXrwVOM8uSKZ3Dx2Qw9CaQDq8JuCL0kTVuNRHjTzpgInFrmCBSiRXPElP+vKQQCDeQmPzFI69XAmzJJKfoP7Xl0nsBhtBy6pc5bS5cj+yxA9toRWPNAr8NZ4/NU0VZ6i+u16ZrsHPGKP6J72s2sfQIhQttU/VGBeU3jlHM9IVqzm4FIThjfyz6gcxbbohan5YRa6uGbQCvLoYNj2Z0S+butOrtqhBp5BREo4rpg4mWRG1KJTfpfPe29XOoJpxKmm179EoCPqwNWM+GiCEUkrwfaVXnxLIm/OKui70Fq/Ka2K7LfJw2r0LbSeYB1hufmAIlRdLCnyLNYcCzvYQgj6IGBz4WDbOpw7u2NMpQd9ZuNQX7smVQqkPalG7QpNvQrMvo5/FQx+/p6hfYqg5I3rbDojOJF/f43onavDvjhbfRQUmulLAiOPas7sRfmJ3cWRYDLha8eQBgzNdcgoW8fepuWGfSvvB3G72vNEr4pJ70gGGIOsmcYbgnlla3f2Kz5kgsujiLGZC8YCBnLFW5QKEtomU7in0UBhpfMhkiY58H0ORlT98ld69eu7buVqiCCphQeHJa8/z7UINR048tELt+hqBkJkmE7biyzDwCVkwttadNfVnjkhtpRTgzEibz5q/Eev00iXSsVuzp78b2LTVeNq8wYb7KMdQHWzhY7lGclJDDtuARcOJe7IF6g2EIG7ODnSsuF5bj4NVtTa8FJKIx9eyGN2wHXKJmU9S4myRsAHj+Xeo52i6w1NkuEr7wbi6u+u6+c7w+kPXDHn9UII4rex/bYhtJgxDmYaHBN5bwT1IZrv2g6V67N3GOe6b2PqVFw8jXyDrQtAlS9M6Tiio8E6DSY3n0yz6A9lK8ogFXZz8Vu5F98XHRTFgzB45wno7VFoYDee8ydTfmy4MXOtF83cBL70NYqfd2AITxx9BW3dbYKNPLEsATwzy6+T36+4BhY6zS3ijQNIYpJvTRVTzrPzFZTqL7AfifL46xQ+s4Auc8h8vnKTy2gt8RNFx9uk3ZDl+aH/rcZPfCUN7ZOLdpmj3x/lOPlBYHBnGl85rbHyOS/OHwo3mjLHMi3dNzGY2+fpsijp6Xs66UKLUtOuxr0pjQYNjBJNl78wTHnKugsxmYpv5s4v9tJVUZ0XIYIT+T55P/X5IEccW+Oggl5wOgiK9kyPEQZdbyhbQR0Lwrccb+tw/TDOhqGLMffMbx1g5UXfOGs4OSvPbhPXu4w6BJmlwWqTwCwHx2yjc1xxGeb02iZhzRSShVHQbObVZT0cpyZt33k4sPERCpilkPWVB5dSofZ+IqEANW5iDXtMZi6uFLygRhD3FHKkm9Mo0JehZAV/9MyzQ5a30bZQ/ivE46LKMCe3tSd8+3XISvu7dyJCR1UW3zaR+0mF6WemqpEuE/dAob5uORN5jQIUlMsuu7NpeRk1ZitTOFb9QoJzD+ZJb07sHLYNQeiSO2XKvbEK0c5fN1DW7L8TKkFacxZ0ir4HHMFqkhbMCj6rZckfkTXWTrLnHN3kXoJMM8BkHWF9kSHSndQcOCslr4GprnE1OCtg4JUqjvslRYJP1/dedSpMnrDaLyB3m41nL+uDWdXOSWBLx8mU4CYmkNc1FCHeNbgHs4QUhO7xo8FugEtqVaoGdmiBnQP+UtrOyktscoYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "## Approach\n\nEach event's local time is UTC plus its offset, so the UTC time is the local time minus the offset. I parse the local timestamp, subtract the offset, and take the UTC calendar date. Events whose UTC date falls within `[first_day, last_day]` are added to that day's total. Every day in the range is then emitted in order, with 0 for days that have no events.\n\nThe offset is parsed by hand rather than relying on `datetime` offset parsing, so `Z`, `+00:00` and `-00:00` are all handled as zero. Since `-00:00` gives a sign multiplier of zero, it needs no special case.\n\n## Code\n\n```python\nfrom datetime import date, datetime, timedelta\n\n\ndef solve(data):\n    first = date.fromisoformat(data[\"first_day\"])\n    last = date.fromisoformat(data[\"last_day\"])\n\n    # Initialise every day in the range to 0.\n    totals = {}\n    d = first\n    while d <= last:\n        totals[d] = 0\n        d += timedelta(days=1)\n\n    for ev in data.get(\"events\", []):\n        s = ev[\"at\"]\n        value = int(ev[\"value\"])\n\n        if s[-1] in \"Zz\":\n            base = s[:-1]\n            offset_minutes = 0\n        else:\n            sign_char = s[-6]\n            hh = int(s[-5:-3])\n            mm = int(s[-2:])\n            sign = -1 if sign_char == \"-\" else 1\n            offset_minutes = sign * (hh * 60 + mm)\n            base = s[:-6]\n\n        local = datetime.strptime(base, \"%Y-%m-%dT%H:%M:%S\")\n        # local = UTC + offset, so UTC = local - offset\n        utc = local - timedelta(minutes=offset_minutes)\n        day = utc.date()\n\n        if day in totals:\n            totals[day] += value\n\n    result = []\n    d = first\n    while d <= last:\n        result.append([d.isoformat(), totals[d]])\n        d += timedelta(days=1)\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 716,
+   "output_tokens": 1216,
+   "output_tokens_details": {
+    "thinking_tokens": 553
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

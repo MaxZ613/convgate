@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:18:38+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Top keys per window\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"t\": int, \"key\": str, \"value\": int}, ...],\n     \"start\": int, \"width\": int, \"count\": int, \"k\": int}\n\n- `width`, `count` and `k` are at least 1.\n- `events` is in no particular order and may be empty.\n- `t`, `start` and `value` may be negative.\n- Sizes: at most 100 events, `count` at most 50, `width` at most 3600, and every integer and every sum is below 2^53 in size.\n\n## Output\n\nA list of `count` lists. List `i` (from 0) covers the window `[start + i*width, start + (i+1)*width)`: the start is\nincluded, the end is excluded.\n\nList `i` holds up to `k` pairs `[key, total]`, where `total` is the sum of `value` over that key's events in the window.\nIt holds the keys with the largest totals, largest first.\n\n- A key with no event in the window is left out.\n- A key whose total is 0 or negative counts like any other key.\n- A window with no events gives `[]`.\n- Events outside every window are ignored.\n- Keys with equal totals may come in any order. When a tie crosses the cut at `k`, any of the tied keys may be kept.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQUu2tkBU3E23tzpyek",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS9AgKEAgkGAI4AUIIdGhpbmtpbmcSDDf9mAZYtfO9IUnVYRoMMDPLUSC/VG0kkZ6RIjAOifmPk1TgHHsEsSTEH8R/WfLz1TMGRJ0dHJ9VAXwvk8zLBAEukt/AUHZ4PzssfFEqkQjvlsUxOckxfWMPggln++oVuYrcBWbzWc/YDsG68ZJwesMtDIU9BVTdL84vf2GZvuhZJD6hh7i1zOPYi5xbHUrJ2nhx4m/2NeS6W/HtEuDZRCIwzsDoTkrImyps2suRvmIB5pfeYY3XoJv1LaGjit+8m7rYK2DBYemk5LevV9w3I7qtB3JP7143T0T3I6QtgVrS6mEAxUFHiiYDZH0DFi9csVmJ2xC7La6OJQScQH7mTCRovuRJTeTF/gDtWidSdeUIO+4MEHwcDBRc+1yuH8UExEVCdnSuwzhXe2xfuQQqda+Y+aDWGG+ftV9LoEBPxr3i896ZpE2m52Jl9GSsBenqP8+CBdTE6W6lBz9FOiaw9Mta3xl45FOkHtcCau2ZetZjc+TRGjOJbhvtLsJ1I2SFnIolq0d449MhakzWJlpfTwb9Titkz5OlUs53mr/alHRAclUJV9Ff52ZNyKYD+aFrBIsbR+0QbygOAGZTIPnsU/q3v2qjDrxXTZkjaBIBwPrz6+VMqqbPgUJdfivdtrSJDf1uicEvnF4gHnxEzEaLMEhL7IJCqBDC5x9GrakH07B2SjuSlO8CxESxQs7X8IgpLuIzbWKhvVBM0OBYfsxMlviuL5/yBUNB7xhNqTFhLg3f/5XKhwip7j1YviPuNHNFRFQZ8Qmae37Hyz4WbJcD9eiLYNGDDm4Drjn2NOwT2zfFevclYrZkJcnNI6Rh7siaXrKXpBKvA5NynRMlgD2ynBGEZ32w9NzkpdhtUXVkGKJY16iqFce6mvAl2V90rQZVmFpyGPyUZf00ycooSGY2TbGFjsok3GjhPB9q1MObEDQCh7EgDcR+KuMOzigubj44YAlhP67um4uPBAfenpySofR7uXi8GjN9nr3N3uu2VWel1gcCxhQrRKxykTb3YtTE8y7G6xQEnwqa1UroROtBoN77etCcxHldbhXNZW7d31FqA2Gf6YApc+6XWNGQ4//TRG8oFNDTkkWUHNfcgRSV3PMlGaxA5iyjzQCNXUDoy4jWQ/ExcsafnyYLy2bsuRaUHobmoxpbZ7/5l+v12l/mcV1mRPRgjrRRGV67rI8WhGcy5Zzg3vzmBRd0vduLJku4WnmHeBKwYOKJ4XQdP3SQbu0zCzMlktixXML8fpypFhwHsIIYTsB55NxpXV4pqy/QEwKSeDw+tD/gNCcVZNIvN8h0XUC0CxulC9JZrBtE68FdcECfjY9tD+ApkwyCBNIYrdqjYfdHQJizLGMCeQe69/JC1p8OesBgDdy70pSJTb9SrmF9QlI8q9r+T0+aNc7G2AlE6WihiT61BpNZvaisOed6k1vV+kvfaDfVDz0jDXeWR7zpA1o4WhuMeDwZeKQ0EfAYQdEBHitY0FlcLQNMkWoYAQ==",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "```python\ndef solve(data):\n    events = data.get(\"events\", []) or []\n    start = int(data[\"start\"])\n    width = int(data[\"width\"])\n    count = int(data[\"count\"])\n    k = int(data[\"k\"])\n\n    result = []\n    for i in range(count):\n        lo = start + i * width\n        hi = lo + width\n        totals = {}\n        for ev in events:\n            t = int(ev[\"t\"])\n            if lo <= t < hi:\n                key = ev[\"key\"]\n                totals[key] = totals.get(key, 0) + int(ev[\"value\"])\n        ranked = sorted(totals.items(), key=lambda kv: (-kv[1], str(kv[0])))\n        result.append([[key, int(total)] for key, total in ranked[:k]])\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 553,
+   "output_tokens": 435,
+   "output_tokens_details": {
+    "thinking_tokens": 185
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}
