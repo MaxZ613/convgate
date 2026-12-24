@@ -43,7 +43,8 @@ page wins. Any later change is dated and listed at the bottom.
 
 **After the pilot, only spec difficulty, models and the number of tasks may change, by this rule:**
 - At least one distinct convention mistake per task on average: go on, with about 24 tasks.
-- Fewer: make the specs harder once and pilot again. Still fewer: stop, and write up that models rarely slip here.
+- Fewer: make the specs harder once and pilot again. Still fewer: pilot the same harder tasks with an older model. Still
+  fewer: decide with the user. (Changed 2026-12-24, see the bottom.)
 
 ## 4. Labels
 
@@ -79,4 +80,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 
 ## Changes since approval
 
-None.
+- 2026-12-24, after pilot round 1 (0 of 60 wrong), by the user: if the harder specs also give too few mistakes, an older
+  model comes next, not a write-up. Before, the rule was to stop there. The write-up reports every round, this change and
+  why it was made. If set C comes from an older model, the claims are limited to that model.

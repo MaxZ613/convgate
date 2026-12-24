@@ -2,8 +2,8 @@
 
 ```progress
 stage: 2
-step: Pilot round 1 done (0 of 60 wrong); deciding on harder specs
-state: blocked
+step: Pilot round 2: building six harder tasks
+state: building
 updated: 2026-12-24
 ```
 

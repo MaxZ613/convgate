@@ -19,7 +19,7 @@ filtered out, and one edit landed in a comment. The attempts aren't copies of ea
 programs. The script for this was a one-off and is not in the repo.
 
 **By the rule in `rules.md` section 3:** 0 distinct convention mistakes per task is fewer than 1, so the specs are made
-harder once and piloted again. If there are still fewer than 1, we stop and write up that models rarely slip here.
+harder once and piloted again. The user then changed what follows after that: an older model, not a write-up.
 
 **What it doesn't show:** three tasks can't say how these models do on other conventions, and 10 attempts at one task
 aren't independent evidence.
