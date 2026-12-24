@@ -1,0 +1,73 @@
+[
+  {
+    "input": {
+      "site": {"utc_offset": "+01:00", "holidays": []},
+      "rules": {
+        "break_after": 360,
+        "break_minutes": 30,
+        "weekly_limit": 2400,
+        "night_percent": 25,
+        "overtime_percent": 50,
+        "holiday_percent": 100
+      },
+      "employees": [{"id": "ana", "rate": 1800}, {"id": "ben", "rate": 2150}],
+      "shifts": [
+        {"employee": "ana", "start": "2024-03-04T08:00Z", "end": "2024-03-04T16:30Z"},
+        {"employee": "ana", "start": "2024-03-05T08:00Z", "end": "2024-03-05T16:30Z"},
+        {"employee": "ana", "start": "2024-03-06T08:00Z", "end": "2024-03-06T16:30Z"},
+        {"employee": "ben", "start": "2024-03-04T12:00Z", "end": "2024-03-04T17:00Z"},
+        {"employee": "ben", "start": "2024-03-06T07:45Z", "end": "2024-03-06T16:15Z"}
+      ]
+    },
+    "output": [
+      {"week": "2024-03-03", "employee": "ana", "paid_minutes": 1440, "overtime_minutes": 0, "pay": 43200},
+      {"week": "2024-03-03", "employee": "ben", "paid_minutes": 780, "overtime_minutes": 0, "pay": 27950}
+    ]
+  },
+  {
+    "input": {
+      "site": {"utc_offset": "-05:00", "holidays": []},
+      "rules": {
+        "break_after": 360,
+        "break_minutes": 30,
+        "weekly_limit": 2400,
+        "night_percent": 25,
+        "overtime_percent": 50,
+        "holiday_percent": 100
+      },
+      "employees": [{"id": "kim", "rate": 2000}],
+      "shifts": [
+        {"employee": "kim", "start": "2024-06-10T13:00Z", "end": "2024-06-10T22:30Z"},
+        {"employee": "kim", "start": "2024-06-11T13:00Z", "end": "2024-06-11T22:30Z"},
+        {"employee": "kim", "start": "2024-06-12T13:00Z", "end": "2024-06-12T22:30Z"},
+        {"employee": "kim", "start": "2024-06-13T13:00Z", "end": "2024-06-13T22:30Z"},
+        {"employee": "kim", "start": "2024-06-14T13:00Z", "end": "2024-06-14T22:30Z"}
+      ]
+    },
+    "output": [{"week": "2024-06-09", "employee": "kim", "paid_minutes": 2700, "overtime_minutes": 300, "pay": 95000}]
+  },
+  {
+    "input": {
+      "site": {"utc_offset": "+02:00", "holidays": ["2024-05-01"]},
+      "rules": {
+        "break_after": 360,
+        "break_minutes": 30,
+        "weekly_limit": 2400,
+        "night_percent": 25,
+        "overtime_percent": 50,
+        "holiday_percent": 100
+      },
+      "employees": [{"id": "lee", "rate": 1950}, {"id": "max", "rate": 2240}],
+      "shifts": [
+        {"employee": "max", "start": "2024-04-29T18:00Z", "end": "2024-04-30T02:30Z"},
+        {"employee": "max", "start": "2024-05-02T18:00Z", "end": "2024-05-03T02:30Z"},
+        {"employee": "lee", "start": "2024-05-01T07:00Z", "end": "2024-05-01T15:00Z"},
+        {"employee": "lee", "start": "2024-05-02T07:00Z", "end": "2024-05-02T15:30Z"}
+      ]
+    },
+    "output": [
+      {"week": "2024-04-28", "employee": "lee", "paid_minutes": 930, "overtime_minutes": 0, "pay": 44850},
+      {"week": "2024-04-28", "employee": "max", "paid_minutes": 960, "overtime_minutes": 0, "pay": 42560}
+    ]
+  }
+]
