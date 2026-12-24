@@ -20,6 +20,15 @@ Then:
 
 `tools/record_test_runs.py` records each run's counts in `.mc/test-runs.jsonl` (ignored by git). Leave it on.
 
+## How to run it
+
+    .venv/Scripts/python.exe -m convgate window_top                      # each solution: truth, then each grader
+    .venv/Scripts/python.exe tasks/window_top/truth/boundaries.py        # how often each generator hits a boundary
+
+The first also writes the first truth failures of each wrong solution to `data/` (ignored by git). They are truth inputs:
+don't show them to whoever hardens a grader. A new task is a new folder in `tasks/` with the same files as `window_top`.
+It runs solutions directly on this PC, so only trusted, hand-written files belong in `correct/` and `wrong/`.
+
 ## Rules of the experiment
 
 - Whoever hardens a grader sees only the spec, the tuning half of the correct solutions, and set A. Never set B, set C,

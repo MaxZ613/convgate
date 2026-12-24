@@ -48,6 +48,11 @@ by resampling whole tasks.
 - **Code:** plain Python, standard library only. Each solution runs in its own process with a time limit; model code
   runs only inside a Docker container with no network and no access to this PC's files.
 
+- **Sizes and seeds (added after stage 1, before any real scoring):** the three graders with extra inputs are scored at
+  5, 20, 50 and 200 inputs, each over 40 seeds, and we report how often a wrong solution passes. One seed at one size is
+  partly luck: in stage 1, 200 random inputs caught the "zero totals dropped" smoke mistake with 36 of 40 seeds, and 20
+  inputs with 9 of 40.
+
 ## Stages
 
 | Stage | What gets built | Done when |
