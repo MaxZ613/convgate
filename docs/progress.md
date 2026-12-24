@@ -3,7 +3,7 @@
 ```progress
 stage: 1
 step: One task end to end (runner, truth check, two graders)
-state: building
+state: done
 step_id: s1-one
 updated: 2026-12-24
 ```
