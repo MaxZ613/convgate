@@ -1,10 +1,10 @@
 # Progress
 
 ```progress
-stage: 1
-step: One task end to end (runner, truth check, two graders)
-state: done
-step_id: s1-one
+stage: 2
+step: Two more tasks and the Docker runner
+state: building
+step_id: s2-docker
 updated: 2026-12-24
 ```
 

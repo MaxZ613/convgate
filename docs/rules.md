@@ -1,7 +1,7 @@
 # Rules of the study
 
-Status: PROPOSED, 2026-12-24, from an audit of the build plan. Not in force until the user approves. Where it differs
-from `build-plan.md`, this page wins once approved. After that, any change is dated and listed at the bottom.
+Status: approved by the user, 2026-12-24, after an audit of the build plan. Where it differs from `build-plan.md`, this
+page wins. Any later change is dated and listed at the bottom.
 
 ## 1. Graders
 

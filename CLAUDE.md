@@ -5,6 +5,7 @@ a grader hardened against made-up bugs also catches the mistakes models really m
 
 - `docs/plan.md`: the user's one-page plan. Don't edit it without asking.
 - `docs/build-plan.md`: how it gets built. Its status line says whether the user has approved it.
+- `docs/rules.md`: the study's rules, in force. They win over the build plan. Any change is dated and listed there.
 - `docs/progress.md`: where the work stands. When a step starts, moves to review, finishes or is blocked, update the
   block in docs/progress.md.
 
