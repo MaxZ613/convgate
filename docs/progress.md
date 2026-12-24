@@ -2,9 +2,8 @@
 
 ```progress
 stage: 2
-step: Two more tasks and the Docker runner
-state: building
-step_id: s2-docker
+step: Pilot is ready; waiting for the user's yes to 60 paid calls
+state: blocked
 updated: 2026-12-24
 ```
 
