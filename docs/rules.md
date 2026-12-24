@@ -1,0 +1,82 @@
+# Rules of the study
+
+Status: PROPOSED, 2026-12-24, from an audit of the build plan. Not in force until the user approves. Where it differs
+from `build-plan.md`, this page wins once approved. After that, any change is dated and listed at the bottom.
+
+## 1. Graders
+
+| Grader | Extra inputs | Checked by |
+|---|---|---|
+| Naive | none | reference |
+| Random | plain random, from the spec alone | reference |
+| Edge (new, the control) | boundary inputs, from the spec alone | reference |
+| Targeted | written after seeing set A | reference |
+| Hardened | the same inputs as targeted, seed for seed | properties |
+
+- The edge generator is written by an agent that never sees A, and is committed before A exists.
+  *Why: without it, a win for targeted could just mean someone read "[a, b)" and tried the edges.*
+- A property may not work out the full expected answer. Allowed: facts about the output alone (sorted, right length, no
+  repeats), totals that must be conserved, and how the output must change when the input is changed in a known way. An
+  extra call made by a property counts as an input, and targeted gets that input too.
+- So hardened can at best tie targeted. That comparison shows the cost of having no reference. It replaces the test in
+  `plan.md` ("if the middle one does as well, properties aren't worth the effort").
+- Every grader with extra inputs is a seeded generator, scored at 5, 20, 50 and 200 inputs on top of the naive examples.
+- Hardening uses seeds 1 to 40. It stops when nothing in A escapes at 200 inputs and no tuning solution is rejected, or
+  after 3 rounds; what still escapes is reported. Scoring uses seeds 1001 to 1040.
+
+## 2. Who sees what
+
+- Before A and B are written, the kinds of mistake possible in each task are listed, and whole kinds go to A or B at
+  random. We report how many of each the naive grader already catches.
+- Authors of A, B and the graders, and the briefs they get, never see a pilot attempt or a description of one.
+- The hardener works in a folder holding only the spec, the examples, the tuning solutions and A. No `docs/briefs/`, no
+  `data/`. This is separation by instruction, not a lock, and the write-up says so.
+- Order, shown by commits: spec and truth, edge and random generators, A and B, graders frozen, then set C.
+
+## 3. Set C
+
+- Fixed in writing before the first call: exact model IDs, the prompt, settings, whether examples are shown, and attempts
+  per task and model. One attempt is one call. No retries because an answer was wrong, and no topping up.
+- Refusals and replies without usable code are counted apart, not as mistakes.
+- Pilot attempts are never scored. Pilot tasks get fresh attempts and are also reported apart.
+- Every prompt, raw reply, model ID, date and label is committed, so one command rebuilds all tables without an API.
+
+**After the pilot, only spec difficulty, models and the number of tasks may change, by this rule:**
+- At least one distinct convention mistake per task on average: go on, with about 24 tasks.
+- Fewer: make the specs harder once and pilot again. Still fewer: stop, and write up that models rarely slip here.
+
+## 4. Labels
+
+Made from the code, the spec and the failing inputs, with grader verdicts hidden, before scoring.
+
+- **Convention mistake:** changing only how one stated convention is handled fixes at least one failure. Otherwise it is
+  another logic mistake, or a crash. A solution can carry several labels.
+- **Same bug:** the same convention misread the same way, in the same task.
+- Claude labels. The user checks a random sample and every unclear case, and changes are logged.
+- **If the truth check missed something,** its generator is extended and rerun on every solution, not only the one that
+  exposed it. Results before and after are both reported.
+
+## 5. What is reported
+
+- **Escape rate** of a bug: the share of the 40 seeds on which it passes. Seeds are not extra evidence. We average over
+  seeds, then a bug's copies, then a task's bugs, then tasks, each task counting equally.
+- **Main question** (do graders hardened on made-up bugs catch real ones?): hardened's escape rate on B and on C, side
+  by side, on tasks that have both, at 20 inputs.
+- **Main comparison:** targeted against edge, on distinct convention mistakes in C, at 20 inputs. It shows what seeing
+  made-up bugs adds.
+- Everything else is descriptive and labelled so.
+- Intervals resample whole tasks. If fewer than 6 tasks have a convention mistake in C, we list the cases and give no
+  interval. For zero counts we give the count and an exact bound over tasks, never "0 to 0".
+- No difference found means "not detected", not "equal".
+
+## 6. Limits the write-up must state
+
+- Claude writes the specs, the made-up bugs, the graders and set C, so shared blind spots favour the graders.
+- Tasks are chosen to provoke mistakes. The results don't say how often models err in general.
+- The author of `window_top`'s random generator had already read the list of smoke mistakes.
+- Prior work on whether made-up bugs stand in for real ones, and on strengthening tests for model-written code, is looked
+  up and cited properly. Nothing is claimed as new before that.
+
+## Changes since approval
+
+None.
