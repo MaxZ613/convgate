@@ -1,0 +1,50 @@
+[
+  {
+    "input": {
+      "events": [
+        {"day": "2024-04-06", "results": [{"player": "anna", "place": 1}, {"player": "ben", "place": 2}, {"player": "carla", "place": 3}]},
+        {"day": "2024-05-11", "results": [{"player": "ben", "place": 1}, {"player": "anna", "place": 2}, {"player": "carla", "place": 3}]},
+        {"day": "2024-06-15", "results": [{"player": "anna", "place": 1}, {"player": "carla", "place": 2}, {"player": "ben", "place": 3}]}
+      ],
+      "points": [10, 6, 4], "best": 2, "half_until": "2024-04-30", "min_starts": 1
+    },
+    "output": [
+      {"rank": 1, "player": "anna", "points": 16, "starts": 3, "dropped": ["2024-04-06"]},
+      {"rank": 2, "player": "ben", "points": 14, "starts": 3, "dropped": ["2024-04-06"]},
+      {"rank": 3, "player": "carla", "points": 10, "starts": 3, "dropped": ["2024-04-06"]}
+    ]
+  },
+  {
+    "input": {
+      "events": [
+        {"day": "2024-03-09", "results": [{"player": "ida", "place": 1}, {"player": "hugo", "place": 2}, {"player": "emma", "place": 2}, {"player": "leo", "place": 4}]},
+        {"day": "2024-09-14", "results": [{"player": "hugo", "place": 1}, {"player": "ida", "place": 2}, {"player": "leo", "place": 3}]},
+        {"day": "2024-07-20", "results": [{"player": "emma", "place": 1}, {"player": "leo", "place": 2}, {"player": "ida", "place": 3}, {"player": "hugo", "place": null}]},
+        {"day": "2024-08-17", "results": [{"player": "ida", "place": 1}, {"player": "emma", "place": 2}, {"player": "hugo", "place": 3}]}
+      ],
+      "points": [25, 18, 15, 12], "best": 3, "half_until": "2024-06-30", "min_starts": 3
+    },
+    "output": [
+      {"rank": 1, "player": "ida", "points": 58, "starts": 4, "dropped": ["2024-03-09"]},
+      {"rank": 2, "player": "emma", "points": 51, "starts": 3, "dropped": []},
+      {"rank": 3, "player": "hugo", "points": 40, "starts": 4, "dropped": ["2024-03-09"]},
+      {"rank": 4, "player": "leo", "points": 39, "starts": 3, "dropped": []}
+    ]
+  },
+  {
+    "input": {
+      "events": [
+        {"day": "2024-10-05", "results": [{"player": "david", "place": 1}, {"player": "felix", "place": 2}, {"player": "greta", "place": 3}, {"player": "jonas", "place": 4}]},
+        {"day": "2024-11-02", "results": [{"player": "felix", "place": 1}, {"player": "david", "place": 2}, {"player": "greta", "place": 3}]},
+        {"day": "2024-12-07", "results": [{"player": "david", "place": 1}, {"player": "felix", "place": 1}, {"player": "greta", "place": 3}]}
+      ],
+      "points": [8, 5, 3, 1], "best": 5, "half_until": "2024-09-30", "min_starts": 2
+    },
+    "output": [
+      {"rank": 1, "player": "david", "points": 19, "starts": 3, "dropped": []},
+      {"rank": 1, "player": "felix", "points": 19, "starts": 3, "dropped": []},
+      {"rank": 3, "player": "greta", "points": 9, "starts": 3, "dropped": []},
+      {"rank": null, "player": "jonas", "points": 1, "starts": 1, "dropped": []}
+    ]
+  }
+]
