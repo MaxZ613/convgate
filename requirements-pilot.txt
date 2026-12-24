@@ -1,0 +1,2 @@
+# Only for making the pilot's calls (python -m convgate.pilot collect). Everything else needs pytest at most.
+anthropic==2.25.0
