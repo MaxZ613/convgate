@@ -1,0 +1,59 @@
+[
+  {
+    "input": {
+      "principal": 120000,
+      "rate": 600,
+      "start": "2024-01-15",
+      "first_due": "2024-02-15",
+      "every": 1,
+      "count": 4,
+      "holidays": [],
+      "extras": []
+    },
+    "output": [
+      {"date": "2024-02-15", "extra": 0, "interest": 600, "principal": 30000, "balance": 90000},
+      {"date": "2024-03-15", "extra": 0, "interest": 450, "principal": 30000, "balance": 60000},
+      {"date": "2024-04-15", "extra": 0, "interest": 300, "principal": 30000, "balance": 30000},
+      {"date": "2024-05-15", "extra": 0, "interest": 150, "principal": 30000, "balance": 0}
+    ]
+  },
+  {
+    "input": {
+      "principal": 1000000,
+      "rate": 450,
+      "start": "2024-03-01",
+      "first_due": "2024-06-01",
+      "every": 3,
+      "count": 6,
+      "holidays": ["2024-12-25", "2025-01-01"],
+      "extras": []
+    },
+    "output": [
+      {"date": "2024-06-03", "extra": 0, "interest": 11250, "principal": 166666, "balance": 833334},
+      {"date": "2024-09-02", "extra": 0, "interest": 9375, "principal": 166666, "balance": 666668},
+      {"date": "2024-12-02", "extra": 0, "interest": 7500, "principal": 166666, "balance": 500002},
+      {"date": "2025-03-03", "extra": 0, "interest": 5625, "principal": 166666, "balance": 333336},
+      {"date": "2025-06-02", "extra": 0, "interest": 3750, "principal": 166666, "balance": 166670},
+      {"date": "2025-09-01", "extra": 0, "interest": 1875, "principal": 166670, "balance": 0}
+    ]
+  },
+  {
+    "input": {
+      "principal": 500000,
+      "rate": 725,
+      "start": "2024-04-10",
+      "first_due": "2024-05-10",
+      "every": 1,
+      "count": 6,
+      "holidays": ["2024-05-27", "2024-07-04"],
+      "extras": [{"date": "2024-06-20", "amount": 100000}]
+    },
+    "output": [
+      {"date": "2024-05-10", "extra": 0, "interest": 3021, "principal": 83333, "balance": 416667},
+      {"date": "2024-06-10", "extra": 0, "interest": 2517, "principal": 83333, "balance": 333334},
+      {"date": "2024-07-10", "extra": 100000, "interest": 1410, "principal": 83333, "balance": 150001},
+      {"date": "2024-08-12", "extra": 0, "interest": 906, "principal": 83333, "balance": 66668},
+      {"date": "2024-09-10", "extra": 0, "interest": 403, "principal": 66668, "balance": 0}
+    ]
+  }
+]
