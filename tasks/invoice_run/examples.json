@@ -1,0 +1,50 @@
+[
+  {
+    "input": {
+      "customers": [{"id": "acme", "discount": 500}],
+      "tiers": [{"up_to": 9, "discount": 0}, {"up_to": 49, "discount": 500}, {"up_to": null, "discount": 1000}],
+      "tax_rates": {"standard": 1900, "reduced": 700},
+      "minimum": {"amount": 2000, "tax_class": "standard"},
+      "invoices": [
+        {"id": "a1", "customer": "acme", "issued": "2024-03-04", "lines": [{"product": "paper", "quantity": 20, "unit_price": 450, "tax_class": "standard"}, {"product": "pens", "quantity": 5, "unit_price": 120, "tax_class": "standard"}, {"product": "tea", "quantity": 3, "unit_price": 599, "tax_class": "reduced"}]}
+      ]
+    },
+    "output": [
+      {"id": "a1", "top_up": 0, "net": 10399, "taxes": [["reduced", 119], ["standard", 1651]], "total": 12169}
+    ]
+  },
+  {
+    "input": {
+      "customers": [{"id": "birch", "discount": 0}, {"id": "cedar", "discount": 1000}],
+      "tiers": [{"up_to": 24, "discount": 0}, {"up_to": null, "discount": 800}],
+      "tax_rates": {"standard": 1900, "reduced": 700},
+      "minimum": {"amount": 1500, "tax_class": "standard"},
+      "invoices": [
+        {"id": "b1", "customer": "cedar", "issued": "2024-05-02", "lines": [{"product": "lamp", "quantity": 2, "unit_price": 3499, "tax_class": "standard"}]},
+        {"id": "b2", "customer": "birch", "issued": "2024-05-03", "lines": [{"product": "bulb", "quantity": 3, "unit_price": 250, "tax_class": "standard"}]},
+        {"id": "b3", "customer": "cedar", "issued": "2024-05-10", "lines": [{"product": "bulb", "quantity": 30, "unit_price": 235, "tax_class": "standard"}, {"product": "book", "quantity": 1, "unit_price": 1595, "tax_class": "reduced"}]}
+      ]
+    },
+    "output": [
+      {"id": "b2", "top_up": 750, "net": 1500, "taxes": [["standard", 285]], "total": 1785},
+      {"id": "b3", "top_up": 0, "net": 7272, "taxes": [["reduced", 100], ["standard", 1109]], "total": 8481},
+      {"id": "b1", "top_up": 0, "net": 6298, "taxes": [["standard", 1197]], "total": 7495}
+    ]
+  },
+  {
+    "input": {
+      "customers": [{"id": "delta", "discount": 250}],
+      "tiers": [{"up_to": null, "discount": 0}],
+      "tax_rates": {"standard": 1900, "reduced": 700},
+      "minimum": {"amount": 1000, "tax_class": "standard"},
+      "invoices": [
+        {"id": "d1", "customer": "delta", "issued": "2024-06-12", "lines": [{"product": "chair", "quantity": 4, "unit_price": 8900, "tax_class": "standard"}, {"product": "desk", "quantity": 1, "unit_price": 24900, "tax_class": "standard"}]},
+        {"id": "d2", "customer": "delta", "issued": "2024-06-20", "lines": [{"product": "chair", "quantity": -1, "unit_price": 8900, "tax_class": "standard"}]}
+      ]
+    },
+    "output": [
+      {"id": "d2", "top_up": 0, "net": -8678, "taxes": [["standard", -1649]], "total": -10327},
+      {"id": "d1", "top_up": 0, "net": 58988, "taxes": [["standard", 11208]], "total": 70196}
+    ]
+  }
+]
