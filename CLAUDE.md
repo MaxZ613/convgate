@@ -1,0 +1,31 @@
+# convgate
+
+Measures whether graders notice solutions that break a stated convention ([a, b) windows, UTC days, ddof=1), and whether
+a grader hardened against made-up bugs also catches the mistakes models really make.
+
+- `docs/plan.md`: the user's one-page plan. Don't edit it without asking.
+- `docs/build-plan.md`: how it gets built. Its status line says whether the user has approved it.
+- `docs/progress.md`: where the work stands. When a step starts, moves to review, finishes or is blocked, update the
+  block in docs/progress.md.
+
+## Run and test
+
+Create the environment once (Python 3.15; it borrows the pytest already installed there, so nothing is downloaded):
+
+    py -3.15 -m venv --system-site-packages .venv
+
+Then:
+
+    .venv/Scripts/python.exe -m pytest tests -q
+
+`tools/record_test_runs.py` records each run's counts in `.mc/test-runs.jsonl` (ignored by git). Leave it on.
+
+## Rules of the experiment
+
+- Whoever hardens a grader sees only the spec, the tuning half of the correct solutions, and set A. Never set B, set C,
+  the kept-aside correct solutions or the truth inputs.
+- Graders are committed and frozen before sets B and C are scored. A grader changed after that is a new version, and its
+  results are reported as such.
+- Every count in a report comes from a script in this repo, with its denominator.
+- Solutions written by a model are untrusted code: never import or run them directly on this PC.
+- No paid model calls, downloads or new dependencies without the user's yes.
