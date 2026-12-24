@@ -41,7 +41,7 @@ def main(folder, out_folder):
 
     out_folder.mkdir(parents=True, exist_ok=True)
     out = out_folder / f"{task.folder.name}_truth_failures.json"
-    out.write_text(json.dumps(kept, indent=1, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(kept, indent=1, ensure_ascii=False), encoding="utf-8", errors="backslashreplace")
     print(f"\nFirst {KEPT_FAILURES} truth failures of each wrong solution: {out}")
 
 

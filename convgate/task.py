@@ -3,10 +3,15 @@ import importlib.util
 import json
 from pathlib import Path
 
+from convgate.runner import untrusted
+
 TASKS = Path(__file__).resolve().parents[1] / "tasks"
 
 
 def load_module(path):
+    """Runs the file inside this very process, so only for the task's own files."""
+    if untrusted(path):
+        raise ValueError(f"{path} was written by a model and may only run in a container")
     spec = importlib.util.spec_from_file_location(f"{path.parent.name}_{path.stem}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

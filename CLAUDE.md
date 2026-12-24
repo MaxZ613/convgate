@@ -30,6 +30,11 @@ The first also writes the first truth failures of each wrong solution to `data/`
 don't show them to whoever hardens a grader. A new task is a new folder in `tasks/` with the same files as `window_top`.
 It runs solutions directly on this PC, so only trusted, hand-written files belong in `correct/` and `wrong/`.
 
+Model attempts go in `tasks/<task>/attempts/`. `runner.command_for` sends them to Docker and refuses to run them locally;
+never copy one out of that folder. Docker Desktop must be running for them and for `tests/test_docker.py`, which skips
+otherwise. If a runner was killed, `docker ps -a --filter label=convgate` lists leftovers. Every solution runs with
+`TZ=EST5EDT` and hash seed 0.
+
 ## Rules of the experiment
 
 - Whoever hardens a grader sees only the spec, the tuning half of the correct solutions, and set A. Never set B, set C,
