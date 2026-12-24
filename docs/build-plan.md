@@ -1,15 +1,15 @@
 # Build plan
 
-Status: draft, 2026-12-24, waiting for the user's approval. It builds `plan.md`; where the two differ, it says so.
+Status: approved by the user, 2026-12-24. It builds `plan.md`; where the two differ, it says so.
 
-## Three things to settle in the design
+## Three points about the design
 
 **1. The middle grader wins by design unless we separate two things.** Take one input. If the reference is right and the
 comparison accepts every allowed choice, comparing with the reference catches every wrong answer on that input. A
 property check on the same input can't catch more. So the hardened grader can only win through *which inputs* it tries,
 not through its properties.
 
-Proposal: add a fourth grader, **targeted examples**: naive, plus the hardened grader's own inputs, checked against the
+Decided: add a fourth grader, **targeted examples**: naive, plus the hardened grader's own inputs, checked against the
 reference's answers.
 
 | Grader | Extra inputs | How they are checked |
@@ -26,13 +26,14 @@ before A exists.
 **2. Set C may come out nearly empty.** The spec states every convention, so a strong model may rarely get one wrong. We
 measure that first, on three tasks, before writing the rest. If C is too small, the choices are harder specs (several
 conventions at once, stated once in passing) or weaker models. Making the spec vague is not one: then the solution
-isn't wrong.
+isn't wrong. The user also expects the stronger model to slip rarely on easy tasks, so the three pilot tasks
+differ in difficulty: one convention, two, and several that interact.
 
 **3. Copies of one mistake aren't separate evidence.** Twenty samples from one model may hold the same bug twenty times.
 So we report distinct bugs (grouped by which truth inputs they fail, then read) beside raw counts, and compute intervals
 by resampling whole tasks.
 
-## Smaller choices, made unless you object
+## Smaller choices
 
 - **Truth inputs** come from their own generators, different from any grader's, with many values on and next to
   boundaries. Two references written separately must agree on them first.
@@ -59,14 +60,12 @@ by resampling whole tasks.
 
 Stage 1 needs no downloads, no model calls through an API and no new dependencies.
 
-## Questions for the user
+## Decisions by the user (2026-12-24)
 
-1. **Fourth grader:** add targeted examples? Recommended: yes.
-2. **Which models write set C, and how are they paid for?** Recommended: one small and one stronger Claude model through
-   the API, with a fixed prompt and no tools, 10 attempts each per pilot task (60 calls). A local Ollama model could be
-   the second family at no cost per call.
-3. **Who reads the disagreements?** Recommended: Claude sorts and explains each, the user reads all of them in the pilot
-   and only the doubtful ones after that.
-4. **Docker image:** may stage 2 download the official `python:3.13-slim` image from Docker Hub? The exact size gets
-   stated before the download.
-5. **What is this for** (a write-up, a tool others use, or learning)? It decides how much polish stage 5 needs.
+1. **Fourth grader:** yes, add targeted examples.
+2. **Models for set C:** Claude only for now, one small and one stronger (Haiku 5.5 and a Sonnet, for instance). A second
+   model family can come later. Still open: how the calls are paid for. Ask before the first one.
+3. **Disagreements:** the user asked what they are; who reads them is settled in the pilot.
+4. **Docker:** the official `python:3.13-slim` image may be downloaded in stage 2. State its size first.
+5. **Purpose:** a short write-up backed by a small, reproducible repo. Not a public product, not just private notes. It
+   may grow if the results are interesting.
