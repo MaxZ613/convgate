@@ -88,3 +88,9 @@ def test_solutions_are_grouped_by_their_number_of_mistakes():
     assert lines[3] == "| 3 or more | 1 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0 |"
     assert lines[4].startswith("| all | 2 | 1 | 25.0%")
     assert tables.rejected_right([row("3", False, 0), row("4", False, None)], labels) == ["t 3"]
+
+
+def test_new_inputs_are_counted_apart_from_changed_copies():
+    counts = tables.fresh_inputs((5, 20), range(1001, 1003))
+    assert len(counts) == 24
+    assert all(1 <= first <= second < 20 for first, second in counts.values())

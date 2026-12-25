@@ -1,5 +1,6 @@
 """python -m convgate.tables a_hardening_seeds | b: escape rates per grader and number of inputs, from results/<set>.jsonl.
 python -m convgate.tables c: the main results, from the sealed scores and labels/. Only once the user has checked the labels.
+python -m convgate.tables fresh: how many of the targeted and hardened graders' first inputs are new ones, not changed copies.
 
 As docs/rules.md section 5 says: the share of the seeds on which a bug passes, averaged over a bug's copies, a task's bugs,
 and then tasks, each task counting equally. Intervals resample whole tasks.
@@ -10,9 +11,10 @@ import sys
 from collections import defaultdict
 from statistics import fmean
 
-from convgate.measure import SIZES
+from convgate.measure import SCORING_SEEDS, SIZES, targeted_stream
 from convgate.pilot import ROUND_1, ROUND_2
-from convgate.score import RESULTS, ROOT
+from convgate.score import RESULTS, ROOT, allowed_only
+from convgate.task import TASKS, load_module
 
 GRADERS = ("random", "edge", "targeted", "hardened")
 DRAWS, DRAW_SEED = 10_000, 20261224
@@ -142,7 +144,9 @@ def set_c_report(c, own, b, labels, size=20):
              contrast(by_task(mistakes, "targeted", size), by_task(mistakes, "edge", size)),
              "\n## Everything below is descriptive\n\nHardened minus targeted on C: "
              + contrast(by_task(mistakes, "hardened", size), by_task(mistakes, "targeted", size))]
-    for title, chosen in (("The 9 tasks of the pilot", PILOT), ("The 15 other tasks", tasks - PILOT)):
+    pilot, others = tasks & PILOT, tasks - PILOT
+    for title, chosen in ((f"The {len(pilot)} of 9 pilot tasks with a convention mistake", pilot),
+                          (f"The {len(others)} other tasks with one", others)):
         found = [row for row in mistakes if row["task"] in chosen]
         parts += [f"\n### {title}\n", table(found) if found else "none"]
     parts += [f"\n### Each convention mistake on its own ({len(single)} solutions with all other mistakes repaired)\n",
@@ -169,6 +173,29 @@ def set_c_report(c, own, b, labels, size=20):
     return "\n".join(parts)
 
 
+def rival_explanations(c, own, b, labels):
+    """Checks a reviewer asked for after the scores were seen. All descriptive."""
+    sets = (("C as written", with_bugs(c, labels)), ("C on its own", on_their_own(own)), ("B", b))
+    lines = ["\n### Asked for by a reviewer, after the scores were seen\n"]
+    for name, rows in sets:
+        lines.append(f"- {name}, hardened minus random, 20 inputs: " + contrast(by_task(rows, "hardened", 20), by_task(rows, "random", 20)))
+        lines.append(f"- {name}, targeted at 50 minus edge at 20: " + contrast(by_task(rows, "targeted", 50), by_task(rows, "edge", 20)))
+    lines.append("- C on its own, hardened minus targeted, 20 inputs: "
+                 + contrast(by_task(sets[1][1], "hardened", 20), by_task(sets[1][1], "targeted", 20)))
+    return "\n".join(lines)
+
+
+def fresh_inputs(sizes=SIZES, seeds=SCORING_SEEDS):
+    """{task: [new inputs among the first n, for each size]}; the others are changed copies, which the properties need."""
+    found = {}
+    for folder in sorted(path.parent for path in TASKS.glob("*/spec.md")):
+        generate = allowed_only(load_module(folder / "targeted_inputs.py").generate, load_module(folder / "valid.py").problem)
+        changes = load_module(folder / "properties.py").changes
+        streams = [targeted_stream(generate, changes, seed, max(sizes)) for seed in seeds]
+        found[folder.name] = [fmean(sum(case.parent is None for case in stream[:size]) for stream in streams) for size in sizes]
+    return found
+
+
 def load(name, folder=RESULTS):
     return [json.loads(line) for line in (folder / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()]
 
@@ -183,7 +210,13 @@ if __name__ == "__main__":
     if sys.argv[1] == "c":
         if not CHECKED.exists():
             sys.exit(f"the user has not checked the labels yet ({CHECKED} is missing), so the scores of set C stay sealed")
-        print(set_c_report(load("c", RESULTS / "sealed"), load("c_own", RESULTS / "sealed"), load("b"), load_labels()))
+        sets = load("c", RESULTS / "sealed"), load("c_own", RESULTS / "sealed"), load("b"), load_labels()
+        print(set_c_report(*sets) + "\n" + rival_explanations(*sets))
+    elif sys.argv[1] == "fresh":
+        counts = fresh_inputs((20, 50), SCORING_SEEDS[:10])  # the size of the sample hardly matters
+        for place, size in enumerate((20, 50)):
+            values = [found[place] for found in counts.values()]
+            print(f"of the first {size}: {fmean(values):.1f} new on average, {min(values):.1f} to {max(values):.1f} by task")
     else:
         found = load(sys.argv[1])
         print(f"{len(found)} solutions in {len({row['task'] for row in found})} tasks: how often one passes, mean over tasks\n")
