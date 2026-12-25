@@ -1,0 +1,72 @@
+# Plan: does hardening itself help?
+
+Status: proposed 2026-12-25, waiting for the user's approval. Nothing has been run. If approved, this page is committed before any new
+grader is written, and later changes are dated at the bottom.
+
+## The question
+
+The first study can't say whether seeing made-up bugs made the property checks better, because no property checks were written without seeing
+them. This test adds them. It also redoes the unfair comparison of inputs (targeted against edge) with equal numbers of new inputs.
+
+## Part 1: equal numbers of new inputs (small, no new graders)
+
+Score the frozen targeted generators again without the changed copies, so that 20 inputs means 20 new ones, as for edge. Both are judged by the
+right answer.
+
+**Reported:** targeted minus edge at 20 new inputs, on B and on each of the model's mistakes on its own.
+
+## Part 2: property checks with and without made-up bugs
+
+**Two new graders per task,** each a set of input generator and properties:
+
+| | Sees | Feedback while writing |
+|---|---|---|
+| With bugs | spec, examples, two right solutions, set A | up to 3 rounds on set A, plus the check that right solutions pass |
+| Without bugs | the same, but not set A | only the check that right solutions pass, plus up to 3 rereadings of its own work against the spec |
+
+- **Both are new.** The old hardened graders had extra rounds and were written in batches of tasks, so comparing them with new ones would mix
+  causes. They are reported beside the new ones, but aren't part of the comparison.
+- **One fresh author per task and grader:** 48 Claude authors, all the same model. No author does two, so nothing learned from set A can leak
+  into the other kind. Chance differences between authors average out over the 24 tasks.
+- **The same brief for both,** the one used before (`briefs/s4-harden.md`), minus what concerns set A. The tool enforces the stopping rule this
+  time, as 15 of 24 tasks went past it last time.
+- **One reviewer strikes properties that work out the answer,** by the old rules (`briefs/s4-review.md`), without being told which kind it is reading.
+- **Properties must hold for any input the spec allows,** not only for those of their own generator, because the main result runs them on others.
+- **Then everything is frozen,** before any score on B or on the model's mistakes.
+
+"Hardening" here means seeing the bugs and getting feedback from them, together. The test can't separate the two.
+
+## What is measured
+
+The same bugs as before: B (164) and the model's convention mistakes on their own (192, in 22 tasks). The same 40 seeds and sizes.
+
+- **Main result, fixed now:** properties with bugs minus properties without, on the model's mistakes on their own, at 20 inputs. Both run on the
+  inputs of the frozen edge generator plus their own changed copies, so mainly the properties differ.
+- **Second:** the same on B.
+- **Also reported:** the two new graders with their own inputs, other sizes, right solutions rejected, and the number of properties struck in
+  each kind. All descriptive.
+- **How it is read:** a difference counts as detected only if its 95% interval, resampling tasks, excludes 0. If it doesn't, we say "not detected" and give
+  the interval. We publish whichever way it comes out.
+
+## Limits known in advance
+
+- The planner has seen the scores on B and on the model's mistakes. To keep that out, the briefs stay close to the old ones and name no
+  mistake that got through. Authors are told not to open the rest of the repository, but it isn't locked.
+- With one author per task and grader, a difference of a few points may stay hidden. The comparison between properties and the right answer had an
+  interval of about plus or minus 5 points.
+- One model still writes everything, and the mistakes still come from one older model.
+
+## Steps
+
+1. A new scoring script, as the old one is frozen. It must first give the old numbers for the old graders exactly.
+2. Part 1, and its result.
+3. The 48 authors, in batches. The first task of each kind is checked for following the brief before the rest start.
+4. Review, freeze, score. The model's code runs only in Docker.
+5. A fresh reviewer checks the numbers and wording, then a short follow-up to the write-up.
+
+**Cost:** no paid API calls, downloads or new packages. The authors use the Claude plan this session runs on, and 48 of them will use a lot of
+it. Scoring the model's mistakes took hours last time and would run overnight.
+
+## For the user to decide
+
+- Approve the plan as it is, or only part 1 first (recommended: part 1 is cheap and tests the new script).
