@@ -1,0 +1,90 @@
+{
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "aab8129ed46c023078b61f5b6e559cd5c4ee51bdc5a2d9ce0f60e1a4a7be14d1",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "offset_read_without_its_sign",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "f039877232a48ace579f75d270aa9a849d93573899bef8ec71d3997e64c719d5",
+  "mistakes": [
+   {
+    "alone": 82,
+    "breaks": 0,
+    "bug": "first_listed_closing_event_ends_observation",
+    "only": 82
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "209a045455e4b21590e7040ce107fe87fc4f4aca505532c5ed217fe2844538f4",
+  "mistakes": [
+   {
+    "alone": 48,
+    "breaks": 0,
+    "bug": "first_listed_closing_event_ends_observation",
+    "only": 48
+   },
+   {
+    "alone": 152,
+    "breaks": 0,
+    "bug": "weeks_without_users_left_out",
+    "only": 152
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e51159e5f75981b36317288d0bb4b98ff84f901d09351814a7607793cd08dfe4",
+  "mistakes": [
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "first_listed_closing_event_ends_observation",
+    "only": 7
+   },
+   {
+    "alone": 193,
+    "breaks": 0,
+    "bug": "end_of_observation_kept_for_one_user_only",
+    "only": 198
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8c01d9d1f1229400e8ecab6246adfaacb408f9a53b9943905cf6f211b466c4f1",
+  "mistakes": [
+   {
+    "alone": 5,
+    "breaks": 0,
+    "bug": "first_listed_closing_event_ends_observation",
+    "only": 10
+   },
+   {
+    "alone": 190,
+    "breaks": 0,
+    "bug": "first_listed_activity_taken_for_the_start",
+    "only": 195
+   }
+  ],
+  "not_run": 0
+ }
+}

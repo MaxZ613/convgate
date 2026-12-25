@@ -1,0 +1,162 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b73d8873fbe6d2619441d087ec2579f227a4c89230e5d34c0ab9a93b228f62cc",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "date_has_no_timestamp",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "099d6266b2289dea42506950d62c0ab9a506fc0af0c0df3b7c19be59476ebcfe",
+  "mistakes": [
+   {
+    "alone": 127,
+    "breaks": 0,
+    "bug": "date_has_no_timestamp",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tied_players_split_one_place",
+    "only": 73
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3ce51282773345b97a5cd601f619b3c18f7ee9942b417247c4cfaf7c89fac7d3",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "date_has_no_timestamp",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3e4073acbaadaf32093ae855cca38e24c12fbbbaa0a925edfbe45079bd4e3a6c",
+  "mistakes": [
+   {
+    "alone": 85,
+    "breaks": 0,
+    "bug": "date_has_no_timestamp",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "sorts_missing_place_with_numbers",
+    "only": 115
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "368374f96ddb1591ab720c0a6b48b6756a92b78c6de99623bc53acb17b2367d2",
+  "mistakes": [
+   {
+    "alone": 187,
+    "breaks": 0,
+    "bug": "date_has_no_timestamp",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "negative_room_for_results",
+    "only": 13
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ba2a955bbc5cedc780685dd8def4421118888c446ae81c706683e17239e93ffc",
+  "mistakes": [
+   {
+    "alone": 187,
+    "breaks": 0,
+    "bug": "date_has_no_timestamp",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "negative_room_for_results",
+    "only": 13
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "aaaf4471bce670b2ad97896da56c4512e0bf0f64db3db8ca4ea4e05acba54ac5",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "date_has_no_timestamp",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "negative_room_for_results",
+    "only": 13
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tied_players_get_full_points",
+    "only": 82
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "missing_points_field",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "396d91e199d6b59865c19d62d469b77da4f82a6563405e7c26273dc68ef71d92",
+  "mistakes": [
+   {
+    "alone": 12,
+    "breaks": 0,
+    "bug": "negative_room_for_results",
+    "only": 24
+   },
+   {
+    "alone": 176,
+    "breaks": 0,
+    "bug": "tied_players_get_full_points",
+    "only": 188
+   }
+  ],
+  "not_run": 0
+ }
+}

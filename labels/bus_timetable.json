@@ -1,0 +1,495 @@
+{
+ "01": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "upd['delay'] for upd in",
+     "upd['delay'] and max(0, upd['delay']) for upd in"
+    ]
+   ]
+  },
+  {
+   "bug": "cancelled_taken_for_no_update",
+   "kind": "logic",
+   "rule": "delay is null if it is cancelled; expected is null for a cancelled departure",
+   "does": "an update with the delay null is treated as if there were no update, so the cancelled departure is shown as running on time",
+   "unclear": "The kind: the code has a branch for cancelled departures that is never reached, so it is taken as a slip. One could also call it a misread convention (what null means).",
+   "edits": [
+    [
+     "                if delay is None:\n",
+     "                if (trip_id, day_str) not in updates:\n"
+    ],
+    [
+     "elif delay == -1 and (trip_id, day_str) in updates and updates[(trip_id, day_str)] is None:",
+     "elif delay is None:"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "upd['delay'] for upd in",
+     "upd['delay'] and max(0, upd['delay']) for upd in"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "board_departures.sort(key=lambda d: (d['planned_min'],",
+     "board_departures.sort(key=lambda d: (d['planned_datetime'],"
+    ],
+    [
+     "final_departures.sort(key=lambda d: (d['planned_min'],",
+     "final_departures.sort(key=lambda d: (d['planned_datetime'],"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "minutes_added_to_a_date_without_a_time",
+   "kind": "crash",
+   "rule": "on the service day 2024-05-03, 25:10 is ten past one in the night of 2024-05-04",
+   "does": "minutes are added to a date that has no time of day, and the time is then asked for; that stops every run that reaches a service day with a departure",
+   "unclear": "",
+   "edits": [
+    [
+     "service_day_time = service_day +",
+     "service_day_time = datetime.combine(service_day, datetime.min.time()) +"
+    ],
+    [
+     "expected_dt = service_day +",
+     "expected_dt = datetime.combine(service_day, datetime.min.time()) +"
+    ]
+   ]
+  },
+  {
+   "bug": "cancelled_taken_for_no_update",
+   "kind": "logic",
+   "rule": "delay is null if it is cancelled; expected is null for a cancelled departure",
+   "does": "an update with the delay null is treated as if there were no update, so the cancelled departure is shown as running on time",
+   "unclear": "The kind: the code has a branch for cancelled departures that is never reached, so it is taken as a slip. One could also call it a misread convention (what null means).",
+   "edits": [
+    [
+     "if delay is None:\n",
+     "if (trip_id, str(service_day)) not in updates:\n"
+    ],
+    [
+     "elif delay is not None:",
+     "else:"
+    ],
+    [
+     "'is_cancelled': delay is not None and not isinstance(delay, int)",
+     "'is_cancelled': delay is None and (trip_id, str(service_day)) in updates"
+    ]
+   ]
+  },
+  {
+   "bug": "window_uses_planned_time",
+   "kind": "convention",
+   "rule": "A departure is on the board if its expected time is later than now and at most within minutes after now",
+   "does": "whether a departure is on the board is decided by its planned time, also when it is late",
+   "unclear": "",
+   "edits": [
+    [
+     "elif actual_date > now_date:",
+     "else:"
+    ],
+    [
+     "if minutes_from_now is not None and 0 < minutes_from_now <= within:",
+     "if 0 < minutes_from_now + max(0, updates.get((trip_id, str(service_day))) or 0) <= within:"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_clock_time",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the time on the clock, without the date, so 00:10 of tomorrow comes before 23:50 of today",
+   "unclear": "Whether this is the same bug as sorted_by_time_since_start_of_service_day: both leave out the day, but they put different departures in the wrong place.",
+   "edits": [
+    [
+     "'planned_mins': actual_minutes,",
+     "'planned_mins': actual_minutes + (actual_date - now_date).days * 1440,"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "u['delay'] for u in",
+     "u['delay'] and max(0, u['delay']) for u in"
+    ]
+   ]
+  },
+  {
+   "bug": "window_uses_planned_time",
+   "kind": "convention",
+   "rule": "A departure is on the board if its expected time is later than now and at most within minutes after now",
+   "does": "whether a departure is on the board is decided by its planned time, also when it is late",
+   "unclear": "",
+   "edits": [
+    [
+     "minutes_after_now = (actual_dt - now_dt)",
+     "minutes_after_now = (actual_dt + timedelta(minutes=delay or 0) - now_dt)"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "departures.sort(key=lambda x: (x['planned_minutes'],",
+     "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_minutes'],"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "cancelled_shown_whatever_its_time",
+   "kind": "convention",
+   "rule": "A cancelled departure has no expected time, and its planned time is used instead",
+   "does": "a cancelled departure of any of the days looked at is on the board, however far its planned time is from now",
+   "unclear": "",
+   "edits": [
+    [
+     "if expected is None or expected > now_minutes:",
+     "if expected_minutes > now_minutes:"
+    ],
+    [
+     "if expected is None or expected <= now_minutes + within:",
+     "if expected_minutes <= now_minutes + within:"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "        x['planned'],\n",
+     "        datetime.strptime(x['day'], '%Y-%m-%d') + timedelta(minutes=x['planned']),\n"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "u['delay'] for u in",
+     "u['delay'] and max(0, u['delay']) for u in"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "departures.sort(key=lambda x: (x['planned_minutes'],",
+     "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_minutes'],"
+    ]
+   ]
+  },
+  {
+   "bug": "yesterday_moved_a_day_later",
+   "kind": "logic",
+   "rule": "Service times count from the start of that day and go on past midnight",
+   "does": "to compare yesterday's departures with now, a day is added to their time and not taken off",
+   "unclear": "Whether this and the wrong place of the other neighbouring day are one mistake or two.",
+   "edits": [
+    [
+     "adjusted_expected = expected_minutes + 24 * 60",
+     "adjusted_expected = expected_minutes - 24 * 60"
+    ],
+    [
+     "planned_time + 24 * 60 > now_time_minutes and planned_time + 24 * 60 <=",
+     "planned_time - 24 * 60 > now_time_minutes and planned_time - 24 * 60 <="
+    ]
+   ]
+  },
+  {
+   "bug": "tomorrow_window_counted_from_midnight",
+   "kind": "logic",
+   "rule": "A departure is on the board if its expected time is later than now and at most within minutes after now",
+   "does": "a departure of tomorrow's service day is on the board if its time is at most `within` minutes after a midnight (for running trips the one that ends tomorrow, for cancelled ones the one that starts it), not after now",
+   "unclear": "Whether this and the wrong place of the other neighbouring day are one mistake or two.",
+   "edits": [
+    [
+     "adjusted_expected = expected_minutes - 24 * 60\n                        is_on_board = adjusted_expected <= within",
+     "adjusted_expected = expected_minutes + 24 * 60\n                        is_on_board = adjusted_expected <= now_time_minutes + within"
+    ],
+    [
+     "is_on_board = planned_time <= within",
+     "is_on_board = planned_time + 24 * 60 <= now_time_minutes + within"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "updates[key] = upd['delay']",
+     "updates[key] = upd['delay'] and max(0, upd['delay'])"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "departures.sort(key=lambda x: (x['planned_sort'],",
+     "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_sort'],"
+    ]
+   ]
+  },
+  {
+   "bug": "after_midnight_moved_a_day_too_far",
+   "kind": "logic",
+   "rule": "on the service day 2024-05-03, 25:10 is ten past one in the night of 2024-05-04",
+   "does": "for a service time of 24:00 or later the code moves on to the next day but keeps the 24 hours in the time as well, so the departure is placed a day too late",
+   "unclear": "",
+   "edits": [
+    [
+     "actual_day = current_date + timedelta(days=1)\n",
+     "actual_day = current_date\n"
+    ]
+   ]
+  },
+  {
+   "bug": "exception_outside_the_period_ignored",
+   "kind": "convention",
+   "rule": "An exception decides for its calendar and day alone, before weekdays, holidays and the period are looked at",
+   "does": "only the days of the calendar's period are looked at, so an exception that lets it run on a day outside has no effect",
+   "unclear": "",
+   "edits": [
+    [
+     "current_date = from_date\n        while current_date <= to_date:",
+     "current_date = min(from_date, now_date - timedelta(days=1))\n        while current_date <= max(to_date, now_date + timedelta(days=1)):"
+    ],
+    [
+     "runs = weekday_name in weekdays",
+     "runs = weekday_name in weekdays\n                runs = runs and from_date <= current_date <= to_date"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "u[\"delay\"] for u in",
+     "u[\"delay\"] and max(0, u[\"delay\"]) for u in"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "departures.sort(key=lambda x: (x[\"planned\"],",
+     "departures.sort(key=lambda x: (datetime.fromisoformat(x[\"day\"]) + timedelta(minutes=x[\"planned\"]),"
+    ]
+   ]
+  },
+  {
+   "bug": "yesterday_always_on_the_board",
+   "kind": "logic",
+   "rule": "A departure is on the board if its expected time is later than now and at most within minutes after now",
+   "does": "the time is compared with now for today and for later days only, so all departures of yesterday's service day are on the board",
+   "unclear": "",
+   "edits": [
+    [
+     "elif check_day > now_date:",
+     "else:"
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "u['delay'] for u in",
+     "u['delay'] and max(0, u['delay']) for u in"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "departures.sort(key=lambda x: (x['planned_minutes'],",
+     "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_minutes'],"
+    ]
+   ]
+  },
+  {
+   "bug": "exception_outside_the_period_ignored",
+   "kind": "convention",
+   "rule": "An exception decides for its calendar and day alone, before weekdays, holidays and the period are looked at",
+   "does": "only the days of the calendar's period are looked at, so an exception that lets it run on a day outside has no effect",
+   "unclear": "",
+   "edits": [
+    [
+     "current_date = from_date\n        while current_date <= to_date:",
+     "current_date = min(from_date, now_date - timedelta(days=1))\n        while current_date <= max(to_date, now_date + timedelta(days=1)):"
+    ],
+    [
+     "runs = current_date.weekday() in weekday_set",
+     "runs = current_date.weekday() in weekday_set\n                runs = runs and from_date <= current_date <= to_date"
+    ]
+   ]
+  },
+  {
+   "bug": "every_service_day_taken_for_today",
+   "kind": "logic",
+   "rule": "Service times count from the start of that day",
+   "does": "the service day is left out when the time is compared with now, so a departure of any other day is treated as if it were today's",
+   "unclear": "The kind: the code goes through several days and then forgets which one it is at, so it is taken as a slip. One could also call it a misread convention (which day a time belongs to).",
+   "edits": [
+    [
+     "                    if check_time > now_time_minutes and",
+     "                    check_time += (service_day - now_date).days * 24 * 60\n                    if check_time > now_time_minutes and"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "early_departure_expected_early",
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time",
+   "does": "an early departure is expected before its planned time, by as many minutes as it is early",
+   "unclear": "",
+   "edits": [
+    [
+     "upd['delay'] for upd in",
+     "upd['delay'] and max(0, upd['delay']) for upd in"
+    ]
+   ]
+  },
+  {
+   "bug": "sorted_by_time_since_start_of_service_day",
+   "kind": "convention",
+   "rule": "The board is in order of planned time. Departures planned for the same moment are ordered by line number",
+   "does": "departures are ordered by the minutes since the start of their own service day, so 25:10 of yesterday comes after 02:00 of today",
+   "unclear": "",
+   "edits": [
+    [
+     "departures.sort(key=lambda x: (x['planned_minutes'],",
+     "departures.sort(key=lambda x: (datetime.fromisoformat(x['day']) + timedelta(minutes=x['planned_minutes']),"
+    ]
+   ]
+  },
+  {
+   "bug": "every_service_day_taken_for_today",
+   "kind": "logic",
+   "rule": "Service times count from the start of that day",
+   "does": "the service day is left out when the time is compared with now, so a departure of any other day is treated as if it were today's",
+   "unclear": "The kind: the code goes through several days and then forgets which one it is at, so it is taken as a slip. One could also call it a misread convention (which day a time belongs to).",
+   "edits": [
+    [
+     "    for day_offset in range(2):\n",
+     "    for day_offset in range(2):\n        now_minutes = now_dt.hour * 60 + now_dt.minute - day_offset * 24 * 60\n"
+    ]
+   ]
+  },
+  {
+   "bug": "yesterday_not_looked_at",
+   "kind": "convention",
+   "rule": "Service times count from the start of that day and go on past midnight, from 00:00 to 29:59",
+   "does": "only the service days of today and tomorrow are looked at, so departures after midnight or delayed ones that belong to yesterday are missing",
+   "unclear": "",
+   "edits": [
+    [
+     "for day_offset in range(2):",
+     "for day_offset in range(-1, 2):"
+    ]
+   ]
+  },
+  {
+   "bug": "holiday_runs_outside_the_period",
+   "kind": "convention",
+   "rule": "A calendar runs on its weekdays, from the day from to the day to, both included. A holiday counts as a Sunday",
+   "does": "on a holiday a calendar with sun runs even if the day is outside its period",
+   "unclear": "",
+   "edits": [
+    [
+     "if day_str in holidays:",
+     "if day_str in holidays and cal['from'] <= day_str <= cal['to']:"
+    ]
+   ]
+  }
+ ]
+}

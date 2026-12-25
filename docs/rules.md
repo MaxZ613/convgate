@@ -139,3 +139,10 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   - `frozen_too.json` also locks the container, task and scoring code.
 - 2026-12-25, by Claude, before any label and any score on C: a time limit or a dead process counts as a failure of the truth check
   only if it happens again with that input alone. Under load, port_rules 08 had hit the limit once in 3,000 inputs; it is right.
+- 2026-12-25, by Claude, with no score on C seen by anyone: how section 4 is read, as six labellers had read it differently. Two
+  reviewers sort every bug again without seeing the labeller's kind. What all three agree on stands; the rest goes to the user.
+  - **Convention:** the wrong behaviour can be told as another rule for something the spec states ("a half goes to the even number",
+    "the first minute counts too", "amounts are kept in hundredths of a cent"), whether it was meant or a slip.
+  - **Logic:** it can't be told so, as nobody would state such a rule ("only the last user keeps an end date").
+  - **Crash:** the failure is an exception, a hang, or an answer of the wrong type, such as text in place of a list.
+  - **Same bug:** the wrong rule can be told in the same sentence. Two stated conventions broken by one habit are two bugs.

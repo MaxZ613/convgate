@@ -1,0 +1,238 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "22ba3069243321617491c9841e492b76574adaaed0d9947cf2cfc077ed66a65b",
+  "mistakes": [
+   {
+    "alone": 122,
+    "breaks": 1,
+    "bug": "user_from_event_before",
+    "only": 148
+   },
+   {
+    "alone": 52,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 79
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "f3ee7f40267438aa2ac8e99a4e86363c573d7b808b9bfb875a5d9bad854f275e",
+  "mistakes": [
+   {
+    "alone": 29,
+    "breaks": 0,
+    "bug": "repeat_checked_per_page",
+    "only": 41
+   },
+   {
+    "alone": 131,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 145
+   },
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "half_rounded_to_even",
+    "only": 30
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b6a4906cd2f8bda98ec5aaa13bea03c65a2e5f5cd7534f4805ce430483301651",
+  "mistakes": [
+   {
+    "alone": 74,
+    "breaks": 1,
+    "bug": "user_from_last_event_on_device",
+    "only": 118
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "repeat_checked_per_page",
+    "only": 18
+   },
+   {
+    "alone": 47,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 77
+   },
+   {
+    "alone": 22,
+    "breaks": 0,
+    "bug": "average_cut_off",
+    "only": 48
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b9383cfc164a24bc5616190b8ab709d06cdddfdc1e7ebf829a25ffc87dd54b7d",
+  "mistakes": [
+   {
+    "alone": 29,
+    "breaks": 0,
+    "bug": "repeat_checked_per_page",
+    "only": 41
+   },
+   {
+    "alone": 131,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 145
+   },
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "half_rounded_to_even",
+    "only": 30
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ec3171f0ec314432eb1fb08cbd408b19d48480d58edd83b8a2a16fc7a298af12",
+  "mistakes": [
+   {
+    "alone": 115,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 129
+   },
+   {
+    "alone": 71,
+    "breaks": 0,
+    "bug": "average_cut_off",
+    "only": 85
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "be5fa05c069d9d677428880539f2e1da8bb1ddd00aae37598260dc39b419b5fb",
+  "mistakes": [
+   {
+    "alone": 81,
+    "breaks": 0,
+    "bug": "user_from_event_before",
+    "only": 124
+   },
+   {
+    "alone": 62,
+    "breaks": 38,
+    "bug": "pings_and_leaves_dropped",
+    "only": 119
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 76
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "1a2134af3fac43c28182f0ee3962add9a486e5a7155340860e64694d6222f11f",
+  "mistakes": [
+   {
+    "alone": 21,
+    "breaks": 0,
+    "bug": "same_time_not_next_event",
+    "only": 28
+   },
+   {
+    "alone": 172,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 179
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "278455b93386cd8e660a03db58374fedad3fadb0a9b4b986a1867405fa0bae9f",
+  "mistakes": [
+   {
+    "alone": 111,
+    "breaks": 1,
+    "bug": "user_from_event_before",
+    "only": 146
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "repeat_checked_per_page",
+    "only": 18
+   },
+   {
+    "alone": 47,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 76
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "709d3efd739ff8d83912956f33a42bfa82acffb4b6fbe0f5f6f7dc5c3f90188f",
+  "mistakes": [
+   {
+    "alone": 171,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 174
+   },
+   {
+    "alone": 26,
+    "breaks": 0,
+    "bug": "half_rounded_to_even",
+    "only": 29
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "5c082f1726c95769d580789e4e1911cbc7ca7d4ab2f9dd8e6993aeeb1cd32044",
+  "mistakes": [
+   {
+    "alone": 94,
+    "breaks": 0,
+    "bug": "source_only_from_first_click",
+    "only": 120
+   },
+   {
+    "alone": 80,
+    "breaks": 0,
+    "bug": "ping_or_leave_counts_after_session_ended",
+    "only": 106
+   }
+  ],
+  "not_run": 0
+ }
+}

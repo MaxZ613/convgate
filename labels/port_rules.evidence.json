@@ -1,0 +1,160 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "77cc0c8f67bfde512874c17670d6b773f39d6ba387ef6bf484f714aeb63c3f95",
+  "mistakes": [
+   {
+    "alone": 5,
+    "breaks": 29,
+    "bug": "search_for_next_range_never_ends",
+    "only": 5
+   },
+   {
+    "alone": 3,
+    "breaks": 3,
+    "bug": "largest_gap_not_joined",
+    "only": 30
+   },
+   {
+    "alone": 0,
+    "breaks": 1,
+    "bug": "gap_closed_by_rule_joined",
+    "only": 13
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "9b8fca7aa5da45d5784eacc9f2c530f632c9124c05994544d70631dbba95bfe2",
+  "mistakes": [
+   {
+    "alone": 61,
+    "breaks": 19,
+    "bug": "largest_gap_not_joined",
+    "only": 95
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "gap_closed_by_rule_joined",
+    "only": 21
+   },
+   {
+    "alone": 11,
+    "breaks": 0,
+    "bug": "gap_ports_counted_as_open",
+    "only": 57
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "eb5493566273a949fad55d9039c0fa78376c0f0b93505c81630e649cfc7fb183",
+  "mistakes": [
+   {
+    "alone": 150,
+    "breaks": 0,
+    "bug": "reset_closes_port",
+    "only": 150
+   },
+   {
+    "alone": 50,
+    "breaks": 0,
+    "bug": "gap_ports_counted_for_default",
+    "only": 50
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8336d80a8293d506c1c6932bb3e09c936d7c8a78f0bb5fd15b5e97b13d38857d",
+  "mistakes": [
+   {
+    "alone": 5,
+    "breaks": 37,
+    "bug": "too_slow_with_many_open_ports",
+    "only": 5
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "joined_range_loses_first_part",
+    "only": 41
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "any_close_rule_blocks_joining",
+    "only": 16
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e3f933881c7968e62113942a6689d2504af2469e2157ab17aa265abaa5c57ddc",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "range_runs_into_gap",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "6da767f4ba309a69fefa522636b39f86b4ddea1cacb84493b01fe74056ff822e",
+  "mistakes": [
+   {
+    "alone": 61,
+    "breaks": 1,
+    "bug": "final_stops_ports_not_rules",
+    "only": 90
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "switched_off_rule_passed_over_for_protocol",
+    "only": 13
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "looks_up_first_equal_rule",
+    "only": 8
+   },
+   {
+    "alone": 101,
+    "breaks": 0,
+    "bug": "highest_rule_number_named",
+    "only": 131
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "39ce03cc4d4f63abf72b95e44c7c97a5c8353ba11bc217a402037ae8ca08144a",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "final_stops_ports_not_rules",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

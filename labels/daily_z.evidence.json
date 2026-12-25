@@ -1,0 +1,16 @@
+{
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2e04259e9bc8920e98cfb97e21c9ec8e3d2232ac70476a531d32cf893ed0a752",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "baseline_reaches_past_lookback",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

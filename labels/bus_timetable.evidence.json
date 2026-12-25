@@ -1,0 +1,280 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "0b0f87e8f18a9c801a46ca749844bcdf85c5039f33335da4f5b07802a38ac962",
+  "mistakes": [
+   {
+    "alone": 42,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 70
+   },
+   {
+    "alone": 130,
+    "breaks": 0,
+    "bug": "cancelled_taken_for_no_update",
+    "only": 158
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "6f9ecdcdc37483211e59222bdffe078b4c2b9985b2e6837dcb4c4ef2ea8726e7",
+  "mistakes": [
+   {
+    "alone": 34,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 63
+   },
+   {
+    "alone": 137,
+    "breaks": 0,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 166
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "5d9f88830c4938852ea4be9c7ccc1b7393eed57372b08b354d69d353ffe17b1d",
+  "mistakes": [
+   {
+    "alone": 126,
+    "breaks": 0,
+    "bug": "minutes_added_to_a_date_without_a_time",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "cancelled_taken_for_no_update",
+    "only": 37
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "window_uses_planned_time",
+    "only": 41
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "sorted_by_clock_time",
+    "only": 18
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8d16cd2774dfac24d0e478f9f2e7be1e1f89a2e10ff516acd74528ac85a784c8",
+  "mistakes": [
+   {
+    "alone": 15,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 41
+   },
+   {
+    "alone": 71,
+    "breaks": 0,
+    "bug": "window_uses_planned_time",
+    "only": 120
+   },
+   {
+    "alone": 58,
+    "breaks": 0,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 107
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "339a0ae3bc00c46dbae2a84c7a5ed06a8add70efe834760ab0cfb3a7143e5f4d",
+  "mistakes": [
+   {
+    "alone": 121,
+    "breaks": 0,
+    "bug": "cancelled_shown_whatever_its_time",
+    "only": 171
+   },
+   {
+    "alone": 29,
+    "breaks": 0,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 79
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8fd2f835f2923511441519029c8310d03adf7a5112c86bc53bee924e3c3a30fb",
+  "mistakes": [
+   {
+    "alone": 5,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 26
+   },
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 54
+   },
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "yesterday_moved_a_day_later",
+    "only": 73
+   },
+   {
+    "alone": 114,
+    "breaks": 0,
+    "bug": "tomorrow_window_counted_from_midnight",
+    "only": 130
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "9bf83d7c838116499346cf709efb6054fb36cc30f5d0209c68f614d9f165f3be",
+  "mistakes": [
+   {
+    "alone": 18,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 40
+   },
+   {
+    "alone": 1,
+    "breaks": 5,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 95
+   },
+   {
+    "alone": 59,
+    "breaks": 0,
+    "bug": "after_midnight_moved_a_day_too_far",
+    "only": 175
+   },
+   {
+    "alone": 13,
+    "breaks": 1,
+    "bug": "exception_outside_the_period_ignored",
+    "only": 35
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "0023c5f67f4c1dd4c2db070f378f0b8c93818bb53d7db14b7f7e3e66c7a32f7d",
+  "mistakes": [
+   {
+    "alone": 6,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 28
+   },
+   {
+    "alone": 9,
+    "breaks": 2,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 54
+   },
+   {
+    "alone": 132,
+    "breaks": 0,
+    "bug": "yesterday_always_on_the_board",
+    "only": 194
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "30fa193d38366d3880fbacfcc1a498fa52102acbda4c871dd8e49a5416c30f9f",
+  "mistakes": [
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 26
+   },
+   {
+    "alone": 12,
+    "breaks": 2,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 54
+   },
+   {
+    "alone": 1,
+    "breaks": 1,
+    "bug": "exception_outside_the_period_ignored",
+    "only": 23
+   },
+   {
+    "alone": 118,
+    "breaks": 0,
+    "bug": "every_service_day_taken_for_today",
+    "only": 190
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "340024ce30bbd9d5cd8658492a0103047b14abca08d4eec67f9590e89391a95c",
+  "mistakes": [
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 28
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "sorted_by_time_since_start_of_service_day",
+    "only": 57
+   },
+   {
+    "alone": 99,
+    "breaks": 0,
+    "bug": "every_service_day_taken_for_today",
+    "only": 221
+   },
+   {
+    "alone": 3,
+    "breaks": 40,
+    "bug": "yesterday_not_looked_at",
+    "only": 70
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "holiday_runs_outside_the_period",
+    "only": 26
+   }
+  ],
+  "not_run": 0
+ }
+}

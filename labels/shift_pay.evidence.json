@@ -1,0 +1,376 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "c9293e1cb6a20d90ce6b2f97bf71e4b6937722021fb874573158a555ff26866a",
+  "mistakes": [
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 35
+   },
+   {
+    "alone": 150,
+    "breaks": 0,
+    "bug": "pay_cut_to_whole_cents",
+    "only": 198
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 18
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "279786cb6f90ab8ad0e64e3c12f71e6ced7e9c38b3f10a7d88dd7f58fb6a2620",
+  "mistakes": [
+   {
+    "alone": 84,
+    "breaks": 0,
+    "bug": "overtime_paid_twice",
+    "only": 180
+   },
+   {
+    "alone": 4,
+    "breaks": 1,
+    "bug": "overtime_in_input_order",
+    "only": 70
+   },
+   {
+    "alone": 9,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 43
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 22
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "77488fec995102ee2d4ea9f23ca1b660b418abca2047e158ce8e192b12102637",
+  "mistakes": [
+   {
+    "alone": 182,
+    "breaks": 0,
+    "bug": "pay_cut_to_whole_cents",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 18
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e9cde20254dee0385b9f0824c055ac0cc1113fe70d352b0a2593a8b46fc063ba",
+  "mistakes": [
+   {
+    "alone": 151,
+    "breaks": 0,
+    "bug": "offset_added_twice",
+    "only": 190
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 34
+   },
+   {
+    "alone": 5,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 18
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "6296ab39bbb8b585fd167e1f89f8ab50acd071446fafa52a59fc2d522053834b",
+  "mistakes": [
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "sunday_put_in_week_before",
+    "only": 154
+   },
+   {
+    "alone": 3,
+    "breaks": 6,
+    "bug": "overtime_in_input_order",
+    "only": 41
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "overtime_left_out_of_paid_minutes",
+    "only": 114
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "holidays_use_up_limit",
+    "only": 23
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 26
+   },
+   {
+    "alone": 13,
+    "breaks": 0,
+    "bug": "pay_cut_to_whole_cents",
+    "only": 157
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 15
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "195220b2799971120ab9b9a01a90f113e42e7a942025536cad14aaf8ff3bc243",
+  "mistakes": [
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "times_with_and_without_zone_compared",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "sunday_put_in_week_before",
+    "only": 143
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "one_entry_per_day_worked",
+    "only": 160
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "break_judged_after_split",
+    "only": 71
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "break_at_start",
+    "only": 71
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "overtime_in_input_order",
+    "only": 22
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "list_by_employee_before_week",
+    "only": 44
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 23
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_cut_to_whole_cents",
+    "only": 147
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 15
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2a899e33f43fb4d7d09f0d74af7d49e6209e342a88d2bd5fd0fd9f23e3df702e",
+  "mistakes": [
+   {
+    "alone": 6,
+    "breaks": 0,
+    "bug": "break_judged_after_split",
+    "only": 57
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 33
+   },
+   {
+    "alone": 115,
+    "breaks": 0,
+    "bug": "pay_cut_to_whole_cents",
+    "only": 192
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 18
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e1c1e31ef610216c577ea88e8d6d193def51a8077ae3406f75ee836f250ec9d4",
+  "mistakes": [
+   {
+    "alone": 62,
+    "breaks": 0,
+    "bug": "sunday_put_in_week_before",
+    "only": 188
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "shift_all_in_week_of_its_start",
+    "only": 100
+   },
+   {
+    "alone": 6,
+    "breaks": 0,
+    "bug": "holidays_use_up_limit",
+    "only": 28
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "night_ignored_on_holidays",
+    "only": 32
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 31
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 17
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e8adbca01de69177d5bf43f2f4586a6f48912cec7a633004b3b698636ac5a79f",
+  "mistakes": [
+   {
+    "alone": 44,
+    "breaks": 0,
+    "bug": "wrong_kind_of_container",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "whole_shift_in_both_weeks",
+    "only": 79
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 23
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_cut_to_whole_cents",
+    "only": 147
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 15
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "762dd83430599228a108a3928fe6efc220906683196df66747c578d6b5131658",
+  "mistakes": [
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "overtime_in_input_order",
+    "only": 49
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "night_ignored_on_holidays",
+    "only": 32
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "ids_ordered_by_length_first",
+    "only": 31
+   },
+   {
+    "alone": 95,
+    "breaks": 0,
+    "bug": "pay_cut_to_whole_cents",
+    "only": 183
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "pay_not_added_up_exactly",
+    "only": 17
+   }
+  ],
+  "not_run": 0
+ }
+}

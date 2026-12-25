@@ -1,0 +1,523 @@
+{
+ "01": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / count).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "return interest.quantize(Decimal(\"0.01\")",
+     "return interest.quantize(Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_from_payment_date",
+   "kind": "convention",
+   "rule": "The interest of a payment covers the period from the due date before it to its own due date.",
+   "does": "the period starts at the previous payment date (moved for weekends and holidays) instead of the previous due date",
+   "unclear": "",
+   "edits": [
+    [
+     "previous_payment_date = payment_date",
+     "previous_payment_date = due_date"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "interest_exact.quantize(Decimal('0.01')",
+     "interest_exact.quantize(Decimal('1')"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_added_to_balance",
+   "kind": "convention",
+   "rule": "Interest is never added to the balance.",
+   "does": "the interest of each payment is added to what is still owed",
+   "unclear": "",
+   "edits": [
+    [
+     "        balance += interest\n",
+     ""
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "Decimal(360)).quantize(Decimal('0.01')",
+     "Decimal(360)).quantize(Decimal('1')"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_from_payment_date",
+   "kind": "convention",
+   "rule": "The interest of a payment covers the period from the due date before it to its own due date.",
+   "does": "the period starts at the previous payment date (moved for weekends and holidays) instead of the previous due date",
+   "unclear": "",
+   "edits": [
+    [
+     "'date_obj': payment_date,",
+     "'date_obj': due_date,"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_added_to_balance",
+   "kind": "convention",
+   "rule": "Interest is never added to the balance.",
+   "does": "the interest of each payment is added to what is still owed",
+   "unclear": "",
+   "edits": [
+    [
+     "        balance += interest\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "bug": "paid_off_payment_not_listed",
+   "kind": "convention",
+   "rule": "The principal part is 0 if extra payments had already brought the balance to 0; the payment is listed all the same.",
+   "does": "if extra payments before the payment date bring the balance to 0, the schedule stops without listing that payment",
+   "unclear": "",
+   "edits": [
+    [
+     "        if balance <= 0:\n            break\n        \n        # Calculate interest\n",
+     "        # Calculate interest\n"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "Decimal(360)).quantize(Decimal(\"0.01\")",
+     "Decimal(360)).quantize(Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_added_to_balance",
+   "kind": "convention",
+   "rule": "Interest is never added to the balance.",
+   "does": "the interest of each payment is added to what is still owed",
+   "unclear": "",
+   "edits": [
+    [
+     "        balance += interest\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "bug": "search_back_never_runs",
+   "kind": "logic",
+   "rule": "If the next working day is in another calendar month than the due date, the payment date is the last working day before the due date instead.",
+   "does": "the search for the last working day starts at the end of the month before and stops at once, so the due date itself is used although it is not a working day",
+   "unclear": "The code's own comment says 'use last working day of due month', so it set out to do nearly the right thing. One could still call it a wrongly handled payment date (convention).",
+   "edits": [
+    [
+     "last_day = due_date.replace(day=1) - timedelta(days=1)\n        while last_day >= due_date:",
+     "last_day = due_date - timedelta(days=1)\n        while last_day.month == due_date.month:"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "Decimal(360)).quantize(Decimal(\"0.01\")",
+     "Decimal(360)).quantize(Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_from_payment_date",
+   "kind": "convention",
+   "rule": "The interest of a payment covers the period from the due date before it to its own due date.",
+   "does": "the period starts at the previous payment date (moved for weekends and holidays) instead of the previous due date",
+   "unclear": "",
+   "edits": [
+    [
+     "prev_payment_date if payment_num > 1 else start",
+     "prev_due_date if payment_num > 1 else start"
+    ],
+    [
+     "        prev_payment_date = payment_date\n",
+     "        prev_payment_date = payment_date\n        prev_due_date = due_date\n"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_added_to_balance",
+   "kind": "convention",
+   "rule": "Interest is never added to the balance.",
+   "does": "the interest of each payment is added to what is still owed",
+   "unclear": "",
+   "edits": [
+    [
+     "        balance += interest\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "bug": "earlier_extras_taken_off_again",
+   "kind": "logic",
+   "rule": "Extra payments dated after the previous payment date and before this payment date are taken off the balance.",
+   "does": "with several extra payments before one payment date, the running total is taken off each time, so the earlier ones are taken off more than once",
+   "unclear": "",
+   "edits": [
+    [
+     "extra_used += min(extra_amount, max(Decimal(0), balance))\n                balance -= extra_used",
+     "extra_now = min(extra_amount, max(Decimal(0), balance))\n                extra_used += extra_now\n                balance -= extra_now"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     ".quantize(\n            Decimal(\"0.01\")",
+     ".quantize(\n            Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_from_payment_date",
+   "kind": "convention",
+   "rule": "The interest of a payment covers the period from the due date before it to its own due date.",
+   "does": "the period starts at the previous payment date (moved for weekends and holidays) instead of the previous due date",
+   "unclear": "",
+   "edits": [
+    [
+     "count_interest_days(prev_payment_date, due_date)",
+     "count_interest_days(prev_due_date if payment_num > 1 else start, due_date)"
+    ],
+    [
+     "        prev_payment_date = payment_date\n",
+     "        prev_payment_date = payment_date\n        prev_due_date = due_date\n"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     ".quantize(\n                Decimal(\"0.01\")",
+     ".quantize(\n                Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_from_payment_date",
+   "kind": "convention",
+   "rule": "The interest of a payment covers the period from the due date before it to its own due date.",
+   "does": "the period starts at the previous payment date (moved for weekends and holidays) instead of the previous due date",
+   "unclear": "",
+   "edits": [
+    [
+     "count_interest_days(previous_payment_date, due_date)",
+     "count_interest_days(prev_due_date if payment_num > 1 else start_date, due_date)"
+    ],
+    [
+     "        previous_payment_date = payment_date\n",
+     "        previous_payment_date = payment_date\n        prev_due_date = due_date\n"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "Decimal(360)).quantize(Decimal(\"0.01\")",
+     "Decimal(360)).quantize(Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "first_period_has_no_days",
+   "kind": "logic",
+   "rule": "The period of the first payment runs from start to first_due.",
+   "does": "the first payment's period runs from its due date to the same due date, so it has 0 days and no interest",
+   "unclear": "Taken as a slip, as a period from a date to itself makes no sense; one could also call it a wrong start of the first period (convention).",
+   "edits": [
+    [
+     "due_date if payment_num == 1 else",
+     "start_date if payment_num == 1 else"
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / count).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     ".quantize(\n            Decimal('0.01')",
+     ".quantize(\n            Decimal('1')"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_from_payment_date",
+   "kind": "convention",
+   "rule": "The interest of a payment covers the period from the due date before it to its own due date.",
+   "does": "the period starts at the previous payment date (moved for weekends and holidays) instead of the previous due date",
+   "unclear": "",
+   "edits": [
+    [
+     "count_interest_days(prev_payment_date, due_date)",
+     "count_interest_days(prev_due_date if payment_num > 1 else start, due_date)"
+    ],
+    [
+     "        prev_payment_date = payment_date\n",
+     "        prev_payment_date = payment_date\n        prev_due_date = due_date\n"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_added_to_balance",
+   "kind": "convention",
+   "rule": "Interest is never added to the balance.",
+   "does": "the interest of each payment is added to what is still owed",
+   "unclear": "",
+   "edits": [
+    [
+     "        balance += interest\n",
+     ""
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "regular_part_not_whole_cent",
+   "kind": "convention",
+   "rule": "The regular principal part is principal / count, rounded down to a whole cent.",
+   "does": "the regular principal part is rounded to a hundredth of a cent (to nearest) instead of down to a whole cent, so fractions of a cent stay in the balance",
+   "unclear": "This mistake and the one about the interest both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
+     "principal // count"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_not_whole_cent",
+   "kind": "convention",
+   "rule": "The interest is rounded once, to the nearest cent; an exact half goes to the even cent.",
+   "does": "the interest is rounded to a hundredth of a cent, and the fraction is then cut off in the output, so it is in effect rounded down",
+   "unclear": "This mistake and the one about the regular principal part both treat whole cents as if they were euros with two decimals. One could call them one mistake; they are kept apart because the spec has a separate rounding rule for each and each needs its own repair.",
+   "edits": [
+    [
+     ".quantize(\n            Decimal(\"0.01\")",
+     ".quantize(\n            Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "interest_added_to_balance",
+   "kind": "convention",
+   "rule": "Interest is never added to the balance.",
+   "does": "the interest of each payment is added to what is still owed",
+   "unclear": "",
+   "edits": [
+    [
+     "        balance += interest\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "bug": "uses_missing_package",
+   "kind": "crash",
+   "rule": "Use Python 3.13 and its standard library only.",
+   "does": "it imports dateutil, which is not part of the standard library, so the solution does not load",
+   "unclear": "",
+   "edits": [
+    [
+     "from dateutil.relativedelta import relativedelta\n",
+     ""
+    ],
+    [
+     "        due_date = first_due + relativedelta(months=(payment_num - 1) * every)\n",
+     "        months = first_due.month - 1 + (payment_num - 1) * every\n        year, month = first_due.year + months // 12, months % 12 + 1\n        last = (datetime(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)).day\n        due_date = datetime(year, month, min(first_due.day, last)).date()\n"
+    ]
+   ]
+  }
+ ]
+}

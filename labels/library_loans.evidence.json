@@ -1,0 +1,124 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "14c38db8669992c6dd74b66c011169c85353160addf2d2043d2d1756e1f5803a",
+  "mistakes": [
+   {
+    "alone": 84,
+    "breaks": 0,
+    "bug": "still_out_counted_past_today",
+    "only": 101
+   },
+   {
+    "alone": 99,
+    "breaks": 0,
+    "bug": "overlapping_suspensions_merged",
+    "only": 116
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "6ea7d628556a2137b1aca12b04305a8d0abc5151b211e6055b2a51acd9ffa244",
+  "mistakes": [
+   {
+    "alone": 119,
+    "breaks": 0,
+    "bug": "due_not_turned_into_text",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "still_out_never_overdue",
+    "only": 71
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "suspension_always_after_earlier_one",
+    "only": 33
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "0b1fc5544e8e0652f62f1ec4dd63ef4b75c3b9bc1591c8d837a10ffbd7aff553",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "overlapping_suspensions_merged",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "d73cd0a54a7fe69b7753d0a0635dd1820d614c000ef80af805918ff346172872",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "minus_sign_on_a_date",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "379af3f9e30d8356d20806de5557c922a9b7cb029ba284b68f74923e6f5151a8",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "running_check_uses_old_start",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3f096889f8d86e0d750c596f6c864d9041c5dd84774f68a7a59158a9f1e42a5d",
+  "mistakes": [
+   {
+    "alone": 125,
+    "breaks": 0,
+    "bug": "suspension_from_first_open_day_after_return",
+    "only": 161
+   },
+   {
+    "alone": 39,
+    "breaks": 0,
+    "bug": "suspensions_in_input_order",
+    "only": 75
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "d465991a7e9092e065c5673adb3c7b6fa1e2af44cab9f74fa739da910b9f6420",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "suspension_from_first_open_day_after_return",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}
