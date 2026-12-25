@@ -93,3 +93,5 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24, by Claude, before any grader was scored on B or C: hardeners may use no wrong solutions but set A. One had also
   tuned on about 100 bugs of its own (daily_z, irrigation_plan, rating_update, sensor_rollup, trailing_stats, window_top). Those
   six tasks are hardened again from scratch by a fresh agent, and the first version is not used.
+- 2026-12-24, by Claude: the same redo for cohort_retention, invoice_run, port_rules, season_table, survey_scale and version_pick,
+  whose first hardener had run 158 bugs of its own before it was told not to.
