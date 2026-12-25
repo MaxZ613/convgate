@@ -6,6 +6,7 @@ that outlived a runner that was itself killed. Only the container this object cr
 import os
 import subprocess
 import uuid
+from datetime import datetime, timedelta
 from pathlib import Path
 
 IMAGE = "python:3.13-slim@sha256:493c6c74ffc9a9c235ac232846b1fef2820e08dcdf3ac3218b31a9ca074ff66d"
@@ -18,6 +19,7 @@ LABEL = "convgate"
 FIXED_ENV = {"PYTHONHASHSEED": "0", "TZ": "EST5EDT"}
 MEMORY = "512m"
 DOCKER_LIMIT = 60  # seconds for one docker command
+EVENT_TRIES = 10
 
 # The docker client passes on proxy settings from its own config file. A name without a value takes them out again.
 PROXIES = ("HTTP_PROXY", "HTTPS_PROXY", "FTP_PROXY", "NO_PROXY", "ALL_PROXY")
@@ -100,13 +102,24 @@ class Container:
             return reason  # it is looping, or it closed its reply pipe
         if status == "exited" and out_of_memory == "true":
             return f"the process died: over {MEMORY} of memory"
-        # Times are the container's own, because Docker's clock can differ from this PC's.
-        if status == "exited" and not docker(
-            "events", "--since", created, "--until", finished, "--filter", f"container={self.name}",
-            "--filter", "event=kill",
-        ).strip():
+        if status == "exited" and "kill" not in self._events(created, finished):
             return reason  # it ended by itself, whatever its exit code
         raise DockerFailed(f"container {self.name} was stopped or lost from outside: {status}")
+
+    def _events(self, created, finished):
+        """What Docker logged about this container, which has ended.
+
+        Times are the container's own, because Docker's clock can differ from this PC's. A kill can be logged just after
+        the end it caused, hence the extra second. About 1 answer in 20 comes back empty although the events are there
+        (measured on Docker 29.10), so an answer only counts if it holds the end itself, "die".
+        """
+        until = datetime.fromisoformat(finished[:19]) + timedelta(seconds=2)  # the fraction is cut off
+        for _ in range(EVENT_TRIES):
+            events = docker("events", "--since", created, "--until", f"{until.isoformat()}Z",
+                            "--filter", f"container={self.name}", "--format", "{{.Action}}").split()
+            if "die" in events:
+                return events
+        raise DockerFailed(f"docker events does not show how container {self.name} ended")
 
     def start_error(self):
         return self._inspect("{{.State.Error}}").strip()

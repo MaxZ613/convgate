@@ -251,6 +251,27 @@ def test_a_container_stopped_from_outside_is_not_the_solutions_failure(attempt, 
         runner.run(attempt("def solve(data): return data"), inputs(), input_limit=1)
 
 
+@pytest.mark.parametrize("empty, expected", [(2, "the process died"), (99, None)])
+def test_an_empty_answer_from_dockers_log_is_asked_again(run, monkeypatch, empty, expected):
+    asked = []
+
+    def forgetful(*arguments):
+        if arguments[0] == "events":
+            asked.append(arguments)
+            if len(asked) <= empty:
+                return ""
+        return docker(*arguments)
+
+    monkeypatch.setattr(container, "docker", forgetful)
+    source = "import os\ndef solve(data): os._exit(137)"
+    if expected:
+        assert run(source, [1])[0].error == expected
+        assert len(asked) > empty
+    else:
+        with pytest.raises(DockerFailed, match="does not show how"):
+            run(source, [1])
+
+
 @pytest.mark.parametrize("when", ["start", "load", "input"])
 def test_an_interrupted_runner_leaves_no_container(run, monkeypatch, when):
     def interrupted(*_):
