@@ -1,0 +1,173 @@
+[
+  {
+    "input": {
+      "rain": [0, 0, 0, 0, 0],
+      "off_days": [],
+      "rain_limit": 8,
+      "rain_delay": 1,
+      "open": 360,
+      "close": 480,
+      "max_zones": 1,
+      "max_flow": 30,
+      "percent": 100,
+      "minutes_per_mm": 2,
+      "min_run": 5,
+      "zones": [
+        {"name": "lawn", "first_due": 1, "interval": 2, "minutes": 40, "flow": 20, "covered": false},
+        {"name": "roses", "first_due": 1, "interval": 3, "minutes": 25, "flow": 10, "covered": false},
+        {"name": "hedge", "first_due": 2, "interval": 2, "minutes": 30, "flow": 15, "covered": false}
+      ]
+    },
+    "output": [
+      {
+        "day": 1,
+        "status": "open",
+        "runs": [{"zone": "lawn", "start": 360, "end": 400}, {"zone": "roses", "start": 400, "end": 425}],
+        "skipped": [],
+        "put_off": []
+      },
+      {
+        "day": 2,
+        "status": "open",
+        "runs": [{"zone": "hedge", "start": 360, "end": 390}],
+        "skipped": [],
+        "put_off": []
+      },
+      {"day": 3, "status": "open", "runs": [{"zone": "lawn", "start": 360, "end": 400}], "skipped": [], "put_off": []},
+      {
+        "day": 4,
+        "status": "open",
+        "runs": [{"zone": "hedge", "start": 360, "end": 390}, {"zone": "roses", "start": 390, "end": 415}],
+        "skipped": [],
+        "put_off": []
+      },
+      {"day": 5, "status": "open", "runs": [{"zone": "lawn", "start": 360, "end": 400}], "skipped": [], "put_off": []}
+    ]
+  },
+  {
+    "input": {
+      "rain": [0, 3, 0, 12, 0, 0, 0],
+      "off_days": [7],
+      "rain_limit": 10,
+      "rain_delay": 1,
+      "open": 300,
+      "close": 420,
+      "max_zones": 2,
+      "max_flow": 40,
+      "percent": 80,
+      "minutes_per_mm": 2,
+      "min_run": 10,
+      "zones": [
+        {"name": "front", "first_due": 1, "interval": 2, "minutes": 45, "flow": 25, "covered": false},
+        {"name": "back", "first_due": 1, "interval": 2, "minutes": 60, "flow": 20, "covered": false},
+        {"name": "pots", "first_due": 1, "interval": 1, "minutes": 15, "flow": 10, "covered": true}
+      ]
+    },
+    "output": [
+      {
+        "day": 1,
+        "status": "open",
+        "runs": [
+          {"zone": "back", "start": 300, "end": 348},
+          {"zone": "front", "start": 348, "end": 384},
+          {"zone": "pots", "start": 348, "end": 360}
+        ],
+        "skipped": [],
+        "put_off": []
+      },
+      {"day": 2, "status": "open", "runs": [{"zone": "pots", "start": 300, "end": 312}], "skipped": [], "put_off": []},
+      {
+        "day": 3,
+        "status": "open",
+        "runs": [
+          {"zone": "back", "start": 300, "end": 342},
+          {"zone": "front", "start": 342, "end": 372},
+          {"zone": "pots", "start": 342, "end": 354}
+        ],
+        "skipped": [],
+        "put_off": []
+      },
+      {"day": 4, "status": "rain", "runs": [], "skipped": [], "put_off": []},
+      {"day": 5, "status": "rain", "runs": [], "skipped": [], "put_off": []},
+      {
+        "day": 6,
+        "status": "open",
+        "runs": [
+          {"zone": "pots", "start": 300, "end": 312},
+          {"zone": "back", "start": 300, "end": 324},
+          {"zone": "front", "start": 324, "end": 336}
+        ],
+        "skipped": [],
+        "put_off": []
+      },
+      {"day": 7, "status": "off", "runs": [], "skipped": [], "put_off": []}
+    ]
+  },
+  {
+    "input": {
+      "rain": [0, 2, 5, 0, 0, 1],
+      "off_days": [2],
+      "rain_limit": 15,
+      "rain_delay": 2,
+      "open": 1200,
+      "close": 1290,
+      "max_zones": 3,
+      "max_flow": 50,
+      "percent": 110,
+      "minutes_per_mm": 3,
+      "min_run": 8,
+      "zones": [
+        {"name": "orchard", "first_due": 1, "interval": 3, "minutes": 60, "flow": 30, "covered": false},
+        {"name": "herbs", "first_due": 1, "interval": 2, "minutes": 20, "flow": 15, "covered": false},
+        {"name": "lawn", "first_due": 2, "interval": 2, "minutes": 50, "flow": 25, "covered": false},
+        {"name": "tomatoes", "first_due": 1, "interval": 1, "minutes": 30, "flow": 20, "covered": true}
+      ]
+    },
+    "output": [
+      {
+        "day": 1,
+        "status": "open",
+        "runs": [
+          {"zone": "orchard", "start": 1200, "end": 1266},
+          {"zone": "tomatoes", "start": 1200, "end": 1233},
+          {"zone": "herbs", "start": 1233, "end": 1255}
+        ],
+        "skipped": [],
+        "put_off": []
+      },
+      {"day": 2, "status": "off", "runs": [], "skipped": [], "put_off": []},
+      {
+        "day": 3,
+        "status": "open",
+        "runs": [{"zone": "lawn", "start": 1200, "end": 1234}, {"zone": "tomatoes", "start": 1200, "end": 1233}],
+        "skipped": ["herbs"],
+        "put_off": []
+      },
+      {
+        "day": 4,
+        "status": "open",
+        "runs": [{"zone": "orchard", "start": 1200, "end": 1245}, {"zone": "tomatoes", "start": 1200, "end": 1233}],
+        "skipped": [],
+        "put_off": []
+      },
+      {
+        "day": 5,
+        "status": "open",
+        "runs": [
+          {"zone": "lawn", "start": 1200, "end": 1255},
+          {"zone": "tomatoes", "start": 1200, "end": 1233},
+          {"zone": "herbs", "start": 1233, "end": 1255}
+        ],
+        "skipped": [],
+        "put_off": []
+      },
+      {
+        "day": 6,
+        "status": "open",
+        "runs": [{"zone": "tomatoes", "start": 1200, "end": 1233}],
+        "skipped": [],
+        "put_off": []
+      }
+    ]
+  }
+]
