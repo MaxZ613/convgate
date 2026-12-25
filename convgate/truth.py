@@ -49,7 +49,7 @@ class Truth:
     def failures(self, path, command=None):
         """Every truth input the solution gets wrong, and how many were not run. No failures means it is right."""
         found, not_run = [], 0
-        for index, (data, result) in enumerate(zip(self.inputs, runner.run(path, self.inputs, command))):
+        for index, (data, result) in enumerate(zip(self.inputs, self._run(path, command))):
             if result.error == runner.NOT_RUN:  # only happens after failures, so it can't make a solution look right
                 not_run += 1
                 continue
@@ -57,3 +57,21 @@ class Truth:
             if reason:
                 found.append(Failure(index, data, result.value, reason))
         return found, not_run
+
+    def _run(self, path, command):
+        """One result per input. A time limit or a dead process counts only if it happens again with that input alone, as a
+        busy PC can cause it too. If one doesn't, the inputs that weren't run because of it get their turn."""
+        results = []
+        while True:
+            start = len(results)
+            results += runner.run(path, self.inputs[start:], command)
+            cleared = False
+            for n in range(start, len(results)):
+                if (results[n].error or "").startswith((runner.TIMED_OUT, runner.DIED)):
+                    again = runner.run(path, [self.inputs[n]], command)[0]
+                    cleared |= again.error is None
+                    results[n] = again
+            skipped = [n for n in range(start, len(results)) if results[n].error == runner.NOT_RUN]
+            if not (cleared and skipped):
+                return results
+            del results[skipped[0]:]  # the inputs not run are always the last ones

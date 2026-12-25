@@ -137,3 +137,5 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
     remains is listed in the results.
   - **Label evidence** no longer counts inputs that weren't run or that fail for another reason.
   - `frozen_too.json` also locks the container, task and scoring code.
+- 2026-12-25, by Claude, before any label and any score on C: a time limit or a dead process counts as a failure of the truth check
+  only if it happens again with that input alone. Under load, port_rules 08 had hit the limit once in 3,000 inputs; it is right.
