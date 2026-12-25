@@ -1,14 +1,14 @@
-"""The inputs graders use: allowed by the spec, the same for the same seed, and no trouble for a right solution."""
+"""The inputs graders use, and the truth inputs: allowed by the spec, and no trouble for a right solution."""
 import json
 import random
 
 import pytest
 
-from convgate import runner
+from convgate import runner, truth
 from convgate.graders import random_inputs
 from convgate.task import TASKS, Task, load_module
 
-NAMES = sorted(path.parent.name for path in TASKS.glob("*/edge_inputs.py"))
+NAMES = sorted(path.parent.name for path in TASKS.glob("*/spec.md"))
 SEEDS = (1, 2)
 N = 200
 
@@ -30,6 +30,14 @@ def test_inputs_are_allowed_by_the_spec(name):
     for source, inputs in sources.items():
         for index, data in enumerate(inputs):
             assert problem(data) is None, f"{source} input {index}"
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_truth_inputs_are_allowed_by_the_spec(name):
+    problem = load_module(TASKS / name / "valid.py").problem
+    generate, rng = load_module(TASKS / name / "truth" / "inputs.py").generate, random.Random(truth.SEED)
+    for index in range(truth.N):
+        assert problem(generate(rng)) is None, f"truth input {index}"
 
 
 @pytest.mark.parametrize("name", NAMES)

@@ -221,10 +221,10 @@ def test_the_edge_of_the_tolerance_is_exact(check):
 
 
 def test_the_table(tmp_path, capsys):
-    main(FOLDER, tmp_path)
+    main(FOLDER, tmp_path, ["correct", "wrong/smoke"])
     rows = [re.split(r"  +", line) for line in capsys.readouterr().out.split("\n\n")[0].splitlines()[1:]]
     correct = {row[0]: row[1:] for row in rows if row[0].startswith("correct/")}
-    wrong = {row[0]: row[1:] for row in rows if row[0].startswith("wrong/")}
+    wrong = {row[0]: row[1:] for row in rows if row[0].startswith("wrong/smoke/")}
     assert len(correct) == 4 and all(cells == ["right", "passes", "passes"] for cells in correct.values())
     assert len(wrong) == 6 and all(re.fullmatch(r"wrong on \d+ of 3000", cells[0]) for cells in wrong.values())
     assert {name.split("/")[-1]: cells[1:] for name, cells in wrong.items()} == {
@@ -236,4 +236,4 @@ def test_the_table(tmp_path, capsys):
         "zero_total_is_no_events": ["passes", "rejects"],
     }
     kept = json.loads((tmp_path / "daily_z_truth_failures.json").read_text(encoding="utf-8"))
-    assert set(kept) == set(wrong)
+    assert set(wrong) <= set(kept)

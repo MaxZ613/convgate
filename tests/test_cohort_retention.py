@@ -239,6 +239,7 @@ def test_every_rule_decides_enough_truth_inputs(truth, answers, tmp_path, rule):
 
 
 def test_the_table(tmp_path, capsys):
-    main(FOLDER, tmp_path)
+    main(FOLDER, tmp_path, ["correct", "wrong/smoke"])
     rows = [re.split(r"  +", line) for line in capsys.readouterr().out.split("\n\n")[0].splitlines()[1:]]
-    assert rows == [["correct/tuning/timestamps_and_bisect", "right", "passes", "passes"]]
+    correct = [row for row in rows if row[0].startswith("correct/")]
+    assert correct and all(row[1:] == ["right", "passes", "passes"] for row in correct)

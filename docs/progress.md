@@ -2,7 +2,7 @@
 
 ```progress
 stage: 3
-step: All 24 tasks in; edge inputs and more right solutions
+step: Writing the made-up bugs, sets A and B
 state: building
 updated: 2026-12-24
 ```

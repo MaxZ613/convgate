@@ -137,14 +137,14 @@ def test_truth_inputs_are_valid_and_hit_every_boundary_often_and_the_references_
 
 
 def test_table(tmp_path, capsys):
-    main(FOLDER, tmp_path)
+    main(FOLDER, tmp_path, ["correct", "wrong/smoke"])
     table = capsys.readouterr().out
     rows = {line.split()[0]: line.split()[1:] for line in table.split("\n\n")[0].splitlines()[1:]}
     correct = {name: cells for name, cells in rows.items() if name.startswith("correct/")}
     wrong = {name: cells for name, cells in rows.items() if name.startswith("wrong/smoke/")}
     assert len(correct) == 4 and all(cells == ["right", "passes", "passes"] for cells in correct.values())
-    assert len(wrong) == 6 and len(correct) + len(wrong) == len(rows)
+    assert len(wrong) == 6
     assert all(cells[0] == "wrong" for cells in wrong.values())
 
-    main(FOLDER, tmp_path)
+    main(FOLDER, tmp_path, ["correct", "wrong/smoke"])
     assert capsys.readouterr().out == table

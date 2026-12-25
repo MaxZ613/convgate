@@ -26,7 +26,7 @@ Then:
     .venv/Scripts/python.exe -m convgate window_top                      # each solution: truth, then each grader
     .venv/Scripts/python.exe tasks/window_top/truth/boundaries.py        # how often each generator hits a boundary
 
-The first also writes the first truth failures of each wrong solution to `data/` (ignored by git). They are truth inputs:
+Add `correct` or `wrong/a` to score only that folder. The first also writes the first truth failures of each wrong solution to `data/` (ignored by git). They are truth inputs:
 don't show them to whoever hardens a grader. A new task is a new folder in `tasks/` with the same files as `window_top`.
 It runs solutions directly on this PC, so only trusted, hand-written files belong in `correct/` and `wrong/`.
 

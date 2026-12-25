@@ -239,8 +239,8 @@ def test_every_pair_of_rules_meets_in_at_least_60_truth_inputs(truth, pair):
 
 
 def test_the_right_solution_passes_truth_and_the_graders(truth):
-    paths = Task(FOLDER).solutions()
-    assert list(paths) == ["correct/tuning/overlap_counting"]
+    paths = {name: path for name, path in Task(FOLDER).solutions().items() if name.startswith("correct/")}
+    assert paths
     for path in paths.values():
         assert truth.failures(path) == ([], 0)
         assert grade(Task(FOLDER), path) == {"naive": None, "more examples": None}

@@ -1,4 +1,7 @@
-"""python -m convgate <task>: every solution's truth verdict and what each grader says."""
+"""python -m convgate <task> [folder ...]: every solution's truth verdict and what each grader says.
+
+With folders, such as `correct` or `wrong/a`, only the solutions in them.
+"""
 import json
 import sys
 from dataclasses import asdict
@@ -19,12 +22,14 @@ def _describe(failures, not_run, total):
     return f"wrong on {len(failures)} of {total}" + (f" ({', '.join(notes)})" if notes else "")
 
 
-def main(folder, out_folder):
+def main(folder, out_folder, only=()):
     task = Task(folder)
     truth = Truth(task)
     rows = [("solution", "truth", "naive", "more examples")]
     kept = {}
     for name, path in task.solutions().items():
+        if only and not name.startswith(tuple(f"{part.rstrip('/')}/" for part in only)):
+            continue
         failures, not_run = truth.failures(path)
         verdicts = grade(task, path)
         rows.append((
@@ -47,6 +52,6 @@ def main(folder, out_folder):
 
 if __name__ == "__main__":
     names = sorted(path.parent.name for path in TASKS.glob("*/spec.md"))
-    if len(sys.argv) != 2 or sys.argv[1] not in names:
-        sys.exit(f"usage: python -m convgate <task>, where <task> is one of: {', '.join(names)}")
-    main(TASKS / sys.argv[1], TASKS.parent / "data")
+    if len(sys.argv) < 2 or sys.argv[1] not in names:
+        sys.exit(f"usage: python -m convgate <task> [folder ...], where <task> is one of: {', '.join(names)}")
+    main(TASKS / sys.argv[1], TASKS.parent / "data", sys.argv[2:])

@@ -9,6 +9,9 @@ Read `CLAUDE.md` and `docs/rules.md` sections 1, 2 and 4 first.
 from another set, `edge_inputs.py`, or the git history of these. Authors of A don't look at `wrong/b/`, authors of B not at
 `wrong/a/`. List files by name inside one task's folder at most. If you see something by accident, say so.
 
+**The scratchpad is shared by all builders.** Make your own subfolder in it, use only that, and don't list the folder
+itself: it holds files about the pilot.
+
 **For all:** no downloads, network, paid calls or new dependencies. Don't commit, push or switch branches. Change nothing
 but your own files. Keep each command under about a minute; run independent ones side by side, at most 2 at a time.
 
@@ -27,9 +30,9 @@ with underscores.
 
 ## How to check
 
-`.venv/Scripts/python.exe -m convgate <task>` gives the truth verdict of every solution, and what the naive and the random
-grader say. Every made-up bug must be wrong on truth, by at least one input whose output you have read and found to be
-caused by this rule.
+`.venv/Scripts/python.exe -m convgate <task> wrong/a` (or `wrong/b`) gives the truth verdict of each of your bugs, and
+puts their first failures in `data/<task>_truth_failures.json`. It also says what the naive and the random grader say. Every
+made-up bug must be wrong on truth, by at least one input whose output you have read and found to be caused by this rule.
 
 - Wrong on none: try another way of the same kind once. If that is not wrong either, delete it and list it as thrown out.
 - **Don't choose or change a bug by what the graders say.** Report their verdicts, nothing more.
