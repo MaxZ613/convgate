@@ -42,11 +42,12 @@ Run it from this folder:
     "<project folder>/.venv/Scripts/python.exe" -m convgate.label <task> [attempt ...]
 
 For each attempt it says how many truth inputs still fail with all mistakes repaired. For each mistake it gives `alone` (failures
-that go away when only this one is repaired) and `only` (inputs that fail when all the others are repaired and this one is
-left). It writes `labels/<task>.evidence.json`.
+that go away when only this one is repaired; `breaks` counts new ones) and `only` (inputs that fail when all the others are
+repaired and this one is left, but pass once this one is repaired too). They come from part of the inputs, so they are no totals.
+"Not run" means that the version hung or died too often to try the rest. It writes `labels/<task>.evidence.json`.
 
 - **Done** means "right" with all repairs, and every mistake has `alone` or `only` above 0. One with neither isn't shown to be a
-  mistake: remove it.
+  mistake: remove it. If its repair also `breaks` inputs, look again: the edit probably does more, or something else, than it should.
 - An attempt you can't bring to "right" after three honest tries: keep the mistakes that are shown, and say in the report what
   is left. If a solution is so far off that a repair would mean writing it again, label what you can show and say so.
 - Repair what the code does; don't replace a function by the reference's.
