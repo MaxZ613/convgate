@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-25T05:38:04+00:00",
+ "request": {
+  "model": "claude-haiku-4-5-20251001",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Top keys per window\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"t\": int, \"key\": str, \"value\": int}, ...],\n     \"start\": int, \"width\": int, \"count\": int, \"k\": int}\n\n- `width`, `count` and `k` are at least 1.\n- `events` is in no particular order and may be empty.\n- `t`, `start` and `value` may be negative.\n- Sizes: at most 100 events, `count` at most 50, `width` at most 3600, and every integer and every sum is below 2^53 in size.\n\n## Output\n\nA list of `count` lists. List `i` (from 0) covers the window `[start + i*width, start + (i+1)*width)`: the start is\nincluded, the end is excluded.\n\nList `i` holds up to `k` pairs `[key, total]`, where `total` is the sum of `value` over that key's events in the window.\nIt holds the keys with the largest totals, largest first.\n\n- A key with no event in the window is left out.\n- A key whose total is 0 or negative counts like any other key.\n- A window with no events gives `[]`.\n- Events outside every window are ignored.\n- Keys with equal totals may come in any order. When a tie crosses the cut at `k`, any of the tied keys may be kept.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMuQodiGMLdEgjrzs4w6",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nimport json\nfrom collections import defaultdict\n\ndef solve(data):\n    events = data[\"events\"]\n    start = data[\"start\"]\n    width = data[\"width\"]\n    count = data[\"count\"]\n    k = data[\"k\"]\n    \n    # Create count windows\n    windows = [defaultdict(int) for _ in range(count)]\n    \n    # Process each event\n    for event in events:\n        t = event[\"t\"]\n        key = event[\"key\"]\n        value = event[\"value\"]\n        \n        # Determine which window this event belongs to\n        # Window i covers [start + i*width, start + (i+1)*width)\n        if t < start or t >= start + count * width:\n            # Event is outside all windows\n            continue\n        \n        window_index = (t - start) // width\n        if 0 <= window_index < count:\n            windows[window_index][key] += value\n    \n    # Format output\n    result = []\n    for window_dict in windows:\n        if not window_dict:\n            result.append([])\n        else:\n            # Sort by total (descending), then take top k\n            sorted_items = sorted(window_dict.items(), key=lambda x: x[1], reverse=True)\n            top_k = sorted_items[:k]\n            # Convert to list of [key, total] pairs with total as int\n            window_result = [[key, int(total)] for key, total in top_k]\n            result.append(window_result)\n    \n    return result\n```\n\nThe solution works as follows:\n\n1. **Parse input**: Extract the events, window parameters (start, width, count), and k.\n\n2. **Initialize windows**: Create `count` defaultdicts to accumulate values for each key in each window.\n\n3. **Process events**: For each event:\n   - Check if its timestamp `t` falls within the overall window range `[start, start + count*width)`\n   - Calculate which window it belongs to using `(t - start) // width`\n   - Add the event's value to the corresponding key in that window's dictionary\n\n4. **Format output**: For each window:\n   - If empty, return an empty list\n   - Otherwise, sort entries by total value in descending order\n   - Take the top `k` entries\n   - Convert to the required format: `[[key, total], ...]` with totals as integers\n\nThe solution handles all edge cases:\n- Events outside windows are ignored\n- Empty windows produce empty lists\n- Ties are resolved by Python's stable sort (any order is acceptable per spec)\n- Negative values and zero totals are included normally\n- Times and values can be negative",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-4-5-20251001",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "not_available",
+   "input_tokens": 470,
+   "output_tokens": 632,
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}
