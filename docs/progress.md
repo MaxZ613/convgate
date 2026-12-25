@@ -2,7 +2,7 @@
 
 ```progress
 stage: 2
-step: Pilot round 2 done (0 rule mistakes in 120); waiting for a yes to 60 calls to Haiku 4.5
+step: Pilot done (Haiku 4.5: 52 of 60 wrong); waiting for the user to choose the size of the study
 state: blocked
 updated: 2026-12-24
 ```

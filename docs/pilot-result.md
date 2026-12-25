@@ -46,3 +46,36 @@ and other rules are right. Proposed label: another logic mistake, not a conventi
 answer on at least 60 truth inputs.
 
 **By the rule:** 0 distinct convention mistakes over 6 tasks is fewer than 1 per task, so an older model comes next.
+
+# Pilot result, round 3 (2026-12-24)
+
+60 calls to `claude-haiku-4-5-20251001` on the six harder tasks, without thinking, $0.54. All replies ended normally and
+none was unusable. **8 of 60 are right.**
+
+| Task | Right | Convention mistakes confirmed (each counted once) |
+|---|---|---|
+| `invoice_run` | 0 of 10 | whole-cent amounts rounded to 0.01 of a cent, then cut off (discounts and tax) |
+| `loan_schedule` | 0 of 10 | interest days from the payment date, not the due date; the same 0.01 rounding; last payment doesn't take the rest; interest added to the balance |
+| `shift_pay` | 0 of 10 | employees ordered by id length first; holiday taken from the day a piece starts; break rule applied per week; night extra lost when overtime applies |
+| `cohort_retention` | 6 of 10 | events tied with the start not counted as returns; users retained on days they weren't observed; empty cohorts left out |
+| `sensor_rollup` | 2 of 10 | no limit on filling; a gap over the limit not filled at all |
+| `season_table` | 0 of 10 | tied places not added up; more disqualifications than `best` handled wrongly |
+
+**How they were confirmed:** by the definition in `rules.md` section 4. `tools/pilot_repairs.py` changes one thing in a copy
+of an attempt and reruns truth. All 22 repairs fix failures, and 7 make the solution fully right. One of the 22
+(`season_table` 04, a sort reversed twice) is a logic mistake. Several others are two views of the same bug, so the table
+holds 16. Some solutions simply crash, for instance by comparing `None` with a number.
+
+**What was not done:** 17 of the 52 wrong solutions were read in full, and the loan ones also by searching for the same
+lines. So 16 is a lower bound, and the labels are proposals: the user hasn't checked any yet.
+
+**By the rule:** at least 16 distinct convention mistakes over 6 tasks is more than 1 per task (at least 1 in every task),
+so the study goes on, with claims limited to this model.
+
+**Known risks for the main study**
+- Many of these solutions fail on most truth inputs. Such mistakes may be caught by every grader, which would leave
+  nothing to compare. No grader was run on pilot attempts, as the protocol says, so this is not known.
+- The 0.01 rounding turned up in both money tasks. New tasks shouldn't lean on money, or one habit fills set C.
+- The model is legacy: the docs promise it only until 2026-10-15, which has passed, with at least 60 days' notice before
+  it goes.
+- It differs from the newer models in age and in not thinking, so the gap can't be put down to either alone.
