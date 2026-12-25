@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-24T23:19:27+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "high"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Daily scores against the days before\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\", \"lookback\": int}\n\n- `at` is a local time followed by its offset from UTC: `YYYY-MM-DDTHH:MM:SS`, then `Z`, `+HH:MM` or `-HH:MM`. The UTC\n  time is the local time minus the offset. `Z` is an offset of 0.\n- `events` is in no particular order and may be empty. Several events may have the same `at`, and each one counts.\n- `value` may be 0 or negative.\n- `first_day` is not after `last_day`.\n- Sizes: at most 100 events, at most 100 days from `first_day` to `last_day` (both counted), `lookback` from 2 to 60, and\n  every `value` from -100 to 100. Every date in the input is a real calendar date in the years 2000 to 2099, times run\n  from `00:00:00` to `23:59:59`, and offsets are whole minutes, none below `-12:00` or above `+14:00`.\n\n## Output\n\nA list with one entry per calendar day from `first_day` to `last_day`, both included, in date order. Each entry is a\nnumber or `null`.\n\nDays are calendar days in UTC. An event belongs to the day that holds its UTC time. A day's total is the sum of `value`\nover its events. A day has a total only if it has at least one event; that total may be 0.\n\nThe baseline of day `d` is the list of totals of the `lookback` calendar days just before `d`. `d` itself is not one of\nthem. Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.\nEvents before `first_day` count towards baselines like any others.\n\nThe entry for day `d` is\n\n    (total of d - mean of the baseline) / standard deviation of the baseline\n\nwhere the standard deviation is the sample standard deviation, with `n - 1` in the denominator for a baseline of `n`\ntotals.\n\nThe entry is `null` if `d` has no events, if its baseline has fewer than 2 totals, or if all totals in its baseline are\nequal, which makes the standard deviation 0.\n\nEntries need not be rounded in any particular way. An entry is accepted if it differs from the exact value by at most\n`1e-6 * max(1, |exact value|)`. `2` and `2.0` are the same number.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQY5juLQ3EbGHAyhG3a",
+  "container": null,
+  "content": [
+   {
+    "text": "I parse each event, convert it to UTC, and sum the values per UTC day. Then I compute each requested day's entry from the totals of the previous `lookback` calendar days that have events.\n\n**Parsing.** Split `at` into date, time and offset. The local datetime minus the offset gives UTC. For `+HH:MM`, subtract the offset from the local time. For `-HH:MM`, add it. `Z` means an offset of 0. Python's `datetime` handles the rollover across days and years, so I build a naive datetime and subtract a `timedelta`.\n\n**Totals.** Keep a dict from UTC date to the sum of values. A date appears in the dict only if it has at least one event, so a total of 0 is still present.\n\n**Baseline.** For day `d`, look at the dates `d-lookback` through `d-1` and take the totals of those present in the dict. Missing days are skipped, and no earlier day replaces them. That gives at most 100 days × 60 lookups, which is cheap.\n\n**Entry.** The entry is `null` if `d` is not in the dict or the baseline has fewer than 2 totals. Otherwise compute the mean and the sample variance. To avoid float issues when all values are equal, check equality of the integers directly (`min == max`) and return `null` in that case. The values are integers, so I use exact arithmetic for the variance numerator: with n values and sum S, the variance is (n·Σx² − S²) / (n(n−1)). That is an exact integer numerator, which is positive when the values are not all equal. The entry is then (t − S/n) / sqrt(var), computed as (t·n − S) / n / sqrt(var).\n\n**Dates.** Iterate from `first_day` to `last_day` using `date.fromordinal` or `timedelta`.\n\n```python\nimport math\nfrom datetime import datetime, timedelta, date\n\n\ndef solve(data):\n    totals = {}\n    for ev in data[\"events\"]:\n        s = ev[\"at\"]\n        v = ev[\"value\"]\n        local = datetime.strptime(s[:19], \"%Y-%m-%dT%H:%M:%S\")\n        rest = s[19:]\n        if rest == \"Z\":\n            off = 0\n        else:\n            sign = 1 if rest[0] == \"+\" else -1\n            hh = int(rest[1:3])\n            mm = int(rest[4:6])\n            off = sign * (hh * 60 + mm)\n        utc = local - timedelta(minutes=off)\n        d = utc.date()\n        totals[d] = totals.get(d, 0) + v\n\n    first = date.fromisoformat(data[\"first_day\"])\n    last = date.fromisoformat(data[\"last_day\"])\n    lb = data[\"lookback\"]\n\n    res = []\n    d = first\n    one = timedelta(days=1)\n    while d <= last:\n        if d not in totals:\n            res.append(None)\n        else:\n            base = []\n            for k in range(1, lb + 1):\n                x = totals.get(d - timedelta(days=k))\n                if x is not None:\n                    base.append(x)\n            n = len(base)\n            if n < 2 or min(base) == max(base):\n                res.append(None)\n            else:\n                S = sum(base)\n                Q = sum(x * x for x in base)\n                num = n * Q - S * S\n                var = num / (n * (n - 1))\n                sd = math.sqrt(var)\n                res.append((totals[d] * n - S) / n / sd)\n        d += one\n    return res\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 942,
+   "output_tokens": 1128,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

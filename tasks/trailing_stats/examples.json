@@ -1,0 +1,92 @@
+[
+  {
+    "input": {
+      "samples": [
+        {"time": 100, "value": 20},
+        {"time": 130, "value": 22},
+        {"time": 175, "value": 21},
+        {"time": 210, "value": 25},
+        {"time": 260, "value": 24},
+        {"time": 300, "value": 40},
+        {"time": 340, "value": 23}
+      ],
+      "restarts": [],
+      "span": 120,
+      "min_samples": 2,
+      "max_missing": 0,
+      "trim_over": 5,
+      "limit": 10
+    },
+    "output": [
+      {"time": 340, "samples": 2, "missing": 1, "mean": null, "rank": null, "flagged": false},
+      {"time": 300, "samples": 2, "missing": 0, "mean": 24, "rank": 1, "flagged": true},
+      {"time": 260, "samples": 2, "missing": 0, "mean": 23, "rank": 2, "flagged": false},
+      {"time": 210, "samples": 3, "missing": 0, "mean": 21, "rank": 1, "flagged": false},
+      {"time": 175, "samples": 2, "missing": 0, "mean": 21, "rank": 2, "flagged": false},
+      {"time": 130, "samples": 1, "missing": 0, "mean": null, "rank": null, "flagged": false},
+      {"time": 100, "samples": 0, "missing": 0, "mean": null, "rank": null, "flagged": false}
+    ]
+  },
+  {
+    "input": {
+      "samples": [
+        {"time": 1000, "value": 51},
+        {"time": 1010, "value": 53},
+        {"time": 1025, "value": null},
+        {"time": 1030, "value": 50},
+        {"time": 1042, "value": 55},
+        {"time": 1050, "value": 52},
+        {"time": 1050, "value": 58},
+        {"time": 1071, "value": 49},
+        {"time": 1090, "value": 54}
+      ],
+      "restarts": [1045],
+      "span": 60,
+      "min_samples": 2,
+      "max_missing": 1,
+      "trim_over": 4,
+      "limit": 8
+    },
+    "output": [
+      {"time": 1090, "samples": 3, "missing": 0, "mean": 53, "rank": 2, "flagged": false},
+      {"time": 1071, "samples": 2, "missing": 0, "mean": 55, "rank": 3, "flagged": false},
+      {"time": 1050, "samples": 0, "missing": 0, "mean": null, "rank": null, "flagged": false},
+      {"time": 1050, "samples": 0, "missing": 0, "mean": null, "rank": null, "flagged": false},
+      {"time": 1042, "samples": 4, "missing": 1, "mean": 51, "rank": 1, "flagged": false},
+      {"time": 1030, "samples": 3, "missing": 1, "mean": 52, "rank": 3, "flagged": false},
+      {"time": 1025, "samples": 2, "missing": 0, "mean": 52, "rank": null, "flagged": false},
+      {"time": 1010, "samples": 1, "missing": 0, "mean": null, "rank": null, "flagged": false},
+      {"time": 1000, "samples": 0, "missing": 0, "mean": null, "rank": null, "flagged": false}
+    ]
+  },
+  {
+    "input": {
+      "samples": [
+        {"time": 15, "value": -3},
+        {"time": 3, "value": -8},
+        {"time": 9, "value": -5},
+        {"time": 21, "value": -6},
+        {"time": 28, "value": 4},
+        {"time": 33, "value": -5},
+        {"time": 40, "value": -7},
+        {"time": 46, "value": -2}
+      ],
+      "restarts": [],
+      "span": 30,
+      "min_samples": 3,
+      "max_missing": 1,
+      "trim_over": 3,
+      "limit": 9
+    },
+    "output": [
+      {"time": 46, "samples": 4, "missing": 1, "mean": -6, "rank": 1, "flagged": false},
+      {"time": 40, "samples": 4, "missing": 1, "mean": -5, "rank": 4, "flagged": false},
+      {"time": 33, "samples": 5, "missing": 1, "mean": -5, "rank": 3, "flagged": false},
+      {"time": 28, "samples": 4, "missing": 0, "mean": -5, "rank": 1, "flagged": true},
+      {"time": 21, "samples": 3, "missing": 0, "mean": -5, "rank": 3, "flagged": false},
+      {"time": 15, "samples": 2, "missing": 0, "mean": null, "rank": null, "flagged": false},
+      {"time": 9, "samples": 1, "missing": 0, "mean": null, "rank": null, "flagged": false},
+      {"time": 3, "samples": 0, "missing": 0, "mean": null, "rank": null, "flagged": false}
+    ]
+  }
+]

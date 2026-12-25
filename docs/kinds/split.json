@@ -1,0 +1,474 @@
+{
+ "bus_timetable": {
+  "A": [
+   "`night-trips-lost`",
+   "`holiday-weekday`",
+   "`exception-too-weak`",
+   "`last-departure`",
+   "`order-by-expected`",
+   "`cancelled-counted`",
+   "`limit-scope`"
+  ],
+  "B": [
+   "`wrong-day-name`",
+   "`update-by-clock-date`",
+   "`period-end-out`",
+   "`early-bus`",
+   "`board-ends`",
+   "`window-by-plan`",
+   "`tie-order`"
+  ]
+ },
+ "click_sessions": {
+  "A": [
+   "devices apart",
+   "equal times",
+   "repeat compared with",
+   "removed clicks",
+   "longest session",
+   "pings and idle time",
+   "leaves"
+  ],
+  "B": [
+   "missing user",
+   "repeat limit",
+   "idle limit",
+   "pings and the ends",
+   "new source",
+   "source of a session",
+   "average"
+  ]
+ },
+ "cohort_retention": {
+  "A": [
+   "written offset",
+   "cohort week",
+   "whole day observed",
+   "retained unobserved",
+   "weeks between",
+   "cohort size",
+   "rate"
+  ],
+  "B": [
+   "closing event",
+   "end of observation",
+   "activity types",
+   "start and returns",
+   "own calendar",
+   "24-hour days",
+   "day edges"
+  ]
+ },
+ "daily_z": {
+  "A": [
+   "output days",
+   "day total",
+   "own day",
+   "gaps as zero",
+   "sample deviation",
+   "flat baseline",
+   "empty day scored"
+  ],
+  "B": [
+   "UTC day",
+   "lookback length",
+   "gaps replaced",
+   "zero total",
+   "early events",
+   "score formula",
+   "short baseline"
+  ]
+ },
+ "field_parser": {
+  "A": [
+   "`join-spaces`",
+   "`line-number`",
+   "`comment-start`",
+   "`section-list`",
+   "`set-place`",
+   "`error-effect`",
+   "`error-missed`"
+  ],
+  "B": [
+   "`join-after-comments`",
+   "`quoted-marks`",
+   "`quoted-text`",
+   "`empty-items`",
+   "`letter-case`",
+   "`section-again`",
+   "`set-nothing`"
+  ]
+ },
+ "grade_book": {
+  "A": [
+   "`missing_work`",
+   "`late_base`",
+   "`category_average`",
+   "`bonus_use`",
+   "`result_limit`",
+   "`half_tenth`",
+   "`minimum_steps`"
+  ],
+  "B": [
+   "`excused_mark`",
+   "`late_limit`",
+   "`drop_measure`",
+   "`drop_tie`",
+   "`drop_limit`",
+   "`empty_category`",
+   "`early_rounding`"
+  ]
+ },
+ "invoice_run": {
+  "A": [
+   "tier edge",
+   "whole line",
+   "credit customer discount",
+   "minimum base",
+   "top-up use",
+   "classes listed",
+   "invoice order"
+  ],
+  "B": [
+   "product volume",
+   "credit in volume",
+   "credit volume discount",
+   "discount base",
+   "discount rounding",
+   "credit-only invoice",
+   "tax rounding"
+  ]
+ },
+ "irrigation_plan": {
+  "A": [
+   "rain on off day",
+   "overlapping delays",
+   "percent rounding",
+   "shortest run",
+   "skip as watering",
+   "closing time",
+   "zone that doesn't fit"
+  ],
+  "B": [
+   "rain limit",
+   "off days in delay",
+   "next due day",
+   "late zone",
+   "rain counted",
+   "queue order",
+   "start before others"
+  ]
+ },
+ "library_loans": {
+  "A": [
+   "`first_day_uncounted`",
+   "`exceptions_misread`",
+   "`renewal_base`",
+   "`renewal_shortens`",
+   "`renewal_count`",
+   "`overdue_day_count`",
+   "`suspension_chain`"
+  ],
+  "B": [
+   "`due_on_closed_day`",
+   "`request_deadline`",
+   "`reservation_day`",
+   "`closed_day_return`",
+   "`grace_use`",
+   "`suspension_length`",
+   "`suspended_list`"
+  ]
+ },
+ "loan_schedule": {
+  "A": [
+   "short month",
+   "working days",
+   "interest rounding",
+   "extras on the day",
+   "last payment",
+   "extra too large",
+   "end of schedule"
+  ],
+  "B": [
+   "month turn",
+   "period ends",
+   "30-day months",
+   "month-end steps",
+   "earlier extras",
+   "extras by payment date",
+   "regular part"
+  ]
+ },
+ "port_rules": {
+  "A": [
+   "missing `to`",
+   "missing protocol",
+   "rule numbers",
+   "final rules",
+   "reset and decision",
+   "size of a gap",
+   "number of open ports"
+  ],
+  "B": [
+   "which rule decides",
+   "reset and limits",
+   "lowest limit",
+   "limits past a close",
+   "forming ranges",
+   "gaps closed by a rule",
+   "rule of a range"
+  ]
+ },
+ "rating_update": {
+  "A": [
+   "`difference-limit`",
+   "`rounding-when`",
+   "`factor-choice`",
+   "`unrated-opponent`",
+   "`forfeit-rated`",
+   "`forfeit-part`",
+   "`break-count`"
+  ],
+  "B": [
+   "`running-ratings`",
+   "`rounding-half`",
+   "`factor-moment`",
+   "`pair-count`",
+   "`first-rating-games`",
+   "`first-rating-value`",
+   "`decay-floor`"
+  ]
+ },
+ "room_bookings": {
+  "A": [
+   "week anchor",
+   "stop day",
+   "stop after move",
+   "skip against move",
+   "stray move",
+   "past midnight",
+   "claim order"
+  ],
+  "B": [
+   "short month",
+   "skipped in times",
+   "times start",
+   "day before move",
+   "gap limit",
+   "refused blockers",
+   "named blocker"
+  ]
+ },
+ "rota_handover": {
+  "A": [
+   "`lost_place`",
+   "`vacant_turn`",
+   "`void_swap`",
+   "`swap_in_a_row`",
+   "`cover_priority`",
+   "`stretch_merge`",
+   "`points_rounding`"
+  ],
+  "B": [
+   "`day_off_overlap`",
+   "`row_of_turns`",
+   "`swap_sequence`",
+   "`swap_with_vacant`",
+   "`cover_reach`",
+   "`report_cut`",
+   "`weekend_time`"
+  ]
+ },
+ "season_table": {
+  "A": [
+   "disqualification dropped",
+   "disqualification for free",
+   "equal results",
+   "starts",
+   "players not ranked",
+   "first places",
+   "points of all results"
+  ],
+  "B": [
+   "end of the list",
+   "shared points",
+   "half day",
+   "half points",
+   "best results",
+   "shared rank",
+   "listing order"
+  ]
+ },
+ "sensor_rollup": {
+  "A": [
+   "label",
+   "outside readings",
+   "fill limit",
+   "leading gap",
+   "alarm limits",
+   "alarm hold",
+   "readings count"
+  ],
+  "B": [
+   "interval edges",
+   "resent choice",
+   "suspect too early",
+   "even median",
+   "alarm without value",
+   "summary values",
+   "percentile position"
+  ]
+ },
+ "shift_pay": {
+  "A": [
+   "site offset",
+   "break limit",
+   "overtime scope",
+   "holiday in the limit",
+   "highest extra",
+   "minute totals",
+   "entries listed"
+  ],
+  "B": [
+   "week start",
+   "past midnight",
+   "break place",
+   "break minutes counted",
+   "overtime order",
+   "night hours",
+   "pay rounding"
+  ]
+ },
+ "stock_expiry": {
+  "A": [
+   "month end",
+   "hold ends",
+   "equal last days",
+   "too large",
+   "handling order",
+   "held stock",
+   "warning period"
+  ],
+  "B": [
+   "arrival day",
+   "days to keep",
+   "open hold",
+   "no expiry",
+   "single batch",
+   "moment of the count",
+   "expired at the count"
+  ]
+ },
+ "survey_scale": {
+  "A": [
+   "which sheet",
+   "limit on missing",
+   "replacing",
+   "score on a cut",
+   "flat with gaps",
+   "basis of the statistics",
+   "divisor"
+  ],
+  "B": [
+   "reversing formula",
+   "codes as answers",
+   "equally full sheets",
+   "reach of the limit",
+   "rounding",
+   "flat as given",
+   "flat in the statistics"
+  ]
+ },
+ "trailing_stats": {
+  "A": [
+   "own time in window",
+   "restart ignored",
+   "restart boundary",
+   "minimum count",
+   "tied rank",
+   "flag limit",
+   "output order"
+  ],
+  "B": [
+   "window start",
+   "missing limit",
+   "trim threshold",
+   "trim amount",
+   "half rounding",
+   "trimmed rank",
+   "flagged later on"
+  ]
+ },
+ "uptime_report": {
+  "A": [
+   "report end",
+   "window end",
+   "size of the quorum",
+   "join limit",
+   "join before discard",
+   "maintenance shapes incidents",
+   "notice"
+  ],
+  "B": [
+   "who counts for the quorum",
+   "time between stretches",
+   "length limit",
+   "allowance period",
+   "allowance overrun",
+   "service time",
+   "month of an incident"
+  ]
+ },
+ "utc_days": {
+  "A": [
+   "local day",
+   "offset minutes",
+   "negative minutes",
+   "range ends",
+   "day total"
+  ],
+  "B": [
+   "offset sign",
+   "midnight",
+   "empty days",
+   "other days",
+   "leap years"
+  ]
+ },
+ "version_pick": {
+  "A": [
+   "parts as text",
+   "parts not written",
+   "unfinished under `below`",
+   "`below` with a stage",
+   "what opens unfinished versions",
+   "length of the wait",
+   "builds of equal versions"
+  ],
+  "B": [
+   "place of `fix`",
+   "missing counter",
+   "reach of `upto`",
+   "withdrawn and installed",
+   "who has to wait",
+   "choice of the line",
+   "no step back"
+  ]
+ },
+ "window_top": {
+  "A": [
+   "window origin",
+   "outside events",
+   "order",
+   "ranking scope",
+   "absent keys"
+  ],
+  "B": [
+   "window edges",
+   "key total",
+   "cut at k",
+   "low totals",
+   "empty windows"
+  ]
+ }
+}

@@ -1,6 +1,7 @@
 # Build plan
 
-Status: approved by the user, 2026-12-24. It builds `plan.md`; where the two differ, it says so.
+Status: approved by the user, 2026-12-24. `rules.md` (approved later that day) fixes the graders, sets, labels and
+scoring, and wins where the two differ: five graders, not four, and about 24 tasks if the pilot supports it. It builds `plan.md`; where the two differ, it says so.
 
 ## Three points about the design
 
@@ -59,8 +60,8 @@ by resampling whole tasks.
 |---|---|---|
 | 1. One task end to end | Runner, comparison that accepts open choices, truth check, naive and more-examples graders, for one [a, b) window task | 4 correct solutions pass truth, and hand-made wrong ones fail it |
 | 2. Pilot | Two more tasks (UTC days, ddof=1), the Docker runner, and a small batch of model attempts on all three | We know how often models get a convention wrong. **Stop and decide with the user** |
-| 3. All tasks | About 12 tasks, each with correct solutions, A and B | Every mutant breaks the spec on truth or is thrown out; disagreements read |
-| 4. Harden and freeze | Targeted and hardened graders, from A only | Nothing in A escapes, no tuning solution is rejected, graders committed |
+| 3. All tasks | About 24 tasks (see the pilot rule in `rules.md`), each with correct solutions, A and B | Every mutant breaks the spec on truth or is thrown out; disagreements read |
+| 4. Harden and freeze | Edge generators before A exists, then targeted and hardened graders from A only | The stopping rule in `rules.md` is met, graders committed |
 | 5. Score | Full batch of model attempts, all graders on B, C and the kept-aside correct solutions | Tables and intervals come from one script; the user has seen the disagreements |
 
 Stage 1 needs no downloads, no model calls through an API and no new dependencies.

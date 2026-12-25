@@ -5,7 +5,9 @@ One JSON value per line. In: the solution's source, then one input per line. Out
 """
 import json
 import os
+import queue
 import sys
+import threading
 import types
 
 
@@ -18,6 +20,13 @@ def main():
         os.dup2(nowhere, fd)
     sys.stdin = open(os.devnull, encoding="utf-8")
     sys.stdout = sys.stderr = open(os.devnull, "w", encoding="utf-8", errors="backslashreplace")
+
+    lines = queue.SimpleQueue()
+
+    def read():
+        for line in requests:
+            lines.put(line)
+        os._exit(0)  # the runner is gone. If it was killed, this ends most endless loops, but not one inside C code
 
     def reply(value):
         replies.write(json.dumps(value, allow_nan=False).encode() + b"\n")
@@ -37,9 +46,10 @@ def main():
         module.solve  # a missing solve is a load error
 
     reply(None)
-    attempt(load, json.loads(requests.readline()))
-    for line in requests:
-        attempt(lambda data: module.solve(data), json.loads(line))
+    threading.Thread(target=read, daemon=True).start()
+    attempt(load, json.loads(lines.get()))
+    while True:
+        attempt(lambda data: module.solve(data), json.loads(lines.get()))
 
 
 main()

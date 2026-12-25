@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-25T05:30:44+00:00",
+ "request": {
+  "model": "claude-haiku-4-5-20251001",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Daily scores against the days before\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\", \"lookback\": int}\n\n- `at` is a local time followed by its offset from UTC: `YYYY-MM-DDTHH:MM:SS`, then `Z`, `+HH:MM` or `-HH:MM`. The UTC\n  time is the local time minus the offset. `Z` is an offset of 0.\n- `events` is in no particular order and may be empty. Several events may have the same `at`, and each one counts.\n- `value` may be 0 or negative.\n- `first_day` is not after `last_day`.\n- Sizes: at most 100 events, at most 100 days from `first_day` to `last_day` (both counted), `lookback` from 2 to 60, and\n  every `value` from -100 to 100. Every date in the input is a real calendar date in the years 2000 to 2099, times run\n  from `00:00:00` to `23:59:59`, and offsets are whole minutes, none below `-12:00` or above `+14:00`.\n\n## Output\n\nA list with one entry per calendar day from `first_day` to `last_day`, both included, in date order. Each entry is a\nnumber or `null`.\n\nDays are calendar days in UTC. An event belongs to the day that holds its UTC time. A day's total is the sum of `value`\nover its events. A day has a total only if it has at least one event; that total may be 0.\n\nThe baseline of day `d` is the list of totals of the `lookback` calendar days just before `d`. `d` itself is not one of\nthem. Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.\nEvents before `first_day` count towards baselines like any others.\n\nThe entry for day `d` is\n\n    (total of d - mean of the baseline) / standard deviation of the baseline\n\nwhere the standard deviation is the sample standard deviation, with `n - 1` in the denominator for a baseline of `n`\ntotals.\n\nThe entry is `null` if `d` has no events, if its baseline has fewer than 2 totals, or if all totals in its baseline are\nequal, which makes the standard deviation 0.\n\nEntries need not be rounded in any particular way. An entry is accepted if it differs from the exact value by at most\n`1e-6 * max(1, |exact value|)`. `2` and `2.0` are the same number.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMtrCm61BEnK8ogZTZGF",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nimport json\nfrom datetime import datetime, timedelta\nfrom statistics import mean, stdev\n\ndef solve(data):\n    events = data[\"events\"]\n    first_day = data[\"first_day\"]\n    last_day = data[\"last_day\"]\n    lookback = data[\"lookback\"]\n    \n    # Parse dates\n    first_date = datetime.strptime(first_day, \"%Y-%m-%d\").date()\n    last_date = datetime.strptime(last_day, \"%Y-%m-%d\").date()\n    \n    # Convert events to UTC and group by date\n    daily_totals = {}  # date -> total\n    \n    for event in events:\n        at_str = event[\"at\"]\n        value = event[\"value\"]\n        \n        # Parse the datetime with offset\n        # Format: YYYY-MM-DDTHH:MM:SS followed by Z, +HH:MM, or -HH:MM\n        if at_str.endswith('Z'):\n            dt_part = at_str[:-1]\n            offset_hours, offset_minutes = 0, 0\n        else:\n            # Find the last + or -\n            for i in range(len(at_str) - 1, -1, -1):\n                if at_str[i] in ('+', '-'):\n                    dt_part = at_str[:i]\n                    offset_str = at_str[i:]\n                    sign = 1 if offset_str[0] == '+' else -1\n                    offset_parts = offset_str[1:].split(':')\n                    offset_hours = sign * int(offset_parts[0])\n                    offset_minutes = sign * int(offset_parts[1])\n                    break\n        \n        # Parse local time\n        local_dt = datetime.strptime(dt_part, \"%Y-%m-%dT%H:%M:%S\")\n        \n        # Convert to UTC by subtracting the offset\n        utc_dt = local_dt - timedelta(hours=offset_hours, minutes=offset_minutes)\n        utc_date = utc_dt.date()\n        \n        # Add to daily totals\n        if utc_date not in daily_totals:\n            daily_totals[utc_date] = 0\n        daily_totals[utc_date] += value\n    \n    # Generate result for each day\n    result = []\n    current_date = first_date\n    \n    while current_date <= last_date:\n        if current_date not in daily_totals:\n            # No events on this day\n            result.append(None)\n        else:\n            # Get baseline: lookback days before current_date with events\n            baseline = []\n            check_date = current_date - timedelta(days=1)\n            days_checked = 0\n            \n            while days_checked < lookback:\n                if check_date in daily_totals:\n                    baseline.append(daily_totals[check_date])\n                check_date -= timedelta(days=1)\n                days_checked += 1\n            \n            # Reverse to get chronological order (not strictly necessary for calculation)\n            baseline.reverse()\n            \n            # Check if we have enough data\n            if len(baseline) < 2:\n                result.append(None)\n            else:\n                # Calculate mean and stdev\n                baseline_mean = mean(baseline)\n                baseline_stdev = stdev(baseline)\n                \n                # Check if stdev is 0\n                if baseline_stdev == 0:\n                    result.append(None)\n                else:\n                    # Calculate z-score\n                    day_total = daily_totals[current_date]\n                    z_score = (day_total - baseline_mean) / baseline_stdev\n                    result.append(z_score)\n        \n        current_date += timedelta(days=1)\n    \n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-4-5-20251001",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "not_available",
+   "input_tokens": 777,
+   "output_tokens": 944,
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

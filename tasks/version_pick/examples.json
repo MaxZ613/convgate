@@ -1,0 +1,82 @@
+[
+  {
+    "input": {
+      "releases": [
+        {"version": "1.4.0", "build": 31, "released": "2025-01-10", "withdrawn": false},
+        {"version": "1.4.1", "build": 34, "released": "2025-02-20", "withdrawn": false},
+        {"version": "1.10.0", "build": 40, "released": "2025-04-02", "withdrawn": false},
+        {"version": "2.0.0", "build": 52, "released": "2025-05-28", "withdrawn": false}
+      ],
+      "limits": [
+        {"kind": "from", "version": "1.4"},
+        {"kind": "below", "version": "2.0"}
+      ],
+      "current": "1.4.0",
+      "today": "2025-06-15",
+      "wait": 7
+    },
+    "output": {
+      "offered": [
+        {"version": "1.10.0", "build": 40},
+        {"version": "1.4.1", "build": 34},
+        {"version": "1.4.0", "build": 31}
+      ],
+      "pick": {"version": "1.10.0", "build": 40}
+    }
+  },
+  {
+    "input": {
+      "releases": [
+        {"version": "3.1", "build": 210, "released": "2024-08-05", "withdrawn": false},
+        {"version": "3.2-beta", "build": 214, "released": "2024-09-01", "withdrawn": false},
+        {"version": "3.2-rc1", "build": 219, "released": "2024-09-20", "withdrawn": false},
+        {"version": "3.2", "build": 222, "released": "2024-10-08", "withdrawn": false},
+        {"version": "3.2-fix1", "build": 225, "released": "2024-11-29", "withdrawn": false},
+        {"version": "3.3", "build": 230, "released": "2024-11-25", "withdrawn": false},
+        {"version": "3.1.5", "build": 212, "released": "2024-08-30", "withdrawn": true}
+      ],
+      "limits": [{"kind": "upto", "version": "3"}],
+      "current": null,
+      "today": "2024-12-01",
+      "wait": 14
+    },
+    "output": {
+      "offered": [
+        {"version": "3.2-fix1", "build": 225},
+        {"version": "3.2", "build": 222},
+        {"version": "3.1", "build": 210}
+      ],
+      "pick": {"version": "3.2-fix1", "build": 225}
+    }
+  },
+  {
+    "input": {
+      "releases": [
+        {"version": "4.7", "build": 88, "released": "2025-07-01", "withdrawn": false},
+        {"version": "4.8", "build": 91, "released": "2025-08-12", "withdrawn": true},
+        {"version": "5.0-beta2", "build": 97, "released": "2025-09-03", "withdrawn": false},
+        {"version": "5.0-rc", "build": 99, "released": "2025-09-24", "withdrawn": false},
+        {"version": "5.0", "build": 103, "released": "2025-10-10", "withdrawn": false},
+        {"version": "6.1", "build": 120, "released": "2025-11-02", "withdrawn": false},
+        {"version": "5.0.0", "build": 104, "released": "2025-10-14", "withdrawn": false}
+      ],
+      "limits": [
+        {"kind": "from", "version": "5.0-beta1"},
+        {"kind": "not", "version": "6.0"}
+      ],
+      "current": "4.8",
+      "today": "2025-12-20",
+      "wait": 30
+    },
+    "output": {
+      "offered": [
+        {"version": "6.1", "build": 120},
+        {"version": "5.0", "build": 103},
+        {"version": "5.0.0", "build": 104},
+        {"version": "5.0-rc", "build": 99},
+        {"version": "5.0-beta2", "build": 97}
+      ],
+      "pick": {"version": "5.0.0", "build": 104}
+    }
+  }
+]

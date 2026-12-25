@@ -1,0 +1,269 @@
+waiting for another heavy test run (pid 3892, started 11:38)
+waiting for another heavy test run (pid 3892, started 11:38)
+bus_timetable    01  wrong     679 of 3000 inputs, 0 not run; first: departure 1: line is not 306
+bus_timetable    02  wrong     748 of 3000 inputs, 0 not run; first: departure 0: line is not 306
+bus_timetable    03  wrong     2813 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.date' object has no attribute 'date'
+bus_timetable    04  wrong     1145 of 3000 inputs, 0 not run; first: departure 0: day is not 2001-01-01
+bus_timetable    05  wrong     1434 of 3000 inputs, 0 not run; first: departure 0: day is not 2001-01-01
+bus_timetable    06  wrong     2148 of 3000 inputs, 0 not run; first: not a list of 23 departures
+bus_timetable    07  wrong     1260 of 3000 inputs, 0 not run; first: not a list of 23 departures
+bus_timetable    08  wrong     2150 of 3000 inputs, 0 not run; first: not a list of 23 departures
+bus_timetable    09  wrong     2210 of 3000 inputs, 0 not run; first: not a list of 23 departures
+bus_timetable    10  wrong     1870 of 3000 inputs, 0 not run; first: not a list of 23 departures
+click_sessions   01  wrong     1329 of 3000 inputs, 0 not run; first: output.sessions: 8 entries expected
+click_sessions   02  wrong     792 of 3000 inputs, 0 not run; first: output.sessions[3].end: not 1017
+click_sessions   03  wrong     1394 of 3000 inputs, 0 not run; first: output.sessions[1].end: not 1015
+click_sessions   04  wrong     792 of 3000 inputs, 0 not run; first: output.sessions[3].end: not 1017
+click_sessions   05  wrong     872 of 3000 inputs, 0 not run; first: output.sessions[3].end: not 1017
+click_sessions   06  wrong     1648 of 3000 inputs, 0 not run; first: output.sessions: 8 entries expected
+click_sessions   07  wrong     811 of 3000 inputs, 0 not run; first: output.sessions[3].end: not 1017
+click_sessions   08  wrong     1371 of 3000 inputs, 0 not run; first: output.sessions: 8 entries expected
+click_sessions   09  wrong     806 of 3000 inputs, 0 not run; first: output.sessions[3].end: not 1017
+click_sessions   10  wrong     1128 of 3000 inputs, 0 not run; first: output.sessions[1].source: str expected
+cohort_retention 01  right     
+cohort_retention 02  wrong     1925 of 3000 inputs, 0 not run; first: cohort 0: the entry for day 0 is not {'day': 0, 'observed': 5, 'retained': 2, 'rate': 4000}
+cohort_retention 03  wrong     82 of 3000 inputs, 0 not run; first: cohort 0: the entry for day 4 is not {'day': 4, 'observed': 1, 'retained': 0, 'rate': 0}
+cohort_retention 04  right     
+cohort_retention 05  wrong     369 of 3000 inputs, 0 not run; first: cohort 0: the entry for day 4 is not {'day': 4, 'observed': 1, 'retained': 0, 'rate': 0}
+cohort_retention 06  wrong     1966 of 3000 inputs, 0 not run; first: cohort 0: the entry for day 0 is not {'day': 0, 'observed': 5, 'retained': 2, 'rate': 4000}
+cohort_retention 07  wrong     1442 of 3000 inputs, 0 not run; first: cohort 0: the entry for day 0 is not {'day': 0, 'observed': 5, 'retained': 2, 'rate': 4000}
+cohort_retention 08  right     
+cohort_retention 09  right     
+cohort_retention 10  right     
+daily_z          01  right     
+daily_z          02  wrong     2292 of 3000 inputs, 0 not run; first: OverflowError: date value out of range
+daily_z          03  right     
+daily_z          04  right     
+daily_z          05  right     
+daily_z          06  right     
+daily_z          07  right     
+daily_z          08  right     
+daily_z          09  right     
+daily_z          10  right     
+field_parser     01  wrong     1914 of 3000 inputs, 0 not run; first: errors is not [1, 3]
+field_parser     02  wrong     1673 of 3000 inputs, 0 not run; first: errors is not [1, 3]
+field_parser     03  wrong     2496 of 3000 inputs, 0 not run; first: errors is not [1, 3]
+field_parser     04  wrong     1725 of 3000 inputs, 0 not run; first: errors is not [1, 3]
+field_parser     05  wrong     1706 of 3000 inputs, 0 not run; first: errors is not [1, 3]
+field_parser     06  wrong     1737 of 3000 inputs, 0 not run; first: errors is not [1, 3]
+field_parser     07  wrong     1181 of 3000 inputs, 0 not run; first: errors is not []
+field_parser     08  wrong     1691 of 3000 inputs, 0 not run; first: errors is not [1, 3]
+field_parser     09  wrong     1860 of 3000 inputs, 0 not run; first: section 0 is not {'name': 't', 'fields': [{'key': '0', 'items': ['\\', '\\', '=']}, {'key': 'k', 'items': [' a # b ', '[n]', '+', '+# k = 1']}]}
+field_parser     10  wrong     1386 of 3000 inputs, 0 not run; first: section 0 is not {'name': 't', 'fields': [{'key': '0', 'items': ['\\', '\\', '=']}, {'key': 'k', 'items': [' a # b ', '[n]', '+', '+# k = 1']}]}
+grade_book       01  wrong     664 of 3000 inputs, 0 not run; first: output[0].total is not 756
+grade_book       02  wrong     2621 of 3000 inputs, 0 not run; first: output[0].total is not 201
+grade_book       03  wrong     998 of 3000 inputs, 0 not run; first: output[0].categories[1].result is not 775
+grade_book       04  wrong     1367 of 3000 inputs, 0 not run; first: output[0].categories[1].result is not 775
+grade_book       05  wrong     3000 of 3000 inputs, 0 not run; first: output: not of type list
+grade_book       06  wrong     664 of 3000 inputs, 0 not run; first: output[0].total is not 756
+grade_book       07  wrong     998 of 3000 inputs, 0 not run; first: output[0].categories[1].result is not 775
+grade_book       08  wrong     3000 of 3000 inputs, 0 not run; first: TypeError: unhashable type: 'dict'
+grade_book       09  wrong     3000 of 3000 inputs, 0 not run; first: output: not of type list
+grade_book       10  wrong     3000 of 3000 inputs, 0 not run; first: output: not of type list
+invoice_run      01  wrong     2573 of 3000 inputs, 0 not run; first: invoice 0: wrong taxes, should be [['7a', 169], ['books', -32], ['zero', -95]]
+invoice_run      02  wrong     2543 of 3000 inputs, 0 not run; first: invoice 0: wrong taxes, should be [['7a', 169], ['books', -32], ['zero', -95]]
+invoice_run      03  right     
+invoice_run      04  wrong     2829 of 3000 inputs, 0 not run; first: TypeError: bad operand type for unary -: 'str'
+invoice_run      05  wrong     2543 of 3000 inputs, 0 not run; first: invoice 0: wrong taxes, should be [['7a', 169], ['books', -32], ['zero', -95]]
+invoice_run      06  wrong     2829 of 3000 inputs, 0 not run; first: invoice 0: wrong top_up, should be 337
+invoice_run      07  wrong     2829 of 3000 inputs, 0 not run; first: invoice 0: wrong top_up, should be 337
+invoice_run      08  wrong     2829 of 3000 inputs, 0 not run; first: invoice 0: wrong top_up, should be 337
+invoice_run      09  right     
+invoice_run      10  wrong     2829 of 3000 inputs, 0 not run; first: invoice 0: wrong top_up, should be 337
+irrigation_plan  01  wrong     1450 of 3000 inputs, 0 not run; first: day 3: skipped is not ['beds', 'b', 'h']
+irrigation_plan  02  wrong     1561 of 3000 inputs, 0 not run; first: day 12: status is not rain
+irrigation_plan  03  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 7 days
+irrigation_plan  04  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 7 days
+irrigation_plan  05  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 7 days
+irrigation_plan  06  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 7 days
+irrigation_plan  07  wrong     1664 of 3000 inputs, 0 not run; first: day 1: put_off is not []
+irrigation_plan  08  wrong     1826 of 3000 inputs, 0 not run; first: day 3: a run is not {'zone': 'g', 'start': 300, 'end': 312}
+irrigation_plan  09  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 7 days
+irrigation_plan  10  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 7 days
+library_loans    01  wrong     755 of 3000 inputs, 0 not run; first: suspended 0: until is not 2014-03-09
+library_loans    02  wrong     2743 of 3000 inputs, 0 not run; first: TypeError: Object of type date is not JSON serializable
+library_loans    03  right     
+library_loans    04  wrong     454 of 3000 inputs, 0 not run; first: suspended 0: until is not 2014-03-09
+library_loans    05  wrong     1732 of 3000 inputs, 0 not run; first: TypeError: bad operand type for unary -: 'datetime.date'
+library_loans    06  right     
+library_loans    07  wrong     531 of 3000 inputs, 0 not run; first: suspended 0: until is not 2011-04-04
+library_loans    08  wrong     1183 of 3000 inputs, 0 not run; first: suspended 0: until is not 2011-04-04
+library_loans    09  right     
+library_loans    10  wrong     993 of 3000 inputs, 0 not run; first: suspended 0: until is not 2069-06-24
+loan_schedule    01  wrong     2644 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    02  wrong     2906 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    03  wrong     2927 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    04  wrong     2943 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    05  wrong     2909 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    06  wrong     2644 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    07  wrong     2644 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    08  wrong     2903 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    09  wrong     2906 of 3000 inputs, 0 not run; first: payment 0: wrong interest, should be 319
+loan_schedule    10  wrong     3000 of 3000 inputs, 0 not run; first: does not load: ModuleNotFoundError: No module named 'dateutil'
+port_rules       01  wrong     9 of 3000 inputs, 2980 not run; first: timed out after 5 s
+port_rules       02  wrong     111 of 3000 inputs, 2750 not run; first: output.tcp.ranges: 4 entries expected
+port_rules       03  wrong     417 of 3000 inputs, 0 not run; first: output.tcp.open: not 65535
+port_rules       04  wrong     9 of 3000 inputs, 2984 not run; first: timed out after 5 s
+port_rules       05  wrong     2274 of 3000 inputs, 0 not run; first: output.tcp.ranges[0].to: not 65525
+port_rules       06  right     
+port_rules       07  wrong     239 of 3000 inputs, 2338 not run; first: output.udp.ranges[0].to: not 5523
+port_rules       08  right     
+port_rules       09  wrong     545 of 3000 inputs, 0 not run; first: output.udp.ranges[0].to: not 5523
+port_rules       10  right     
+rating_update    01  wrong     1365 of 3000 inputs, 0 not run; first: player 0: rating is not 1719
+rating_update    02  wrong     670 of 3000 inputs, 0 not run; first: player 0: rating is not 1689
+rating_update    03  wrong     1226 of 3000 inputs, 0 not run; first: player 0: rating is not 2100
+rating_update    04  wrong     1691 of 3000 inputs, 0 not run; first: player 1: games is not 2
+rating_update    05  wrong     1019 of 3000 inputs, 0 not run; first: player 0: rating is not 1689
+rating_update    06  wrong     886 of 3000 inputs, 0 not run; first: TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+rating_update    07  wrong     2363 of 3000 inputs, 0 not run; first: TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'
+rating_update    08  wrong     1044 of 3000 inputs, 0 not run; first: player 0: rating is not 1689
+rating_update    09  wrong     2014 of 3000 inputs, 0 not run; first: player 1: name is not a
+rating_update    10  wrong     1395 of 3000 inputs, 0 not run; first: player 0: name is not b
+room_bookings    01  wrong     53 of 3000 inputs, 2947 not run; first: OverflowError: date value out of range
+room_bookings    02  wrong     152 of 3000 inputs, 2848 not run; first: not a list of 13 entries
+room_bookings    03  wrong     53 of 3000 inputs, 2947 not run; first: OverflowError: date value out of range
+room_bookings    04  wrong     3000 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.time' object has no attribute 'day'
+room_bookings    05  wrong     53 of 3000 inputs, 2947 not run; first: OverflowError: date value out of range
+room_bookings    06  wrong     1250 of 3000 inputs, 0 not run; first: entry 1: blocked_by is not a
+room_bookings    07  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 13 entries
+room_bookings    08  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 13 entries
+room_bookings    09  wrong     3000 of 3000 inputs, 0 not run; first: not a list of 13 entries
+room_bookings    10  wrong     2178 of 3000 inputs, 0 not run; first: OverflowError: date value out of range
+rota_handover    01  wrong     247 of 3000 inputs, 2753 not run; first: stretches: not a list of 5 entries
+rota_handover    02  wrong     3000 of 3000 inputs, 0 not run; first: stretches 0: start is not 2011-02-25T17:00
+rota_handover    03  wrong     3000 of 3000 inputs, 0 not run; first: stretches 0: start is not 2011-02-25T17:00
+rota_handover    04  wrong     3000 of 3000 inputs, 0 not run; first: stretches 0: start is not 2011-02-25T17:00
+rota_handover    05  wrong     247 of 3000 inputs, 2753 not run; first: stretches 0: start is not 2011-02-25T17:00
+rota_handover    06  wrong     3000 of 3000 inputs, 0 not run; first: stretches: not a list of 5 entries
+rota_handover    07  wrong     3000 of 3000 inputs, 0 not run; first: stretches: not a list of 5 entries
+rota_handover    08  wrong     3000 of 3000 inputs, 0 not run; first: stretches 0: start is not 2011-02-25T17:00
+rota_handover    09  wrong     3000 of 3000 inputs, 0 not run; first: AttributeError: 'str' object has no attribute 'date'
+rota_handover    10  wrong     3000 of 3000 inputs, 0 not run; first: stretches 0: start is not 2011-02-25T17:00
+season_table     01  wrong     2619 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.date' object has no attribute 'timestamp'
+season_table     02  wrong     2619 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.date' object has no attribute 'timestamp'
+season_table     03  wrong     2619 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.date' object has no attribute 'timestamp'
+season_table     04  wrong     2619 of 3000 inputs, 0 not run; first: TypeError: '<' not supported between instances of 'NoneType' and 'int'
+season_table     05  wrong     2619 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.date' object has no attribute 'timestamp'
+season_table     06  wrong     2619 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.date' object has no attribute 'timestamp'
+season_table     07  right     
+season_table     08  wrong     2619 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.date' object has no attribute 'timestamp'
+season_table     09  right     
+season_table     10  wrong     1251 of 3000 inputs, 0 not run; first: entry 0: points is not 0
+sensor_rollup    01  wrong     975 of 3000 inputs, 0 not run; first: interval 2: value is not 7
+sensor_rollup    02  wrong     1207 of 3000 inputs, 0 not run; first: interval 31: value is not None
+sensor_rollup    03  wrong     795 of 3000 inputs, 0 not run; first: interval 31: value is not None
+sensor_rollup    04  right     
+sensor_rollup    05  wrong     795 of 3000 inputs, 0 not run; first: interval 29: value is not 33
+sensor_rollup    06  wrong     795 of 3000 inputs, 0 not run; first: interval 31: value is not None
+sensor_rollup    07  wrong     795 of 3000 inputs, 0 not run; first: interval 31: value is not None
+sensor_rollup    08  wrong     1207 of 3000 inputs, 0 not run; first: interval 31: value is not None
+sensor_rollup    09  wrong     795 of 3000 inputs, 0 not run; first: interval 31: value is not None
+sensor_rollup    10  wrong     3000 of 3000 inputs, 0 not run; first: does not load: SyntaxError: invalid syntax (solution.py, line 111)
+shift_pay        01  wrong     1935 of 3000 inputs, 0 not run; first: entry 0: employee is not 10
+shift_pay        02  wrong     1856 of 3000 inputs, 0 not run; first: entry 0: employee is not 10
+shift_pay        03  wrong     1909 of 3000 inputs, 0 not run; first: entry 0: pay is not 54
+shift_pay        04  wrong     2072 of 3000 inputs, 0 not run; first: entry 0: employee is not 10
+shift_pay        05  wrong     2698 of 3000 inputs, 0 not run; first: not a list of 6 entries
+shift_pay        06  wrong     2868 of 3000 inputs, 0 not run; first: TypeError: can't compare offset-naive and offset-aware datetimes
+shift_pay        07  wrong     2002 of 3000 inputs, 0 not run; first: entry 0: employee is not 10
+shift_pay        08  wrong     2272 of 3000 inputs, 0 not run; first: not a list of 6 entries
+shift_pay        09  wrong     2868 of 3000 inputs, 0 not run; first: AttributeError: 'collections.defaultdict' object has no attribute 'append'
+shift_pay        10  wrong     2198 of 3000 inputs, 0 not run; first: entry 0: employee is not 10
+stock_expiry     01  wrong     544 of 3000 inputs, 0 not run; first: output.orders[0][0].id: not n56
+stock_expiry     02  wrong     898 of 3000 inputs, 0 not run; first: output.stock[0].on_hand: not 4
+stock_expiry     03  wrong     2793 of 3000 inputs, 0 not run; first: ValueError: too many values to unpack (expected 2)
+stock_expiry     04  wrong     826 of 3000 inputs, 0 not run; first: output.orders[0][0].id: not n56
+stock_expiry     05  wrong     1384 of 3000 inputs, 0 not run; first: output.stock[0].on_hand: not 4
+stock_expiry     06  wrong     3000 of 3000 inputs, 0 not run; first: does not load: ModuleNotFoundError: No module named 'dateutil'
+stock_expiry     07  wrong     3000 of 3000 inputs, 0 not run; first: does not load: ModuleNotFoundError: No module named 'dateutil'
+stock_expiry     08  wrong     1849 of 3000 inputs, 0 not run; first: output.orders[0]: list expected
+stock_expiry     09  wrong     1137 of 3000 inputs, 0 not run; first: output.stock[0].on_hand: not 4
+stock_expiry     10  wrong     891 of 3000 inputs, 0 not run; first: output.orders[0][0].id: not n56
+survey_scale     01  wrong     2156 of 3000 inputs, 0 not run; first: TypeError: 'float' object cannot be interpreted as an integer
+survey_scale     02  wrong     1791 of 3000 inputs, 0 not run; first: TypeError: both arguments should be Rational instances
+survey_scale     03  right     
+survey_scale     04  wrong     2171 of 3000 inputs, 0 not run; first: output people 0 scores 0 score is not 10
+survey_scale     05  wrong     2654 of 3000 inputs, 0 not run; first: TypeError: 'float' object cannot be interpreted as an integer
+survey_scale     06  wrong     2064 of 3000 inputs, 0 not run; first: output people 0 scores 0 score is not 4
+survey_scale     07  wrong     1470 of 3000 inputs, 0 not run; first: TypeError: both arguments should be Rational instances
+survey_scale     08  wrong     1465 of 3000 inputs, 0 not run; first: TypeError: 'float' object cannot be interpreted as an integer
+survey_scale     09  wrong     1918 of 3000 inputs, 0 not run; first: TypeError: 'float' object cannot be interpreted as an integer
+survey_scale     10  wrong     2031 of 3000 inputs, 0 not run; first: output people 0 scores 0 score is not 4
+trailing_stats   01  wrong     1738 of 3000 inputs, 0 not run; first: entry 4: mean is not -2
+trailing_stats   02  wrong     1953 of 3000 inputs, 0 not run; first: entry 7: flagged is not True
+trailing_stats   03  wrong     2879 of 3000 inputs, 0 not run; first: ValueError: {'time': 0, 'samples': 0, 'missing': 0, 'mean': None, 'rank': None, 'flagged': False} is not in list
+trailing_stats   04  wrong     1850 of 3000 inputs, 0 not run; first: entry 4: mean is not -2
+trailing_stats   05  wrong     2192 of 3000 inputs, 0 not run; first: entry 0: samples is not 2
+trailing_stats   06  wrong     2008 of 3000 inputs, 0 not run; first: entry 7: flagged is not True
+trailing_stats   07  wrong     1638 of 3000 inputs, 0 not run; first: entry 7: rank is not 2
+trailing_stats   08  wrong     2317 of 3000 inputs, 0 not run; first: entry 0: samples is not 2
+trailing_stats   09  wrong     2710 of 3000 inputs, 0 not run; first: entry 0: time is not 24
+trailing_stats   10  wrong     1872 of 3000 inputs, 0 not run; first: entry 4: mean is not -2
+uptime_report    01  wrong     1164 of 3000 inputs, 0 not run; first: 2051-07: incidents is not 1
+uptime_report    02  wrong     801 of 3000 inputs, 0 not run; first: 2051-07: incidents is not 1
+uptime_report    03  wrong     1199 of 3000 inputs, 0 not run; first: 2080-12: down is not 193
+uptime_report    04  wrong     1527 of 3000 inputs, 0 not run; first: 2080-12: incidents is not 1
+uptime_report    05  right     
+uptime_report    06  wrong     3000 of 3000 inputs, 0 not run; first: does not load: ModuleNotFoundError: No module named 'dateutil'
+uptime_report    07  wrong     3000 of 3000 inputs, 0 not run; first: AttributeError: 'datetime.datetime' object has no attribute 'total_seconds'
+uptime_report    08  wrong     801 of 3000 inputs, 0 not run; first: 2051-07: incidents is not 1
+uptime_report    09  wrong     801 of 3000 inputs, 0 not run; first: 2051-07: incidents is not 1
+uptime_report    10  wrong     801 of 3000 inputs, 0 not run; first: 2051-07: incidents is not 1
+utc_days         01  right     
+utc_days         02  right     
+utc_days         03  right     
+utc_days         04  right     
+utc_days         05  right     
+utc_days         06  right     
+utc_days         07  right     
+utc_days         08  right     
+utc_days         09  right     
+utc_days         10  right     
+version_pick     01  wrong     733 of 3000 inputs, 0 not run; first: pick is not {'version': '2.1-fix', 'build': 11}
+version_pick     02  wrong     304 of 3000 inputs, 0 not run; first: offered is not a list of 2 releases
+version_pick     03  wrong     701 of 3000 inputs, 0 not run; first: offered is not a list of 2 releases
+version_pick     04  wrong     991 of 3000 inputs, 0 not run; first: offered 1 is not {'version': '1-fix3', 'build': 7}
+version_pick     05  wrong     143 of 3000 inputs, 0 not run; first: offered is not a list of 2 releases
+version_pick     06  wrong     2177 of 3000 inputs, 0 not run; first: TypeError: bad operand type for unary -: 'tuple'
+version_pick     07  wrong     1254 of 3000 inputs, 0 not run; first: TypeError: '<' not supported between instances of 'NoneType' and 'str'
+version_pick     08  wrong     1144 of 3000 inputs, 0 not run; first: offered 0 is not {'version': '1.0-fix10', 'build': 4}
+version_pick     09  wrong     991 of 3000 inputs, 0 not run; first: offered 1 is not {'version': '1-fix3', 'build': 7}
+version_pick     10  wrong     1056 of 3000 inputs, 0 not run; first: offered 1 is not {'version': '1-fix3', 'build': 7}
+window_top       01  right     
+window_top       02  right     
+window_top       03  right     
+window_top       04  right     
+window_top       05  right     
+window_top       06  right     
+window_top       07  right     
+window_top       08  right     
+window_top       09  right     
+window_top       10  right     
+
+bus_timetable    right 0  wrong 10  unusable 0
+click_sessions   right 0  wrong 10  unusable 0
+cohort_retention right 5  wrong 5  unusable 0
+daily_z          right 9  wrong 1  unusable 0
+field_parser     right 0  wrong 10  unusable 0
+grade_book       right 0  wrong 10  unusable 0
+invoice_run      right 2  wrong 8  unusable 0
+irrigation_plan  right 0  wrong 10  unusable 0
+library_loans    right 3  wrong 7  unusable 0
+loan_schedule    right 0  wrong 10  unusable 0
+port_rules       right 3  wrong 7  unusable 0
+rating_update    right 0  wrong 10  unusable 0
+room_bookings    right 0  wrong 10  unusable 0
+rota_handover    right 0  wrong 10  unusable 0
+season_table     right 2  wrong 8  unusable 0
+sensor_rollup    right 1  wrong 9  unusable 0
+shift_pay        right 0  wrong 10  unusable 0
+stock_expiry     right 0  wrong 10  unusable 0
+survey_scale     right 1  wrong 9  unusable 0
+trailing_stats   right 0  wrong 10  unusable 0
+uptime_report    right 1  wrong 9  unusable 0
+utc_days         right 10  wrong 0  unusable 0
+version_pick     right 0  wrong 10  unusable 0
+window_top       right 10  wrong 0  unusable 0
+
+[exited with code 0]

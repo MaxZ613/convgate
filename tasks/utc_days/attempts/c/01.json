@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-25T05:37:28+00:00",
+ "request": {
+  "model": "claude-haiku-4-5-20251001",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Totals per UTC day\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\"}\n\n- `at` is `YYYY-MM-DDTHH:MM:SS` followed by `Z` or by an offset, `+HH:MM` or `-HH:MM`. The time runs from `00:00:00` to\n  `23:59:59`.\n- The date and time in `at` are local time, which is UTC plus the offset. `Z`, `+00:00` and `-00:00` all mean an offset\n  of zero.\n- `+HH:MM` is an offset of HH hours and MM minutes, and `-HH:MM` is minus that. An offset is at most 14 hours in either\n  direction, and its minutes run from 00 to 59.\n- `events` is in no particular order and may be empty.\n- `first_day` is never after `last_day`.\n- `value` may be negative.\n- Dates are in the Gregorian calendar, and every date in the input is from 1900-01-01 to 2100-12-31.\n- Sizes: at most 100 events, at most 400 days in the output, and every value and every sum is below 2^53 in size.\n\n## Output\n\nA list of pairs `[day, total]`, one for every calendar day from `first_day` to `last_day`, both included, in date order.\n`day` is written `YYYY-MM-DD`. `total` is the sum of `value` over all events on that day.\n\n- An event belongs to its calendar day in UTC, and `first_day` and `last_day` are days in UTC.\n- A day with no events is listed with total 0.\n- Events on other days are ignored.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMuN5nj961FzdpcFP3tP",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom datetime import datetime, timedelta, timezone\n\ndef solve(data):\n    events = data[\"events\"]\n    first_day = data[\"first_day\"]\n    last_day = data[\"last_day\"]\n    \n    # Parse first and last day as UTC dates\n    first_date = datetime.strptime(first_day, \"%Y-%m-%d\").date()\n    last_date = datetime.strptime(last_day, \"%Y-%m-%d\").date()\n    \n    # Initialize totals for each day\n    totals = {}\n    current_date = first_date\n    while current_date <= last_date:\n        totals[current_date] = 0\n        current_date += timedelta(days=1)\n    \n    # Process each event\n    for event in events:\n        at_str = event[\"at\"]\n        value = event[\"value\"]\n        \n        # Parse the datetime string with timezone\n        # Format: YYYY-MM-DDTHH:MM:SS followed by Z or ±HH:MM\n        if at_str.endswith(\"Z\"):\n            dt = datetime.strptime(at_str[:-1], \"%Y-%m-%dT%H:%M:%S\").replace(tzinfo=timezone.utc)\n        else:\n            # Has an offset like +HH:MM or -HH:MM\n            dt_part = at_str[:-6]  # Everything except the offset\n            offset_part = at_str[-6:]  # The offset part\n            \n            # Parse offset\n            sign = 1 if offset_part[0] == '+' else -1\n            offset_hours, offset_minutes = offset_part[1:].split(\":\")\n            offset = timezone(timedelta(hours=sign * int(offset_hours), minutes=sign * int(offset_minutes)))\n            \n            # Parse datetime\n            dt = datetime.strptime(dt_part, \"%Y-%m-%dT%H:%M:%S\").replace(tzinfo=offset)\n        \n        # Convert to UTC\n        utc_dt = dt.astimezone(timezone.utc)\n        utc_date = utc_dt.date()\n        \n        # Add to totals if within range\n        if first_date <= utc_date <= last_date:\n            totals[utc_date] += value\n    \n    # Build result\n    result = []\n    current_date = first_date\n    while current_date <= last_date:\n        result.append([current_date.strftime(\"%Y-%m-%d\"), totals[current_date]])\n        current_date += timedelta(days=1)\n    \n    return result\n```\n\nThe solution:\n\n1. Parses the input to extract events, first day, and last day\n2. Creates a dictionary to track totals for each day in the UTC date range\n3. For each event:\n   - Parses the timestamp string, handling both `Z` (UTC) and `±HH:MM` offset formats\n   - Creates a timezone-aware datetime object in the event's local timezone\n   - Converts to UTC\n   - Extracts the UTC date and adds the value to that day's total (if within range)\n4. Returns a list of `[date, total]` pairs for every day from `first_day` to `last_day` in UTC order",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-4-5-20251001",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "not_available",
+   "input_tokens": 594,
+   "output_tokens": 792,
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

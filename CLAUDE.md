@@ -5,6 +5,7 @@ a grader hardened against made-up bugs also catches the mistakes models really m
 
 - `docs/plan.md`: the user's one-page plan. Don't edit it without asking.
 - `docs/build-plan.md`: how it gets built. Its status line says whether the user has approved it.
+- `docs/rules.md`: the study's rules, in force. They win over the build plan. Any change is dated and listed there.
 - `docs/progress.md`: where the work stands. When a step starts, moves to review, finishes or is blocked, update the
   block in docs/progress.md.
 
@@ -25,9 +26,18 @@ Then:
     .venv/Scripts/python.exe -m convgate window_top                      # each solution: truth, then each grader
     .venv/Scripts/python.exe tasks/window_top/truth/boundaries.py        # how often each generator hits a boundary
 
-The first also writes the first truth failures of each wrong solution to `data/` (ignored by git). They are truth inputs:
+Add `correct` or `wrong/a` to score only that folder. The first also writes the first truth failures of each wrong solution to `data/` (ignored by git). They are truth inputs:
 don't show them to whoever hardens a grader. A new task is a new folder in `tasks/` with the same files as `window_top`.
 It runs solutions directly on this PC, so only trusted, hand-written files belong in `correct/` and `wrong/`.
+
+    .venv/Scripts/python.exe -m convgate.pilot plan                      # docs/pilot.md: what would be sent, and its cost
+
+`collect` in place of `plan` makes the paid calls (only with the user's yes); `check` runs the saved attempts.
+
+Model attempts go in `tasks/<task>/attempts/`. `runner.command_for` sends them to Docker and refuses to run them locally;
+never copy one out of that folder. Docker Desktop must be running for them and for `tests/test_docker.py`, which skips
+otherwise. If a runner was killed, `docker ps -a --filter label=convgate` lists leftovers. Every solution runs with
+`TZ=EST5EDT` and hash seed 0.
 
 ## Rules of the experiment
 

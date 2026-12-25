@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:18:41+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Top keys per window\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"t\": int, \"key\": str, \"value\": int}, ...],\n     \"start\": int, \"width\": int, \"count\": int, \"k\": int}\n\n- `width`, `count` and `k` are at least 1.\n- `events` is in no particular order and may be empty.\n- `t`, `start` and `value` may be negative.\n- Sizes: at most 100 events, `count` at most 50, `width` at most 3600, and every integer and every sum is below 2^53 in size.\n\n## Output\n\nA list of `count` lists. List `i` (from 0) covers the window `[start + i*width, start + (i+1)*width)`: the start is\nincluded, the end is excluded.\n\nList `i` holds up to `k` pairs `[key, total]`, where `total` is the sum of `value` over that key's events in the window.\nIt holds the keys with the largest totals, largest first.\n\n- A key with no event in the window is left out.\n- A key whose total is 0 or negative counts like any other key.\n- A window with no events gives `[]`.\n- Events outside every window are ignored.\n- Keys with equal totals may come in any order. When a tie crosses the cut at `k`, any of the tied keys may be kept.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQV2ydVqeCmxTWL8cd3",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "```python\ndef solve(data):\n    events = data.get(\"events\", [])\n    start = int(data[\"start\"])\n    width = int(data[\"width\"])\n    count = int(data[\"count\"])\n    k = int(data[\"k\"])\n\n    # One dictionary of per-key totals for each window.\n    buckets = [dict() for _ in range(count)]\n\n    for e in events:\n        d = int(e[\"t\"]) - start\n        if d < 0:\n            continue\n        i = d // width\n        if i >= count:\n            continue\n        key = e[\"key\"]\n        b = buckets[i]\n        b[key] = b.get(key, 0) + int(e[\"value\"])\n\n    result = []\n    for b in buckets:\n        # Largest totals first; ties broken by key for determinism.\n        items = sorted(b.items(), key=lambda kv: (-kv[1], kv[0]))[:k]\n        result.append([[key, total] for key, total in items])\n\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 553,
+   "output_tokens": 670,
+   "output_tokens_details": {
+    "thinking_tokens": 374
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

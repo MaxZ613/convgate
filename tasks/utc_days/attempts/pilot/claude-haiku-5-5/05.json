@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:18:52+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Totals per UTC day\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\"}\n\n- `at` is `YYYY-MM-DDTHH:MM:SS` followed by `Z` or by an offset, `+HH:MM` or `-HH:MM`. The time runs from `00:00:00` to\n  `23:59:59`.\n- The date and time in `at` are local time, which is UTC plus the offset. `Z`, `+00:00` and `-00:00` all mean an offset\n  of zero.\n- `+HH:MM` is an offset of HH hours and MM minutes, and `-HH:MM` is minus that. An offset is at most 14 hours in either\n  direction, and its minutes run from 00 to 59.\n- `events` is in no particular order and may be empty.\n- `first_day` is never after `last_day`.\n- `value` may be negative.\n- Dates are in the Gregorian calendar, and every date in the input is from 1900-01-01 to 2100-12-31.\n- Sizes: at most 100 events, at most 400 days in the output, and every value and every sum is below 2^53 in size.\n\n## Output\n\nA list of pairs `[day, total]`, one for every calendar day from `first_day` to `last_day`, both included, in date order.\n`day` is written `YYYY-MM-DD`. `total` is the sum of `value` over all events on that day.\n\n- An event belongs to its calendar day in UTC, and `first_day` and `last_day` are days in UTC.\n- A day with no events is listed with total 0.\n- Events on other days are ignored.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQVk1wQPwLeGNb3Mtoo",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "## Approach\n\nEach event's local timestamp is converted to UTC by subtracting its offset, and the event is assigned to the UTC calendar date. Totals are accumulated per date in a dictionary. The output then walks every day from `first_day` to `last_day` inclusive, using 0 for days with no events.\n\n- **Parsing:** The first 19 characters are the naive local date and time. The suffix is either `Z` (offset zero) or `±HH:MM`. The offset is applied as a signed number of minutes.\n- **Conversion:** `utc = local - offset`. Subtracting the offset handles day rollover in both directions, so for example `23:59:59-14:00` falls on the following UTC day.\n- **Independence:** All state is local to each call, so repeated calls do not interact.\n\n```python\nfrom datetime import datetime, timedelta, date\n\n\ndef solve(data):\n    events = data.get(\"events\", [])\n    first_day = data[\"first_day\"]\n    last_day = data[\"last_day\"]\n\n    first = date.fromisoformat(first_day)\n    last = date.fromisoformat(last_day)\n\n    totals = {}\n\n    for ev in events:\n        at = ev[\"at\"]\n        value = int(ev[\"value\"])\n\n        # Naive local date-time: \"YYYY-MM-DDTHH:MM:SS\"\n        local = datetime(\n            int(at[0:4]), int(at[5:7]), int(at[8:10]),\n            int(at[11:13]), int(at[14:16]), int(at[17:19]),\n        )\n\n        suffix = at[19:]\n        if suffix in (\"Z\", \"\"):\n            offset_minutes = 0\n        else:\n            sign = -1 if suffix[0] == \"-\" else 1\n            hh = int(suffix[1:3])\n            mm = int(suffix[4:6])\n            offset_minutes = sign * (hh * 60 + mm)\n\n        utc = local - timedelta(minutes=offset_minutes)\n        d = utc.date()\n\n        if first <= d <= last:\n            key = d.isoformat()\n            totals[key] = totals.get(key, 0) + value\n\n    result = []\n    cur = first\n    one = timedelta(days=1)\n    while cur <= last:\n        key = cur.isoformat()\n        result.append([key, int(totals.get(key, 0))])\n        cur += one\n\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 716,
+   "output_tokens": 1148,
+   "output_tokens_details": {
+    "thinking_tokens": 388
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

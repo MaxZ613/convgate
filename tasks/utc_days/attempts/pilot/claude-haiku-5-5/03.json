@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:18:49+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Totals per UTC day\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\"}\n\n- `at` is `YYYY-MM-DDTHH:MM:SS` followed by `Z` or by an offset, `+HH:MM` or `-HH:MM`. The time runs from `00:00:00` to\n  `23:59:59`.\n- The date and time in `at` are local time, which is UTC plus the offset. `Z`, `+00:00` and `-00:00` all mean an offset\n  of zero.\n- `+HH:MM` is an offset of HH hours and MM minutes, and `-HH:MM` is minus that. An offset is at most 14 hours in either\n  direction, and its minutes run from 00 to 59.\n- `events` is in no particular order and may be empty.\n- `first_day` is never after `last_day`.\n- `value` may be negative.\n- Dates are in the Gregorian calendar, and every date in the input is from 1900-01-01 to 2100-12-31.\n- Sizes: at most 100 events, at most 400 days in the output, and every value and every sum is below 2^53 in size.\n\n## Output\n\nA list of pairs `[day, total]`, one for every calendar day from `first_day` to `last_day`, both included, in date order.\n`day` is written `YYYY-MM-DD`. `total` is the sum of `value` over all events on that day.\n\n- An event belongs to its calendar day in UTC, and `first_day` and `last_day` are days in UTC.\n- A day with no events is listed with total 0.\n- Events on other days are ignored.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQVaYvSZpGU5PysPyWC",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQS3wkKEAgkGAI4AUIIdGhpbmtpbmcSDEaxVigVdV+wDPJwIBoMTJFtaC5U/oBhHwvRIjBUuFGkiBcDDWV/cUFKTDtv/ui5JMNQd1TZAFWP4Cx1gfjbODUz8phDcLhDo2RLzfEq/Ag1hnZ2Lrqa/9HMzcVIQe7FI/Kct+n2MTkanD6/1UcJCfhVn7dg0Fxu+WwTL0QK9F38I650uzGcm0FkyjKmke6JgskI0VHGgC9dZ8TX2i8fqyHZAW8B8Z93NKmMpprbBKytlvtI/jHm+c4kkZjLBT4CLMFkG54vQWNY5Xt3McVmAwPfimUdgyL2bFzGoOa16aCCiPAFnU+VM+B2dB7gq8HWpy9wDr4vNbSpJtQ42FmM+gXDSIuzi0AN++R8Mpf1Ntr5FQ/bwx+TKZEnMV9mbbJvendJMaSqJjJphZZ3Pd6Zuh3uc9D0ouIg1HUiwyNvkrFUf5RtTOGgEv4Rwmf6b3MbQp4Lge0tgiXFQrb5uzwtDc/3bfWpjFE6TJLVQiKTScM5E3PAHYDl+8ZUyGYHscEWk7h4n8YA3cThyLgmrL7xi0/NtOOcyuunVV/cfoFNamKjpfWhn11BMohStLe4OULLxqs6aJ8Lu08rr6ulMr2+4IYks0N2ScwbPzowH9XoVjypzjOlihqfgij/AmJy+6BM2yor31S59tgYpoai7X28Ug7BTZsAmk+fs9v+R0r52WyWoEiz0IUPfnv5mDx7zg7SpinctGYswk1hvKgwRslNHxS5n+GAT2K/r86KPgOw/ANXXWbqiCDgGRB+Yi0tba3uDwm7MspKGd8hBW8pUja/fYHfus2fzatqVB+XztAjruOW5Zb6BgAO3BT81uPGUF/hnGbu0YPq2P9AdBEYdYEpccaoRKHw6eywxt9Ndj+No2ZhmQtCsrpsIO94tS2NLLl7/dluME9hNcoIsyBPm+zCubDaXAUKMNHiU8XMGSSRHNme2poOqnnjpOqy/+KKQ+M0Vwx2p3Y669oUIAmkT7Nd6gQvVyAAhuWlztBXYlPIBEckW3QcNB7VpomrQp7eRvQDXlS1Sa6bIydfFKDJ1kwT9HULJ+uwAWn77/FItzFqfE3naAcgS0iyYgkyNKNw1txVHcK2UKXaZQWj+sIjVrD5octBs0b8Flk0fQIbRGR7dooSdrVgMdV102n8rHn+F70XbdznNDd8g8IPAjt2No9QBKN0i7YWiWxZgG6RaR7nG7pfukAB8HJ8aFEaCUxba2LuBux7kMRocKd5aEN7UlE9WGe1KOhVPYgxHvTSpqxAfPBbLLAWuBbvimXM9Tw3Pa9snN53g2pkubhyUmLqSom7gGglmng7H1Zs6Lhps3hNEqYaDY58+EdvTn+jhrefQjydRd87Jv73Pg8tlVUAb8dtCxC7yTAOJMt0ZG8S9C9kQaqLkMB/gt5W1OseyfMGwt7rEsBp0R2MXjRMirxo2039h5+GHvxInzh62iMMAqhoEW71a2Kt9yEFHOMNoLR6oFgJ2to2jFWo8fTOwuz625ESassV7kxUjiz3EWtAAGml5w5Y2pM8t9PxvtVVZiih7G2kfNbKC1bA5E9G5x9Z+q7UwHqzEJ7wPxHMddh9/wwLM/lwMglmMYDh0WrmOpITqC1wGZiMNw/unL+ondl8+ZVXMEfXc3+mCeVUmK6xtBgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "## Approach\n\nEach event's `at` is local time, so the UTC instant is `local - offset`. The offset is `Z` (or `+00:00`/`-00:00`) for zero, or `±HH:MM`. I parse the local datetime, subtract the signed offset, and take the calendar date of the result as the UTC day.\n\nThen I sum values per UTC day in a dictionary and emit every day from `first_day` to `last_day` inclusive, using 0 for days with no events. Each call builds its own local state, so calls are independent. With at most 100 events and 400 days, the cost is negligible.\n\n## Solution\n\n```python\nfrom datetime import datetime, timedelta, date\n\n\ndef _parse_at(s):\n    s = s.strip()\n    local = datetime.strptime(s[:19], \"%Y-%m-%dT%H:%M:%S\")\n    rest = s[19:]\n    if rest == \"\" or rest in (\"Z\", \"z\"):\n        offset = timedelta(0)\n    else:\n        sign = -1 if rest[0] == \"-\" else 1\n        hh = int(rest[1:3])\n        mm = int(rest[4:6])\n        offset = sign * timedelta(hours=hh, minutes=mm)\n    utc = local - offset\n    return utc.date()\n\n\ndef solve(data):\n    events = data.get(\"events\", []) or []\n    first = datetime.strptime(data[\"first_day\"], \"%Y-%m-%d\").date()\n    last = datetime.strptime(data[\"last_day\"], \"%Y-%m-%d\").date()\n\n    totals = {}\n    for ev in events:\n        d = _parse_at(ev[\"at\"])\n        totals[d] = totals.get(d, 0) + int(ev[\"value\"])\n\n    result = []\n    cur = first\n    one = timedelta(days=1)\n    while cur <= last:\n        result.append([cur.isoformat(), int(totals.get(cur, 0))])\n        cur += one\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 716,
+   "output_tokens": 909,
+   "output_tokens_details": {
+    "thinking_tokens": 279
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

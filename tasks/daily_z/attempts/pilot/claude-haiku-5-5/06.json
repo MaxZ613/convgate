@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:19:13+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Daily scores against the days before\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\", \"lookback\": int}\n\n- `at` is a local time followed by its offset from UTC: `YYYY-MM-DDTHH:MM:SS`, then `Z`, `+HH:MM` or `-HH:MM`. The UTC\n  time is the local time minus the offset. `Z` is an offset of 0.\n- `events` is in no particular order and may be empty. Several events may have the same `at`, and each one counts.\n- `value` may be 0 or negative.\n- `first_day` is not after `last_day`.\n- Sizes: at most 100 events, at most 100 days from `first_day` to `last_day` (both counted), `lookback` from 2 to 60, and\n  every `value` from -100 to 100. Every date in the input is a real calendar date in the years 2000 to 2099, times run\n  from `00:00:00` to `23:59:59`, and offsets are whole minutes, none below `-12:00` or above `+14:00`.\n\n## Output\n\nA list with one entry per calendar day from `first_day` to `last_day`, both included, in date order. Each entry is a\nnumber or `null`.\n\nDays are calendar days in UTC. An event belongs to the day that holds its UTC time. A day's total is the sum of `value`\nover its events. A day has a total only if it has at least one event; that total may be 0.\n\nThe baseline of day `d` is the list of totals of the `lookback` calendar days just before `d`. `d` itself is not one of\nthem. Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.\nEvents before `first_day` count towards baselines like any others.\n\nThe entry for day `d` is\n\n    (total of d - mean of the baseline) / standard deviation of the baseline\n\nwhere the standard deviation is the sample standard deviation, with `n - 1` in the denominator for a baseline of `n`\ntotals.\n\nThe entry is `null` if `d` has no events, if its baseline has fewer than 2 totals, or if all totals in its baseline are\nequal, which makes the standard deviation 0.\n\nEntries need not be rounded in any particular way. An entry is accepted if it differs from the exact value by at most\n`1e-6 * max(1, |exact value|)`. `2` and `2.0` are the same number.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQX8ZHqN3Mg6fKkXFL3",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "## Approach\n\n1. **Convert each event to its UTC date.** Parse the local time with `datetime.fromisoformat`. The offset is `0` for `Z`, otherwise the sign and `HH:MM` from the last six characters. The UTC time is local minus offset, and its date is the event's UTC day.\n\n2. **Total per UTC day.** Sum `value` over events by UTC date. Only days with at least one event appear in the dictionary, which matches the rule that event-free days are excluded from baselines. Events before `first_day` are included as well.\n\n3. **Baseline for each day in range.** For day `d`, look up the `lookback` calendar days `d-1` through `d-lookback` and keep only those present in the dictionary.\n\n4. **Entry for day `d`.** Output `null` if `d` has no total, if fewer than 2 baseline totals remain, or if all baseline totals are equal (checked exactly with integers, so the standard deviation is never a near-zero float). Otherwise compute the sample mean and the sample standard deviation with `n - 1` in the denominator, and output `(total - mean) / std`.\n\nEach call builds its own local dictionary, so calls are independent. The work is at most 100 days times 60 lookups, which is trivial.\n\n```python\nfrom datetime import datetime, date, timedelta, timezone\nimport math\n\n\ndef solve(data):\n    events = data.get(\"events\", [])\n    first_day = date.fromisoformat(data[\"first_day\"])\n    last_day = date.fromisoformat(data[\"last_day\"])\n    lookback = int(data[\"lookback\"])\n\n    totals = {}\n    for ev in events:\n        at = ev[\"at\"]\n        local = datetime.fromisoformat(at[:19])\n        tail = at[19:]\n        if tail == \"Z\" or tail == \"\":\n            offset_min = 0\n        else:\n            sign = 1 if tail[0] == \"+\" else -1\n            hh = int(tail[1:3])\n            mm = int(tail[4:6])\n            offset_min = sign * (hh * 60 + mm)\n        utc = local - timedelta(minutes=offset_min)\n        d = utc.date()\n        totals[d] = totals.get(d, 0) + int(ev[\"value\"])\n\n    result = []\n    n_days = (last_day - first_day).days + 1\n    for i in range(n_days):\n        d = first_day + timedelta(days=i)\n        if d not in totals:\n            result.append(None)\n            continue\n        base = []\n        for k in range(1, lookback + 1):\n            prev = d - timedelta(days=k)\n            if prev in totals:\n                base.append(totals[prev])\n        n = len(base)\n        if n < 2:\n            result.append(None)\n            continue\n        if all(x == base[0] for x in base):\n            result.append(None)\n            continue\n        mean = sum(base) / n\n        var = sum((x - mean) ** 2 for x in base) / (n - 1)\n        std = math.sqrt(var)\n        result.append((totals[d] - mean) / std)\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 942,
+   "output_tokens": 1652,
+   "output_tokens_details": {
+    "thinking_tokens": 663
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

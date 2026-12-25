@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:54:56+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "high"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Season table\n\nA season is a series of events. The season table turns the finishing places of all events into points, keeps each\nplayer's best results and ranks the players.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"day\": \"YYYY-MM-DD\", \"results\": [{\"player\": str, \"place\": int or null}, ...]}, ...],\n     \"points\": [int, ...], \"best\": int, \"half_until\": \"YYYY-MM-DD\", \"min_starts\": int}\n\n| Field | Meaning |\n|---|---|\n| `day` | the day of the event; no two events share a day |\n| `player` | the player's name, made of the letters `a` to `z`; at most once per event |\n| `place` | the finishing place, or `null` if the player was disqualified |\n| `points` | the points for places 1, 2, 3 and so on; none is higher than the one before it |\n| `best` | the number of results to count |\n| `half_until` | the cut-off day of the early season |\n| `min_starts` | the number of starts that ranking asks for |\n\n`events` and `results` are in no particular order. `events` may be empty, and so may `results`.\n\nTied players have the same place, and the places after them are skipped: two players tied for second place both have a\n`place` of 2, and the next player has 4. Disqualified players don't take up a place, so the places in the input are\nalready those of the remaining players.\n\nSizes: at most 30 events with at most 30 results each, 1 to 30 entries in `points`, each from 0 to 1000, `best` from 1 to\n30, `min_starts` from 0 to 30. Days are real calendar dates in the years 2000 to 2099. Names have 1 to 12 letters.\n\n## Points for a result\n\nA place earns the points listed for it in `points`. Places beyond the end of the list earn 0.\n\nTied players share the points of the places they take up together: those points are added and divided by the number of\ntied players, and each gets the result, rounded down to a whole number.\n\nResults from the early season, up to and including `half_until`, are worth half: the points a player got for the event are\ndivided by 2 and rounded up to a whole number.\n\nA disqualified player gets 0 points for the event.\n\n## Results that count\n\nOf each player's results, `best` count, or all of them if there are fewer. The others are dropped.\n\nThe exception is a disqualification, which is never dropped, even if a player has more than `best` of them. It uses up\none of the `best` results. What is left of `best` after the disqualifications goes to the player's other results with the\nmost points. Between results with equal points, the one from the later day counts first.\n\nA player's season points are the sum of the points of the results that count.\n\n## Ranking\n\nEvery player with at least one result is in the table. Each result is a start, whether it counts, is dropped or is a\ndisqualification. Players with fewer than `min_starts` starts are not ranked.\n\nRanked players are ordered by season points, highest first. Players with equal season points are separated by:\n\n1. the number of first places among the results that count, more first; a shared first place is a first place;\n2. the points of all their results added up, dropped results included, more first.\n\nPlayers who are still equal share a rank, and the ranks after them are skipped: 1, 2, 2, 4.\n\n## Output\n\nA list with one entry per player:\n\n    {\"rank\": int or null, \"player\": str, \"points\": int, \"starts\": int, \"dropped\": [\"YYYY-MM-DD\", ...]}\n\n- Ranked players come first, by rank. Players who share a rank are in alphabetical order.\n- Players who are not ranked follow, all in alphabetical order. Their `rank` is `null`, and the other fields are filled in\n  as for anyone else.\n- `points` is the player's season points.\n- `dropped` holds the days of the player's dropped results, earliest first.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMTEsKuruyZBJiiqLYbD",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "```python\ndef solve(data):\n    events = data.get(\"events\", [])\n    pts = data[\"points\"]\n    best = data[\"best\"]\n    half = data[\"half_until\"]\n    min_starts = data[\"min_starts\"]\n\n    def pt(i):  # i is 1-based place\n        return pts[i - 1] if 1 <= i <= len(pts) else 0\n\n    players = {}\n    for ev in events:\n        day = ev[\"day\"]\n        res = ev.get(\"results\", [])\n        groups = {}\n        for r in res:\n            if r[\"place\"] is not None:\n                groups.setdefault(r[\"place\"], []).append(r[\"player\"])\n        for r in res:\n            name = r[\"player\"]\n            if r[\"place\"] is None:\n                players.setdefault(name, []).append((day, 0, True, None))\n        for p, names in groups.items():\n            n = len(names)\n            total = sum(pt(q) for q in range(p, p + n))\n            v = total // n\n            if day <= half:\n                v = (v + 1) // 2\n            for name in names:\n                players.setdefault(name, []).append((day, v, False, p))\n\n    rows = []\n    for name, rs in players.items():\n        dq = [r for r in rs if r[2]]\n        non = [r for r in rs if not r[2]]\n        slots = max(0, best - len(dq))\n        # sort by points desc, day desc\n        non_sorted = sorted(non, key=lambda r: (r[1], r[0]), reverse=True)\n        kept = non_sorted[:slots]\n        dropped = non_sorted[slots:]\n        points = sum(r[1] for r in kept)\n        firsts = sum(1 for r in kept if r[3] == 1)\n        total_all = sum(r[1] for r in rs)\n        rows.append({\n            \"player\": name,\n            \"points\": points,\n            \"starts\": len(rs),\n            \"dropped\": sorted(r[0] for r in dropped),\n            \"key\": (-points, -firsts, -total_all),\n        })\n\n    ranked = [r for r in rows if r[\"starts\"] >= min_starts]\n    unranked = [r for r in rows if r[\"starts\"] < min_starts]\n    ranked.sort(key=lambda r: (r[\"key\"], r[\"player\"]))\n    out = []\n    prev_key = None\n    rank = 0\n    for i, r in enumerate(ranked):\n        if r[\"key\"] != prev_key:\n            rank = i + 1\n            prev_key = r[\"key\"]\n        out.append({\"rank\": rank, \"player\": r[\"player\"], \"points\": r[\"points\"],\n                    \"starts\": r[\"starts\"], \"dropped\": r[\"dropped\"]})\n    unranked.sort(key=lambda r: r[\"player\"])\n    for r in unranked:\n        out.append({\"rank\": None, \"player\": r[\"player\"], \"points\": r[\"points\"],\n                    \"starts\": r[\"starts\"], \"dropped\": r[\"dropped\"]})\n    return out\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1366,
+   "output_tokens": 1417,
+   "output_tokens_details": {
+    "thinking_tokens": 480
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

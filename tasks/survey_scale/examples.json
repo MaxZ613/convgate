@@ -1,0 +1,104 @@
+[
+  {
+    "input": {
+      "lowest": 1,
+      "highest": 5,
+      "items": [
+        {"scale": "calm", "reversed": false},
+        {"scale": "calm", "reversed": false},
+        {"scale": "calm", "reversed": true},
+        {"scale": "calm", "reversed": false}
+      ],
+      "sheets": [
+        {"person": "ada", "answers": [4, 5, 2, 4]},
+        {"person": "ben", "answers": [2, 3, 4, 1]},
+        {"person": "cleo", "answers": [3, 4, 2, 5]}
+      ],
+      "max_missing": 1,
+      "flat_from": 4,
+      "cuts": [8, 14]
+    },
+    "output": {
+      "people": [
+        {"person": "ada", "flat": false, "scores": [{"score": 17, "band": 2}]},
+        {"person": "ben", "flat": false, "scores": [{"score": 8, "band": 0}]},
+        {"person": "cleo", "flat": false, "scores": [{"score": 16, "band": 2}]}
+      ],
+      "scales": [{"scale": "calm", "n": 3, "mean": [41, 3], "variance": [73, 3]}]
+    }
+  },
+  {
+    "input": {
+      "lowest": 1,
+      "highest": 5,
+      "items": [
+        {"scale": "drive", "reversed": false},
+        {"scale": "trust", "reversed": false},
+        {"scale": "drive", "reversed": true},
+        {"scale": "trust", "reversed": false},
+        {"scale": "drive", "reversed": false},
+        {"scale": "trust", "reversed": true}
+      ],
+      "sheets": [
+        {"person": "dan", "answers": [5, 4, 1, 3, 4, 2]},
+        {"person": "eve", "answers": [2, null, 4, 5, 3, 1]},
+        {"person": "finn", "answers": [3, 3, 3, 3, 3, 3]},
+        {"person": "gus", "answers": [4, 2, null, 3, 99, 4]},
+        {"person": "hana", "answers": [1, 4, 4, 4, 2, 3]}
+      ],
+      "max_missing": 1,
+      "flat_from": 5,
+      "cuts": [6, 11]
+    },
+    "output": {
+      "people": [
+        {"person": "dan", "flat": false, "scores": [{"score": 14, "band": 2}, {"score": 11, "band": 1}]},
+        {"person": "eve", "flat": false, "scores": [{"score": 7, "band": 1}, {"score": 15, "band": 2}]},
+        {"person": "finn", "flat": true, "scores": [{"score": 9, "band": 1}, {"score": 9, "band": 1}]},
+        {"person": "gus", "flat": false, "scores": [null, {"score": 7, "band": 1}]},
+        {"person": "hana", "flat": false, "scores": [{"score": 5, "band": 0}, {"score": 11, "band": 1}]}
+      ],
+      "scales": [
+        {"scale": "drive", "n": 3, "mean": [26, 3], "variance": [67, 3]},
+        {"scale": "trust", "n": 4, "mean": [11, 1], "variance": [32, 3]}
+      ]
+    }
+  },
+  {
+    "input": {
+      "lowest": 0,
+      "highest": 6,
+      "items": [
+        {"scale": "sleep", "reversed": false},
+        {"scale": "sleep", "reversed": false},
+        {"scale": "sleep", "reversed": true},
+        {"scale": "mood", "reversed": false},
+        {"scale": "mood", "reversed": true},
+        {"scale": "mood", "reversed": false},
+        {"scale": "mood", "reversed": false}
+      ],
+      "sheets": [
+        {"person": "ivo", "answers": [5, null, 2, 3, 4, null, 3]},
+        {"person": "june", "answers": [6, 5, 0, 5, 1, 6, 4]},
+        {"person": "ivo", "answers": [5, 4, 2, 3, 3, 4, 3]},
+        {"person": "kim", "answers": [1, 2, 5, 9, 9, 2, 1]},
+        {"person": "leo", "answers": [3, 4, 3, 2, 5, 3, 2]}
+      ],
+      "max_missing": 1,
+      "flat_from": 6,
+      "cuts": [7, 13, 19]
+    },
+    "output": {
+      "people": [
+        {"person": "june", "flat": false, "scores": [{"score": 17, "band": 2}, {"score": 20, "band": 3}]},
+        {"person": "ivo", "flat": false, "scores": [{"score": 13, "band": 1}, {"score": 13, "band": 1}]},
+        {"person": "kim", "flat": false, "scores": [{"score": 4, "band": 0}, null]},
+        {"person": "leo", "flat": false, "scores": [{"score": 10, "band": 1}, {"score": 8, "band": 1}]}
+      ],
+      "scales": [
+        {"scale": "sleep", "n": 4, "mean": [11, 1], "variance": [30, 1]},
+        {"scale": "mood", "n": 3, "mean": [41, 3], "variance": [109, 3]}
+      ]
+    }
+  }
+]

@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:54:28+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "high"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Sensor rollup\n\nA rollup turns the raw readings of one sensor into a series of equal intervals, with one value per interval, an alarm\nstate and one summary figure for the whole series.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"readings\": [{\"time\": int, \"received\": int, \"value\": int, \"suspect\": bool}, ...],\n     \"start\": int, \"width\": int, \"count\": int,\n     \"max_fill\": int, \"percentile\": int,\n     \"alarm_on\": int, \"alarm_off\": int}\n\n| Field | Meaning |\n|---|---|\n| `time` | when the sensor took the reading, in whole seconds |\n| `received` | when the server got it, in whole seconds, never before `time` |\n| `value` | the measured value; it may be negative |\n| `suspect` | `true` if the sensor marked the reading as unreliable |\n| `start` | where the first interval begins, in whole seconds |\n| `width` | length of an interval in seconds |\n| `count` | number of intervals |\n| `max_fill` | the limit on filling intervals |\n| `percentile` | which percentile the summary reports |\n| `alarm_on`, `alarm_off` | the two alarm limits; `alarm_off` is not above `alarm_on` |\n\n`readings` is in no particular order and may be empty.\n\nSizes: at most 200 readings, `width` from 1 to 86400, `count` from 1 to 100, `max_fill` from 0 to 100, `percentile`\nfrom 1 to 100. Times, `received` and `start` run from 0 to 2,000,000,000. Values and alarm limits run from -1,000,000 to\n1,000,000.\n\n## Intervals\n\nThe intervals follow each other without gaps from `start` on, each `width` seconds long. An interval includes the\nsecond at which it ends and excludes the second at which it begins. Its label is the time at which it ends.\n\nReadings that fall in none of the `count` intervals are ignored.\n\n## Resent readings\n\nSensors resend readings after a lost connection, sometimes with a corrected value or mark. Of all readings with the same\n`time`, only the one with the highest `received` is used. If several of them share that `received`, the one that comes\nfirst in `readings` is used.\n\nSuspect readings are removed after this selection.\n\n## Interval values\n\nThe value of an interval is the median of the values of its remaining readings. With an even number of readings, the\nmedian is the lower of the two middle values.\n\nAn interval without remaining readings is filled: it takes the value of the interval just before it. At most `max_fill`\nintervals in a row are filled. Any further intervals up to the next one with readings have no value, and neither do\nintervals before the first one with readings.\n\n## Alarm\n\nThe alarm is off before the first interval. It turns on in an interval whose value is at or above `alarm_on`. Once on, it\nstays on until an interval whose value is below `alarm_off`, and it is off from that interval on, until it turns on again.\nAn interval without a value leaves the alarm as it was.\n\n## Summary\n\nThe summary figure is a percentile of the interval values. Filled intervals and intervals without a value are left out of\nit. With the `n` values that are left sorted from lowest to highest, it is the value at position\n`percentile * n / 100`, rounded up to a whole number, where the lowest value has position 1.\n\n## Output\n\n    {\"intervals\": [{\"label\": int, \"readings\": int, \"value\": int or null, \"alarm\": bool}, ...],\n     \"summary\": int or null}\n\n- `intervals` has one entry per interval, `count` in all, earliest first.\n- `readings` is the number of remaining readings in the interval, so 0 for a filled one.\n- `value` is `null` if the interval has no value.\n- `alarm` is `true` if the alarm is on in that interval.\n- `summary` is `null` if no interval has readings.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMTCs5UPABWjPSKDQyA7",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "```python\ndef solve(data):\n    readings = data.get(\"readings\", [])\n    start = data[\"start\"]\n    width = data[\"width\"]\n    count = data[\"count\"]\n    max_fill = data[\"max_fill\"]\n    p = data[\"percentile\"]\n    on_lim = data[\"alarm_on\"]\n    off_lim = data[\"alarm_off\"]\n\n    # Keep one reading per time: highest received, first in the list on ties.\n    best = {}\n    for r in readings:\n        t = r[\"time\"]\n        if t not in best or r[\"received\"] > best[t][\"received\"]:\n            best[t] = r\n\n    buckets = [[] for _ in range(count)]\n    for t, r in best.items():\n        if r[\"suspect\"]:\n            continue\n        d = t - start\n        if d <= 0:\n            continue\n        idx = (d + width - 1) // width - 1\n        if 0 <= idx < count:\n            buckets[idx].append(r[\"value\"])\n\n    values = []\n    own = []  # values of intervals that have readings\n    prev = None\n    run = 0\n    for b in buckets:\n        if b:\n            b.sort()\n            v = b[(len(b) - 1) // 2]\n            own.append(v)\n            run = 0\n            prev = v\n            values.append(v)\n        else:\n            if prev is not None and run < max_fill:\n                run += 1\n                values.append(prev)\n            else:\n                run += 1\n                prev = None\n                values.append(None)\n\n    out = []\n    alarm = False\n    for i in range(count):\n        v = values[i]\n        if v is not None:\n            if not alarm:\n                if v >= on_lim:\n                    alarm = True\n            else:\n                if v < off_lim:\n                    alarm = False\n        out.append({\n            \"label\": start + (i + 1) * width,\n            \"readings\": len(buckets[i]),\n            \"value\": v,\n            \"alarm\": alarm,\n        })\n\n    summary = None\n    if own:\n        own.sort()\n        n = len(own)\n        pos = (p * n + 99) // 100\n        pos = max(1, min(n, pos))\n        summary = own[pos - 1]\n\n    return {\"intervals\": out, \"summary\": summary}\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1398,
+   "output_tokens": 1209,
+   "output_tokens_details": {
+    "thinking_tokens": 515
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

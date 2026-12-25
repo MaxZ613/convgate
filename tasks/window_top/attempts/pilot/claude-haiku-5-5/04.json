@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:18:38+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "medium"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Top keys per window\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"t\": int, \"key\": str, \"value\": int}, ...],\n     \"start\": int, \"width\": int, \"count\": int, \"k\": int}\n\n- `width`, `count` and `k` are at least 1.\n- `events` is in no particular order and may be empty.\n- `t`, `start` and `value` may be negative.\n- Sizes: at most 100 events, `count` at most 50, `width` at most 3600, and every integer and every sum is below 2^53 in size.\n\n## Output\n\nA list of `count` lists. List `i` (from 0) covers the window `[start + i*width, start + (i+1)*width)`: the start is\nincluded, the end is excluded.\n\nList `i` holds up to `k` pairs `[key, total]`, where `total` is the sum of `value` over that key's events in the window.\nIt holds the keys with the largest totals, largest first.\n\n- A key with no event in the window is left out.\n- A key whose total is 0 or negative counts like any other key.\n- A window with no events gives `[]`.\n- Events outside every window are ignored.\n- Keys with equal totals may come in any order. When a tie crosses the cut at `k`, any of the tied keys may be kept.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMQUtmGTzxjRsdAXYbFd",
+  "container": null,
+  "content": [
+   {
+    "signature": "CAQSxggKEAgkGAI4AUIIdGhpbmtpbmcSDO3OckAfjN2FKTuXBhoM1FFqDylkCx+/QKWUIjD293sSuF9MvGKJH1/Omm1Fbbg9X2HUIZaLZO2MUNaSzUasIliAw52aCFXWllJBNksq4we2wtJs7Fo/va+RfYNxCZDyJlmCAQEwyEVOkj8s9faWLFQcbmajOZ4aXiflspxVEO1HrUx9ykVDImYOlSvfvGDOp9uGuayjSXx8Frp0icfKwvj2TGp3TQTd4rVIpZJkVdXcpedxo1rF08r/LBiXheyKnUKKheIlEvekdxzSVWSfUyf4n+SCWrPU87/eo7OtWpJnH96GAvMQBKhx6co9jRk2rWDuqQssZE0CdtV+9+1VyI1frm7fesTSLLTNc0S/FWIOcCz+g5tKjvG2+X5z22ke0oQKY1BuBf7rWGnvtCkgH/2BXFpnBCgEyYc60gXl1Qqo1r2uepx68qj5vttjAqsFbTuKHhDs2Eb6clzWlDWNTl2Fxnf4SCnryrRQI/gR4hueU7h/nXSHadxLElTxjsDxnoTODuy3SN1aFvLiWy00o5oGjEAtykYoHvgmgAhZKEZxgQ25x+VppubgycSP92u+iNV+fGn023gnNNi1Y+lsawxPVhs4UosY8mg4XKxwZL7tZ3SCHMvM/eTKq3yYhIyKm5cHffsnXnUI14xNFRJu8ZXkhkUh/2iGn0UKoKrlRDDTXp3COccF3r9Uf6wMeeRuM+hthiAI2lxrJB/1Xdo/1+Kp+GQwup+64Ntu5FRCHvJMqFsA8DjCWVkNQEw/MrGP8pRVi2VX2KASN3NpYazeGCzdra2njDYFf/SjudZDaftLkZ8RQnaDMXccJIUXa1B4rcRARCFwRJcem2xSDMN6ZcKqixzYmxRJOM3p6vQEatXO2iUGvHJ9Wwytm8kLoBizKj4fqZk++MaoN9uYgUTGUwaOWTefcehkDzN579rmaCppJ+9aLXZORs75iBQjpdM4RO6FLwVtcAjtIZw0bDEXIoTLIaK7vzBNFJeyTFk2GMM0g4mc4o948ENbbQOCZV93aXg1crlaBqdRVJmGbPSdWFBolxbRPgV8gh6d8SSsd8nu95I0/e9ELrF3dbjzf1PuvoXWBfKFT2eAJfwRTR80GK663FQmKfeQ5gqW1Sd0umSil15nCymHCdI3jWeh6+5HTDxkUM0nQ9afZYblB/EFJzPMSOBCXa3efcCGwmGl2S7AhpgcF7ETvQ7jm7fYrer287TdBTjpMwoW7sqNfTOxSIBtdUZrPqdJt4wVrXv4ubgOdHmEyn4s9i27YEawB0mTujH42kgzHg7k7jKJta/JKTgo6dWG/P54oQ2oukRUKiNSuj4joCwV3Q4rhSPlWpE+0shnZ73IU64Ocg9Zce2T1OUFOFmkTnbzskZdFvhsSl+Pzcl9wtAHyC5RutW8uYeRSJzs4l1XdnfY89iE4IwevDfIshgB",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "The approach is to bucket each event into its window with floor division, which handles negative `t` and `start` correctly. Each window then sums values per key, sorts by total descending (key as a tiebreaker for determinism), and keeps the top `k`. Events outside `[0, count)` windows are skipped. With at most 100 events this runs well within the limits.\n\n```python\ndef solve(data):\n    events = data.get(\"events\", [])\n    start = data[\"start\"]\n    width = data[\"width\"]\n    count = data[\"count\"]\n    k = data[\"k\"]\n\n    windows = [dict() for _ in range(count)]\n    for ev in events:\n        t = ev[\"t\"]\n        off = t - start\n        i = off // width  # floor division, correct for negatives\n        if 0 <= i < count:\n            key = ev[\"key\"]\n            d = windows[i]\n            d[key] = d.get(key, 0) + ev[\"value\"]\n\n    result = []\n    for d in windows:\n        items = sorted(d.items(), key=lambda kv: (-kv[1], kv[0]))\n        result.append([[key, int(total)] for key, total in items[:k]])\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 553,
+   "output_tokens": 525,
+   "output_tokens_details": {
+    "thinking_tokens": 161
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

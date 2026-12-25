@@ -1,11 +1,10 @@
 # Progress
 
 ```progress
-stage: 1
-step: One task end to end (runner, truth check, two graders)
-state: done
-step_id: s1-one
-updated: 2026-12-24
+stage: 5
+step: Labelling the mistakes in set C; its scores go to a sealed file
+state: building
+updated: 2026-12-25
 ```
 
 Stage 0 (setup and planning) is done. The stages are in `build-plan.md`.

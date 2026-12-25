@@ -1,0 +1,75 @@
+[
+  {
+    "input": {
+      "readings": [
+        {"time": 1015, "received": 1016, "value": 20, "suspect": false},
+        {"time": 1040, "received": 1041, "value": 22, "suspect": false},
+        {"time": 1055, "received": 1057, "value": 21, "suspect": false},
+        {"time": 1080, "received": 1082, "value": 25, "suspect": false},
+        {"time": 1100, "received": 1101, "value": 27, "suspect": false},
+        {"time": 1110, "received": 1112, "value": 31, "suspect": false},
+        {"time": 1150, "received": 1151, "value": 24, "suspect": false}
+      ],
+      "start": 1000, "width": 60, "count": 3, "max_fill": 1, "percentile": 50, "alarm_on": 30, "alarm_off": 22
+    },
+    "output": {
+      "intervals": [
+        {"label": 1060, "readings": 3, "value": 21, "alarm": false},
+        {"label": 1120, "readings": 3, "value": 27, "alarm": false},
+        {"label": 1180, "readings": 1, "value": 24, "alarm": false}
+      ],
+      "summary": 24
+    }
+  },
+  {
+    "input": {
+      "readings": [
+        {"time": 36100, "received": 36105, "value": 71, "suspect": false},
+        {"time": 36400, "received": 36402, "value": 83, "suspect": false},
+        {"time": 36700, "received": 36950, "value": 79, "suspect": false},
+        {"time": 36700, "received": 37010, "value": 88, "suspect": false},
+        {"time": 37900, "received": 37903, "value": 84, "suspect": false},
+        {"time": 39000, "received": 39004, "value": 60, "suspect": true},
+        {"time": 39250, "received": 39255, "value": 66, "suspect": false}
+      ],
+      "start": 36000, "width": 600, "count": 6, "max_fill": 1, "percentile": 90, "alarm_on": 80, "alarm_off": 70
+    },
+    "output": {
+      "intervals": [
+        {"label": 36600, "readings": 2, "value": 71, "alarm": false},
+        {"label": 37200, "readings": 1, "value": 88, "alarm": true},
+        {"label": 37800, "readings": 0, "value": 88, "alarm": true},
+        {"label": 38400, "readings": 1, "value": 84, "alarm": true},
+        {"label": 39000, "readings": 0, "value": 84, "alarm": true},
+        {"label": 39600, "readings": 1, "value": 66, "alarm": false}
+      ],
+      "summary": 88
+    }
+  },
+  {
+    "input": {
+      "readings": [
+        {"time": 620, "received": 622, "value": -4, "suspect": false},
+        {"time": 700, "received": 703, "value": -2, "suspect": false},
+        {"time": 850, "received": 851, "value": 3, "suspect": false},
+        {"time": 910, "received": 915, "value": 5, "suspect": true},
+        {"time": 1010, "received": 1011, "value": 6, "suspect": false},
+        {"time": 1130, "received": 1131, "value": 1, "suspect": false}
+      ],
+      "start": 500, "width": 100, "count": 8, "max_fill": 2, "percentile": 75, "alarm_on": 5, "alarm_off": 0
+    },
+    "output": {
+      "intervals": [
+        {"label": 600, "readings": 0, "value": null, "alarm": false},
+        {"label": 700, "readings": 2, "value": -4, "alarm": false},
+        {"label": 800, "readings": 0, "value": -4, "alarm": false},
+        {"label": 900, "readings": 1, "value": 3, "alarm": false},
+        {"label": 1000, "readings": 0, "value": 3, "alarm": false},
+        {"label": 1100, "readings": 1, "value": 6, "alarm": true},
+        {"label": 1200, "readings": 1, "value": 1, "alarm": true},
+        {"label": 1300, "readings": 0, "value": 1, "alarm": true}
+      ],
+      "summary": 3
+    }
+  }
+]
