@@ -90,3 +90,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   the spec allows) and `check.py` (the reference), because the tool that counts escapes needs them. Both follow from the spec
   alone, and the tuning solutions already give the right answers. Properties may not use them.
 - 2026-12-24, by Claude: a hardening round is one run on set A over all 40 seeds. The tool logs rounds and stops at 3.
+- 2026-12-24, by Claude, before any grader was scored on B or C: hardeners may use no wrong solutions but set A. One had also
+  tuned on about 100 bugs of its own (daily_z, irrigation_plan, rating_update, sensor_rollup, trailing_stats, window_top). Those
+  six tasks are hardened again from scratch by a fresh agent, and the first version is not used.

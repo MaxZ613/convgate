@@ -16,6 +16,10 @@ The graders will later be tried on **other** wrong solutions that you don't see,
 the rules of the spec and the ways to misread them, with set A as your examples. A grader fitted to these few bugs alone
 will do badly.
 
+**Set A is the only set of wrong solutions you may use.** Don't write, generate or run wrong solutions of your own. Thinking
+through ways to misread the spec is fine, running them is not: the study asks what set A teaches. (Added 2026-12-24, after one
+hardener had tuned on about 100 bugs of its own.)
+
 ## The two files
 
 **`targeted_inputs.py`** with `generate(rng)`: one allowed input, every choice made through `rng`. Both graders use it, at 5, 20,
@@ -40,7 +44,9 @@ following the spec's steps for it. Allowed are only:
 3. how the output must change when the input is changed in a known way: a shift, a scale, a new order, an item added that
    must have no effect, or one whose whole effect the spec states directly.
 
-A changed input built so that its answer is obvious by itself is still 3 only if the property speaks of the change. Never
+A property that pins an output field to one value counts as working it out, also when it is written as two bounds, or as a
+condition that holds exactly when the spec's rule does. The exception is kind 3, where the spec directly states the whole
+effect of a change. A changed input whose answer is obvious by itself is kind 3 only if the property speaks of the change. Never
 import or copy `check.py` or a solution. A fresh reviewer will read every property against this list and strike those that
 break it, so put the kind (1, 2 or 3) and the rule of the spec in a comment on each. Right solutions must always pass,
 also where the spec leaves a choice open.
