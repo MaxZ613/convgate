@@ -194,11 +194,33 @@ has more inputs in all. So which looks better depends on how inputs are counted,
 
 ### What does it cost not to know the right answer?
 
-Hardened and targeted run the same inputs, so only the judging differs. Hardened lets through 8.5 points more of B, and 8.4 points more of
-C on its own. It didn't detectably beat random either: even with inputs aimed at mistakes, properties did about as well as plain
-random inputs judged by the right answer.
+To compare with the right answer, you need a solution you already trust. Often there is none, and then a grader can only check properties:
+things that hold for any right answer. This section asks how many more mistakes slip through that way.
 
-All of these comparisons are descriptive, and the rows marked * were added after the scores were seen. A plus means that more mistakes get
+Targeted and hardened make this a direct test. They run the same inputs, and only the judging differs: targeted compares each output with
+the right answer, hardened checks properties.
+
+| Mistakes that get through at 20 inputs | Targeted: knows the right answer | Hardened: checks properties | Difference in points |
+|---|---|---|---|
+| B, made up | 6.8% | 15.2% | 8.5 (4.9 to 12.7) |
+| C, each mistake on its own | 8.5% | 16.9% | 8.4 (4.1 to 13.7) |
+
+So without the right answer, about twice as many mistakes get through.
+
+**Why?** An output can be wrong and still look reasonable. In `grade_book`, results are in tenths of a percent, and an exact half is
+rounded up, so 862.5 must become 863. Some of the model's solutions rounded a half to the nearest even number and gave 862. Next to the
+right answer, that is plainly wrong. Without it, 862 looks like any other result. On its own, this mistake got past targeted 4.4% of
+the time and past hardened 83.1%.
+
+**Does aiming the inputs make up for it?** Not that we could detect. Hardened's inputs are aimed at mistakes, and random's are not, but random
+knows the right answer. They let through about as many single real mistakes: 16.9% and 18.6%.
+
+**What it means:** if you have a trusted solution, compare with it. Without one, properties still help: they cut the single real mistakes
+that get through from 49.3%, with the examples alone, to 16.9%. But passing them is weaker evidence that a solution is right.
+
+### All comparisons side by side
+
+These comparisons are descriptive, and the rows marked * were added after the scores were seen. A plus means that more mistakes get
 through the first grader named, so it does worse:
 
 | Difference in points | B | C, each mistake on its own |
