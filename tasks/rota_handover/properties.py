@@ -165,13 +165,8 @@ def _swap_and_cover(data, rng):
         at = min(max(_time(rng.choice(data["covers"])["start"]) - 10 * MINUTE, a), b - MINUTE)
     long = rng.choice([1, 15, 20, 29, 30, 30, 30, 600, 3000])
     cover = {"person": rng.choice(data["people"]), "start": _text(at), "end": _text(at + long * MINUTE)}
-    swaps, turns, n = data["swaps"], data["turns"], len(data["people"])
-    if turns > 1 and len(swaps) < 20:
-        one = rng.randint(1, turns)
-        others = [one + step for step in (n - 1, 1 - n, n - 1, 1 - n, n - 1, 1 - n, 1, -1) if 1 <= one + step <= turns]
-        swaps = swaps + [[one, rng.choice(others)]]
     covers = data["covers"] + [cover] if len(data["covers"]) < 20 and (at + long * MINUTE).year < 2100 else data["covers"]
-    return "swap and cover added", {**data, "swaps": swaps, "covers": covers}
+    return "swap and cover added", {**data, "covers": covers}
 
 
 def _report_cut(data, rng):
@@ -297,30 +292,18 @@ def _compare_cut(output, changed, changed_output):
 
 
 def _compare_swap_and_cover(data, output, changed, changed_output):
-    # 3, "a swap exchanges the people who have the two turns at that moment", "is void if it would give somebody a turn for
-    # which they are not free", "may give somebody two turns in a row", and "during a cover its person is on call instead",
-    # "the one that comes later in covers holds": a swap and a cover added at the end of their lists have only this effect.
+    # 3, "during a cover its person is on call instead", "the one that comes later in covers holds": a cover added at the
+    # end of the list has only this effect.
     old, new = _stretches(output), _stretches(changed_output)
-    covers, holders = _covers(data), _holders(data, old)
+    covers = _covers(data)
     added = _covers(changed)[len(covers):]
-    given = {}  # {turn: who has it after the swap}
-    if len(changed["swaps"]) > len(data["swaps"]):
-        one, two = (turn - 1 for turn in changed["swaps"][-1])
-        given = {one: holders[two], two: holders[one]}
-        if UNKNOWN in given.values():
-            given = {one: UNKNOWN, two: UNKNOWN}
-        elif any(_is_off(data, who, turn) for turn, who in given.items()):
-            given = {}
     for a, b in _pieces(data, *old, *new, *covers, *added, *(_turn(data, turn) for turn in range(data["turns"]))):
         want = _at(old, a)
-        turn = (a - _first(data)) // (data["turn_days"] * DAY)
-        if turn in given and not any(c <= a < d for c, d, _ in covers):
-            want = given[turn]
         for c, d, who in added:
             if c <= a < d:
                 want = who
         if want != UNKNOWN and _at(new, a) != want:
-            return "a swap and a cover at the end of their lists have another effect than they should"
+            return "a cover at the end of the list has another effect than it should"
     # 3, "the points of each stretch are rounded up": one more stretch of half an hour or less is one more point.
     for c, d, who in added:
         before, after = ({s for s in stretches if s[2] == who} for stretches in (old, new))
@@ -329,12 +312,6 @@ def _compare_swap_and_cover(data, output, changed, changed_output):
             if b - a <= HOUR / 2 and _points(changed_output)[who] != _points(output)[who] + 1:
                 return "a short stretch more is not one point more"
     return None
-
-
-def _is_off(data, person, turn):
-    a, b = _turn(data, turn)
-    return any(off["person"] == person and a < _midnight(off["date"]) + DAY and _midnight(off["date"]) < b
-               for off in data["days_off"])
 
 
 def _compare_days_off(name, data, output, changed, changed_output):

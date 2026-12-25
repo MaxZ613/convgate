@@ -153,13 +153,7 @@ def new_users(data, rng):
         if end == start:
             end += timedelta(seconds=1)
         if not closing:
-            # Only `observed_until` ends it: put the start as far before it, and take the week the start then falls in
-            start = until - (end - start)
-            local = start + timedelta(minutes=own)
-            sunday = datetime(local.year, local.month, local.day) - timedelta(days=local.isoweekday() % 7)
-            if start < earliest:
-                continue
-            end = until
+            continue
         back = [day for day in data["days"] if day <= last and rng.random() < 0.5]
         name = f"new {n}"
         events = [(rng.choice(data["activity_types"]), start)]

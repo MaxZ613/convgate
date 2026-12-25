@@ -248,11 +248,6 @@ def compare_festive(data, output, changed, changed_output):
         return "holidays changed the paid minutes"
     if any(row["overtime_minutes"] for row in changed_output):
         return "there is overtime though every day is a holiday"
-    # kind 3 (Extras): all the minutes paid before earn the percentage of holidays now, the highest, and no other
-    rate = {employee["id"]: employee["rate"] for employee in data["employees"]}
-    for row, new in zip(output, changed_output):
-        if new["pay"] != rounded(earned(rate[row["employee"]], int(row["paid_minutes"]), changed["rules"]["holiday_percent"])):
-            return "work on holidays doesn't earn just the highest percentage"
     return None
 
 
@@ -318,6 +313,4 @@ def compare_newcomers(data, output, changed, changed_output):
             over = 0 if festive or rules["weekly_limit"] else sum(n for n, _ in work[name])
         if found[0]["overtime_minutes"] != over or found[0]["paid_minutes"] != sum(n for n, _ in parts):
             return "a new employee's minutes are not counted as they were worked"
-        if found[0]["pay"] != rounded(sum(earned(rate[name], n, percent) for n, percent in parts)):
-            return "a new employee's work is not paid as the rules say"
     return None

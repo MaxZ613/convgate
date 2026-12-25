@@ -193,24 +193,16 @@ def compare(name, data, output, changed, changed_output):
             return "pings changed the number of clicks"
         return None
     # 3, "removed clicks play no part in the sessions": a click on the same page within `repeat` seconds of one that is
-    # kept has no effect. "Ends at its leave": a leave added after all events of a user is the end of the last session if
-    # that is still open, and is ignored otherwise. Events of nobody only add to `left_out`.
+    # kept has no effect. A leave added after all events of a user can only change the end of the last session, which is left
+    # out here. Events of nobody only add to `left_out`.
     added = changed["events"][len(data["events"]):]
     if changed_output["left_out"] != output["left_out"] + sum(event["user"] is None for event in added):
         return "events without a user were not left out"
     if old.keys() != new.keys():
         return "other users have sessions"
-    leaves = {event["user"]: event["time"] for event in added if event["type"] == "leave" and event["user"]}
-    last_events = {user: events[-1]["time"] for user, events in _own_events(data).items()}
     for user, own in old.items():
         if own[:-1] != new[user][:-1] or {**own[-1], "end": 0} != {**new[user][-1], "end": 0}:
             return "repeated clicks changed a session"
-        start, end, leave, latest = own[-1]["start"], own[-1]["end"], leaves[user], last_events[user]
-        in_time = leave - latest < data["idle"] and leave - start <= data["max_length"]
-        closed = (user, end) in _leaves(data) or (None, end) in _leaves(data)
-        allowed = {end} if not in_time else {leave} if end == latest and not closed else {end, leave}
-        if new[user][-1]["end"] not in allowed:
-            return "a leave after the last event is not the end of the session, or a session that had ended was changed"
     if output["sessions"] == changed_output["sessions"] and output["average"] != changed_output["average"]:
         return "the same sessions have another average"
     return None

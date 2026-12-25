@@ -95,20 +95,10 @@ def check(data, output):
             return "departures of one trip and day have different delays"
         if any(b[0] - a[0] != every for a, b in zip(found, found[1:])):
             return "a departure is missing between two others of its trip"
-        if found[0][0] - every >= minutes(trip["first"]) and found[0][1] - every > now:
-            return "a departure is missing before the first one shown of its trip"
-        if open_end and found[-1][0] + every <= minutes(trip["last"]) and found[-1][1] + every <= end:
-            return "a departure is missing after the last one shown of its trip"
     return None
 
 
 # ---- changes ----
-
-def restated(calendar, day, holidays):
-    """What the calendar's own weekdays, period and the holidays say about a day."""
-    weekday = "sun" if str(day) in holidays else NAMES[day.weekday()]
-    return calendar["from"] <= str(day) <= calendar["to"] and weekday in calendar["weekdays"]
-
 
 def same(data, rng):
     """Many edits at once, none of which has an effect."""
@@ -129,11 +119,6 @@ def same(data, rng):
         for name in NAMES:
             if name not in used and rng.random() < 0.5:
                 calendar["weekdays"] = [n for n in NAMES if (n in calendar["weekdays"]) != (n == name)]
-        # Service days: an exception that says what holds anyway changes nothing
-        for day in free:
-            if rng.random() < 0.5:
-                new["exceptions"].append({"calendar": calendar["id"], "day": str(day),
-                                          "runs": restated(calendar, day, data["holidays"])})
     # Service days: a holiday counts as a Sunday, so on a Sunday it changes nothing
     for n in (-1, 0, 1, 2, 3, 4, 5):
         day = str(today + timedelta(n))

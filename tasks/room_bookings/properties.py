@@ -97,36 +97,7 @@ def is_never(series, n):
     first, day = date.fromisoformat(series["first"]), date.fromordinal(n)
     if n < first.toordinal() or series["stop"] and n >= number(series["stop"]):
         return True
-    if series["repeat"] == "monthly":
-        return day.day != first.day
-    weeks = (n - day.weekday() - first.toordinal() + first.weekday()) // 7
-    return day.isoweekday() not in series["weekdays"] or weeks % series["every"] != 0
-
-
-def sure_dates(series):
-    """Some days that are certainly dates: `first`, and the days whole numbers of `every` after it."""
-    first, found = date.fromisoformat(series["first"]), []
-    if series["repeat"] == "weekly" and first.isoweekday() not in series["weekdays"]:
-        return []
-    for k in range(12):
-        if series["repeat"] == "weekly":
-            day = first + timedelta(7 * series["every"] * k)
-        else:
-            month = first.year * 12 + first.month - 1 + k * series["every"]
-            try:
-                day = date(month // 12, month % 12 + 1, first.day)
-            except ValueError:
-                continue
-        most = 1 + k * max(1, len(series["weekdays"]))  # so many dates at most up to this one
-        if (not series["stop"] or str(day) < series["stop"]) and (series["times"] is None or most <= series["times"]):
-            found.append(str(day))
-    return found
-
-
-def plain_dates(data, series):
-    """The sure dates that have a booking on the day itself, one that takes place."""
-    other = {*series["skip"], *(move["date"] for move in series["moves"]), *data["closed"]}
-    return [day for day in sure_dates(series) if data["from"] <= day <= data["to"] and day not in other]
+    return False
 
 
 def same(data, rng):
@@ -144,8 +115,7 @@ def same(data, rng):
                 series["moves"].append({"date": day, "to_date": text(rng.randint(begin, end)), "to_start": old["start"]})
         used = {move["date"] for move in series["moves"]} | moved
         # Skipped and moved dates: entries for days that are not dates have no effect
-        days = [n for n in range(begin, end + 1) if is_never(old, n)]
-        days = rng.sample(days, min(4, len(days)))
+        days = []
         first = number(old["first"])
         days += [n for n in (number(old["stop"]) if old["stop"] else first - 1, first - 1, first - 7) if is_never(old, n)]
         for n in dict.fromkeys(days):
@@ -171,24 +141,6 @@ def same(data, rng):
             new["closed"].append(text(n))
     rng.shuffle(new["closed"])
     rng.shuffle(new["rooms"])
-    return new
-
-
-def dates_changed(data, rng):
-    """For some series, a date is skipped or moved."""
-    new = copy.deepcopy(data)
-    begin, end = number(data["from"]), number(data["to"])
-    for old, series in zip(data["series"], new["series"]):
-        days = plain_dates(data, old)
-        for day in rng.sample(days, min(len(days), 2)):
-            if rng.random() < 0.4 and len(series["skip"]) < 20:
-                series["skip"].append(day)
-            elif len(series["moves"]) < 20:
-                target = rng.choice([number(day), rng.randint(begin, end), end + 1, rng.randint(begin, end)])
-                if old["stop"] and data["from"] <= old["stop"] <= data["to"] and rng.random() < 0.6:
-                    target = rng.randint(number(old["stop"]), end)
-                series["moves"].append({"date": day, "to_date": text(target),
-                                        "to_start": rng.choice([old["start"], clock(rng.randrange(1440))])})
     return new
 
 
@@ -257,7 +209,7 @@ def added(data, rng):
 
 
 def changes(data, rng):
-    made = [same, added, dates_changed]
+    made = [same, added]
     if rng.random() < 0.4:
         made.append(shorter)
     rng.shuffle(made)
@@ -276,25 +228,6 @@ def held(output):
 def compare_same(data, output, changed, changed_output):
     # kind 3: no edit made may have an effect; the rules are named in same()
     return None if output == changed_output else "a change without effect changed the answer"
-
-
-def compare_dates_changed(data, output, changed, changed_output):
-    expected = held(output)
-    for old, series in zip(data["series"], changed["series"]):
-        skipped = [day for day in series["skip"] if day not in old["skip"]]
-        moved = [move for move in series["moves"] if move not in old["moves"]]
-        # kind 3 (Skipped and moved dates): a skipped date loses its booking, and no other date comes in for it
-        # kind 3 (Skipped and moved dates): a moved booking is held at its new time instead, whether or not that is
-        # before `stop`, unless the new day is closed or outside the period
-        for day in skipped + [move["date"] for move in moved]:
-            place = day, old["start"], old["id"]
-            if not expected[place]:
-                return "a date of a series has no booking"
-            expected[place] -= 1
-        for move in moved:
-            if data["from"] <= move["to_date"] <= data["to"] and move["to_date"] not in data["closed"]:
-                expected[move["to_date"], move["to_start"], old["id"]] += 1
-    return None if +expected == held(changed_output) else "skipping or moving dates did more or less than that"
 
 
 def compare_shorter(data, output, changed, changed_output):

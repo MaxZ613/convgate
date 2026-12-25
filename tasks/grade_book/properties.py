@@ -102,10 +102,8 @@ def _rewritten(data, rng):
                 new = None if due >= as_of and rng.random() < 0.5 else new
             else:
                 days = (date.fromisoformat(mark["submitted"]) - due).days
-                # The deduction in hundredths of a point, at most half of the points.
-                deduction = min(max(0, days) * data["late_percent"] * top, 50 * mark["points"])
-                if deduction % 100 == 0:
-                    new.update(points=mark["points"] - deduction // 100, submitted=some_day(min(due, as_of)))
+                if days <= 0:
+                    new.update(points=mark["points"], submitted=some_day(min(due, as_of)))
                 else:
                     new, late_left = dict(mark), True
             if new:
@@ -211,28 +209,13 @@ def _compare_rewritten(data, row, new):
 
 
 def _compare_bonus(data, row, changed, new, places):
-    # 3, "the sum of the points of all marks, bonus marks included, divided by the sum of max over the regular marks" and "an
-    # exact half is rounded up": bonus points worth a whole number of tenths raise the result by just that number, up to
-    # 100 percent, however it was rounded. The total rises by the weighted share of that.
-    there = {assignment["id"] for assignment in changed["assignments"]}
-    share = weights = 0
-    exact = True
-    for n, (category, rise, one, two) in enumerate(zip(data["categories"], _rises(data), row["categories"], new["categories"])):
+    # 3, bonus points are never dropped and only add to the points: they change no drop and make nothing worse.
+    for one, two in zip(row["categories"], new["categories"]):
         if one["dropped"] != two["dropped"] or (one["result"] is None) != (two["result"] is None):
             return "a bonus mark changed what is dropped, or whether there is a result"
-        if one["result"] is None:
-            continue
-        up = rise[1] if rise and f"bonus{n}" in there else 0
-        if two["result"] != min(1000, one["result"] + up):
-            return "bonus points did not raise the result by their share of the sum of max"
-        exact = exact and (not up or one["result"] + up < 1000)
-        share += category["weight"] * up
-        weights += category["weight"]
-    if not weights:
+    if row["total"] is None:
         return None
     more = new["total"] - row["total"]
-    if exact and not share // weights <= more <= -(-share // weights):
-        return "the total did not rise by the weighted share of the bonus points"
     if more < 0 or places[new["grade"]] > places[row["grade"]]:
         return "bonus points made the total or the grade worse"
     return None

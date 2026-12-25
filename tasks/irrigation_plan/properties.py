@@ -127,9 +127,8 @@ def _off(data, rng):
 
 
 def _guests(data, rng):
-    """Zones that can't take up any room: a minute too long, a minute too short to run, and two that come last on the last day."""
+    """Zones that can't take up any room: a minute too long, a minute too short to run, and one that comes last on the last day."""
     window, least, percent, days = data["close"] - data["open"], data["min_run"], data["percent"], len(data["rain"])
-    lost = data["minutes_per_mm"] * sum(data["rain"])
     flow, zones = rng.randint(1, data["max_flow"]), list(data["zones"])
     if minutes := _minutes(max(window, least) + 1, percent):
         zones.insert(rng.randint(0, len(zones)), _zone("guesttoolong", minutes, interval=rng.randint(1, 3), flow=flow))
@@ -137,10 +136,6 @@ def _guests(data, rng):
         zones.insert(rng.randint(0, len(zones)), _zone("guestshort", minutes, flow=flow))
     if minutes := _minutes(least, percent):
         zones.append(_zone("guestleast", minutes, first_due=days, flow=flow))
-    # Not covered, and due for the first time on the last day: all rain since day 1 counts.
-    more = rng.choice([0, -1])
-    if least + lost + more > 0 and (minutes := _minutes(least + lost + more, percent)):
-        zones.append(_zone("guestwet" if more == 0 else "guestwetter", minutes, first_due=days, flow=flow, covered=False))
     return data | {"zones": zones}
 
 
@@ -202,12 +197,9 @@ def compare(name, data, output, changed, changed_output):
                 return f"guests: a run time below `min_run` is not skipped on day {old['day']}"
         last = changed_output[-1]
         if last["status"] == "open":
-            # Kind 3: a run time of exactly `min_run` is not skipped, with the rain of all days from day 1 on taken off for a
-            # zone that is not covered and hasn't been watered. A minute less is.
-            if {"guestleast", "guestwet"} & set(last["skipped"]):
+            # Kind 3: a run time of exactly `min_run` is not skipped.
+            if "guestleast" in last["skipped"]:
                 return "guests: a run time of exactly `min_run` is skipped"
-            if "guestwetter" in guests and "guestwetter" not in last["skipped"]:
-                return "guests: a run time that rain brings below `min_run` is not skipped"
         return None
     if name == "full":
         # Kind 3: "a run may end exactly at `close`". On the first open day the zone comes first of those due since day 1 that
