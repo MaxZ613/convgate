@@ -1,6 +1,7 @@
 """How escapes are averaged."""
 import pytest
 
+from convgate import tables
 from convgate.tables import by_task, cell, contrast, escape, interval, on_their_own, set_c_report, table, with_bugs
 
 
@@ -75,3 +76,15 @@ def test_intervals():
 def test_table_has_a_line_per_grader_with_equal_columns():
     lines = table([row("t", "s", [None, None])]).splitlines()
     assert len(lines) == 7 and {line.count("|") for line in lines} == {6}
+
+
+def test_solutions_are_grouped_by_their_number_of_mistakes():
+    def row(solution, naive, place):
+        return {"task": "t", "solution": solution, "naive_rejects": naive, "first": {g: [place, None] for g in tables.GRADERS}}
+
+    labels = {"t": {"1": [{}], "2": [{}] * 5, "3": []}}
+    lines = tables.by_mistakes([row("1", False, 0), row("2", True, 0), row("3", False, 0)], labels).splitlines()
+    assert lines[2] == "| 1 | 1 | 1 | 50.0% | 50.0% | 50.0% | 50.0% | 1 |"
+    assert lines[3] == "| 3 or more | 1 | 0 | 0.0% | 0.0% | 0.0% | 0.0% | 0 |"
+    assert lines[4].startswith("| all | 2 | 1 | 25.0%")
+    assert tables.rejected_right([row("3", False, 0), row("4", False, None)], labels) == ["t 3"]

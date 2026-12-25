@@ -1,5 +1,7 @@
 # Fingerprints of the sealed scores
 
+**Opened on 2026-12-25,** after the user's check was committed (dd8a91f). The files are now in git.
+
 SHA-256 of each file in `results/sealed/`, committed when the file was written and before anyone opened it.
 The files stay unopened until `labels/checked-by-user.md` exists (docs/rules.md, 2026-12-24).
 

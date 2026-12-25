@@ -153,3 +153,9 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-25, by the user, with the scores still sealed: the labels are checked (`labels/checked-by-user.md`). One change: rating_update
   `first_absence_counted_from_second_period` is a convention, not logic. That makes 192 convention mistakes, and two more versions
   with a single mistake (02 and 08), which were scored before anything was opened.
+- 2026-12-25, by Claude, after the scores were opened: a table of the wrong solutions by number of mistakes was added. It is descriptive
+  and was thought of after seeing the results.
+- 2026-12-25, open deviation: section 4 says that the truth inputs are extended and rerun if they missed something. The labellers named
+  mistakes the inputs can't show (tax classes in invoice_run 05 and 08, 28-digit decimals in grade_book, build 999 in version_pick 03, and a
+  few more in `docs/labelling/`). All are in solutions that already count as wrong, so no verdict changes, but these mistakes are in
+  no table. The extension has not been made.

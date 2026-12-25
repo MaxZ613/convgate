@@ -109,6 +109,28 @@ def cases(rows, size):
     return "\n".join(lines) or "none"
 
 
+def by_mistakes(c, labels, size=20):
+    """The wrong solutions by how many mistakes they have, and how often they pass; each solution counts once."""
+    groups = defaultdict(list)
+    for row in c:
+        if found := len(labels.get(row["task"], {}).get(row["solution"], [])):
+            groups[min(found, 3)].append(row)
+    groups["all"] = [row for rows in groups.values() for row in rows]
+    lines = ["| Mistakes | Solutions | Pass the examples | " + " | ".join(GRADERS) + " | Hardened ever passes |", "|---" * 8 + "|"]
+    for count, rows in sorted(groups.items(), key=lambda item: str(item[0])):
+        shares = {grader: [escape(row, grader, size) for row in rows] for grader in GRADERS}
+        lines.append(f"| {'3 or more' if count == 3 else count} | {len(rows)} | {sum(not row['naive_rejects'] for row in rows)} | "
+                     + " | ".join(percent(fmean(shares[grader])) for grader in GRADERS)
+                     + f" | {sum(map(bool, shares['hardened']))} |")
+    return "\n".join(lines)
+
+
+def rejected_right(c, labels):
+    """The solutions without a mistake that some grader rejects on some seed."""
+    return [f"{row['task']} {row['solution']}" for row in c if not labels.get(row["task"], {}).get(row["solution"])
+            and (row["naive_rejects"] or any(place is not None for places in row["first"].values() for place in places))]
+
+
 def set_c_report(c, own, b, labels, size=20):
     mistakes, single = with_bugs(c, labels), on_their_own(own)
     tasks = {row["task"] for row in mistakes}
@@ -136,6 +158,10 @@ def set_c_report(c, own, b, labels, size=20):
     if strict:
         parts += ["\nHardened, C minus B: " + contrast(by_task(strict, "hardened", size), by_task(b, "hardened", size)),
                   "Targeted minus edge: " + contrast(by_task(strict, "targeted", size), by_task(strict, "edge", size))]
+    right = sum(not labels.get(row["task"], {}).get(row["solution"]) for row in c)
+    parts += [f"\n### Wrong solutions by number of mistakes, {size} inputs (mean over solutions; added after the scores were seen)\n",
+              by_mistakes(c, labels, size),
+              f"\nRight solutions that a grader rejects, of {right}: {', '.join(rejected_right(c, labels)) or 'none'}"]
     every = with_bugs(c, labels, ("convention", "logic", "crash"))
     parts += ["\n### Every mistake, logic mistakes and crashes too\n", table(every),
               f"\n### Mistakes that get past a grader at {size} inputs\n", cases(mistakes, size),

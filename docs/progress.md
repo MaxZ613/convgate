@@ -2,7 +2,7 @@
 
 ```progress
 stage: 5
-step: Labels of set C wait for the user's check; all scores are sealed
+step: Results are in; the write-up waits for the user to read it
 state: reviewing
 updated: 2026-12-25
 ```
