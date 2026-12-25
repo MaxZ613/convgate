@@ -4,59 +4,130 @@
 
 ## The question
 
-A task states a convention: a window that includes its start but not its end, days in UTC, a payment that takes what is left. A
-solution gets it wrong but looks right. Does the grader notice? And if a grader is written with made-up bugs at hand, does it
-also catch the mistakes a model really makes?
+A coding task often states a convention: a window includes its start but not its end, days are in UTC, an exact half is rounded up. A
+solution can get this wrong and still look right. We call that a *convention mistake*. Does the
+grader, the automatic test that accepts or rejects solutions, notice?
+
+One way to improve a grader is to *harden* it: write some wrong solutions on purpose, see which ones it accepts, and strengthen it
+until it rejects them. But those bugs are made up. Does a grader hardened this way also catch the mistakes a model really makes?
 
 ## In short
 
-1. **Whole solutions: nearly all are caught, but by every grader.** A few examples alone reject 158 of the model's 193 wrong solutions.
-   With 20 inputs added, a solution with a convention mistake got past the hardened grader 0.6% of the time, and past plain random
-   inputs 1.1%. The made-up bugs of the same tasks got past hardened 15.7% of the time.
-2. **A likely reason is that mistakes come in bundles.** The wrong solutions have 3.4 mistakes each on average, crashes and logic slips
-   included, and one is enough to be caught. With all others repaired, a real convention mistake got past hardened 16.9% of the
-   time. That is no detected difference from made-up bugs, but one of several points either way is possible.
-3. **Having seen made-up bugs gave no detected gain** over inputs aimed at the spec's edges. This isn't a clean test: about 15 of the
-   20 inputs of that grader are changed copies of the other 5, which the properties need.
-4. **Judging without a reference has a price.** On the same inputs, properties let through 16.9% of single mistakes, against 8.5% with a
-   reference (8.4 points more, 4.1 to 13.7). Even with inputs aimed at mistakes, properties did not detectably beat plain random
-   inputs judged by a reference.
+We wrote 24 small coding tasks and five graders for each, from three worked examples to a hardened grader. Then we asked an older model,
+Haiku 4.5, to solve each task 10 times, and counted how often its wrong solutions were accepted. 193 of its 240 solutions were wrong.
+The percentages below are for graders that try 20 generated inputs on top of the examples.
+
+1. **Nearly all of the model's wrong solutions were caught, by simple graders too.** The three examples alone rejected 158 of the 193. A
+   solution with a convention mistake was accepted 0.6% of the time by the hardened grader, and 1.1% by one that just tries random
+   inputs. *What it means:* the hardened grader does catch this model's wrong solutions, but these don't show that hardening was
+   needed.
+2. **A single real mistake is much harder to catch.** The wrong solutions have 3.4 mistakes each on average, crashes and logic slips
+   included, and a grader only has to notice one. We made copies with all mistakes but one repaired. The convention mistake that was
+   left got past the hardened grader 16.9% of the time. For made-up bugs that this grader had never met, in the same 22 tasks, it was
+   15.7%. *What it means:* the model's solutions were probably easy to reject because they had several
+   mistakes, not because each was obvious. We found no difference between real and made-up mistakes one at a time, but one of
+   several points either way is possible.
+3. **Seeing made-up bugs first gave no gain that we could detect.** Test inputs aimed at the edges of the spec's rules, written without
+   seeing any bug, did about as well as inputs written after studying bugs, and slightly better on the made-up
+   bugs. *What it means:* careful reading of the spec may be enough to choose inputs. The comparison isn't clean, though, because only about 5 of the second grader's 20 inputs are truly new. The
+   rest are changed copies of those.
+4. **Checking against the right answer catches more than checking general properties.** The hardened grader doesn't know the right answer.
+   It checks facts such as "the totals must add up". On the same inputs it let through 16.9% of the single mistakes, against 8.5% for
+   a grader that does know the answer. *What it means:* if you have a trusted solution to compare with, use it. Properties are for
+   when you don't.
+
+No grader rejected a right solution. The main limits: one older model, tasks chosen to provoke mistakes, and no version of the
+property checks from before hardening, so we can't say how much hardening itself helped.
 
 ## What we did
 
-- **24 tasks.** Each has a spec that states every rule, one Python function to write, four right solutions written
-  differently, and a truth check: 3,000 inputs and two independent references. No grader sees these inputs.
-- **Three sets of wrong solutions.** For each task we listed the kinds of mistake one could make and drew at random which
-  kinds go to set A and which to set B: 164 made-up bugs each. Set C is what `claude-haiku-4-5-20251001` wrote when given only
-  the spec, 10 attempts per task. All 240 replies held usable code.
-- **Five graders per task.** All start with a few examples, judged by a reference answer. All but the first add 5, 20, 50 or 200
-  generated inputs.
+### The tasks
 
-| Grader | Added inputs | Judged by | Whoever wrote it saw |
+Each of the 24 tasks has a spec that states every rule, and asks for one Python function. In `window_top`, for example, the function gets
+a list of events and must give the keys with the largest totals in each time window. The spec says that a window includes its start and
+excludes its end.
+
+A wrong solution might count an event at the exact end of a window in that window too. Take windows of 10 seconds from 0, and an event at
+second 10. It belongs only to the second window, but the wrong solution counts it in both. The three examples have no event at such a
+moment, so this solution passes all of them.
+
+To decide what is really right or wrong, each task has a **truth check**: 3,000 inputs, with the answers worked out by two independently
+written references. No grader sees these inputs. Each task also has four right solutions, written differently: two that
+whoever hardened the graders could use, and two kept aside to see whether graders reject right work.
+
+### The wrong solutions
+
+| Set | What it is | Used for |
+|---|---|---|
+| A | 164 made-up bugs, one mistake each | shown to whoever hardened the graders |
+| B | 164 made-up bugs of other kinds, one mistake each | kept aside, to test the finished graders |
+| C | the wrong ones of 240 solutions by `claude-haiku-4-5-20251001`, given only the spec, 10 per task | kept aside, to test the finished graders on real mistakes |
+
+For A and B we listed the kinds of mistake one could make in each task, and drew at random which kinds go to which set. All 240 replies of
+the model held usable code.
+
+### What a grader does
+
+A grader runs a solution on some inputs and judges each output. **One bad output is enough to reject the solution.** If it finds none, the
+solution passes. So a wrong solution passes when no input happens to trigger its mistake, or when one does but the grader can't tell that
+the output is wrong.
+
+Every grader starts with the same three worked examples from the task, compared with the right answer. All but the naive one then add generated inputs. **The added inputs
+are more chances to trigger a mistake that the examples miss.** The graders differ in how those inputs are chosen and how the outputs are
+judged:
+
+| Grader | Which inputs it adds | How it judges their outputs | Whoever wrote it saw |
 |---|---|---|---|
-| Naive | none | reference | the spec |
-| Random | plain random | reference | the spec |
-| Edge | aimed at the spec's edges | reference | the spec |
-| Targeted | aimed at mistakes | reference | the spec, set A, two right solutions, and the reference |
-| Hardened | the same as targeted | properties | the same; properties may not use the reference |
+| Naive | none, only the three examples | compares with the right answer | the spec |
+| Random | ordinary random inputs, not aimed at anything | compares with the right answer | the spec |
+| Edge | inputs aimed at the edges the spec names, such as an event at the exact end of a window | compares with the right answer | the spec |
+| Targeted | inputs aimed at the mistakes seen in set A | compares with the right answer | the spec, set A, two right solutions, and the reference (the trusted answer) |
+| Hardened | exactly the same inputs as targeted | checks properties, without the right answer | the same, but its properties may not use the reference |
 
-- **A property** may state facts about the output, totals that must be conserved, or how the output must change when the
-  input is changed in a known way. It may not work out the answer. A fresh reviewer read 560 of them and struck 12.
-- **A changed input counts as an input,** for targeted too. So of their first 20 inputs, 4.9 are new on average and the rest are
-  changed copies. Random and edge get 20 new ones.
+- **Comparing with the right answer** uses a trusted reference. Where the spec leaves a choice open, such as the order of ties, every
+  allowed answer is accepted.
+- **A property** is something that must hold for any right answer. It may be a fact about the output (the list is sorted), a total
+  that must be conserved, or how the output must change when the input is changed in a known way. In `window_top`, adding an event
+  at the exact end of the last window must change nothing. The wrong solution above fails that. A property may not work out the
+  answer. A fresh reviewer read 560 of them and struck 12.
+- **Changed inputs count as inputs.** To see how the output changes, the hardened grader also runs changed copies of its inputs, and
+  targeted gets the same copies. So of their first 20 inputs, 4.9 are new on average and the rest are changed copies. Random and
+  edge get 20 new ones.
+
+These five allow three comparisons. Edge against random shows what aiming at the spec's edges adds. Targeted against edge shows what seeing
+made-up bugs adds. Hardened against targeted shows what it costs not to know the right answer.
+
+### How we measured
+
+- **Passing "at 20 inputs"** means that a solution got through the three examples and the first 20 added inputs without being rejected.
+  We also measured at 5, 50 and 200.
+- **The percentages** say how often that happens. The inputs are random, so a mistake can slip through with one draw and be caught with
+  another. We drew them 40 times for each solution. The `window_top` mistake above passes random at 20 inputs in 6 of the 40 draws
+  (15%), and edge in none. We average this over a task's bugs and then over tasks, so each task counts equally. Lower is
+  better.
+- **The ranges in brackets** are 95% intervals. They show how much a number could move with another choice of similar tasks.
+
+### Labels and order
+
 - **Labels.** Claude found each mistake in set C and proved it with a repair. It is a *convention* mistake if the wrong behaviour can be told
   as another rule for something the spec states, *logic* if not, and a *crash* if the code stops, hangs or gives the wrong type of
   answer. Two fresh Claude reviewers sorted the bugs again, and a person checked a sample.
 - **Order.** Graders were frozen before any of them met set B, set C or the right solutions kept aside. Set C was scored before the
   labels were settled, but into files that nobody opened until the person had checked them (`docs/sealed.md`).
-- **Measure.** A bug's escape rate is the share of 40 random seeds on which a solution with it passes, averaged over a task's bugs
-  and then over tasks. Intervals resample whole tasks.
 
 ## Results
 
-How often a solution passes at 20 inputs. The last two columns are for convention mistakes.
+### What the model got wrong
 
-| Grader | A, made up, seen | B, made up, kept aside | C, the model's solutions as written | C, each mistake on its own |
+193 of 240 solutions are wrong, with 665 mistakes. Those are 261 different bugs: 192 break a stated convention, 32 are slips in logic, and
+37 are crashes or answers of the wrong type. There are fewer bugs than mistakes because several solutions can make the same one.
+
+### How often a mistake gets past each grader at 20 inputs
+
+Each number is an average over mistakes and then over tasks. The C columns cover convention mistakes only: 192 different ones, in 22
+tasks. The model made none in the other two.
+
+| Grader | A: made up, seen | B: made up, kept aside | C: the model's solutions as written | C: each mistake on its own |
 |---|---|---|---|---|
 | Naive (examples only) | 57.5% | 52.1% (45.6 to 58.8) | 12.2% (4.8 to 21.3) | 49.3% (38.1 to 60.4) |
 | Random | 24.0% | 21.0% (15.5 to 27.1) | 1.1% (under 0.1 to 2.3) | 18.6% (11.5 to 26.7) |
@@ -64,35 +135,46 @@ How often a solution passes at 20 inputs. The last two columns are for conventio
 | Targeted | 1.2% | 6.8% (4.1 to 9.9) | 0.1% (0.0 to 0.3) | 8.5% (5.0 to 12.5) |
 | Hardened | 3.8% | 15.2% (10.6 to 20.2) | 0.6% (under 0.1 to 1.6) | 16.9% (10.2 to 24.2) |
 
-A and B cover 24 tasks and 164 bugs each; the examples alone reject 69 and 78 of them. A's numbers are no finding, as targeted and
-hardened were tuned on it, on these same seeds. C covers the 22 tasks with a convention mistake, and 192 different ones. "On its own"
-means the model's solution with all its other mistakes repaired.
+How to read it: the 15.2% for hardened on B says that a made-up bug it had never met got past it in about 15 of 100 tries.
 
-**Set C.** 193 of 240 solutions are wrong, with 665 mistakes. Those are 261 different bugs: 192 break a stated convention, 32 are
-slips in logic, and 37 are crashes or answers of the wrong type.
+- **A** is no finding. Targeted and hardened were tuned on these bugs, with these same draws.
+- **B** is the fair test on made-up bugs. A and B cover all 24 tasks. The examples alone reject 69 of the 164 bugs in A and 78 in B.
+- **C as written** is the model's code unchanged. A mistake here often comes with others, and the solution is rejected as soon as any of them
+  shows.
+- **C on its own** is the same code with all its other mistakes repaired, so the grader has to catch that one mistake. This is the column
+  to hold against B, where each bug also stands alone.
 
-**Main question, fixed in advance: hardened on C against B.** On the 22 tasks that have both, 15.1 points fewer get through on C (10.1
-to 20.6). With each mistake on its own, a comparison that is only descriptive, it is 1.1 points more (4.2 fewer to 6.9 more), higher in
-7 tasks and lower in 14.
+Because of the averaging, these are not plain shares of solutions. The examples alone let through 35 of the 193 wrong solutions, or 18%,
+while their average in the C column is 12.2%.
 
-**Main comparison, fixed in advance: targeted against edge on C.** 0.2 points fewer get through targeted (0.5 fewer to 0.0), so no
-difference was detected. With so few escapes there was little room for one.
+### What more inputs do
 
-**Other comparisons, all descriptive.** The two rows marked * were added after the scores were seen.
+The same measure at other numbers of added inputs, for single mistakes:
 
-| Points more that get through | B | C, each mistake on its own |
-|---|---|---|
-| Targeted instead of edge, both at 20 inputs | 2.6 (0.4 to 4.8) | 2.1 (-0.7 to 4.9) |
-| Targeted at 50 (about 12 new) instead of edge at 20 * | -1.5 (-3.1 to 0.1) | -1.7 (-5.0 to 0.8) |
-| Hardened instead of targeted | 8.5 (4.9 to 12.7) | 8.4 (4.1 to 13.7) |
-| Hardened instead of random * | -5.8 (-12.2 to 1.2) | -1.8 (-8.3 to 5.2) |
+| Grader | B: 5 inputs | 20 | 50 | 200 | C on its own: 5 inputs | 20 | 50 | 200 |
+|---|---|---|---|---|---|---|---|---|
+| Random | 31.7% | 21.0% | 15.5% | 10.9% | 28.5% | 18.6% | 14.1% | 9.6% |
+| Edge | 16.6% | 4.2% | 0.9% | 0 | 19.2% | 6.3% | 2.5% | 0.5% |
+| Targeted | 18.1% | 6.8% | 2.7% | 0.5% | 19.3% | 8.5% | 4.6% | 2.4% |
+| Hardened | 27.7% | 15.2% | 10.3% | 7.4% | 27.5% | 16.9% | 12.8% | 10.3% |
 
-So whether edge or targeted looks better depends on how inputs are counted. The second row isn't clean either, as targeted has more
-inputs in all there.
+With no added inputs, the examples alone let through 52.1% of B and 49.3% of C on its own. More inputs help every grader, but not equally.
+With aimed inputs and the right answer, few mistakes are left at 200. Random keeps missing cases that rarely come up by chance. Hardened
+levels off for another reason: it gets the same inputs as targeted, but some wrong answers break none of its properties. 12 of the
+192 real mistakes, each on its own, pass it at 200 inputs in every draw. Examples: a night extra dropped on holidays, a book still
+out that is never overdue, a monthly series that ends at the first month without its day.
 
-**Solutions by number of mistakes** (also added after the scores were seen; averages over solutions).
+### Does the hardened grader catch real mistakes as well as made-up ones?
 
-| Mistakes in the solution | Solutions | Pass the examples | Pass hardened at 20 inputs, on average | Pass it on at least one seed |
+This was the main question, fixed in advance: hardened on C as written against B. On the 22 tasks that have both, 0.6% get through on C
+and 15.7% on B, so 15.1 points fewer (10.1 to 20.6). The 15.2% in the table above is B over all 24 tasks.
+
+With each mistake on its own, a comparison that is only descriptive, 1.1 points more get through on C than on B (4.2 fewer to 6.9 more). It is
+higher in 7 tasks and lower in 14. So the advantage on real solutions disappears when their mistakes are taken one at a time.
+
+The number of mistakes in a solution points the same way. This table was added after the scores were seen, and averages over solutions:
+
+| Mistakes in the solution | Solutions | Pass the examples | Pass hardened at 20 inputs, on average | Pass it in at least one of 40 draws |
 |---|---|---|---|---|
 | 1 | 27 | 13 | 6.6% | 3 |
 | 2 | 43 | 13 | 0.9% | 3 |
@@ -101,18 +183,46 @@ inputs in all there.
 A model that makes fewer mistakes per solution might lose some of this protection. We didn't test another model, and these groups also
 differ in their tasks.
 
-**Right solutions.** No grader rejected any of the 48 kept aside, or any of the model's 47 right ones, on any seed.
+### Does seeing made-up bugs help?
 
-**Other cuts.**
+This was the main comparison, fixed in advance: targeted against edge on C as written. 0.2 points fewer get through targeted (0.5 fewer to
+0.0), so no difference was detected. With so few escapes there was little room for one.
+
+Single mistakes leave more room. There, targeted lets slightly more through at 20 inputs, but it has only about 5 new inputs against
+edge's 20. At 50 inputs, about 12 of them new, it lets slightly fewer through than edge at 20. That isn't clean either, as targeted then
+has more inputs in all. So which looks better depends on how inputs are counted, and we can't show a gain from seeing bugs.
+
+### What does it cost not to know the right answer?
+
+Hardened and targeted run the same inputs, so only the judging differs. Hardened lets through 8.5 points more of B, and 8.4 points more of
+C on its own. It didn't detectably beat random either: even with inputs aimed at mistakes, properties did about as well as plain
+random inputs judged by the right answer.
+
+All of these comparisons are descriptive, and the rows marked * were added after the scores were seen. A plus means that more mistakes get
+through the first grader named, so it does worse:
+
+| Difference in points | B | C, each mistake on its own |
+|---|---|---|
+| Targeted minus edge, both at 20 inputs | +2.6 (+0.4 to +4.8) | +2.1 (-0.7 to +4.9) |
+| Targeted at 50 minus edge at 20 * | -1.5 (-3.1 to +0.1) | -1.7 (-5.0 to +0.8) |
+| Hardened minus targeted | +8.5 (+4.9 to +12.7) | +8.4 (+4.1 to +13.7) |
+| Hardened minus random * | -5.8 (-12.2 to +1.2) | -1.8 (-8.3 to +5.2) |
+
+When the range includes 0, we can't tell which of the two is better.
+
+### Do graders reject right solutions?
+
+No. No grader rejected any of the 48 right solutions kept aside, or any of the model's 47 right ones, in any draw.
+
+### Other checks
 
 - With only the 156 conventions that the labeller and both reviewers all call one, the answers are the same (hardened on C minus B: -15.4
   points; targeted minus edge: -0.2).
-- Hardened let through under 0.1% in the 7 pilot tasks that have a convention mistake (of 9), and 0.9% in the 15 other tasks.
-- 12 of the 192, each on its own, pass hardened at 200 inputs on every seed. Examples: a night extra dropped on holidays, a book still out
-  that is never overdue, a monthly series that ends at the first month without its day.
+- Nine of the tasks were first tried in a small pilot run. Hardened let through under 0.1% of C as written in the 7 of them that have a
+  convention mistake, and 0.9% in the 15 other tasks.
 - On set A, hardened still lets through 1.0% at 200 inputs: two bugs of `grade_book` and one of `rota_handover`.
 
-`python -m convgate.tables c` prints all of it, with every mistake that got through.
+`python -m convgate.tables c` prints the numbers for set C, with every mistake that got through.
 
 ## What this doesn't show
 
