@@ -110,3 +110,5 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24, deviation: the same for cohort_retention, invoice_run, port_rules, season_table and survey_scale, done after round 1 and
   tuned for one or two more. In cohort_retention one line was changed after the last round, because 3 of 20,000 inputs on
   other seeds were not allowed. The fix is kept; the run on A after the review covers it.
+- 2026-12-24, deviation: the same for click_sessions, rota_handover and stock_expiry (done after round 1) and loan_schedule (done
+  after round 2), tuned for one more round. So 15 of 24 tasks had extra tuning; `docs/hardening/rounds.jsonl` has every round.
