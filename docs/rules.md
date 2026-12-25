@@ -86,3 +86,7 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24, after pilot round 3 (Haiku 4.5, 52 of 60 wrong), by the user: 24 tasks, the 9 of the pilot and 15 new ones.
   Set C comes from `claude-haiku-4-5-20251001` only, for now, with the settings of round 3. The newer models made no
   convention mistake in 180 attempts. All claims are limited to this model.
+- 2026-12-24, by Claude, before any grader was hardened: the hardener's folder also holds each task's `valid.py` (which inputs
+  the spec allows) and `check.py` (the reference), because the tool that counts escapes needs them. Both follow from the spec
+  alone, and the tuning solutions already give the right answers. Properties may not use them.
+- 2026-12-24, by Claude: a hardening round is one run on set A over all 40 seeds. The tool logs rounds and stops at 3.

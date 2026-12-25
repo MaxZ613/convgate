@@ -1,8 +1,8 @@
 # Progress
 
 ```progress
-stage: 3
-step: Writing the made-up bugs, sets A and B
+stage: 4
+step: Hardening the graders on set A
 state: building
 updated: 2026-12-24
 ```
