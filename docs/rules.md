@@ -100,3 +100,7 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24, by Claude: the same redo for bus_timetable, field_parser, library_loans, room_bookings, shift_pay and uptime_report.
   Their first hardener had written 145 bugs of its own and run about 125, for all of these but uptime_report. By its report
   they changed the graders of the first four only. All six are redone, so that every task is hardened under the same brief.
+- 2026-12-24, by Claude, before the review and before any score on B or C: one fresh reviewer judges the properties of all 24
+  tasks by `docs/briefs/s4-review.md`. What it strikes is removed and not replaced, and there is no further round. The graders are
+  then run once more on A, and what escapes is reported. An added case may have its answer stated if one or two sentences of
+  the spec give it directly; the write-up must say that such cases are close to worked examples.
