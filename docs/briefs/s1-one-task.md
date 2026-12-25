@@ -55,7 +55,7 @@ may be kept. The check must accept every such answer and nothing else (types inc
 Behaviour tests for: the runner (crash, timeout, print, NaN, input mutated by the solution), the check (every legal tie
 answer accepted, each illegal one rejected, types), generators (seeded, valid by the spec), the truth check stopping when
 references disagree, and the end-to-end table. Run from the worktree with
-`"<project folder>/.venv/Scripts/python.exe" -m pytest tests -q`.
+`<repo>/.venv/Scripts/python.exe -m pytest tests -q`.
 
 ## Done when
 

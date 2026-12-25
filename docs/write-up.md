@@ -259,7 +259,8 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 - **Tasks were chosen to provoke mistakes,** so they don't say how often models err in general.
 - **"Not detected" isn't "equal".** With 22 tasks, a difference of several points between single real and made-up mistakes could be there.
 - **"On its own" is partly made up.** Those copies are the model's code with Claude's repairs.
-- **The labels** were made by Claude. The two reviewers agreed with each other on 252 of 259 bugs. The rule for sorting was written after the
+- **The labels** were made by Claude. The two reviewers agreed with each other on 252 of the 259 bugs they sorted; splitting three
+  of them and merging one afterwards gave the 261 here. The rule for sorting was written after the
   first labelling, but before anyone had seen a score on set C. The person answered five questions covering 67 of the 261 bugs, from
   short descriptions and with Claude's proposals in view, and changed one (`labels/checked-by-user.md`).
 - **"Wrong" means wrong on 3,000 inputs** (the labels of `room_bookings` use the first 300, as its solutions are slow). The labellers

@@ -260,7 +260,7 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 Some details also matter for how far to trust the numbers:
 
 - The single mistakes are partly made up: they are the model's code with Claude's repairs.
-- Two Claude reviewers agreed with each other on 252 of 259 labels. The person answered five questions covering 67 of the 261 bugs, with
+- Two Claude reviewers agreed with each other on 252 of the 259 bugs they sorted; splitting three of them and merging one afterwards gave the 261 here. The person answered five questions covering 67 of the 261 bugs, with
   Claude's proposals in view, and changed one.
 - "Wrong" means wrong on the 3,000 truth inputs. A few known mistakes never show on them. All are in solutions that count as wrong anyway, but
   they are in no table. Our own rules asked for more inputs in that case, and we haven't added them.
