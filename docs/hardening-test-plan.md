@@ -71,3 +71,5 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
 
 - 2026-12-25: the user chose part 1 first. Script: `convgate/equal_inputs.py`. Before scoring, it must give the old edge and targeted places again, on
   all of B and on a tenth of the model's single mistakes.
+- 2026-12-25: part 1 is done, see `hardening-test-part-1.md`. For part 2, both kinds of author now get the same brief, so input size and feedback
+  are to be kept alike as far as possible, and input length is reported.
