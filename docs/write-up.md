@@ -1,6 +1,6 @@
 # Do tests hardened on made-up bugs catch a model's real mistakes?
 
-*Draft of 2026-12-24. Everything marked [C] waits for set C. Labels, specs, made-up bugs and graders were written by Claude.*
+*Draft of 2026-12-25. Everything marked [C] waits for set C. Labels, specs, made-up bugs and graders were written by Claude.*
 
 ## The question
 
@@ -39,14 +39,15 @@ Set A is what the graders were tuned on, so its numbers are no finding.
 |---|---|---|---|
 | Random | 24.0% | 21.0% (15.5 to 27.1) | [C] |
 | Edge | 3.0% | 4.2% (2.5 to 6.1) | [C] |
-| Targeted | 1.2% | 6.8% (4.1 to 10.0) | [C] |
-| Hardened | 3.7% | 15.2% (10.6 to 20.2) | [C] |
+| Targeted | 1.2% | 6.8% (4.1 to 9.9) | [C] |
+| Hardened | 3.8% | 15.2% (10.6 to 20.2) | [C] |
 
 - No grader rejected any of the 48 right solutions kept aside, on any seed.
-- On B, targeted let through 2.6 points more than edge (0.4 to 4.9). Hardened let through 8.5 points more than targeted, on the
+- On B, targeted let through 2.6 points more than edge (0.4 to 4.8). Hardened let through 8.5 points more than targeted, on the
   same inputs (4.9 to 12.7).
-- **Set C:** 193 of 240 solutions are wrong. [C: labels, main question, main comparison, mistakes on their own, pilot tasks
-  apart]
+- **Set C:** 193 of 240 solutions are wrong. [C: main question, main comparison, mistakes on their own, pilot tasks apart]
+- **Labels, before the person's check:** 261 different bugs, each shown by a repair that makes the solution right. 191 break a
+  stated convention, 33 are slips in logic, and 37 are crashes or answers of the wrong type.
 
 ## What this doesn't show
 
@@ -63,7 +64,15 @@ Set A is what the graders were tuned on, so its numbers are no finding.
   new sort.
 - **Closed folders were a matter of instruction, not locks.** While the edge generators were written, two of the three authors
   saw names of pilot files in a shared folder. By their reports they opened none.
-- **The labels of set C** are proposals by Claude, checked by a person on a sample and wherever they were unclear.
+- **The labels of set C** are proposals by Claude. [C: what the person checked and changed] Two fresh Claude reviewers sorted the
+  bugs again without seeing the first labels. They agreed with each other on 252 of 259, and all three on 212. The common rule for
+  sorting was written after the first labelling, but before anyone had seen a score on set C. The main results are also given for
+  only the bugs on which all three agree.
+- **"Wrong" means wrong on 3,000 inputs.** Some mistakes in set C can't show there, such as rounding beyond 28 digits. Solutions
+  that have only such mistakes count as right.
+- **Easy mistakes hide hard ones.** A solution with several mistakes is caught by the first that shows. So each mistake is also
+  scored on its own, in a copy with the others repaired. Those copies are partly Claude's work.
+- **Sets A and B ran on Python 3.15 on the PC, set C on 3.13 in a container,** because code from a model isn't run on the PC directly.
 
 ## Earlier work
 

@@ -2,7 +2,7 @@
 
 ```progress
 stage: 5
-step: Labelling the mistakes in set C; its scores go to a sealed file
+step: Labels of set C ready for the user's check; sealed scoring finishing
 state: building
 updated: 2026-12-25
 ```
