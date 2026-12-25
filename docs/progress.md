@@ -2,7 +2,7 @@
 
 ```progress
 stage: 5
-step: Results are in; the write-up waits for the user to read it
+step: Website version of the write-up waits for the user to read it
 state: reviewing
 updated: 2026-12-25
 ```

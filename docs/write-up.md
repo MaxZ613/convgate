@@ -280,10 +280,27 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 
 ## Earlier work
 
-`docs/related-work.md` has the list; many of the papers were read only as abstracts. Whether made-up bugs stand in for real ones is an
-old question with mixed answers, and recent papers ask it for code written by models. We didn't find one that freezes a hardened grader
-and then compares its misses on made-up bugs and on a model's own mistakes for the same tasks, or one about stated conventions in
-particular.
+Whether made-up bugs can stand in for real ones is an old question with mixed answers. [Just et al. (2014)](https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014-abstract.html)
+found that tests which catch more made-up bugs also catch more real ones. [Papadakis et al. (2018)](https://doi.org/10.1145/3180155.3180183)
+found that link to be weak once the size of the test suite is taken into account.
+
+Recent papers ask about code written by models:
+
+- [Hamidi et al. (2026)](https://arxiv.org/abs/2609.09315) found that choosing tests by how many made-up bugs they catch gave no clear gain on
+  6,066 real faults of five models. Many faults were triggered but not noticed.
+- [EvalPlus (2023)](https://arxiv.org/abs/2305.01210) added many tests to a known benchmark, and models' scores fell. When the tests were cut down
+  again, those kept for catching real wrong solutions were stricter for GPT-4 than those kept for catching made-up bugs.
+- [SWE-ABS](https://arxiv.org/abs/2603.00520) and [Li et al.](https://arxiv.org/abs/2604.01518) (both 2026) strengthened tests with made-up bugs
+  and then rejected models' solutions that had passed before.
+- [Kim and Tonella (2026)](https://arxiv.org/abs/2612.16085) changed clauses of written specs. On average, tests noticed the change for only 39.4%
+  of a task's clauses.
+
+On checking without the right answer, [Liu et al. (2014)](https://doi.org/10.1109/TSE.2013.46) found that a few varied properties of the kind "change the
+input, and the output must change like this" did about as well as knowing the answer. Ours did clearly worse, on other programs and mistakes.
+
+We didn't find a study that freezes a hardened grader and compares its misses on made-up bugs and on a model's own mistakes for the same
+tasks, that tests a model's mistakes one at a time, or that is about stated conventions in particular. It was a short search, and we read
+several of the papers only in part or as abstracts, so such a study may exist. `docs/related-work.md` has the full list and how each was read.
 
 ## Run it again
 
