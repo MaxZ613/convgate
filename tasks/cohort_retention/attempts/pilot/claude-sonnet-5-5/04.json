@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-24T23:53:41+00:00",
+ "request": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 16000,
+  "output_config": {
+   "effort": "high"
+  },
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Weekly cohorts and their retention\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\nThe function builds the retention report of an app: users are grouped into cohorts by the week they started, and for each\ncohort the report says how many of its users came back on given days.\n\n## Input\n\n    {\"observed_until\": str,\n     \"activity_types\": [str, ...], \"closing_types\": [str, ...],\n     \"days\": [int, ...],\n     \"users\": [{\"id\": str, \"utc_offset\": str}, ...],\n     \"events\": [{\"user\": str, \"type\": str, \"at\": str}, ...]}\n\n- `observed_until` and `at` are times written `YYYY-MM-DDTHH:MM:SS` followed by an offset, `+HH:MM` or `-HH:MM`. The UTC\n  time is the time written minus the offset. The offset is that of the machine that wrote the time, and it may differ from\n  one event of a user to the next.\n- `utc_offset` is the user's own offset from UTC, written `+HH:MM` or `-HH:MM`. It never changes.\n- `events` is in no particular order and may be empty. Each event belongs to a user in `users`, whose ids are all different.\n  A user may have no events.\n- `activity_types` and `closing_types` have no type in common, and no repeats. Either may be empty. An event's type may be\n  in neither of them.\n- `days` holds different numbers in increasing order.\n- Several events may be equal in every field, and each one counts as an event of its own.\n- Sizes: at most 200 users and 1000 events, 1 to 20 entries in `days`, each from 0 to 100, and at most 10 types in each list.\n  The times in one input, `observed_until` among them, are at most 400 days apart. All times written are real ones in the\n  years 2001 to 2098, with a time of day from `00:00:00` to `23:59:59`, and offsets are from `-12:00` to `+14:00`.\n\n## Observation\n\nA user is observed until `observed_until`, or until the user's earliest event with a type in `closing_types` if that is\nearlier. This moment is the end of the user's observation. Events at the end of observation or after it are ignored.\n\n## Activity\n\nThe user's activity consists of the events that are not ignored and have a type in `activity_types`. Events of all other types\nare not activity.\n\nThe earliest activity event is the user's start. If several activity events share the earliest time, one of them is the start\nand the others are not. Every activity event except the start is a return.\n\nA user without activity is in no cohort and appears nowhere in the report.\n\n## Cohorts\n\nA user's cohort is the calendar week that holds the user's start, on a calendar in the user's own offset. Weeks run from\nSunday to Saturday, and a cohort is named by the date of its Sunday.\n\n## Day N\n\nDay N of a user is a period of exactly 24 hours that begins N times 24 hours after the time of the user's start. The moment\nit begins is part of it and the moment it ends is not. Day 0 begins at the start itself.\n\nA user is observed on day N if the whole of day N lies before the end of the user's observation; a day that ends at the very\nmoment observation ends still does. The user is retained on day N if the user is observed on day N and has at least one\nreturn in it.\n\n## Output\n\nA list of cohorts in date order. It runs from the earliest cohort that has a user to the latest one, and includes every week\nbetween them, also those without users. If no user is in a cohort, the list is empty. Each entry is\n\n    {\"week\": \"YYYY-MM-DD\", \"users\": int,\n     \"retention\": [{\"day\": int, \"observed\": int, \"retained\": int, \"rate\": int or null}, ...]}\n\n- `week` is the Sunday that names the cohort.\n- `users` is the number of users in the cohort, however long they were observed.\n- `retention` has one entry for each number in `days`, in the same order. `day` is that number.\n- `observed` is the number of the cohort's users who are observed on that day, and `retained` the number who are retained\n  on it.\n- `rate` is `retained` divided by `observed` in basis points, which are hundredths of a percent, rounded down to a whole\n  number. It is `null` if `observed` is 0.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ]
+ },
+ "reply": {
+  "id": "msg_011CiMT9Rqb92ErHbwxZX2jL",
+  "container": null,
+  "content": [
+   {
+    "signature": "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",
+    "thinking": "",
+    "type": "thinking"
+   },
+   {
+    "text": "```python\nfrom datetime import datetime, timedelta, date\n\ndef _parse_off(s):\n    sign = -1 if s[0] == '-' else 1\n    h = int(s[1:3]); m = int(s[4:6])\n    return sign * (h * 3600 + m * 60)\n\ndef _parse(s):\n    dt = datetime(int(s[0:4]), int(s[5:7]), int(s[8:10]),\n                  int(s[11:13]), int(s[14:16]), int(s[17:19]))\n    off = _parse_off(s[19:])\n    return dt - timedelta(seconds=off)\n\ndef solve(data):\n    obs = _parse(data[\"observed_until\"])\n    act = set(data[\"activity_types\"])\n    clo = set(data[\"closing_types\"])\n    days = data[\"days\"]\n    users = data[\"users\"]\n\n    by_user = {}\n    for e in data[\"events\"]:\n        by_user.setdefault(e[\"user\"], []).append((_parse(e[\"at\"]), e[\"type\"]))\n\n    cohorts = {}  # sunday date -> list of (start, returns, end)\n    for u in users:\n        evs = by_user.get(u[\"id\"], [])\n        end = obs\n        for t, ty in evs:\n            if ty in clo and t < end:\n                end = t\n        acts = sorted(t for t, ty in evs if ty in act and t < end)\n        if not acts:\n            continue\n        start = acts[0]\n        returns = acts[1:]\n        local = start + timedelta(seconds=_parse_off(u[\"utc_offset\"]))\n        d = local.date()\n        back = (d.weekday() + 1) % 7\n        sunday = d - timedelta(days=back)\n        cohorts.setdefault(sunday, []).append((start, returns, end))\n\n    if not cohorts:\n        return []\n\n    first = min(cohorts)\n    last = max(cohorts)\n    result = []\n    cur = first\n    while cur <= last:\n        members = cohorts.get(cur, [])\n        retention = []\n        for n in days:\n            observed = 0\n            retained = 0\n            for start, returns, end in members:\n                ds = start + timedelta(days=n)\n                de = start + timedelta(days=n + 1)\n                if de <= end:\n                    observed += 1\n                    if any(ds <= r < de for r in returns):\n                        retained += 1\n            rate = retained * 10000 // observed if observed else None\n            retention.append({\"day\": n, \"observed\": observed,\n                              \"retained\": retained, \"rate\": rate})\n        result.append({\"week\": cur.isoformat(), \"users\": len(members),\n                       \"retention\": retention})\n        cur += timedelta(days=7)\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1473,
+   "output_tokens": 1378,
+   "output_tokens_details": {
+    "thinking_tokens": 509
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

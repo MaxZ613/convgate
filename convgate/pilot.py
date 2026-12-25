@@ -17,9 +17,11 @@ from convgate.truth import Truth
 
 ROUND_1 = ("window_top", "utc_days", "daily_z")
 ROUND_2 = ("invoice_run", "loan_schedule", "shift_pay", "cohort_retention", "sensor_rollup", "season_table")
-TASK_NAMES = ROUND_1 + ROUND_2
 EFFORT = {"claude-haiku-5-5": "medium", "claude-sonnet-5-5": "high"}
-PRICE = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}  # dollars per million tokens, in and out
+OLDER = "claude-haiku-4-5-20251001"  # takes no effort setting, and by default doesn't think
+CELLS = [(name, model) for name in ROUND_1 + ROUND_2 for model in EFFORT] + [(name, OLDER) for name in ROUND_2]
+# Dollars per million tokens, in and out.
+PRICE = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00), OLDER: (1.00, 5.00)}
 ATTEMPTS = 10
 MAX_TOKENS = 16_000
 AT_ONCE = 6  # calls
@@ -29,19 +31,17 @@ ASK = "Reply with the complete solution in one Python code block. It must define
 
 def request(task_name, model):
     spec = (TASKS / task_name / "spec.md").read_text(encoding="utf-8").strip()
-    return {
-        "model": model,
-        "max_tokens": MAX_TOKENS,
-        "output_config": {"effort": EFFORT[model]},
-        "messages": [{"role": "user", "content": f"{spec}\n\n{ASK}"}],
-    }
+    sent = {"model": model, "max_tokens": MAX_TOKENS, "messages": [{"role": "user", "content": f"{spec}\n\n{ASK}"}]}
+    if model in EFFORT:
+        sent["output_config"] = {"effort": EFFORT[model]}
+    return sent
 
 
 def jobs(tasks=TASKS):
     """(request, where its reply is saved) for every attempt."""
     return [
         (request(name, model), tasks / name / "attempts" / "pilot" / model / f"{number:02}.json")
-        for name in TASK_NAMES for model in EFFORT for number in range(1, ATTEMPTS + 1)
+        for name, model in CELLS for number in range(1, ATTEMPTS + 1)
     ]
 
 
@@ -101,17 +101,17 @@ def verdict(truth, path):
 
 def check():
     summary = []
-    for name in TASK_NAMES:
+    for name in ROUND_1 + ROUND_2:
         truth = Truth(Task(TASKS / name))
-        for model in EFFORT:
+        for model in [model for task, model in CELLS if task == name]:
             paths = sorted((TASKS / name / "attempts" / "pilot" / model).glob("*.json"))
             with ThreadPoolExecutor(CONTAINERS) as pool:
                 found = list(pool.map(lambda path: verdict(truth, path), paths))
             for path, (kind, note) in zip(paths, found):
-                print(f"{name:<16} {model:<18} {path.stem}  {kind:<9} {note}", flush=True)
+                print(f"{name:<16} {model:<25} {path.stem}  {kind:<9} {note}", flush=True)
             kinds = Counter(kind for kind, _ in found)
             counts = "  ".join(f"{kind} {kinds[kind]}" for kind in ("right", "wrong", "unusable"))
-            summary.append(f"{name:<16} {model:<18} {counts}")
+            summary.append(f"{name:<16} {model:<25} {counts}")
     print("", *summary, sep="\n")
 
 

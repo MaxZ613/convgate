@@ -27,10 +27,11 @@ class FakeClient:
 
 def test_the_jobs_are_those_of_the_protocol(tmp_path):
     jobs = pilot.jobs(tmp_path)
-    assert len(jobs) == len({path for _, path in jobs}) == 180
+    assert len(jobs) == len({path for _, path in jobs}) == 240
     assert all("attempts" in path.parts for _, path in jobs)
     for sent, _ in jobs:
-        assert set(sent) == {"model", "max_tokens", "output_config", "messages"}
+        effort = set() if sent["model"] == pilot.OLDER else {"output_config"}
+        assert set(sent) == {"model", "max_tokens", "messages"} | effort
         assert len(sent["messages"]) == 1 and sent["messages"][0]["content"].endswith(pilot.ASK)
 
 

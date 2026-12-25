@@ -2,7 +2,7 @@
 
 ```progress
 stage: 2
-step: Pilot round 2 is ready; waiting for a yes to its 120 paid calls
+step: Pilot round 2 done (0 rule mistakes in 120); waiting for a yes to 60 calls to Haiku 4.5
 state: blocked
 updated: 2026-12-24
 ```

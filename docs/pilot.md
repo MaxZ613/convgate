@@ -32,3 +32,13 @@ effort, prompt, longest reply and verdict stay as above, and round 1's replies a
 
 **What follows:** distinct convention mistakes over both models, divided by the 6 new tasks. At least 1 on average, go on.
 Fewer: the same six tasks with an older model (`rules.md` section 3), after a new yes from the user.
+
+## Round 3 (written 2026-12-24, before its first call)
+
+Round 2 gave 0 convention mistakes in 120 (`pilot-result.md`). Round 3 is the six tasks of round 2 with one older model,
+`claude-haiku-4-5-20251001`, 10 attempts per task, 60 calls. Its documented defaults: no thinking, and it takes no effort
+setting. Prompt, longest reply and verdict stay as above. It differs from the others in age and in not thinking, so a
+difference can't be put down to either one alone.
+
+**What follows:** distinct convention mistakes divided by the 6 tasks. At least 1 on average, go on, with claims limited to
+this model. Fewer: decide with the user.
