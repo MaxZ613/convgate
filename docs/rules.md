@@ -97,3 +97,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   whose first hardener had run 158 bugs of its own before it was told not to.
 - 2026-12-24, by Claude: the same redo for click_sessions, grade_book, loan_schedule, rota_handover, stock_expiry and utc_days,
   whose first hardener had run 134 bugs of its own before it was told not to.
+- 2026-12-24, by Claude: the same redo for bus_timetable, field_parser, library_loans, room_bookings, shift_pay and uptime_report.
+  Their first hardener had written 145 bugs of its own and run about 125, for all of these but uptime_report. By its report
+  they changed the graders of the first four only. All six are redone, so that every task is hardened under the same brief.
