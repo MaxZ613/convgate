@@ -2,7 +2,7 @@
  "01": {
   "first_left": [],
   "left": 0,
-  "made_from": "14c38db8669992c6dd74b66c011169c85353160addf2d2043d2d1756e1f5803a",
+  "made_from": "a51119f2c2257f40dd6d66f2a786fc6d02b76ec4a40a4e5777865d2ad2f3b121",
   "mistakes": [
    {
     "alone": 84,
@@ -22,7 +22,7 @@
  "02": {
   "first_left": [],
   "left": 0,
-  "made_from": "6ea7d628556a2137b1aca12b04305a8d0abc5151b211e6055b2a51acd9ffa244",
+  "made_from": "859c2712eae09ac8297c5a2f0d726a6c3ab7c008a49acbdc578e5cd0713e5fa3",
   "mistakes": [
    {
     "alone": 119,
@@ -48,7 +48,7 @@
  "04": {
   "first_left": [],
   "left": 0,
-  "made_from": "0b1fc5544e8e0652f62f1ec4dd63ef4b75c3b9bc1591c8d837a10ffbd7aff553",
+  "made_from": "f94be45377256d242eee12ee43d3107108db8fe062af81f30d6f1f739a491315",
   "mistakes": [
    {
     "alone": 200,
@@ -62,7 +62,7 @@
  "05": {
   "first_left": [],
   "left": 0,
-  "made_from": "d73cd0a54a7fe69b7753d0a0635dd1820d614c000ef80af805918ff346172872",
+  "made_from": "24246f5a316a5e4a5493c493f37148c278aac2f9d5d56815aacf9cb8c82f739c",
   "mistakes": [
    {
     "alone": 200,
@@ -76,12 +76,12 @@
  "07": {
   "first_left": [],
   "left": 0,
-  "made_from": "379af3f9e30d8356d20806de5557c922a9b7cb029ba284b68f74923e6f5151a8",
+  "made_from": "61436fdce6c304edc5f1ac7bcb15d97d637bca1712c344e119b3d0d24cd464bb",
   "mistakes": [
    {
     "alone": 200,
     "breaks": 0,
-    "bug": "running_check_uses_old_start",
+    "bug": "suspension_always_after_earlier_one",
     "only": 200
    }
   ],
@@ -90,7 +90,7 @@
  "08": {
   "first_left": [],
   "left": 0,
-  "made_from": "3f096889f8d86e0d750c596f6c864d9041c5dd84774f68a7a59158a9f1e42a5d",
+  "made_from": "04cceee82404bc7bbc0312a1506d51504909f4dd30a23e2071421269423b95e5",
   "mistakes": [
    {
     "alone": 125,
@@ -110,7 +110,7 @@
  "10": {
   "first_left": [],
   "left": 0,
-  "made_from": "d465991a7e9092e065c5673adb3c7b6fa1e2af44cab9f74fa739da910b9f6420",
+  "made_from": "671ceaf5740c0df9ead4f07374b508284ff6fc5466618ebffc8e331566dd31d6",
   "mistakes": [
    {
     "alone": 200,

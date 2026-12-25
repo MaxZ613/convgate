@@ -128,6 +128,14 @@ def set_c_report(c, own, b, labels, size=20):
     if single:
         parts += ["\nHardened, C on its own minus B: " + contrast(by_task(single, "hardened", size), by_task(b, "hardened", size)),
                   "Targeted minus edge, on its own: " + contrast(by_task(single, "targeted", size), by_task(single, "edge", size))]
+    sure = {task: {attempt: [mistake for mistake in found if mistake.get("agreed")] for attempt, found in attempts.items()}
+            for task, attempts in labels.items()}
+    strict = with_bugs(c, sure)
+    parts += [f"\n### Only the {len({(row['task'], row['bug']) for row in strict})} that all three sortings call a convention\n",
+              table(strict) if strict else "none"]
+    if strict:
+        parts += ["\nHardened, C minus B: " + contrast(by_task(strict, "hardened", size), by_task(b, "hardened", size)),
+                  "Targeted minus edge: " + contrast(by_task(strict, "targeted", size), by_task(strict, "edge", size))]
     every = with_bugs(c, labels, ("convention", "logic", "crash"))
     parts += ["\n### Every mistake, logic mistakes and crashes too\n", table(every),
               f"\n### Mistakes that get past a grader at {size} inputs\n", cases(mistakes, size),

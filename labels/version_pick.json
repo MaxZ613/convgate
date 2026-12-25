@@ -2,7 +2,7 @@
  "01": [
   {
    "bug": "below_check_never_reached",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "`below`: If `V` has no stage, unfinished versions with the same number as `V` don't meet the limit either.",
    "does": "It accepts every version that is lower than `V` before it comes to the check for unfinished versions, so that check never does anything.",
    "unclear": "",
@@ -11,7 +11,8 @@
      "            if cmp < 0:\n                return True\n",
      "            if cmp < 0 and not (limit_parsed[1] is None and is_unfinished(parsed_version[1]) and parsed_version[0] == limit_parsed[0]):\n                return True\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "upto_counts_unwritten_parts",
@@ -24,11 +25,12 @@
      "            if sig_parts == 0:\n                sig_parts = 1\n",
      "            sig_parts = limit[\"version\"].count(\".\") + 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "picks_lowest_build",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Of releases with equal versions, the one with the highest `build` is picked.",
    "does": "It picks the one with the lowest build.",
    "unclear": "The kind: the pick uses the order that is right for the list of offers, which looks like a slip (logic), but it could be called a convention handled the wrong way round.",
@@ -37,7 +39,8 @@
      "line_candidates.sort(key=lambda x: (version_key(x[0]), -x[1][\"build\"])",
      "line_candidates.sort(key=lambda x: (version_key(x[0]), x[1][\"build\"])"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "02": [
@@ -45,7 +48,7 @@
    "bug": "unwritten_parts_not_zero",
    "kind": "convention",
    "rule": "Parts that are not written count as 0, so 2 and 2.0 have the same number.",
-   "does": "It compares the numbers as they are written, so 2-rc and 2.0 don't count as having the same number.",
+   "does": "It compares only as many parts of the numbers as are written, so 2-rc and 2.0 don't count as having the same number, or 2.1-rc and 2 do.",
    "unclear": "",
    "edits": [
     [
@@ -56,7 +59,8 @@
      "if v_num_parts == limit_num_parts and",
      "if parse_version(v_str)[0] == parse_version(limit[\"version\"])[0] and"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "below_finished_not_stageless",
@@ -69,7 +73,8 @@
      "if not is_unfinished(limit_v) and is_unfinished(v_str):",
      "if \"-\" not in limit_v and is_unfinished(v_str):"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -84,7 +89,8 @@
      "if limit[\"version\"].split('-')[0] == v_str.split('-')[0]:",
      "if limit_v_parsed[0] == v_parsed[0]:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "below_any_stage",
@@ -97,11 +103,12 @@
      "                    if is_unfinished(v_parsed):",
      "                    if \"-\" not in limit[\"version\"] and is_unfinished(v_parsed):"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "picks_lowest_build",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Of releases with equal versions, the one with the highest `build` is picked.",
    "does": "It picks the one with the lowest build.",
    "unclear": "The kind: the pick uses the order that is right for the list of offers, which looks like a slip (logic), but it could be called a convention handled the wrong way round.",
@@ -114,7 +121,8 @@
      "candidates.sort(key=lambda x: (x[1][0], x[1][1], x[1][2], -x[0][\"build\"])",
      "candidates.sort(key=lambda x: (x[1][0], x[1][1], x[1][2], x[0][\"build\"])"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "04": [
@@ -129,7 +137,8 @@
      "offered.sort(key=lambda x: (version_sort_key(x[0]), x[1][\"build\"])",
      "offered.sort(key=lambda x: (version_sort_key(x[0]), -x[1][\"build\"])"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -144,7 +153,8 @@
      "if not is_unfinished(limit_ver) and is_unfinished(release_ver):",
      "if \"-\" not in limit_ver and is_unfinished(release_ver):"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -163,7 +173,8 @@
      "line_candidates.sort(key=lambda r: (-version_key(r[\"version\"]), -r[\"build\"]))",
      "line_candidates.sort(key=lambda r: (version_key(r[\"version\"]), r[\"build\"]), reverse=True)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "same_number_by_first_part",
@@ -180,7 +191,8 @@
      "get_number_parts(v_str)[:1] == get_number_parts(limit[\"version\"])[:1]",
      "get_number_parts(v_str) == get_number_parts(limit[\"version\"])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "below_finished_not_stageless",
@@ -193,7 +205,8 @@
      "if not is_unfinished(limit_version):",
      "if \"-\" not in limit_version:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "fix_with_counter_waits",
@@ -206,13 +219,14 @@
      "if not v_str.endswith('-fix'):",
      "if '-fix' not in v_str:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
   {
    "bug": "stages_sorted_by_name",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Versions with the same number are ordered by stage: `preview`, `beta`, `rc`, no stage, `fix`.",
    "does": "When it sorts the releases, it compares the names of the stages by the alphabet. If one of them has no stage, it stops with an error.",
    "unclear": "The kind: the right order is in the code and used elsewhere, so logic. Many of the failures are exceptions (crash), and the effect is a stated order not followed (convention).",
@@ -225,7 +239,8 @@
      "line_candidates.sort(key=lambda r: (parse_version(r[\"version\"])",
      "line_candidates.sort(key=lambda r: (in_order(r[\"version\"])"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "offered_highest_build_first",
@@ -238,13 +253,14 @@
      "r[\"build\"]), reverse=True)\n    \n    offered_output",
      "-r[\"build\"]), reverse=True)\n    \n    offered_output"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
   {
    "bug": "version_order_undone",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "`offered` lists all releases on offer, highest version first.",
    "does": "It sorts by version and then once more by build, which undoes the first sorting. With nothing installed, the pick is then taken from the line of the first release in that list and not from the highest line.",
    "unclear": "",
@@ -253,7 +269,8 @@
      "    offered_rels.sort(key=lambda r: version_key(r['version']), reverse=True)\n    offered_rels.sort(key=lambda r: r['build'])\n",
      "    offered_rels.sort(key=lambda r: r['build'])\n    offered_rels.sort(key=lambda r: version_key(r['version']), reverse=True)\n"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "09": [
@@ -268,7 +285,8 @@
      "offered.sort(key=lambda x: (version_key(x[0]), x[1])",
      "offered.sort(key=lambda x: (version_key(x[0]), -x[1])"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -283,7 +301,8 @@
      "            rel_cmp = rel_parts[:count]\n",
      "            count = limit[\"version\"].count(\".\") + 1\n            rel_cmp = rel_parts[:count]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "offered_highest_build_first",
@@ -296,7 +315,8 @@
      "offered.sort(key=lambda r: (version_key(parse_version(r[\"version\"])), r[\"build\"])",
      "offered.sort(key=lambda r: (version_key(parse_version(r[\"version\"])), -r[\"build\"])"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

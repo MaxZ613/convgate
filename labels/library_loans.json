@@ -11,7 +11,8 @@
      "        check_in_date = next_open_day(check_in_date)\n",
      "        check_in_date = next_open_day(check_in_date) if returned else today\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "overlapping_suspensions_merged",
@@ -24,7 +25,8 @@
      "final_end = max(final_end, susp_end)",
      "final_end = final_end + (susp_end - susp_start) + timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -39,7 +41,8 @@
      "{\"due\": due, ",
      "{\"due\": due.isoformat(), "
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "still_out_never_overdue",
@@ -52,7 +55,8 @@
      "len(result_loans) - 1, due))\n",
      "len(result_loans) - 1, due))\n        else:\n            open_days = count_open_days(due + timedelta(days=1), today)\n            if open_days > grace:\n                result_loans[-1][\"overdue\"] = open_days\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "suspension_always_after_earlier_one",
@@ -65,7 +69,8 @@
      "if member not in member_suspensions:",
      "if member not in member_suspensions or member_suspensions[member] <= check_in_date:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -80,7 +85,8 @@
      "current_suspension_end = max(current_suspension_end, susp_end)",
      "current_suspension_end = add_days(current_suspension_end, (susp_end - susp_start).days + 1)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -95,13 +101,14 @@
      "key=lambda x: (-x[1], x[0])",
      "key=lambda x: (-x[1].toordinal(), x[0])"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
   {
-   "bug": "running_check_uses_old_start",
-   "kind": "logic",
+   "bug": "suspension_always_after_earlier_one",
+   "kind": "convention",
    "rule": "If an earlier suspension of the member is still running on that day, the new one begins on the day after the earlier one ends instead.",
    "does": "to see whether the earlier suspension is still running, it compares that suspension's own start with its end, which is always true; so the new one always begins right after the earlier one",
    "unclear": "The effect is the same as `suspension_always_after_earlier_one` in attempt 02. Here the code plainly sets out to check, but uses the wrong date, so it is called logic and another bug.",
@@ -110,7 +117,8 @@
      "if suspension_start <= member_suspensions[member]:",
      "if check_in_date + timedelta(days=1) <= member_suspensions[member]:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "08": [
@@ -125,7 +133,8 @@
      "            suspension_start = returned + timedelta(days=1)\n            suspension_start = next_open_day(suspension_start)\n",
      "            suspension_start = next_open_day(returned) + timedelta(days=1)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "suspensions_in_input_order",
@@ -142,7 +151,8 @@
      "        if returned and overdue_days > 0:\n",
      "        if returned and overdue_days > 0:\n            late.append((check_in_date, returned, member, overdue_days))\n    \n    for check_in_date, returned, member, overdue_days in sorted(late):\n        if True:\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -157,7 +167,8 @@
      "next_open_day(add_days(check_in_date, 1))",
      "add_days(next_open_day(check_in_date), 1)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

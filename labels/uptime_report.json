@@ -11,7 +11,8 @@
      "gap_minutes <= join_gap",
      "gap_minutes <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "next_month_first_minute",
@@ -24,7 +25,8 @@
      "while current <= min(inc_end, month_end):",
      "while current <= min(inc_end, month_end - timedelta(minutes=1)):"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -39,7 +41,8 @@
      "minute - current_incident_end <= join_gap",
      "minute - current_incident_end <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -54,7 +57,8 @@
      "minute - current_end <= join_gap",
      "minute - current_end <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "down_only_in_first_month",
@@ -67,7 +71,8 @@
      "for inc_start, inc_end in month_incidents:",
      "for inc_start, inc_end in incidents:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -82,7 +87,8 @@
      "gap <= join_gap",
      "gap <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "quorum_after_joining",
@@ -99,7 +105,8 @@
      "    incidents = incidents_filtered\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "incident_in_every_month",
@@ -112,7 +119,8 @@
      "                incidents_in_month += 1\n",
      "                incidents_in_month += inc_start >= month_start\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -127,7 +135,8 @@
      "minute - current_stretch[1] <= join_gap",
      "minute - current_stretch[1] <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "module_not_available",
@@ -140,7 +149,8 @@
      "from dateutil.relativedelta import relativedelta\n",
      "\nclass relativedelta:\n    def __init__(self, months):\n        self.months = months\n\n    def __radd__(self, date):\n        month = date.month - 1 + self.months\n        return date.replace(year=date.year + month // 12, month=month % 12 + 1)\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -155,7 +165,8 @@
      "gap <= join_gap",
      "gap <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "leftover_lines_fail",
@@ -172,7 +183,8 @@
      "    total_service_time = sum(m[1].day if (m[1].month == 1) else (datetime(m[0], m[1].month + 1 if m[1].month < 12 else 1, 1) - m[0]).days * 1440 for m in month_boundaries)\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -187,7 +199,8 @@
      "minute - current_incident_end <= join_gap",
      "minute - current_incident_end <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -202,7 +215,8 @@
      "gap <= join_gap",
      "gap <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -217,7 +231,8 @@
      "bad_minutes[i] - current_stretch_end <= join_gap",
      "bad_minutes[i] - current_stretch_end <= join_gap + 1"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

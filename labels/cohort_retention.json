@@ -11,13 +11,14 @@
      "dt_part, offset_part = dt_str.rsplit('+', 1) if '+' in dt_str else dt_str.rsplit('-', 1)\n    if '-' in offset_part:\n        offset_part = '-' + offset_part\n",
      "dt_part, offset_part = dt_str[:-6], dt_str[-6:]\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
   {
    "bug": "first_listed_closing_event_ends_observation",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A user is observed until observed_until, or until the user's earliest event with a type in closing_types if that is earlier",
    "does": "the search stops at the first closing event in the list, which is in no particular order, so a later closing event can end the observation",
    "unclear": "The kind: the code takes the smaller of two times and then stops looking, so it seems to want the earliest. One could also call it a misread convention (which closing event counts).",
@@ -26,13 +27,14 @@
      "end_of_obs = min(end_of_obs, event[\"time_utc\"])\n                break\n",
      "end_of_obs = min(end_of_obs, event[\"time_utc\"])\n"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "05": [
   {
    "bug": "first_listed_closing_event_ends_observation",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A user is observed until observed_until, or until the user's earliest event with a type in closing_types if that is earlier",
    "does": "the search stops at the first closing event in the list, which is in no particular order, so a later closing event can end the observation",
    "unclear": "The kind: the code takes the smaller of two times and then stops looking, so it seems to want the earliest. One could also call it a misread convention (which closing event counts).",
@@ -45,7 +47,8 @@
      "end_of_observation = min(end_of_observation, event[\"utc\"])\n                        break\n",
      "end_of_observation = min(end_of_observation, event[\"utc\"])\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "weeks_without_users_left_out",
@@ -58,13 +61,14 @@
      "sorted_cohort_weeks = sorted(cohorts.keys())",
      "sorted_cohort_weeks = [min(cohorts)]\n    while sorted_cohort_weeks[-1] < max(cohorts):\n        sorted_cohort_weeks.append(sorted_cohort_weeks[-1] + timedelta(days=7))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
   {
    "bug": "first_listed_closing_event_ends_observation",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A user is observed until observed_until, or until the user's earliest event with a type in closing_types if that is earlier",
    "does": "the search stops at the first closing event in the list, which is in no particular order, so a later closing event can end the observation",
    "unclear": "The kind: the code takes the smaller of two times and then stops looking, so it seems to want the earliest. One could also call it a misread convention (which closing event counts).",
@@ -73,7 +77,8 @@
      "obs_end = min(obs_end, event[\"time_utc\"])\n                break\n",
      "obs_end = min(obs_end, event[\"time_utc\"])\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "end_of_observation_kept_for_one_user_only",
@@ -86,13 +91,14 @@
      "cohorts[cohort_week][\"obs_ends\"] = {}",
      "cohorts[cohort_week].setdefault(\"obs_ends\", {})"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
   {
    "bug": "first_listed_closing_event_ends_observation",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A user is observed until observed_until, or until the user's earliest event with a type in closing_types if that is earlier",
    "does": "the search stops at the first closing event in the list, which is in no particular order, so a later closing event can end the observation",
    "unclear": "The kind: the code takes the smaller of two times and then stops looking, so it seems to want the earliest. One could also call it a misread convention (which closing event counts).",
@@ -101,11 +107,12 @@
      "end_of_observation = min(end_of_observation, event_time)\n                break\n",
      "end_of_observation = min(end_of_observation, event_time)\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "first_listed_activity_taken_for_the_start",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Every activity event except the start is a return",
    "does": "of the activity events, the first one in the list is left out as the start, though the list is in no particular order; the real start can then count as a return and a real return is lost",
    "unclear": "The kind: the start itself is found correctly and a comment says 'Skip the start event', so it is taken as a slip. One could also call it a misread convention (which events are returns).",
@@ -114,7 +121,8 @@
      "in activity_events[1:]:",
      "in sorted(activity_events)[1:]:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ]
 }

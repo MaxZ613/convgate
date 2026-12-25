@@ -146,3 +146,7 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   - **Logic:** it can't be told so, as nobody would state such a rule ("only the last user keeps an end date").
   - **Crash:** the failure is an exception, a hang, or an answer of the wrong type, such as text in place of a list.
   - **Same bug:** the wrong rule can be told in the same sentence. Two stated conventions broken by one habit are two bugs.
+  - **What came of it:** the two reviewers agreed on 252 of 259 bugs, all three sortings on 212. A bug's kind is what most of the
+    three say; none was a three-way tie. The main results are also given for the bugs on which all three agree. Where both
+    reviewers asked for a split, a merge or another description, it was made (`tools/settle_labels.py`). All of this
+    is open to the user's changes.

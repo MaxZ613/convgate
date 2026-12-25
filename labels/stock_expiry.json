@@ -15,7 +15,8 @@
      "    # Stock count\n",
      "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "undated_tie_ignores_units_left",
@@ -28,13 +29,14 @@
      "return (1, 0, batch_state[batch_id][\"original_index\"])",
      "return (1, 0, batch_state[batch_id][\"units\"], batch_state[batch_id][\"original_index\"])"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
   {
    "bug": "refused_order_takes_stock",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "An order for more units than all these batches hold together is turned down. It takes nothing from stock.",
    "does": "takes the units out of the batches first, then finds that they aren't enough and reports the order as turned down, but never puts the units back",
    "unclear": "Could be called a convention (does a refused order count towards stock). Called logic, as the code turns the order down and only leaves out undoing it.",
@@ -43,7 +45,8 @@
      "            # Order turned down\n",
      "            # Order turned down\n            for item in taken:\n                batch_state[item[\"id\"]][\"units_left\"] += item[\"units\"]\n"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "03": [
@@ -58,7 +61,8 @@
      "for orig_idx, order in orders:",
      "for orig_idx, order in sorted_orders:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tie_by_units_on_arrival",
@@ -75,7 +79,8 @@
      "return (0, last_day, batch_info[bid][\"units\"],",
      "return (0, last_day, batch_info[bid][\"units\"] - used[bid],"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "count_includes_later_batches",
@@ -88,7 +93,8 @@
      "        remaining = binfo[\"units\"] - used[bid]\n        if remaining <= 0:\n            continue\n        \n        last_day = binfo[\"expires\"]\n        if last_day is not None and last_day < count_date:",
      "        remaining = binfo[\"units\"] - used[bid]\n        if remaining <= 0 or binfo[\"received\"] >= count_date:\n            continue\n        \n        last_day = binfo[\"expires\"]\n        if last_day is not None and last_day < count_date:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -107,7 +113,8 @@
      "    # Stock count\n",
      "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "undated_tie_ignores_units_left",
@@ -120,7 +127,8 @@
      "return (1, 0, info['index'])",
      "return (1, 0, info['units'] - info['used'], info['index'])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "still_on_hold_on_release_day",
@@ -133,7 +141,8 @@
      "order_date <= info['held_until']:",
      "order_date < info['held_until']:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "on_hold_before_held_from",
@@ -146,7 +155,8 @@
      "elif info['held_from'] and order_date",
      "elif info['held_from'] and info['held_from'] <= order_date and order_date"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -161,7 +171,8 @@
      "return (1, 0, batch['original_index'])",
      "return (1, 0, batch['units'], batch['original_index'])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "still_on_hold_on_release_day",
@@ -174,7 +185,8 @@
      "batch['held_from'] <= order_date <= batch['held_until']",
      "batch['held_from'] <= order_date < batch['held_until']"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "on_hold_before_held_from",
@@ -187,11 +199,12 @@
      "elif batch['held_from']:",
      "elif batch['held_from'] and batch['held_from'] <= order_date:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "refused_order_takes_stock",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "An order for more units than all these batches hold together is turned down. It takes nothing from stock.",
    "does": "takes the units out of the batches first, then finds that they aren't enough and reports the order as turned down, but never puts the units back",
    "unclear": "Could be called a convention (does a refused order count towards stock). Called logic, as the code turns the order down and only leaves out undoing it.",
@@ -200,7 +213,8 @@
      "            # Order turned down\n",
      "            # Order turned down\n            for item in taken:\n                batch_state[item['id']]['units'] += item['units']\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "count_includes_later_batches",
@@ -213,7 +227,8 @@
      "        units = batch['units']\n        if units <= 0:\n",
      "        units = batch['units']\n        if units <= 0 or batch['received'] >= count_date:\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -232,7 +247,8 @@
      "datetime(year, month, 1) + relativedelta(months=1)",
      "datetime(year + month // 12, month % 12 + 1, 1)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "orders_not_by_date",
@@ -249,7 +265,8 @@
      "    # Stock count\n",
      "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "undated_tie_ignores_units_left",
@@ -262,7 +279,8 @@
      "return (1, 0, batches.index(batch))",
      "return (1, 0, batch_units[batch[\"id\"]], batches.index(batch))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "still_on_hold_on_release_day",
@@ -275,7 +293,8 @@
      "order_date <= held_until:",
      "order_date < held_until:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "on_hold_before_held_from",
@@ -288,7 +307,8 @@
      "if held_from is not None:",
      "if held_from is not None and held_from <= order_date:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -307,7 +327,8 @@
      "datetime(year, month, 1) + relativedelta(months=1)",
      "datetime(year + month // 12, month % 12 + 1, 1)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "undated_tie_ignores_units_left",
@@ -320,7 +341,8 @@
      "return (1, 0, batch[\"original_index\"])",
      "return (1, 0, batch[\"units\"], batch[\"original_index\"])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "count_includes_later_batches",
@@ -333,7 +355,8 @@
      "        if batch[\"units\"] <= 0:\n            continue\n        \n        expires",
      "        if batch[\"units\"] <= 0 or batch[\"received\"] >= count_date:\n            continue\n        \n        expires"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -348,7 +371,8 @@
      "return (1, 0, info['original_index'])",
      "return (1, 0, info['remaining'], info['original_index'])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dated_tie_ignores_units_left",
@@ -361,7 +385,8 @@
      "info['expires'].toordinal(), info['original_index']",
      "info['expires'].toordinal(), info['remaining'], info['original_index']"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "refused_order_is_null",
@@ -374,7 +399,8 @@
      "taken if taken or remaining_need == 0 else None",
      "taken"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "product_not_yet_received_left_out",
@@ -387,7 +413,8 @@
      "        if info['received'] >= count_date:\n            continue\n        \n        product = info['product']\n        if product not in stock_dict:\n            stock_dict[product] = {'on_hand': 0, 'expiring': 0, 'expired': 0}\n",
      "        product = info['product']\n        if product not in stock_dict:\n            stock_dict[product] = {'on_hand': 0, 'expiring': 0, 'expired': 0}\n        if info['received'] >= count_date:\n            continue\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -406,7 +433,8 @@
      "    # Stock count\n",
      "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "still_on_hold_on_release_day",
@@ -419,11 +447,12 @@
      "held_from <= order_date <= held_until",
      "held_from <= order_date < held_until"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "refused_order_takes_stock",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "An order for more units than all these batches hold together is turned down. It takes nothing from stock.",
    "does": "takes the units out of the batches first, then finds that they aren't enough and reports the order as turned down, but never puts the units back",
    "unclear": "Could be called a convention (does a refused order count towards stock). Called logic, as the code turns the order down and only leaves out undoing it.",
@@ -432,7 +461,8 @@
      "            # Order turned down\n",
      "            # Order turned down\n            for item in taken:\n                batch_units[item[\"id\"]] += item[\"units\"]\n"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "10": [
@@ -451,7 +481,8 @@
      "    # Stock count\n",
      "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "undated_tie_ignores_units_left",
@@ -464,7 +495,8 @@
      "return (1, 0, info[\"original_index\"])",
      "return (1, 0, info[\"units\"] - units_used[batch_id], info[\"original_index\"])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "still_on_hold_on_release_day",
@@ -477,7 +509,8 @@
      "order_date <= info[\"held_until\"]",
      "order_date < info[\"held_until\"]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "on_hold_before_held_from",
@@ -490,7 +523,8 @@
      "if info[\"held_from\"] is not None:",
      "if info[\"held_from\"] is not None and info[\"held_from\"] <= order_date:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

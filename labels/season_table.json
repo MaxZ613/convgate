@@ -11,7 +11,8 @@
      ".timestamp()",
      ".toordinal()"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -26,7 +27,8 @@
      ".timestamp()",
      ".toordinal()"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -41,7 +43,8 @@
      ".timestamp()",
      ".toordinal()"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tied_players_split_one_place",
@@ -54,7 +57,8 @@
      "points_table[place - 1:place]",
      "points_table[place - 1:place - 1 + len(players_at_place)]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -69,7 +73,8 @@
      ".timestamp()",
      ".toordinal()"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorts_missing_place_with_numbers",
@@ -82,7 +87,8 @@
      "sorted(place_groups.keys())",
      "sorted(p for p in place_groups if p is not None)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -97,7 +103,8 @@
      ".timestamp()",
      ".toordinal()"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "negative_room_for_results",
@@ -110,7 +117,8 @@
      "remaining_slots = best - len(disqs)",
      "remaining_slots = max(0, best - len(disqs))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -125,7 +133,8 @@
      ".timestamp()",
      ".toordinal()"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "negative_room_for_results",
@@ -138,7 +147,8 @@
      "remaining_slots = best - len(dqs)",
      "remaining_slots = max(0, best - len(dqs))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -153,7 +163,8 @@
      ".timestamp()",
      ".toordinal()"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "negative_room_for_results",
@@ -166,7 +177,8 @@
      "remaining_slots = best - len(results_to_keep)",
      "remaining_slots = max(0, best - len(results_to_keep))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tied_players_get_full_points",
@@ -183,7 +195,8 @@
      "base_points = points_table[place - 1]",
      "base_points = sum(points_table[place - 1:place - 1 + result[\"tied\"]]) // result[\"tied\"]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "missing_points_field",
@@ -196,7 +209,8 @@
      "sum(r[\"points\"] if r[\"place\"] is not None else 0 for r in results)",
      "sum(r[\"points\"] for r in scored_results)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -211,7 +225,8 @@
      "num_non_disqs_to_count = num_to_count - len(disqs)",
      "num_non_disqs_to_count = max(0, num_to_count - len(disqs))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tied_players_get_full_points",
@@ -224,7 +239,8 @@
      "tied_places = [r[\"place\"] for r in event[\"results\"] if r[\"place\"] == place]",
      "tied_places = range(place, place + tied_count)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

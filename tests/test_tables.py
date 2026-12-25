@@ -55,6 +55,14 @@ def test_the_set_c_report_holds_the_two_planned_comparisons():
     assert "no difference in any of 1 tasks" in main
     assert "-25.0 points; higher in 0, lower in 1 of 2 tasks" in comparison
     assert "- t, late (1 solutions): random 0.0%, edge 50.0%" in report
+    assert "### Only the 0 that all three sortings call a convention\n\nnone" in report
+
+
+def test_the_report_repeats_the_comparisons_for_what_all_sortings_agree_on():
+    c = [row("t", "01", [None, None]), row("u", "01", [0, 0])]
+    labels = {"t": {"01": [MISTAKE | {"agreed": False}]}, "u": {"01": [MISTAKE | {"agreed": True}]}}
+    part = set_c_report(c, [], [row("u", "b", [0, 0])], labels).split("### Only the 1 that all three")[1].split("###")[0]
+    assert "Targeted minus edge: no difference in any of 1 tasks" in part
 
 
 def test_intervals():

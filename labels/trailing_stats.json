@@ -15,7 +15,8 @@
      "return -floor(-x + 0.5)",
      "return floor(x + 0.5)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -32,7 +33,8 @@
      "                            rank_val = i + 1\n                            break\n",
      "                            rank_val = i + 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -47,7 +49,8 @@
      "s_time > restart_time:",
      "s_time >= restart_time:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -68,7 +71,8 @@
      "if rv > value:",
      "if rv >= value:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "same_time_in_reverse_order",
@@ -81,7 +85,8 @@
      "(-results[i][\"time\"], -i)",
      "(-results[i][\"time\"], i)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -96,7 +101,8 @@
      "    output.sort(key=lambda x: (-x[\"time\"], [i for i, (t, _, _) in enumerate(indexed_samples) if t == x[\"time\"]].index(\n        next(i for i, (t, o, _) in enumerate(indexed_samples) if t == x[\"time\"] and \n            sum(1 for j in range(i) if indexed_samples[j][0] == t) == sum(1 for item in output[:output.index(x)] if item[\"time\"] == t)))))\n    \n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "restart_at_own_time_cuts_window",
@@ -113,7 +119,8 @@
      "other_time < r <= time for r in restarts)\n                if not restart_between:\n                    # Check if this sample was flagged",
      "other_time < r < time for r in restarts)\n                if not restart_between:\n                    # Check if this sample was flagged"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "flags_ignore_earlier_flags",
@@ -126,7 +133,8 @@
      "                if not restart_between:\n                    window_samples.append((other_idx, other_value))",
      "                if not restart_between:\n                    window_samples.append((other_idx, None if (other_time, other_orig_idx) in flagged_set else other_value))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_away_from_zero",
@@ -147,7 +155,8 @@
      "rounding=ROUND_HALF_UP))\n        \n        rank = None",
      "rounding=ROUND_HALF_DOWN))\n        \n        rank = None"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rank_one_too_low",
@@ -160,7 +169,8 @@
      "                    current_rank = i + 1\n                else:\n                    current_rank = i + 1\n        \n        output.append(",
      "                    current_rank = i + 2\n                else:\n                    current_rank = i + 2\n        \n        output.append("
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -173,7 +183,8 @@
      "            \n            current_rank = 1\n            for i, val in enumerate(all_values):\n                if val == value:\n                    rank = current_rank\n                    break\n",
      "            \n            current_rank = 1\n            for i, val in enumerate(all_values):\n                if val == value:\n                    rank = current_rank\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -192,7 +203,8 @@
      "                if mean_float >= 0:\n                    mean = floor(mean_float + 0.5)\n                else:\n                    mean = -floor(-mean_float + 0.5)\n                \n                if sample[\"value\"] is not None:",
      "                if mean_float >= 0:\n                    mean = -floor(0.5 - mean_float)\n                else:\n                    mean = floor(mean_float + 0.5)\n                \n                if sample[\"value\"] is not None:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -205,7 +217,8 @@
      "                    \n                    ranks = {}\n                    current_rank = 1\n                    for i, v in enumerate(all_values):\n                        if v not in ranks:\n                            ranks[v] = current_rank\n",
      "                    \n                    ranks = {}\n                    current_rank = 1\n                    for i, v in enumerate(all_values):\n                        ranks[v] = current_rank\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "flags_ignore_earlier_flags",
@@ -218,7 +231,8 @@
      "                    for _, s in samples_by_time[t]:\n                        window_samples.append(s)",
      "                    for s_idx, s in samples_by_time[t]:\n                        window_samples.append({\"value\": None} if (t, s_idx) in flagged_set else s)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -233,7 +247,8 @@
      "span = data[\"span\"]\n",
      "span = data[\"span\"] + 1  # times are whole seconds, so \"> t - span\" now takes in the start\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "restart_at_own_time_cuts_window",
@@ -250,7 +265,8 @@
      "        \n        most_recent_restart = None\n        for r in restarts:\n            if r < t:\n                most_recent_restart = r\n            elif r == t:\n                most_recent_restart = r\n                break\n",
      "        \n        most_recent_restart = None\n        for r in restarts:\n            if r < t:\n                most_recent_restart = r\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "samples_at_the_restart_left_out",
@@ -275,7 +291,8 @@
      "other[\"time\"] > most_recent_restart) and",
      "other[\"time\"] >= most_recent_restart) and"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "flags_ignore_earlier_flags",
@@ -288,7 +305,8 @@
      "window.append((other_idx, other))\n        \n        num_samples = ",
      "window.append((other_idx, {**other, \"value\": None} if other_idx in flagged else other))\n        \n        num_samples = "
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_away_from_zero",
@@ -305,7 +323,8 @@
      "            if mean_exact >= 0:\n                mean = floor(mean_exact + 0.5)\n            else:\n                mean = -floor(-mean_exact + 0.5)\n            \n            if value is not None:",
      "            if mean_exact >= 0:\n                mean = -floor(0.5 - mean_exact)\n            else:\n                mean = floor(mean_exact + 0.5)\n            \n            if value is not None:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -320,7 +339,8 @@
      "if restart_time <= time:",
      "if restart_time < time:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "samples_at_the_restart_left_out",
@@ -337,7 +357,8 @@
      "other_time == window_start and other_time > last_restart",
      "other_time == window_start and other_time >= last_restart"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rank_without_the_trimmed_values",
@@ -350,11 +371,12 @@
      "                    all_values = values + [value]\n",
      "                    all_values = [v for _, v, is_missing in window_samples if not is_missing] + [value]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "negative_mean_always_rounded_down",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The mean is rounded to the nearest whole number. If it is exactly halfway between two whole numbers, it is rounded to the one closer to zero.",
    "does": "rounds every negative mean that isn't whole down (-2.1 gives -3): it takes the whole number below where its own comparisons need the one above",
    "unclear": "Could be called a convention, as it is about rounding. Called logic, as the code's own comment and comparisons aim at the right rule and one wrong function undoes it.",
@@ -363,7 +385,8 @@
      "upper = floor(x)",
      "upper = -floor(-x)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "same_time_in_reverse_order",
@@ -376,7 +399,8 @@
      "(-x[0], -x[1])",
      "(-x[0], x[1])"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -391,7 +415,8 @@
      "window_samples.append((prev_orig_idx, prev_sample))",
      "window_samples.append((prev_orig_idx, {**prev_sample, \"value\": None} if prev_orig_idx in flagged_set else prev_sample))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -404,7 +429,8 @@
      "                    rank = i + 1\n                    break\n",
      "                    rank = i + 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -419,7 +445,8 @@
      "span = data[\"span\"]\n",
      "span = data[\"span\"] + 1  # times are whole seconds, so \"> t - span\" now takes in the start\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "samples_at_the_restart_left_out",
@@ -436,7 +463,8 @@
      "if window_start < s[\"time\"] < time]\n        \n        window_values = []",
      "if window_start < s[\"time\"] < time or time - span < s[\"time\"] == last_restart]\n        \n        window_values = []"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "flags_ignore_earlier_flags",
@@ -449,11 +477,12 @@
      "window_values = [s[\"value\"] for s, _ in window_items]",
      "window_values = [None if (i, s[\"time\"]) in flagged else s[\"value\"] for s, i in window_items]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "mean_cut_off_instead_of_rounded",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The mean is rounded to the nearest whole number.",
    "does": "applies the rounding to the number of values instead of to the mean, because of a missing pair of brackets, and then cuts off the decimals (2.9 gives 2)",
    "unclear": "",
@@ -466,7 +495,8 @@
      "mean_result = int(Decimal(sum(vals)) / Decimal(len(vals))\n",
      "mean_result = int((Decimal(sum(vals)) / Decimal(len(vals)))\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "half_away_from_zero",
@@ -487,7 +517,8 @@
      "rounding=ROUND_HALF_UP))\n        \n        if is_usable and value is not None:",
      "rounding=ROUND_HALF_DOWN))\n        \n        if is_usable and value is not None:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -500,7 +531,8 @@
      "if v > value:",
      "if v >= value:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -519,7 +551,8 @@
      "        value = sample[\"value\"]\n        \n        window_start = time - span\n        window_end = time\n        \n        last_restart = -1\n        for restart_time in restarts:\n            if restart_time <= time:",
      "        value = sample[\"value\"]\n        \n        window_start = time - span\n        window_end = time\n        \n        last_restart = -1\n        for restart_time in restarts:\n            if restart_time < time:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "samples_at_the_restart_left_out",
@@ -536,7 +569,8 @@
      "ws_time > last_restart:\n                window_samples.append((j, ws))\n        \n        total_samples = len(window_samples)\n        missing_count = sum(1 for _, ws in window_samples if ws[\"value\"] is None)\n        \n        # For usability, count flagged as missing",
      "ws_time >= last_restart:\n                window_samples.append((j, ws))\n        \n        total_samples = len(window_samples)\n        missing_count = sum(1 for _, ws in window_samples if ws[\"value\"] is None)\n        \n        # For usability, count flagged as missing"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "flags_ignore_earlier_flags",
@@ -553,7 +587,8 @@
      "        missing_count = sum(1 for _, ws in window_samples if ws[\"value\"] is None)\n        non_missing_count",
      "        window_samples = [(j, {**ws, \"value\": None} if j in flagged_set else ws) for j, ws in window_samples]\n        missing_count = sum(1 for _, ws in window_samples if ws[\"value\"] is None)\n        non_missing_count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "flagged_not_reported_as_missing",
@@ -566,7 +601,8 @@
      "\"missing\": missing_count,",
      "\"missing\": effective_missing,"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rank_counts_flagged_values",
@@ -579,7 +615,8 @@
      "all_values = [ws[\"value\"] for j, ws in window_samples if ws[\"value\"] is not None]",
      "all_values = [ws[\"value\"] for j, ws in window_samples if ws[\"value\"] is not None and j not in flagged_set]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -592,7 +629,8 @@
      "if v > value]",
      "if v >= value]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "output_is_the_input_reversed",
@@ -605,7 +643,8 @@
      "results.reverse()",
      "results = [results[i] for i in sorted(range(len(samples)), key=lambda i: (-samples[i][\"time\"], i))]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -624,7 +663,8 @@
      "window_samples.append(s)",
      "window_samples.append({\"value\": None} if (st, idx) in flagged_set else s)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_away_from_zero",
@@ -645,7 +685,8 @@
      "rounding=ROUND_HALF_UP))\n        \n        # Rank",
      "rounding=ROUND_HALF_DOWN))\n        \n        # Rank"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "equal_values_take_the_first_place",
@@ -658,7 +699,8 @@
      "                if val not in rank_dict:\n                    rank_dict[val] = current_rank\n",
      "                rank_dict[val] = current_rank\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

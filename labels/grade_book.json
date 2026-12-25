@@ -11,7 +11,8 @@
      "if due <= as_of:",
      "if due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -24,7 +25,8 @@
      "for m in dropped_marks]",
      "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -39,7 +41,8 @@
      "                    if asg_due <= as_of:",
      "                    if asg_due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "deduction_cut_to_whole",
@@ -60,11 +63,12 @@
      "points // 2",
      "Fraction(points, 2)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "result_capped_at_10_percent",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A result above 100 percent is set to 100 percent.",
    "does": "the result is in tenths of a percent there but is limited to 100, so nothing gets above 10 percent",
    "unclear": "Could be called a mix-up of units, a misread convention.",
@@ -73,7 +77,8 @@
      "100, (total_points * 1000)",
      "1000, (total_points * 1000)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "result_cut_off",
@@ -86,7 +91,8 @@
      "(total_points * 1000) // total_max",
      "(total_points * 2000 + total_max) // (2 * total_max)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "total_and_minimum_from_rounded_results",
@@ -115,7 +121,8 @@
      "if (category_results[cat_name] / 10)",
      "if (exact_results[cat_name] / 10)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "grade_from_rounded_total",
@@ -132,7 +139,8 @@
      "<= (total / 10)",
      "<= (exact_total / 10)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_rounded_to_even",
@@ -145,7 +153,8 @@
      "round((weighted_sum / weight_sum))",
      "int((2 * weighted_sum + weight_sum) // (2 * weight_sum))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -160,7 +169,8 @@
      "if assign_due <= as_of:",
      "if assign_due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "points_cut_to_whole",
@@ -173,7 +183,8 @@
      "int(Decimal(points) - deduction)",
      "Decimal(points) - deduction"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -186,7 +197,8 @@
      "for m in dropped_marks]",
      "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -201,7 +213,8 @@
      "elif due_date <= as_of:",
      "elif due_date < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "points_cut_to_whole",
@@ -214,7 +227,8 @@
      "int(Decimal(points) - deduction)",
      "Decimal(points) - deduction"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -227,7 +241,8 @@
      "[regular_marks[i][2] for i in range(num_to_drop)]",
      "sorted((regular_marks[i][2] for i in range(num_to_drop)), key=asg_order.get)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "total_and_minimum_from_rounded_results",
@@ -252,7 +267,8 @@
      "cat_result['result'] < minimum * 10",
      "exact_results[i] < minimum"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "grade_from_rounded_total",
@@ -265,7 +281,8 @@
      "total_int >= grade_entry['from'] * 10",
      "weighted_sum / total_weight >= grade_entry['from']"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -280,7 +297,8 @@
      "return json.dumps(results, separators=(',', ':'))",
      "return results"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "missing_due_today_counts_as_0",
@@ -293,7 +311,8 @@
      "if asg_due <= as_of:",
      "if asg_due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tie_drops_last_assignment_first",
@@ -306,7 +325,8 @@
      "-m[\"index\"]",
      "m[\"index\"]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -319,7 +339,8 @@
      "            # Calculate category result\n",
      "            dropped_indices.sort(key=lambda id: next(m[\"index\"] for m in regular_marks if m[\"id\"] == id))\n            # Calculate category result\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_rounded_to_even",
@@ -336,7 +357,8 @@
      "round(total_percent * 10)",
      "int((total_percent * 20 + 1) // 2)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "inexact_arithmetic",
@@ -361,7 +383,8 @@
      " points = 0\n",
      " points = Fraction(0)\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -376,7 +399,8 @@
      "if due <= as_of:",
      "if due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -389,7 +413,8 @@
      "for m in dropped_marks]",
      "for m in sorted(dropped_marks, key=lambda m: m[\"asgn_index\"])]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -404,7 +429,8 @@
      "if assign_due <= as_of:",
      "if assign_due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "points_cut_to_whole",
@@ -417,7 +443,8 @@
      "int(Decimal(points) - deduction)",
      "Decimal(points) - deduction"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -430,7 +457,8 @@
      "for m in dropped_marks]",
      "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -445,7 +473,8 @@
      "for cat_name in data[\"categories\"]:",
      "for cat_name in categories:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "missing_due_today_counts_as_0",
@@ -458,7 +487,8 @@
      "if due <= as_of:",
      "if due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "deduction_limit_half_of_max",
@@ -471,7 +501,8 @@
      "max_deduction = Decimal(asg[\"max\"]) * Decimal(\"0.5\")",
      "max_deduction = points / 2"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -484,7 +515,8 @@
      "for m in regular_marks_sorted[:drop_count]]",
      "for m in sorted(regular_marks_sorted[:drop_count], key=lambda m: m[\"asg_index\"])]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -499,7 +531,8 @@
      "return json.dumps(results, separators=(',', ':'))",
      "return results"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "missing_due_today_counts_as_0",
@@ -512,7 +545,8 @@
      "if asg_due <= as_of:",
      "if asg_due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -525,7 +559,8 @@
      "for m in sorted_for_drop[:num_to_drop]]",
      "for m in sorted(sorted_for_drop[:num_to_drop], key=lambda m: m[\"asg_index\"])]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "total_and_minimum_from_rounded_results",
@@ -550,7 +585,8 @@
      "result / 10 < cat_minimum",
      "exact_results[cat_name] < cat_minimum"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_rounded_to_even",
@@ -567,7 +603,8 @@
      "round(total_percent * 10)",
      "int((total_percent * 20 + 1) // 2)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "inexact_arithmetic",
@@ -592,7 +629,8 @@
      " points = 0\n",
      " points = Fraction(0)\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -607,7 +645,8 @@
      "return json.dumps(result_list, separators=(',', ':'))",
      "return result_list"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "missing_due_today_counts_as_0",
@@ -620,7 +659,8 @@
      "if ass_due <= as_of:",
      "if ass_due < as_of:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dropped_in_order_of_dropping",
@@ -633,7 +673,8 @@
      "for i in range(num_to_drop):\n                    dropped_ids.append(sorted_marks[i][4][\"id\"])",
      "for mark in sorted(sorted_marks[:num_to_drop], key=lambda x: x[3]):\n                    dropped_ids.append(mark[4][\"id\"])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_rounded_to_even",
@@ -650,7 +691,8 @@
      "round(total_result * 10)",
      "int((total_result * 20 + 1) // 2)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "inexact_arithmetic",
@@ -675,7 +717,8 @@
      " points = 0\n",
      " points = Fraction(0)\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

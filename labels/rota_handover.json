@@ -23,7 +23,8 @@
      "stretch_start.isoformat(),\n        \"end\"",
      "stretch_start.isoformat(timespec=\"minutes\"),\n        \"end\""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -44,7 +45,8 @@
      "while current_date < turn_b_end.date():",
      "while datetime.combine(current_date, datetime.min.time()) < turn_b_end:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "passed_over_moved_back",
@@ -69,7 +71,8 @@
      "            else:\n                queue.append(person)",
      "            else:\n                pass"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "weekend_by_start_of_block",
@@ -82,11 +85,12 @@
      "next_hour = current + timedelta(hours=1)",
      "next_hour = min(current + timedelta(hours=1), current.replace(hour=0, minute=0) + timedelta(days=1))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -95,7 +99,8 @@
      "ceil(hours)",
      "ceil(round(hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "minute_by_minute_too_slow",
@@ -112,7 +117,8 @@
      "    dt = report_start\n",
      "    changes = [report_end]\n    changes += [datetime.combine(first_day.date(), handover_time) + timedelta(days=n * turn_days) for n in range(turns + 1)]\n    changes += [t for start, end, _ in cover_intervals for t in (start, end)]\n    dt = report_start\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "end_minute_counted",
@@ -125,7 +131,8 @@
      "if next_person != current_person:",
      "if next_person != current_person and next_dt < report_end:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -144,7 +151,8 @@
      "end.isoformat()",
      "end.isoformat(timespec=\"minutes\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -165,10 +173,11 @@
      "while current_date < turn2_end.date():",
      "while datetime.combine(current_date, datetime.min.time()) < turn2_end:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
-   "bug": "weekend_by_start_of_block",
+   "bug": "weekend_by_start_of_24_hours",
    "kind": "convention",
    "rule": "Time that falls on a Saturday or a Sunday, by the calendar date, is counted twice.",
    "does": "It cuts a stretch into blocks of 24 hours, counted from its start, and counts a whole block by the date on which it begins, also if midnight falls inside it.",
@@ -178,11 +187,12 @@
      "(current + timedelta(days=1)).date(), current.time())",
      "(current + timedelta(days=1)).date(), datetime.min.time())"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -191,7 +201,8 @@
      "ceil(hours)",
      "ceil(round(hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "later_starting_cover_wins",
@@ -208,7 +219,8 @@
      "new_person = event_value",
      "new_person = get_on_call_person(current_turn_idx, active_covers)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "cover_end_drops_all",
@@ -229,7 +241,8 @@
      "if p != event_value]\n            new_person",
      "if p != event_value or still_covers(p, event_time)]\n            new_person"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "same_minute_changes_split",
@@ -242,7 +255,8 @@
      "    # Calculate points\n",
      "    joined = []\n    for start, end, person in stretches:\n        if joined and joined[-1][2] == person:\n            joined[-1] = (joined[-1][0], end, person)\n        else:\n            joined.append((start, end, person))\n    stretches = joined\n\n    # Calculate points\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -261,7 +275,8 @@
      "stretch_end.isoformat()",
      "stretch_end.isoformat(timespec=\"minutes\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "passed_over_moved_back",
@@ -286,11 +301,12 @@
      "            else:\n                queue.append(person)",
      "            else:\n                pass"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -299,7 +315,8 @@
      "ceil(hours)",
      "ceil(round(hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "stretches_not_joined",
@@ -312,7 +329,8 @@
      "        if stretch_start < stretch_end:\n",
      "        if stretches and stretches[-1][\"person\"] == on_call_person:\n            stretch_start = datetime.fromisoformat(stretches.pop()[\"start\"])\n        if stretch_start < stretch_end:\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -331,7 +349,8 @@
      "end.isoformat()",
      "end.isoformat(timespec=\"minutes\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -344,7 +363,8 @@
      "while current_date < end.date():",
      "while datetime.combine(current_date, datetime.min.time()) < end:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "passed_over_moved_back",
@@ -369,11 +389,12 @@
      "            else:\n                queue.append(person)",
      "            else:\n                pass"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -382,7 +403,8 @@
      "ceil(hours)",
      "ceil(round(hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "05": [
@@ -409,7 +431,8 @@
      "stretch_start.isoformat(),\n            \"end\"",
      "stretch_start.isoformat(timespec=\"minutes\"),\n            \"end\""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -426,7 +449,8 @@
      "while current_date < end.date():",
      "while datetime.combine(current_date, datetime.min.time()) < end:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "weekend_by_start_of_block",
@@ -439,11 +463,12 @@
      "next_hour = current + timedelta(hours=1)",
      "next_hour = min(current + timedelta(hours=1), current.replace(hour=0, minute=0) + timedelta(days=1))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -452,7 +477,8 @@
      "ceil(hours)",
      "ceil(round(hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "minute_by_minute_too_slow",
@@ -469,7 +495,8 @@
      "    # Sample every minute in report period\n",
      "    changes = [report_end]\n    changes += [datetime.combine(first_day.date(), handover) + timedelta(days=n * turn_days) for n in range(turns + 1)]\n    changes += [t for start, end, _ in cover_intervals for t in (start, end)]\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -488,11 +515,12 @@
      "stretch[\"end\"].isoformat()",
      "stretch[\"end\"].isoformat(timespec=\"minutes\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -501,7 +529,8 @@
      "ceil(total_hours)",
      "ceil(round(total_hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "cover_takes_whole_turn",
@@ -514,7 +543,8 @@
      "entry[\"person\"] = cover_person",
      "pass  # the covers are applied to each piece below"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -533,7 +563,8 @@
      "end.isoformat()",
      "end.isoformat(timespec=\"minutes\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -550,11 +581,12 @@
      "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    return False",
      "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    return False"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -563,7 +595,8 @@
      "ceil(total_hours)",
      "ceil(round(total_hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "cover_takes_whole_turn",
@@ -584,11 +617,12 @@
      "min(turn_end, report_end)",
      "min(turn_end, piece_end)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "vacant_start_left_out",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "`stretches` covers the whole reported time. `person` is null if nobody is on call.",
    "does": "If nobody is on call when the report starts, that first stretch is left out.",
    "unclear": "",
@@ -597,7 +631,8 @@
      "if on_call_person != current_person:",
      "if on_call_person != current_person or current_start is None:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "08": [
@@ -616,7 +651,8 @@
      "end.isoformat()",
      "end.isoformat(timespec=\"minutes\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -633,11 +669,12 @@
      "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    return False",
      "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    return False"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -646,7 +683,8 @@
      "-(-hours // 1)",
      "-(-round(hours * 60) // 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "later_starting_cover_wins",
@@ -659,7 +697,8 @@
      "sorted(cover_intervals, key=lambda x: x[0])",
      "cover_intervals"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "stretches_not_joined",
@@ -672,7 +711,8 @@
      "        stretches_list.append((current_time, stretch_end, on_call_person))\n",
      "        if stretches_list and stretches_list[-1][2] == on_call_person:\n            stretches_list[-1] = (stretches_list[-1][0], stretch_end, on_call_person)\n        else:\n            stretches_list.append((current_time, stretch_end, on_call_person))\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -687,7 +727,8 @@
      "\"stretches\": stretches,",
      "\"stretches\": [{**s, \"start\": s[\"start\"][:16], \"end\": s[\"end\"][:16]} for s in stretches],"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -700,11 +741,12 @@
      "while current < end.date():",
      "while datetime.combine(current, datetime.min.time()) < end:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -713,7 +755,8 @@
      "ceil(total_hours)",
      "ceil(round(total_hours * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "later_starting_cover_wins",
@@ -726,7 +769,8 @@
      "        for start, end, p, is_cover in intervals:\n            if is_cover and",
      "        for start, end, p, is_cover in events:\n            if is_cover and"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "free_never_true",
@@ -739,7 +783,8 @@
      "            current += timedelta(days=1)\n        return False",
      "            current += timedelta(days=1)\n        return True"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "points_from_text",
@@ -752,7 +797,8 @@
      "calculate_points(stretch[\"start\"], stretch[\"end\"])",
      "calculate_points(datetime.fromisoformat(stretch[\"start\"]), datetime.fromisoformat(stretch[\"end\"]))"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "joined_end_not_text",
@@ -765,7 +811,8 @@
      "stretches[-1][\"end\"] = seg_end",
      "stretches[-1][\"end\"] = seg_end.isoformat()"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "null_compared_with_name",
@@ -778,7 +825,8 @@
      "intervals.sort()",
      "intervals.sort(key=lambda x: (x[0], x[1], x[2] or \"\", x[3]))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -805,7 +853,8 @@
      "stretch_start.isoformat(),\n        \"end\"",
      "stretch_start.isoformat(timespec=\"minutes\"),\n        \"end\""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "last_date_not_checked",
@@ -818,11 +867,12 @@
      "while current_date < end.date():",
      "while datetime.combine(current_date, datetime.min.time()) < end:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "float_hours_rounded_up",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The points of each stretch are rounded up to a whole number.",
    "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
    "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
@@ -831,7 +881,8 @@
      "ceil(total_points)",
      "ceil(round(total_points * 60) / 60)"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "later_starting_cover_wins",
@@ -844,7 +895,8 @@
      "covers_sorted = sorted(covers, key=lambda x: (datetime.fromisoformat(x[\"start\"]), datetime.fromisoformat(x[\"end\"])))",
      "covers_sorted = covers"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_stretch_at_start",
@@ -857,7 +909,8 @@
      "if idx > 0:",
      "if moment > stretch_start:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

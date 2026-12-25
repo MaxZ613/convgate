@@ -11,7 +11,8 @@
      "(principal / count).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -24,7 +25,8 @@
      "return interest.quantize(Decimal(\"0.01\")",
      "return interest.quantize(Decimal(\"1\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_from_payment_date",
@@ -37,7 +39,8 @@
      "previous_payment_date = payment_date",
      "previous_payment_date = due_date"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -52,7 +55,8 @@
      "(principal / Decimal(count)).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -65,7 +69,8 @@
      "interest_exact.quantize(Decimal('0.01')",
      "interest_exact.quantize(Decimal('1')"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_added_to_balance",
@@ -78,7 +83,8 @@
      "        balance += interest\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -93,7 +99,8 @@
      "(principal / Decimal(count)).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -106,7 +113,8 @@
      "Decimal(360)).quantize(Decimal('0.01')",
      "Decimal(360)).quantize(Decimal('1')"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_from_payment_date",
@@ -119,7 +127,8 @@
      "'date_obj': payment_date,",
      "'date_obj': due_date,"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_added_to_balance",
@@ -132,7 +141,8 @@
      "        balance += interest\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "paid_off_payment_not_listed",
@@ -145,7 +155,8 @@
      "        if balance <= 0:\n            break\n        \n        # Calculate interest\n",
      "        # Calculate interest\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -160,7 +171,8 @@
      "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -173,7 +185,8 @@
      "Decimal(360)).quantize(Decimal(\"0.01\")",
      "Decimal(360)).quantize(Decimal(\"1\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_added_to_balance",
@@ -186,11 +199,12 @@
      "        balance += interest\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "search_back_never_runs",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "If the next working day is in another calendar month than the due date, the payment date is the last working day before the due date instead.",
    "does": "the search for the last working day starts at the end of the month before and stops at once, so the due date itself is used although it is not a working day",
    "unclear": "The code's own comment says 'use last working day of due month', so it set out to do nearly the right thing. One could still call it a wrongly handled payment date (convention).",
@@ -199,7 +213,8 @@
      "last_day = due_date.replace(day=1) - timedelta(days=1)\n        while last_day >= due_date:",
      "last_day = due_date - timedelta(days=1)\n        while last_day.month == due_date.month:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "05": [
@@ -214,7 +229,8 @@
      "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -227,7 +243,8 @@
      "Decimal(360)).quantize(Decimal(\"0.01\")",
      "Decimal(360)).quantize(Decimal(\"1\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_from_payment_date",
@@ -244,7 +261,8 @@
      "        prev_payment_date = payment_date\n",
      "        prev_payment_date = payment_date\n        prev_due_date = due_date\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_added_to_balance",
@@ -257,7 +275,8 @@
      "        balance += interest\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "earlier_extras_taken_off_again",
@@ -270,7 +289,8 @@
      "extra_used += min(extra_amount, max(Decimal(0), balance))\n                balance -= extra_used",
      "extra_now = min(extra_amount, max(Decimal(0), balance))\n                extra_used += extra_now\n                balance -= extra_now"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -285,7 +305,8 @@
      "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -298,7 +319,8 @@
      ".quantize(\n            Decimal(\"0.01\")",
      ".quantize(\n            Decimal(\"1\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_from_payment_date",
@@ -315,7 +337,8 @@
      "        prev_payment_date = payment_date\n",
      "        prev_payment_date = payment_date\n        prev_due_date = due_date\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -330,7 +353,8 @@
      "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -343,7 +367,8 @@
      ".quantize(\n                Decimal(\"0.01\")",
      ".quantize(\n                Decimal(\"1\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_from_payment_date",
@@ -360,7 +385,8 @@
      "        previous_payment_date = payment_date\n",
      "        previous_payment_date = payment_date\n        prev_due_date = due_date\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -375,7 +401,8 @@
      "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -388,11 +415,12 @@
      "Decimal(360)).quantize(Decimal(\"0.01\")",
      "Decimal(360)).quantize(Decimal(\"1\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "first_period_has_no_days",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The period of the first payment runs from start to first_due.",
    "does": "the first payment's period runs from its due date to the same due date, so it has 0 days and no interest",
    "unclear": "Taken as a slip, as a period from a date to itself makes no sense; one could also call it a wrong start of the first period (convention).",
@@ -401,7 +429,8 @@
      "due_date if payment_num == 1 else",
      "start_date if payment_num == 1 else"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "09": [
@@ -416,7 +445,8 @@
      "(principal / count).quantize(Decimal('0.01'), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -429,7 +459,8 @@
      ".quantize(\n            Decimal('0.01')",
      ".quantize(\n            Decimal('1')"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_from_payment_date",
@@ -446,7 +477,8 @@
      "        prev_payment_date = payment_date\n",
      "        prev_payment_date = payment_date\n        prev_due_date = due_date\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_added_to_balance",
@@ -459,7 +491,8 @@
      "        balance += interest\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -474,7 +507,8 @@
      "(principal / Decimal(count)).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN)",
      "principal // count"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_not_whole_cent",
@@ -487,7 +521,8 @@
      ".quantize(\n            Decimal(\"0.01\")",
      ".quantize(\n            Decimal(\"1\")"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "interest_added_to_balance",
@@ -500,7 +535,8 @@
      "        balance += interest\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "uses_missing_package",
@@ -517,7 +553,8 @@
      "        due_date = first_due + relativedelta(months=(payment_num - 1) * every)\n",
      "        months = first_due.month - 1 + (payment_num - 1) * every\n        year, month = first_due.year + months // 12, months % 12 + 1\n        last = (datetime(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)).day\n        due_date = datetime(year, month, min(first_due.day, last)).date()\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

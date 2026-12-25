@@ -11,11 +11,12 @@
      "upd['delay'] for upd in",
      "upd['delay'] and max(0, upd['delay']) for upd in"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "cancelled_taken_for_no_update",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "delay is null if it is cancelled; expected is null for a cancelled departure",
    "does": "an update with the delay null is treated as if there were no update, so the cancelled departure is shown as running on time",
    "unclear": "The kind: the code has a branch for cancelled departures that is never reached, so it is taken as a slip. One could also call it a misread convention (what null means).",
@@ -28,7 +29,8 @@
      "elif delay == -1 and (trip_id, day_str) in updates and updates[(trip_id, day_str)] is None:",
      "elif delay is None:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "02": [
@@ -43,7 +45,8 @@
      "upd['delay'] for upd in",
      "upd['delay'] and max(0, upd['delay']) for upd in"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -60,7 +63,8 @@
      "final_departures.sort(key=lambda d: (d['planned_min'],",
      "final_departures.sort(key=lambda d: (d['planned_datetime'],"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -79,11 +83,12 @@
      "expected_dt = service_day +",
      "expected_dt = datetime.combine(service_day, datetime.min.time()) +"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "cancelled_taken_for_no_update",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "delay is null if it is cancelled; expected is null for a cancelled departure",
    "does": "an update with the delay null is treated as if there were no update, so the cancelled departure is shown as running on time",
    "unclear": "The kind: the code has a branch for cancelled departures that is never reached, so it is taken as a slip. One could also call it a misread convention (what null means).",
@@ -100,7 +105,8 @@
      "'is_cancelled': delay is not None and not isinstance(delay, int)",
      "'is_cancelled': delay is None and (trip_id, str(service_day)) in updates"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "window_uses_planned_time",
@@ -117,7 +123,8 @@
      "if minutes_from_now is not None and 0 < minutes_from_now <= within:",
      "if 0 < minutes_from_now + max(0, updates.get((trip_id, str(service_day))) or 0) <= within:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_clock_time",
@@ -130,7 +137,8 @@
      "'planned_mins': actual_minutes,",
      "'planned_mins': actual_minutes + (actual_date - now_date).days * 1440,"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -145,7 +153,8 @@
      "u['delay'] for u in",
      "u['delay'] and max(0, u['delay']) for u in"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "window_uses_planned_time",
@@ -158,7 +167,8 @@
      "minutes_after_now = (actual_dt - now_dt)",
      "minutes_after_now = (actual_dt + timedelta(minutes=delay or 0) - now_dt)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -171,7 +181,8 @@
      "departures.sort(key=lambda x: (x['planned_minutes'],",
      "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_minutes'],"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -190,7 +201,8 @@
      "if expected is None or expected <= now_minutes + within:",
      "if expected_minutes <= now_minutes + within:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -203,7 +215,8 @@
      "        x['planned'],\n",
      "        datetime.strptime(x['day'], '%Y-%m-%d') + timedelta(minutes=x['planned']),\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -218,7 +231,8 @@
      "u['delay'] for u in",
      "u['delay'] and max(0, u['delay']) for u in"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -231,7 +245,8 @@
      "departures.sort(key=lambda x: (x['planned_minutes'],",
      "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_minutes'],"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "yesterday_moved_a_day_later",
@@ -248,7 +263,8 @@
      "planned_time + 24 * 60 > now_time_minutes and planned_time + 24 * 60 <=",
      "planned_time - 24 * 60 > now_time_minutes and planned_time - 24 * 60 <="
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tomorrow_window_counted_from_midnight",
@@ -265,7 +281,8 @@
      "is_on_board = planned_time <= within",
      "is_on_board = planned_time + 24 * 60 <= now_time_minutes + within"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "07": [
@@ -280,7 +297,8 @@
      "updates[key] = upd['delay']",
      "updates[key] = upd['delay'] and max(0, upd['delay'])"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -293,7 +311,8 @@
      "departures.sort(key=lambda x: (x['planned_sort'],",
      "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_sort'],"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "after_midnight_moved_a_day_too_far",
@@ -306,7 +325,8 @@
      "actual_day = current_date + timedelta(days=1)\n",
      "actual_day = current_date\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "exception_outside_the_period_ignored",
@@ -323,7 +343,8 @@
      "runs = weekday_name in weekdays",
      "runs = weekday_name in weekdays\n                runs = runs and from_date <= current_date <= to_date"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -338,7 +359,8 @@
      "u[\"delay\"] for u in",
      "u[\"delay\"] and max(0, u[\"delay\"]) for u in"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -351,7 +373,8 @@
      "departures.sort(key=lambda x: (x[\"planned\"],",
      "departures.sort(key=lambda x: (datetime.fromisoformat(x[\"day\"]) + timedelta(minutes=x[\"planned\"]),"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "yesterday_always_on_the_board",
@@ -364,7 +387,8 @@
      "elif check_day > now_date:",
      "else:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -379,7 +403,8 @@
      "u['delay'] for u in",
      "u['delay'] and max(0, u['delay']) for u in"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -392,7 +417,8 @@
      "departures.sort(key=lambda x: (x['planned_minutes'],",
      "departures.sort(key=lambda x: (x['service_day'].toordinal() * 1440 + x['planned_minutes'],"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "exception_outside_the_period_ignored",
@@ -409,7 +435,8 @@
      "runs = current_date.weekday() in weekday_set",
      "runs = current_date.weekday() in weekday_set\n                runs = runs and from_date <= current_date <= to_date"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "every_service_day_taken_for_today",
@@ -422,7 +449,8 @@
      "                    if check_time > now_time_minutes and",
      "                    check_time += (service_day - now_date).days * 24 * 60\n                    if check_time > now_time_minutes and"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "10": [
@@ -437,7 +465,8 @@
      "upd['delay'] for upd in",
      "upd['delay'] and max(0, upd['delay']) for upd in"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "sorted_by_time_since_start_of_service_day",
@@ -450,7 +479,8 @@
      "departures.sort(key=lambda x: (x['planned_minutes'],",
      "departures.sort(key=lambda x: (datetime.fromisoformat(x['day']) + timedelta(minutes=x['planned_minutes']),"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "every_service_day_taken_for_today",
@@ -463,7 +493,8 @@
      "    for day_offset in range(2):\n",
      "    for day_offset in range(2):\n        now_minutes = now_dt.hour * 60 + now_dt.minute - day_offset * 24 * 60\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "yesterday_not_looked_at",
@@ -476,7 +507,8 @@
      "for day_offset in range(2):",
      "for day_offset in range(-1, 2):"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "holiday_runs_outside_the_period",
@@ -489,7 +521,8 @@
      "if day_str in holidays:",
      "if day_str in holidays and cal['from'] <= day_str <= cal['to']:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

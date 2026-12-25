@@ -11,7 +11,8 @@
      "    for event in sorted_events:\n        if event[\"user\"] is not None:\n            device_last_user",
      "    for event in reversed(sorted_events):\n        if event[\"user\"] is not None:\n            device_last_user"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -28,7 +29,8 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start_time\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -43,7 +45,8 @@
      "                last_click_time[page] = event[\"time\"]",
      "                last_click_time.clear()\n                last_click_time[page] = event[\"time\"]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -60,7 +63,8 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_rounded_to_even",
@@ -73,7 +77,8 @@
      "average = round(total_length / len(multi_click_sessions))",
      "average = (2 * total_length + len(multi_click_sessions)) // (2 * len(multi_click_sessions))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -92,7 +97,8 @@
      "assigned_user = device_last_user.get(event[\"device\"])",
      "assigned_user = next_user[id(event)]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "repeat_checked_per_page",
@@ -105,7 +111,8 @@
      "                last_click_time[page] = time\n",
      "                last_click_time.clear()\n                last_click_time[page] = time\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -122,11 +129,12 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "average_cut_off",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "rounded to the nearest whole second. A half is rounded up.",
    "does": "the average is cut off, not rounded: a misplaced bracket rounds the number of sessions (already whole) and not the average",
    "unclear": "The effect is a rounding convention, but the code plainly sets out to round a half up, so it is called logic.",
@@ -135,7 +143,8 @@
      "int(Decimal(total_length) / Decimal(len(multi_click_sessions)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))",
      "int((Decimal(total_length) / Decimal(len(multi_click_sessions))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "04": [
@@ -150,7 +159,8 @@
      "                last_click_time[page] = event[\"time\"]",
      "                last_click_time.clear()\n                last_click_time[page] = event[\"time\"]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -167,7 +177,8 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_rounded_to_even",
@@ -180,7 +191,8 @@
      "average = round(total_length / len(multi_click_sessions))",
      "average = (2 * total_length + len(multi_click_sessions)) // (2 * len(multi_click_sessions))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -199,11 +211,12 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start_time\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "average_cut_off",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "rounded to the nearest whole second. A half is rounded up.",
    "does": "the average is cut off, not rounded: a misplaced bracket rounds the number of sessions (already whole) and not the average",
    "unclear": "The effect is a rounding convention, but the code plainly sets out to round a half up, so it is called logic.",
@@ -212,7 +225,8 @@
      "int(Decimal(total_length) / Decimal(len(multi_click_sessions)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))",
      "int((Decimal(total_length) / Decimal(len(multi_click_sessions))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "06": [
@@ -227,11 +241,12 @@
      "    for event in sorted_events:\n        device = event",
      "    for event in reversed(sorted_events):\n        device = event"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "pings_and_leaves_dropped",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Removed clicks play no part in the sessions. [Only repeated clicks are removed.]",
    "does": "while removing repeated clicks it also throws away every ping and leave, so its own code for them never runs",
    "unclear": "",
@@ -240,7 +255,8 @@
      "                if not is_repeat:\n                    kept_clicks.append(event)\n",
      "                if not is_repeat:\n                    kept_clicks.append(event)\n            else:\n                kept_clicks.append(event)\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -257,7 +273,8 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -272,7 +289,8 @@
      "event2[\"time\"] > event[\"time\"]",
      "(event2[\"time\"], idx2) > (event[\"time\"], idx)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -289,7 +307,8 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and time - current_session[\"last_event_time\"] < idle and time - current_session[\"start\"] <= max_length and not current_session[\"has_leave\"]:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -304,7 +323,8 @@
      "    for event in events:\n        device = event",
      "    for event in reversed(events):\n        device = event"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "repeat_checked_per_page",
@@ -317,7 +337,8 @@
      "                last_click_time[page] = event[\"time\"]",
      "                last_click_time.clear()\n                last_click_time[page] = event[\"time\"]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -334,7 +355,8 @@
      "            elif event_type == \"leave\":\n                if current_session is not None:",
      "            elif event_type == \"leave\":\n                if current_session is not None and event_time - current_session[\"last_event_time\"] < idle and event_time - current_session[\"start_time\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -353,7 +375,8 @@
      "            elif event_type == \"leave\":\n                if current_session is not None:",
      "            elif event_type == \"leave\":\n                if current_session is not None and not should_end:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "half_rounded_to_even",
@@ -366,7 +389,8 @@
      "average = round(total_length / len(multi_click_sessions))",
      "average = (2 * total_length + len(multi_click_sessions)) // (2 * len(multi_click_sessions))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -381,7 +405,8 @@
      "                    current_session[\"clicks\"] += 1\n",
      "                    current_session[\"clicks\"] += 1\n                    if current_session[\"source\"] is None:\n                        current_session[\"source\"] = event[\"source\"]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "ping_or_leave_counts_after_session_ended",
@@ -398,7 +423,8 @@
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
      "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

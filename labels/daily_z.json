@@ -11,7 +11,8 @@
      "                    days_counted += 1\n                baseline_date -= timedelta(days=1)",
      "                days_counted += 1\n                baseline_date -= timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

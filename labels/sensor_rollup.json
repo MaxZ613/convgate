@@ -11,13 +11,14 @@
      "                # No more intervals with values, stop filling\n                break",
      "                next_with_value = count"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
   {
    "bug": "filled_interval_restarts_the_count",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "At most `max_fill` intervals in a row are filled",
    "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
    "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
@@ -26,7 +27,8 @@
      "intervals_data[j][\"value\"] is None:",
      "not intervals_data[j][\"readings\"]:"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "one_fill_too_many",
@@ -39,13 +41,14 @@
      "fill_count <= max_fill",
      "fill_count < max_fill"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
   {
    "bug": "filled_interval_restarts_the_count",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "At most `max_fill` intervals in a row are filled",
    "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
    "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
@@ -54,7 +57,8 @@
      "if interval_values[prev_idx] is not None:",
      "if prev_idx in interval_readings:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "05": [
@@ -73,13 +77,14 @@
      "range(fill_start, i)",
      "range(fill_start, min(i, fill_start + max_fill))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
   {
    "bug": "filled_interval_restarts_the_count",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "At most `max_fill` intervals in a row are filled",
    "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
    "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
@@ -88,13 +93,14 @@
      "interval_values[j] is None:",
      "j not in interval_readings:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "07": [
   {
    "bug": "filled_interval_restarts_the_count",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "At most `max_fill` intervals in a row are filled",
    "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
    "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
@@ -107,13 +113,14 @@
      "interval_values[k] is None:",
      "not interval_readings[k]:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "08": [
   {
    "bug": "filled_interval_restarts_the_count",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "At most `max_fill` intervals in a row are filled",
    "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
    "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
@@ -122,7 +129,8 @@
      "if intervals[prev_idx][\"value\"] is not None:",
      "if intervals[prev_idx][\"readings\"]:"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "one_fill_too_many",
@@ -135,13 +143,14 @@
      "gap <= max_fill",
      "gap < max_fill"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
   {
    "bug": "filled_interval_restarts_the_count",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "At most `max_fill` intervals in a row are filled",
    "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
    "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
@@ -150,7 +159,8 @@
      "interval_values[j] is None:",
      "j not in interval_readings:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "10": [
@@ -165,11 +175,12 @@
      "    values_for_summary = [v for v in interval_values if v is not None and intervals_data[output_intervals[interval_values.index(v)][\"label\"] - start - 1] if interval_values.index(v) is not None else False]",
      "    values_for_summary = []"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "filled_interval_restarts_the_count",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "At most `max_fill` intervals in a row are filled",
    "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
    "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there. Hidden until the file loads.",
@@ -178,7 +189,8 @@
      "interval_values[j] is None:",
      "not intervals_data[j]:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ]
 }

@@ -2,12 +2,12 @@
  "01": {
   "first_left": [],
   "left": 0,
-  "made_from": "a6f9f7b1d4963e58c3b8d516554d708afab0a8158eb0c6a47c9ed1e1a69f65f1",
+  "made_from": "062028add001b2442fd1122f8a72e70c2539cc4a7b0eabb3de4e5e1c63b7009d",
   "mistakes": [
    {
     "alone": 23,
     "breaks": 0,
-    "bug": "inexact_mean_of_answers",
+    "bug": "inexact_mean_stops_the_code",
     "only": 134
    },
    {
@@ -28,12 +28,12 @@
  "02": {
   "first_left": [],
   "left": 0,
-  "made_from": "e9308dc98f261dd6fab9f6f394806d733963a11ca284f972e5be57720a1c13ca",
+  "made_from": "f661f7ee8a816108b0b3274fdf8263b698ae37f8aa92103d9d185a4631824d82",
   "mistakes": [
    {
     "alone": 140,
     "breaks": 0,
-    "bug": "inexact_mean_of_answers",
+    "bug": "inexact_mean_stops_the_code",
     "only": 163
    },
    {
@@ -48,7 +48,7 @@
  "04": {
   "first_left": [],
   "left": 0,
-  "made_from": "770a30f6b4939fbfd635a4eaf940cd726fae9734cdce920d38abfa20fc823e5e",
+  "made_from": "f40bb2146dd23ee6c638af01d24a370d4bdc9acc58e7009c6288939c31b1371c",
   "mistakes": [
    {
     "alone": 0,
@@ -86,12 +86,12 @@
  "05": {
   "first_left": [],
   "left": 0,
-  "made_from": "becec6e83e9cdc88884897742700aef22c92c082d4187e9c1099594408a546a7",
+  "made_from": "fddc83fe2621ffe8295dd519bee5bfc95be2ec8ed0336236be2134c99e273455",
   "mistakes": [
    {
     "alone": 55,
     "breaks": 0,
-    "bug": "inexact_mean_of_answers",
+    "bug": "inexact_mean_stops_the_code",
     "only": 197
    },
    {
@@ -112,12 +112,12 @@
  "06": {
   "first_left": [],
   "left": 0,
-  "made_from": "167dff0c9a74b854139aab06a6b3a09218932382546aabace07c637f266c98ea",
+  "made_from": "1e82c563e2b287ac2b9dc47a89f6a4a69cde52209b1c90d96107caa341545b88",
   "mistakes": [
    {
     "alone": 112,
     "breaks": 0,
-    "bug": "inexact_mean_of_answers",
+    "bug": "inexact_mean_stops_the_code",
     "only": 149
    },
    {
@@ -138,12 +138,12 @@
  "07": {
   "first_left": [],
   "left": 0,
-  "made_from": "5aa55ab92abacaa9feb05cbd9e0003faa4bf74b6368be5cc86ee5c92674292d8",
+  "made_from": "5c0bbdb5d666bcb22ac2950f0dbcca51d561537f1f73aaf1cc71898f5da03a76",
   "mistakes": [
    {
     "alone": 200,
     "breaks": 0,
-    "bug": "inexact_mean_of_answers",
+    "bug": "inexact_mean_stops_the_code",
     "only": 200
    }
   ],
@@ -152,12 +152,12 @@
  "08": {
   "first_left": [],
   "left": 0,
-  "made_from": "3850e6dc07b0fde0ae67c6cb47eb1d305de847f487362b2705bc47f8d62d04a5",
+  "made_from": "f8db96bfa14e86755e98965c185ad1b71ed599e0339e4b8cbd465c2b38684b88",
   "mistakes": [
    {
     "alone": 168,
     "breaks": 0,
-    "bug": "inexact_mean_of_answers",
+    "bug": "inexact_mean_stops_the_code",
     "only": 200
    },
    {
@@ -172,12 +172,12 @@
  "09": {
   "first_left": [],
   "left": 0,
-  "made_from": "df0f8e5c4e0c1fe43189adc31a38a284342a32a2683ddb9afcb802abdf815318",
+  "made_from": "bb2343a5350958559ca559e736b14dc47088ff08704a7067c4e9774bee9b5708",
   "mistakes": [
    {
     "alone": 48,
     "breaks": 0,
-    "bug": "inexact_mean_of_answers",
+    "bug": "inexact_mean_stops_the_code",
     "only": 157
    },
    {
@@ -198,7 +198,7 @@
  "10": {
   "first_left": [],
   "left": 0,
-  "made_from": "8df4ddf6466ad60729b47f7bf2c534848cd8d13959bd5229d1f1f4f25da046cb",
+  "made_from": "e7f2d2101e8468c185078d96edd0be63f3fb8f0672566f94dd1388662d6d1b2f",
   "mistakes": [
    {
     "alone": 0,

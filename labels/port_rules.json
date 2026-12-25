@@ -2,7 +2,7 @@
  "01": [
   {
    "bug": "search_for_next_range_never_ends",
-   "kind": "logic",
+   "kind": "crash",
    "rule": "If two ranges with the same limit follow each other with a short gap between them, they are listed as one range.",
    "does": "if the port after a range or gap is open with another limit, the search for a range to join starts again at the same port, forever",
    "unclear": "",
@@ -11,7 +11,8 @@
      "                        else:\n                            break\n                    else:\n                        break\n",
      "                        else:\n                            gap_size = max_gap + 1\n                    else:\n                        break\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "largest_gap_not_joined",
@@ -24,7 +25,8 @@
      "gap_size < max_gap",
      "gap_size <= max_gap"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "gap_closed_by_rule_joined",
@@ -37,7 +39,8 @@
      "elif port_info[gap_port][0] == \"close\":",
      "elif port_info[gap_port][0] == \"close\" and port_info[gap_port][2] == 0:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -52,7 +55,8 @@
      "if port - current_range[\"to\"] <= max_gap:",
      "if port - current_range[\"to\"] - 1 <= max_gap:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "gap_closed_by_rule_joined",
@@ -73,7 +77,8 @@
      "if gap_port in port_state:",
      "if gap_port in closed_by_rule:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "gap_ports_counted_as_open",
@@ -86,7 +91,8 @@
      "                            for gap_port in range(current_range[\"to\"] + 1, port):\n                                current_range[\"port_count\"] += 1\n",
      ""
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -101,7 +107,8 @@
      "state = {\"open\": False, \"limit\": None",
      "state = {\"open\": default == \"open\", \"limit\": None"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "gap_ports_counted_for_default",
@@ -114,7 +121,8 @@
      "rule_counts[0] += 1  # default decides gap",
      "pass"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -129,7 +137,8 @@
      "if p in open_ports:",
      "if port_state[p][0] == \"open\":"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "joined_range_loses_first_part",
@@ -150,7 +159,8 @@
      "            i += 1\n        \n        result[protocol][\"open\"]",
      "            i, joined_from = i + 1, None\n        \n        result[protocol][\"open\"]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "any_close_rule_blocks_joining",
@@ -163,7 +173,8 @@
      "if any(rule[\"from\"] <= p <= (rule[\"to\"] if rule[\"to\"] else rule[\"from\"]) \n                               and rule[\"enabled\"] and rule[\"action\"] == \"close\"\n                               for rule in rules):",
      "if port_state[p][2] != 0:"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -178,7 +189,8 @@
      "                        else:\n                            break\n                    else:\n                        break\n",
      "                        else:\n                            j = gap_start\n                            break\n                    else:\n                        j = gap_start\n                        break\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -201,7 +213,8 @@
      "                break\n        \n        # Check if we should stop",
      "                finished.add(port)\n        \n        # Check if we should stop"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "switched_off_rule_passed_over_for_protocol",
@@ -214,7 +227,8 @@
      "        if rules[i][\"enabled\"]:\n",
      "        if True:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "looks_up_first_equal_rule",
@@ -231,7 +245,8 @@
      "rules.index(rule), protocol)\n        \n        if rule_protocol",
      "rule_idx - 1, protocol)\n        \n        if rule_protocol"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "highest_rule_number_named",
@@ -244,7 +259,8 @@
      "    return {\"open\": len(open_ports), \"ranges\": ranges}",
      "    for row in ranges:\n        deciders = [port_info[p][\"rule\"] for p in range(row[\"from\"], row[\"to\"] + 1) if port_info[p][\"open\"]]\n        row[\"rule\"] = max(set(deciders), key=lambda number: (deciders.count(number), number))\n    return {\"open\": len(open_ports), \"ranges\": ranges}"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -267,7 +283,8 @@
      "                if rule[\"final\"]:\n                    break\n",
      "                if rule[\"final\"]:\n                    finished.add(port)\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

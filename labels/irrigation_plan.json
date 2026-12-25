@@ -11,7 +11,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days_set and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -24,7 +25,8 @@
      "        if day in off_days_set:\n",
      "        if day in off_days_set:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -37,7 +39,8 @@
      "current_time = test_end",
      "current_time = test_start"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "skipped_in_placing_order",
@@ -50,7 +53,8 @@
      "        result.append({\n            \"day\": day,\n            \"status\": day_status,\n            \"runs\": runs,\n            \"skipped\": skipped,",
      "        result.append({\n            \"day\": day,\n            \"status\": day_status,\n            \"runs\": runs,\n            \"skipped\": [zone[\"name\"] for zone in zones if zone[\"name\"] in skipped],"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -65,7 +69,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -78,7 +83,8 @@
      "        if day in off_days:\n",
      "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -91,7 +97,8 @@
      "current_time = end\n",
      "current_time = start\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "skip_does_not_restart_rain",
@@ -104,7 +111,8 @@
      "skipped.append(zone[\"name\"])\n",
      "skipped.append(zone[\"name\"])\n                last_watered[zone_idx] = day\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -119,7 +127,8 @@
      "return json.dumps(result)",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "off_days_use_up_delay",
@@ -132,7 +141,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -145,7 +155,8 @@
      "        if day in off_days:\n",
      "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -158,7 +169,8 @@
      "                if placed_end > start_time:\n                    start_time = max(start_time, placed_end)\n",
      "                start_time = max(start_time, placed_start)\n            while True:\n                running = [(e, z[\"flow\"]) for z in zones for n, (_, e) in active_zones.items() if n == z[\"name\"] and e > start_time]\n                if len(running) < max_zones and sum(f for _, f in running) + zone[\"flow\"] <= max_flow:\n                    break\n                start_time = min(e for e, _ in running)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "skipped_in_placing_order",
@@ -171,7 +183,8 @@
      "            \"skipped\": skipped,\n            \"put_off\": put_off\n",
      "            \"skipped\": [zone[\"name\"] for zone in zones if zone[\"name\"] in skipped],\n            \"put_off\": put_off\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "due_since_leaves_out_interval",
@@ -184,7 +197,8 @@
      "\"first_due_day\": last_watered[zone[\"name\"]] if",
      "\"first_due_day\": last_watered[zone[\"name\"]] + zone[\"interval\"] if"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -199,7 +213,8 @@
      "return json.dumps(result)",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "off_days_use_up_delay",
@@ -212,7 +227,8 @@
      "    for day_num in range(1, num_days + 1):\n",
      "    for day_num in range(1, num_days + 1):\n        if day_num in off_days and day_num <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -225,7 +241,8 @@
      "        if day_num in off_days:\n",
      "        if day_num in off_days:\n            if rain[day_num - 1] >= rain_limit:\n                rain_delay_until = day_num + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -238,7 +255,8 @@
      "max(end_time for _, end_time, _ in active_zones)",
      "max(begin for begin, _, _ in active_zones)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "first_due_taken_as_today",
@@ -251,7 +269,8 @@
      "due_zones.append((zone_name, zone, day_num))",
      "due_zones.append((zone_name, zone, first_due))"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -266,7 +285,8 @@
      "return json.dumps(result, separators=(',', ':'))",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "off_days_use_up_delay",
@@ -279,7 +299,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -292,7 +313,8 @@
      "        if day in off_days:\n",
      "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "undefined_name_in_flow_sum",
@@ -305,7 +327,8 @@
      "sum(f for _, _, _, f in scheduled",
      "sum(f for s, e, _, f in scheduled"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "least_overdue_first",
@@ -318,7 +341,8 @@
      "key=lambda x: (x[1], -x[2]",
      "key=lambda x: (-x[1], -x[2]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_before_earlier_placed_zone",
@@ -331,7 +355,8 @@
      "for start in range(open_time, close_time):",
      "for start in range(max([open_time] + [run[0] for run in scheduled]), close_time):"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -346,7 +371,8 @@
      "return json.dumps(result, separators=(',', ':'))",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "off_days_use_up_delay",
@@ -359,7 +385,8 @@
      "    for day_num in range(1, num_days + 1):\n",
      "    for day_num in range(1, num_days + 1):\n        if day_num in off_days and day_num <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -372,7 +399,8 @@
      "        if day_num in off_days:\n",
      "        if day_num in off_days:\n            if rain[day_num - 1] >= rain_limit:\n                rain_delay_until = day_num + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_during_delay_ignored",
@@ -385,7 +413,8 @@
      "if rain_delay_until >= day_num:",
      "if rain_delay_until >= day_num and day_rain < rain_limit:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "skip_not_counted_as_watering",
@@ -398,7 +427,8 @@
      "        # Schedule zones\n",
      "        for name in skipped_names:\n            last_watered[name] = day_num\n        # Schedule zones\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "skipped_in_placing_order",
@@ -411,7 +441,8 @@
      "skipped_names = [name for name, _, _, skip in due_zones if skip]",
      "skipped_names = [z[\"name\"] for z in zones if any(skip and name == z[\"name\"] for name, _, _, skip in due_zones)]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -424,7 +455,8 @@
      "current_time = attempt_end",
      "current_time = attempt_start"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "end_and_flow_read_as_start_and_end",
@@ -437,7 +469,8 @@
      "sum(1 for s, e in active_zones.values() if s < attempt_end and e > attempt_start)",
      "sum(1 for run in runs if run[\"start\"] < attempt_end and run[\"end\"] > attempt_start)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "runs_with_same_start_overwritten",
@@ -454,7 +487,8 @@
      "for s, (e, f) in active_zones.items()",
      "for (s, _), (e, f) in active_zones.items()"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -469,7 +503,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -482,7 +517,8 @@
      "            for end_t, _ in active_runs:\n                start_time = max(start_time, end_t)\n",
      "            for run in day_entry[\"runs\"]:\n                start_time = max(start_time, run[\"start\"])\n            while True:\n                running = [run for run in active_runs if run[0] > start_time]\n                if len(running) < max_zones and sum(f for _, f in running) + zone[\"flow\"] <= max_flow:\n                    break\n                start_time = min(e for e, _ in running)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "due_since_leaves_out_interval",
@@ -495,7 +531,8 @@
      "\"last_due_day\": last_water_day if",
      "\"last_due_day\": last_water_day + zone[\"interval\"] if"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -510,7 +547,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -523,7 +561,8 @@
      "        if day in off_days:\n",
      "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_during_delay_ignored",
@@ -536,7 +575,8 @@
      "if rain_delay_until >= day:",
      "if rain_delay_until >= day and current_rain < rain_limit:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -549,7 +589,8 @@
      "current_time = end_time",
      "current_time = start_time"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "longest_unwatered_first",
@@ -562,11 +603,12 @@
      "\"last_watered\": last_watered[zone_idx]\n",
      "\"last_watered\": last_watered[zone_idx] + zone[\"interval\"] if last_watered[zone_idx] else zone[\"first_due\"]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "jumps_past_first_free_minute",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Each zone starts at the earliest minute that meets all conditions.",
    "does": "if a zone doesn't fit, the next start tried is when the last of the running zones ends, not the first",
    "unclear": "Only shows once zones may overlap, that is, with starts_after_earlier_runs_end repaired.",
@@ -575,7 +617,8 @@
      "start_time = max(z[1] for z in overlapping)",
      "start_time = min(z[1] for z in overlapping)"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "09": [
@@ -590,7 +633,8 @@
      "return json.dumps(result)",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "off_days_use_up_delay",
@@ -603,7 +647,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -616,7 +661,8 @@
      "        if day in off_days:\n",
      "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -631,7 +677,8 @@
      "return json.dumps(result, separators=(',', ':'))",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "off_days_use_up_delay",
@@ -644,7 +691,8 @@
      "    for day in range(1, num_days + 1):\n",
      "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "rain_on_off_day_ignored",
@@ -657,7 +705,8 @@
      "        if day in off_days:\n",
      "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "starts_after_earlier_runs_end",
@@ -670,7 +719,8 @@
      "earliest_start = max(earliest_start, end)",
      "earliest_start = max(earliest_start, start)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "skip_not_counted_as_watering",
@@ -683,7 +733,8 @@
      "skipped.append(zone[\"name\"])\n",
      "skipped.append(zone[\"name\"])\n                last_watered[zone[\"name\"]] = day\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

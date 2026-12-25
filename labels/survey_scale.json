@@ -1,8 +1,8 @@
 {
  "01": [
   {
-   "bug": "inexact_mean_of_answers",
-   "kind": "convention",
+   "bug": "inexact_mean_stops_the_code",
+   "kind": "crash",
    "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
    "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
    "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
@@ -19,7 +19,8 @@
      "def reduce_fraction(num, den):",
      "def reduce_fraction(num, den):\n    num, den = (Fraction(num) / den).as_integer_ratio()"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "people_by_first_sheet",
@@ -36,7 +37,8 @@
      "for person in sheet_order:",
      "for _, person in sorted(sheet_order):"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "variance_n_times_too_big",
@@ -49,13 +51,14 @@
      "variance_den = n * (n - 1)",
      "variance_den = n * n * (n - 1)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
   {
-   "bug": "inexact_mean_of_answers",
-   "kind": "convention",
+   "bug": "inexact_mean_stops_the_code",
+   "kind": "crash",
    "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
    "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
    "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
@@ -64,7 +67,8 @@
      "mean_valid = sum(scale_answers) / len(scale_answers)",
      "mean_valid = Fraction(sum(scale_answers), len(scale_answers))"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "people_by_first_sheet",
@@ -77,7 +81,8 @@
      "for person, (sheet_idx, _, sheet) in person_sheets.items():",
      "for person, (sheet_idx, _, sheet) in sorted(person_sheets.items(), key=lambda pair: pair[1][0]):"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -100,7 +105,8 @@
      "isinstance(numerator, float)",
      "isinstance(numerator, (float, Fraction))"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "null_in_flat_check",
@@ -113,11 +119,12 @@
      "[a for a in answers if lowest <= a <= highest]",
      "[a for a in answers if a is not None and lowest <= a <= highest]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "exact_score_shown",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "The score shown is the exact score rounded to a whole number, with an exact half rounded up.",
    "does": "It works out the rounded score and uses it for the band, but then shows the score that isn't rounded.",
    "unclear": "The kind: the rounded score is worked out and then not used, so logic. One could call it a rounding rule not followed (convention).",
@@ -126,11 +133,12 @@
      "scores_array.append({\"score\": score, \"band\": band})",
      "scores_array.append({\"score\": int(score + 0.5), \"band\": band})"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "scales_missing_without_sheets",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "`scales` has one entry per scale, in the order in which the scales first appear in `items`.",
    "does": "It collects the scales while it scores people, so without any sheets the list of scales is empty.",
    "unclear": "",
@@ -139,7 +147,8 @@
      "    scale_order = []\n",
      "    scale_order = list(dict.fromkeys(item[\"scale\"] for item in items))\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "statistics_to_nine_decimals",
@@ -160,13 +169,14 @@
      "def fraction_from_float(numerator, denominator):",
      "def fraction_from_float(numerator, denominator):\n    numerator, denominator = (Fraction(numerator) / denominator).as_integer_ratio()"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
   {
-   "bug": "inexact_mean_of_answers",
-   "kind": "convention",
+   "bug": "inexact_mean_stops_the_code",
+   "kind": "crash",
    "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
    "does": "It works out the mean that replaces missing answers as an inexact decimal number and adds it in also if nothing is missing, so no score is exact. The step that makes a fraction of it then stops with an error.",
    "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
@@ -183,7 +193,8 @@
      "    def reduce_fraction(num, denom):\n",
      "    def reduce_fraction(num, denom):\n        num, denom = (Fraction(num) / denom).as_integer_ratio()\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "people_by_first_sheet",
@@ -196,7 +207,8 @@
      "for person in best_sheets_order:",
      "for person in sorted(best_sheets_order, key=lambda p: next(i for i, s in enumerate(sheets) if s is best_sheets[p])):"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "variance_n_times_too_big",
@@ -209,13 +221,14 @@
      "variance_denom = n * (n - 1)",
      "variance_denom = n * n * (n - 1)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
   {
-   "bug": "inexact_mean_of_answers",
-   "kind": "convention",
+   "bug": "inexact_mean_stops_the_code",
+   "kind": "crash",
    "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
    "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
    "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
@@ -228,7 +241,8 @@
      "            mean_denom = n\n",
      "            mean_num, mean_denom = (Fraction(mean_num) / n).as_integer_ratio()\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "people_by_first_sheet",
@@ -241,7 +255,8 @@
      "            person_sheets[person] = {\"sheet\"",
      "            person_sheets.pop(person)\n            person_sheets[person] = {\"sheet\""
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tie_keeps_first_sheet",
@@ -254,13 +269,14 @@
      "if valid_count > person_sheets",
      "if valid_count >= person_sheets"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
   {
-   "bug": "inexact_mean_of_answers",
-   "kind": "convention",
+   "bug": "inexact_mean_stops_the_code",
+   "kind": "crash",
    "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
    "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
    "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
@@ -269,13 +285,14 @@
      "mean_valid = sum(valid) / len(valid)",
      "mean_valid = Fraction(sum(valid), len(valid))"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "08": [
   {
-   "bug": "inexact_mean_of_answers",
-   "kind": "convention",
+   "bug": "inexact_mean_stops_the_code",
+   "kind": "crash",
    "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
    "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
    "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
@@ -292,7 +309,8 @@
      "def reduce_fraction(num, den):",
      "def reduce_fraction(num, den):\n    num, den = (Fraction(num) / den).as_integer_ratio()"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "half_to_even",
@@ -305,13 +323,14 @@
      "round(exact)",
      "int(exact + 0.5)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
   {
-   "bug": "inexact_mean_of_answers",
-   "kind": "convention",
+   "bug": "inexact_mean_stops_the_code",
+   "kind": "crash",
    "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
    "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
    "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
@@ -328,7 +347,8 @@
      "def to_fraction(num, denom):",
      "def to_fraction(num, denom):\n    num, denom = (Fraction(num) / denom).as_integer_ratio()"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "half_to_even",
@@ -341,7 +361,8 @@
      "round(exact_score)",
      "int(exact_score + 0.5)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "numerator_cut_to_whole",
@@ -358,7 +379,8 @@
      "                    int(sum((x - mean_exact) ** 2 for x in scores_list) * (n - 1)),\n                    (n - 1) ** 2\n",
      "                    *(sum((x - Fraction(sum(scores_list)) / n) ** 2 for x in map(Fraction, scores_list)) / (n - 1)).as_integer_ratio()\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -377,7 +399,8 @@
      "mean_valid = sum(valid_item_scores) / len(valid_item_scores)",
      "mean_valid = Fraction(sum(valid_item_scores), len(valid_item_scores))"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "numerator_cut_to_whole",
@@ -398,7 +421,8 @@
      "reduce_fraction(int(sum_sq_diff * (n-1)), (n-1) * (n-1))",
      "reduce_fraction(*(sum((x - Fraction(sum(exact_scores)) / n) ** 2 for x in map(Fraction, exact_scores)) / (n - 1)).as_integer_ratio())"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "tie_keeps_first_sheet",
@@ -411,20 +435,22 @@
      "if other_valid > valid_count:",
      "if other_valid >= valid_count:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "place_among_all_sheets",
    "kind": "crash",
    "rule": "A person may have several sheets, in no particular order.",
-   "does": "To pick a person's best sheet, it assumes that all sheets of that person stand next to each other. If others stand between them, it looks past the end of the list and stops with an error.",
+   "does": "To pick a person's best sheet, it assumes that all sheets of that person stand next to each other. If others stand between them, it looks past the end of the list and stops with an error, or takes another of that person's sheets.",
    "unclear": "",
    "edits": [
     [
      "sheet_list[best_idx - min(i for i, _ in sheet_list)][1]",
      "sheets[best_idx]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }

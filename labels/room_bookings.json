@@ -11,7 +11,8 @@
      "return json.dumps(results)",
      "return results"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "series_without_end_runs_on",
@@ -24,7 +25,8 @@
      "if series[\"stop\"] else None",
      "if series[\"stop\"] else max([to_date] + [datetime.strptime(m[\"date\"], \"%Y-%m-%d\").date() for m in series[\"moves\"]]) + timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dates_before_period_ignored",
@@ -41,11 +43,12 @@
      "if current >= from_date:\n                    dates",
      "if current >= first:\n                    dates"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "weekly_every_ignored",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A weekly series has a date ... in the calendar week that holds `first` and in every `every`-th calendar week after that one.",
    "does": "gives a weekly series dates in every week, whatever `every` says",
    "unclear": "Could be called a convention. Called logic, as the code keeps track of the week for `every`, but never uses it to choose the dates.",
@@ -54,7 +57,8 @@
      "if current.weekday() + 1 in weekdays:\n",
      "if current.weekday() + 1 in weekdays and (current - first + timedelta(days=first.weekday())).days // 7 % every == 0:\n"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "02": [
@@ -69,7 +73,8 @@
      "return json.dumps(result)",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "series_without_end_runs_on",
@@ -82,7 +87,8 @@
      "if series[\"stop\"] else None",
      "if series[\"stop\"] else max([to_date] + [datetime.strptime(m[\"date\"], \"%Y-%m-%d\").date() for m in series[\"moves\"]]) + timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "month_without_the_day_jumps_to_january",
@@ -95,7 +101,8 @@
      "                    current_year += 1\n                    current_month = 1\n",
      "                    current_month += every\n                    current_year += (current_month - 1) // 12\n                    current_month = (current_month - 1) % 12 + 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -110,7 +117,8 @@
      "return json.dumps(result)",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "series_without_end_runs_on",
@@ -123,7 +131,8 @@
      "if series[\"stop\"] else None",
      "if series[\"stop\"] else max([to_date] + [datetime.strptime(m[\"date\"], \"%Y-%m-%d\").date() for m in series[\"moves\"]]) + timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -138,7 +147,8 @@
      "return json.dumps(results, separators=(',', ':'))",
      "return results"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "move_wins_over_skip",
@@ -151,11 +161,12 @@
      "if orig_date in skip_dates and orig_date not in moves:",
      "if orig_date in skip_dates:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "series_ends_at_month_without_the_day",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "In a month that has no such day, the series has no date.",
    "does": "a monthly series stops for good at the first month that doesn't have the day, though the code's comment says it skips that month",
    "unclear": "Could be called a convention. Called logic, as the comment in the code states the right rule.",
@@ -164,7 +175,8 @@
      "                try:\n                    current_date = current_date.replace(year=year, month=month)\n                except ValueError:\n                    # Day doesn't exist in this month, skip it\n                    break\n",
      "                while year <= 9999:\n                    try:\n                        current_date = current_date.replace(year=year, month=month)\n                        break\n                    except ValueError:\n                        # Day doesn't exist in this month, skip it\n                        month += every\n                        year += (month - 1) // 12\n                        month = ((month - 1) % 12) + 1\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "asks_a_time_of_day_for_its_day",
@@ -177,11 +189,12 @@
      "if g_end.day == g_date.day else",
      "if g_end > g_start else"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "blocked_by_is_a_time",
-   "kind": "logic",
+   "kind": "crash",
    "rule": "For a refused one, [`blocked_by`] is the id of the series of the booking it clashed with.",
    "does": "puts the start time of the other booking in `blocked_by`, not the id of its series",
    "unclear": "",
@@ -194,7 +207,8 @@
      "blocked_by[2] if blocked_by else",
      "blocked_by[3] if blocked_by else"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "05": [
@@ -209,7 +223,8 @@
      "return json.dumps(results)",
      "return results"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "series_without_end_runs_on",
@@ -222,7 +237,8 @@
      "if series[\"stop\"] else None",
      "if series[\"stop\"] else max([to_date] + [datetime.strptime(m[\"date\"], \"%Y-%m-%d\").date() for m in series[\"moves\"]]) + timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "clash_only_on_the_same_day",
@@ -243,7 +259,8 @@
      "g_end = granted[\"end_min\"]",
      "g_end = granted[\"end_min\"] + (granted[\"booking_date\"] - booking_date).days * 1440"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "blocker_with_the_earliest_series_date",
@@ -256,13 +273,14 @@
      "earliest_date = granted[\"series_date\"]\n                elif granted[\"series_date\"] < earliest_date:\n                    blocked_by = granted[\"series_id\"]\n                    earliest_date = granted[\"series_date\"]",
      "earliest_date = (granted[\"booking_date\"], granted[\"start_min\"])\n                elif (granted[\"booking_date\"], granted[\"start_min\"]) < earliest_date:\n                    blocked_by = granted[\"series_id\"]\n                    earliest_date = (granted[\"booking_date\"], granted[\"start_min\"])"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
   {
    "bug": "blocked_by_holds_id_and_length",
-   "kind": "logic",
+   "kind": "crash",
    "rule": "For a refused one, [`blocked_by`] is the id of the series of the booking it clashed with.",
    "does": "puts the id together with the length of the booking in `blocked_by`, not the id alone",
    "unclear": "",
@@ -271,7 +289,8 @@
      "blocked_by = check_series_id",
      "blocked_by = check_series_id[0]"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "clash_only_on_the_same_day",
@@ -284,7 +303,8 @@
      "            if check_date == actual_date:\n",
      "            check_start_mins += (check_date - actual_date).days * 1440\n            if True:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "blocker_considered_first",
@@ -297,7 +317,8 @@
      "                    if blocked_by is None:\n",
      "                    if blocked_by is None or (check_date, check_start) < earliest:\n                        earliest = (check_date, check_start)\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
@@ -312,11 +333,12 @@
      "return json.dumps(result)",
      "return result"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "weekly_every_ignored",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A weekly series has a date ... in the calendar week that holds `first` and in every `every`-th calendar week after that one.",
    "does": "gives a weekly series dates in every week, whatever `every` says",
    "unclear": "Could be called a convention. Called logic, as the code works out the week of `first` for it, but never uses it.",
@@ -325,7 +347,8 @@
      "if weekday in weekdays:",
      "if weekday in weekdays and (current_date - first + timedelta(days=first.weekday())).days // 7 % every == 0:"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "missing_day_becomes_an_earlier_day",
@@ -338,7 +361,8 @@
      "                        day -= 1\n",
      "                        month += every\n                        while month > 12:\n                            month -= 12\n                            year += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "clash_only_on_the_same_day",
@@ -351,7 +375,8 @@
      "            if r != room or d != date:\n                continue\n",
      "            if r != room:\n                continue\n            s += (d - date).days * 1440\n            e += (d - date).days * 1440\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -366,11 +391,12 @@
      "return json.dumps(results)",
      "return results"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "monthly_every_ignored",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A monthly series has a date ... in the month of `first` and in every `every`-th month after that one.",
    "does": "gives a monthly series a date in every month, whatever `every` says",
    "unclear": "Could be called a convention. Called logic, as the code uses `every` for weekly series and just leaves it out for monthly ones.",
@@ -379,7 +405,8 @@
      "if check_date.day == first.day:",
      "if check_date.day == first.day and ((check_date.year - first.year) * 12 + check_date.month - first.month) % every == 0:"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "crash_on_month_without_the_day",
@@ -392,7 +419,8 @@
      "                if check_date.month == 12:\n                    check_date = check_date.replace(year=check_date.year + 1, month=1)\n                else:\n                    check_date = check_date.replace(month=check_date.month + 1)\n",
      "                month_number = check_date.year * 12 + check_date.month  # the next month, counted from 0\n                while True:\n                    try:\n                        check_date = first.replace(year=month_number // 12, month=month_number % 12 + 1)\n                        break\n                    except ValueError:\n                        if month_number >= 120000:\n                            raise\n                        month_number += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -407,7 +435,8 @@
      "return json.dumps(output)",
      "return output"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "series_without_end_runs_on",
@@ -420,7 +449,8 @@
      "if series[\"stop\"] else None",
      "if series[\"stop\"] else max([to_date] + [datetime.strptime(m[\"date\"], \"%Y-%m-%d\").date() for m in series[\"moves\"]]) + timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "weeks_go_backwards",
@@ -441,7 +471,8 @@
      "if week < from_date - timedelta(days=7):",
      "if week > max([to_date, *moves]):"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dates_before_period_ignored",
@@ -458,7 +489,8 @@
      "if current >= from_date and",
      "if current >= first and"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "dates_after_period_ignored",
@@ -475,11 +507,12 @@
      "and current <= to_date:",
      "and current <= max([to_date, *moves]):"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "monthly_every_ignored",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A monthly series has a date ... in the month of `first` and in every `every`-th month after that one.",
    "does": "gives a monthly series a date in every month, whatever `every` says",
    "unclear": "Could be called a convention. Called logic, as the code has a test for `every`, but what it skips there isn't the date.",
@@ -488,7 +521,8 @@
      "                    dates.append(current)\n                    count += 1\n",
      "                    if ((current.year - first.year) * 12 + current.month - first.month) % every == 0:\n                        dates.append(current)\n                        count += 1\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "crash_on_month_without_the_day",
@@ -501,7 +535,8 @@
      "                if current.month == 12:\n                    current = current.replace(year=current.year + 1, month=1)\n                else:\n                    current = current.replace(month=current.month + 1)\n",
      "                month_number = current.year * 12 + current.month  # the next month, counted from 0\n                while True:\n                    try:\n                        current = first.replace(year=month_number // 12, month=month_number % 12 + 1)\n                        break\n                    except ValueError:\n                        if month_number >= 120000:\n                            raise\n                        month_number += 1\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "move_wins_over_skip",
@@ -514,11 +549,12 @@
      "if date in skip_dates and date not in moves:",
      "if date in skip_dates:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "refused_bookings_block_too",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A booking is granted if it clashes with none of the bookings granted before it.",
    "does": "puts refused bookings on the list of granted ones too, so they get in the way of later bookings",
    "unclear": "Could be called a convention (which bookings count). Called logic, as the list is named `granted` and gets every booking.",
@@ -527,7 +563,8 @@
      "if granted_booking[\"room\"] != booking[\"room\"]:",
      "if not granted_booking[\"granted\"] or granted_booking[\"room\"] != booking[\"room\"]:"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ],
  "10": [
@@ -542,7 +579,8 @@
      "if series[\"stop\"] else None",
      "if series[\"stop\"] else max([to_date] + [datetime.strptime(m[\"date\"], \"%Y-%m-%d\").date() for m in series[\"moves\"]]) + timedelta(days=1)"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "crash_on_month_without_the_day",
@@ -559,11 +597,12 @@
      "if candidate >= first:",
      "if candidate >= first and (stop is None or candidate < stop):"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "start_of_a_move_kept_for_later_dates",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "All bookings that are not moved start at `start`.",
    "does": "after a moved date, the later dates of the series start at the time of that move too, because it overwrites the start of the series",
    "unclear": "",
@@ -572,7 +611,8 @@
      "            else:\n                is_moved = False\n",
      "            else:\n                start_time = series[\"start\"]\n                is_moved = False\n"
     ]
-   ]
+   ],
+   "agreed": false
   }
  ]
 }

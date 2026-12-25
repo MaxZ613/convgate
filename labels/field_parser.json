@@ -11,7 +11,8 @@
      "        items = parse_items(value_str)\n",
      "        import re\n        if any('\"' in p and p.strip()[0] != '\"' for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_str)):\n            errors.append(line_num)\n            continue\n        items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "text_after_closing_quote_accepted",
@@ -24,7 +25,8 @@
      "        items = parse_items(value_str)\n",
      "        import re\n        if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_str)):\n            errors.append(line_num)\n            continue\n        items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "unclosed_quote_accepted",
@@ -37,7 +39,8 @@
      "        items = parse_items(value_str)\n",
      "        import re\n        if value_str.count('\"') % 2:\n            errors.append(line_num)\n            continue\n        items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "spaces_in_quotes_removed",
@@ -54,7 +57,8 @@
      "        items = parse_items(value_str)\n",
      "        items = parse_items(value_str)\n        items = items and [x.replace(\"\\x00\", \" \") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_quoted_item_left_out",
@@ -71,7 +75,8 @@
      "        items = parse_items(value_str)\n",
      "        items = parse_items(value_str)\n        items = items and [x.replace(\"\\x01\", \"\") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -84,7 +89,8 @@
      "        if is_append:\n",
      "        if is_append and not items:\n            pass\n        elif is_append:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -97,7 +103,8 @@
      "            if items or key in sections[current_section]:\n",
      "            if items:\n                sections[current_section].pop(key, None)\n            if items or key in sections[current_section]:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_without_items_leaves_an_empty_key",
@@ -110,7 +117,8 @@
      "sections[current_section][key] = items\n",
      "sections[current_section][key] = items\n                if not items:\n                    del sections[current_section][key]\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "02": [
@@ -125,7 +133,8 @@
      "            items = parse_items(value_part)\n",
      "            if any('\"' in p and p.strip()[0] != '\"' for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n                raise ValueError\n            items = parse_items(value_part)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "text_after_closing_quote_accepted",
@@ -138,7 +147,8 @@
      "            items = parse_items(value_part)\n",
      "            if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n                raise ValueError\n            items = parse_items(value_part)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "unclosed_quote_accepted",
@@ -151,7 +161,8 @@
      "            items = parse_items(value_part)\n",
      "            if value_part.count('\"') % 2:\n                raise ValueError\n            items = parse_items(value_part)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "spaces_in_quotes_removed",
@@ -168,7 +179,8 @@
      "            items = parse_items(value_part)\n",
      "            items = parse_items(value_part)\n            items = items and [x.replace(\"\\x00\", \" \") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_quoted_item_left_out",
@@ -185,7 +197,8 @@
      "            items = parse_items(value_part)\n",
      "            items = parse_items(value_part)\n            items = items and [x.replace(\"\\x01\", \"\") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -198,7 +211,8 @@
      "        if is_append:\n",
      "        if is_append and not items:\n            pass\n        elif is_append:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -211,7 +225,8 @@
      "if items:\n                sections[current_section][key_lower] = items\n",
      "if items:\n                sections[current_section].pop(key_lower, None)\n                sections[current_section][key_lower] = items\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "03": [
@@ -226,7 +241,8 @@
      "    items = parse_items(value_str)\n",
      "    if any('\"' in p and p.strip()[0] != '\"' for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_str)):\n        return False\n    items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "text_after_closing_quote_accepted",
@@ -239,7 +255,8 @@
      "    items = parse_items(value_str)\n",
      "    if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_str)):\n        return False\n    items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "unclosed_quote_accepted",
@@ -252,7 +269,8 @@
      "    items = parse_items(value_str)\n",
      "    if value_str.count('\"') % 2:\n        return False\n    items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "spaces_in_quotes_removed",
@@ -269,7 +287,8 @@
      "    items = parse_items(value_str)\n",
      "    items = parse_items(value_str)\n    items = items and [x.replace(\"\\x00\", \" \") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_quoted_item_left_out",
@@ -286,7 +305,8 @@
      "    items = parse_items(value_str)\n",
      "    items = parse_items(value_str)\n    items = items and [x.replace(\"\\x01\", \"\") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "start_of_a_line_joined_twice_lost",
@@ -299,7 +319,8 @@
      "line = lines[i][:-1]",
      "line = line[:-1]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -312,7 +333,8 @@
      "    if is_append:\n",
      "    if is_append and not items:\n        pass\n    elif is_append:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -325,7 +347,8 @@
      "            sections[current_section][key] = items\n",
      "            sections[current_section][key] = items\n            if key in sections[current_section][\"_order\"]:\n                sections[current_section][\"_order\"].remove(key)\n                sections[current_section][\"_order\"].append(key)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "key_made_by_append_not_shown",
@@ -338,7 +361,8 @@
      "            sections[current_section][key] = []\n",
      "            sections[current_section][key] = []\n            sections[current_section][\"_order\"].append(key)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "section_without_keys_kept",
@@ -351,7 +375,8 @@
      "if section_data:",
      "if section_data.get(\"_order\"):"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "04": [
@@ -366,11 +391,12 @@
      "        items = parse_items(value_part)\n",
      "        if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n            errors.append(line_num)\n            continue\n        items = parse_items(value_part)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "space_before_quoted_item_makes_quote_misplaced",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Spaces at the start and end of each item are removed; an item that starts with a double quote is quoted",
    "does": "a space before the opening quote counts as text of the item, so for the usual key = \"a\" the quote is seen as misplaced and the line as one without items",
    "unclear": "The kind: the spaces are removed, but only after the quotes were looked at, so it is taken as a slip. One could also call it a misread convention (what comes first).",
@@ -379,11 +405,12 @@
      "if not in_quotes and not current_item:",
      "if not in_quotes and not ''.join(current_item).strip():"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "quote_mistake_taken_for_no_items",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A line with an error has no effect at all, and errors holds its number",
    "does": "when the code finds a misplaced or unclosed quote it goes on as if the line had no items: the key is removed and no error is reported",
    "unclear": "",
@@ -400,7 +427,8 @@
      "        items = parse_items(value_part)\n",
      "        try:\n            items = parse_items(value_part)\n        except ValueError:\n            errors.append(line_num)\n            continue\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -413,7 +441,8 @@
      "        if is_append:\n",
      "        if is_append and not items:\n            pass\n        elif is_append:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -426,7 +455,8 @@
      "if items:\n                sections[current_section][key] = items\n",
      "if items:\n                sections[current_section].pop(key, None)\n                sections[current_section][key] = items\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "05": [
@@ -441,11 +471,12 @@
      "    items = parse_items(value_str)\n",
      "    if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_str)):\n        return None\n    items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "space_before_quoted_item_makes_quote_misplaced",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Spaces at the start and end of each item are removed; an item that starts with a double quote is quoted",
    "does": "a space before the opening quote counts as text of the item, so the usual key = \"a\" is an error",
    "unclear": "The kind: the spaces are removed, but only after the quotes were looked at, so it is taken as a slip. One could also call it a misread convention (what comes first).",
@@ -454,7 +485,8 @@
      "if not in_quotes and not current_item:",
      "if not in_quotes and not ''.join(current_item).strip():"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "spaces_in_quotes_removed",
@@ -471,7 +503,8 @@
      "    items = parse_items(value_str)\n",
      "    items = parse_items(value_str)\n    items = items and [x.replace(\"\\x00\", \" \") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_quoted_item_left_out",
@@ -488,11 +521,12 @@
      "    items = parse_items(value_str)\n",
      "    items = parse_items(value_str)\n    items = items and [x.replace(\"\\x01\", \"\") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "doubled_quote_taken_for_a_mistake",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Between them, two double quotes in a row stand for one double quote",
    "does": "in the last item of a line, a doubled quote that is not at the start of the quoted text makes the line an error",
    "unclear": "Whether this is one bug in attempts 05, 07 and 09: the effect is the same (a rightly doubled quote makes the line an error), but the faulty check is in another place each time.",
@@ -501,7 +535,8 @@
      "if '\"' in ''.join(current_item) and not (current_item and current_item[0] == '\"'):",
      "if False:"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "blank_item_kept",
@@ -514,7 +549,8 @@
      "if item_str or current_item and all(c == ' ' for c in current_item):",
      "if item_str:"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "start_of_a_line_joined_twice_lost",
@@ -527,7 +563,8 @@
      "line = lines[i][:-1]",
      "line = line[:-1]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "06": [
@@ -542,7 +579,8 @@
      "            items = parse_items(value_part)\n",
      "            if any('\"' in p and p.strip()[0] != '\"' for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n                raise ValueError\n            items = parse_items(value_part)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "text_after_closing_quote_accepted",
@@ -555,7 +593,8 @@
      "            items = parse_items(value_part)\n",
      "            if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n                raise ValueError\n            items = parse_items(value_part)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "unclosed_quote_accepted",
@@ -568,7 +607,8 @@
      "            items = parse_items(value_part)\n",
      "            if value_part.count('\"') % 2:\n                raise ValueError\n            items = parse_items(value_part)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "spaces_in_quotes_removed",
@@ -585,7 +625,8 @@
      "            items = parse_items(value_part)\n",
      "            items = parse_items(value_part)\n            items = items and [x.replace(\"\\x00\", \" \") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_quoted_item_before_a_space_left_out",
@@ -598,7 +639,8 @@
      "value_part[i-1] == '\"'",
      "value_part[:i].rstrip()[-1:] == '\"'"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "first_character_after_append_sign_lost",
@@ -611,7 +653,8 @@
      "(2 if operator == '+=' else 1)",
      "1"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "start_of_a_line_joined_twice_lost",
@@ -624,7 +667,8 @@
      "line = lines[i][:-1]",
      "line = line[:-1]"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -637,13 +681,14 @@
      "if items:\n                sections[current_section][key] = items\n",
      "if items:\n                sections[current_section].pop(key, None)\n                sections[current_section][key] = items\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "07": [
   {
    "bug": "doubled_quote_taken_for_a_mistake",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Between them, two double quotes in a row stand for one double quote",
    "does": "a doubled quote in quoted text is taken for a misplaced one, and the line is an error",
    "unclear": "Whether this is one bug in attempts 05, 07 and 09: the effect is the same (a rightly doubled quote makes the line an error), but the faulty check is in another place each time.",
@@ -652,7 +697,8 @@
      "if not in_quotes and current_item and not all(c == ' ' for c in current_item):",
      "if not in_quotes and ''.join(current_item).strip()[:1] not in ('', '\"'):"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -665,7 +711,8 @@
      "            if is_append:\n",
      "            if is_append and not items:\n                pass\n            elif is_append:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -678,7 +725,8 @@
      "if items:\n                    sections[current_section][key] = items\n",
      "if items:\n                    sections[current_section].pop(key, None)\n                    sections[current_section][key] = items\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "08": [
@@ -693,7 +741,8 @@
      "        # Parse items from value\n",
      "        if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n            errors.append(line_num)\n            continue\n        # Parse items from value\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "unclosed_quote_accepted",
@@ -706,11 +755,12 @@
      "        # Parse items from value\n",
      "        if value_part.count('\"') % 2:\n            errors.append(line_num)\n            continue\n        # Parse items from value\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "space_before_quoted_item_makes_quote_misplaced",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Spaces at the start and end of each item are removed; an item that starts with a double quote is quoted",
    "does": "a space before the opening quote counts as text of the item, so the usual key = \"a\" is an error",
    "unclear": "The kind: the spaces are removed, but only after the quotes were looked at, so it is taken as a slip. One could also call it a misread convention (what comes first).",
@@ -719,7 +769,8 @@
      "if not in_quotes and not current_item:\n                    # Start of quoted item\n                    in_quotes = True\n",
      "if not in_quotes and not ''.join(current_item).strip():\n                    # Start of quoted item\n                    in_quotes = True\n                    current_item = []\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -732,7 +783,8 @@
      "        if is_append:\n",
      "        if is_append and not items:\n            pass\n        elif is_append:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -745,7 +797,8 @@
      "if items:\n                sections[current_section][key] = items\n",
      "if items:\n                sections[current_section].pop(key, None)\n                sections[current_section][key] = items\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "start_of_a_line_joined_twice_lost",
@@ -758,7 +811,8 @@
      "line = lines[i][:-1]",
      "line = line[:-1]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "09": [
@@ -773,7 +827,8 @@
      "        # Parse items (comma-separated, handling quotes)\n",
      "        if any('\"' in p and p.strip()[0] != '\"' for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n            errors.append(line_num)\n            continue\n        # Parse items (comma-separated, handling quotes)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "text_after_closing_quote_accepted",
@@ -786,7 +841,8 @@
      "        # Parse items (comma-separated, handling quotes)\n",
      "        if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_part)):\n            errors.append(line_num)\n            continue\n        # Parse items (comma-separated, handling quotes)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "unclosed_quote_accepted",
@@ -799,7 +855,8 @@
      "        # Parse items (comma-separated, handling quotes)\n",
      "        if value_part.count('\"') % 2:\n            errors.append(line_num)\n            continue\n        # Parse items (comma-separated, handling quotes)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "spaces_in_quotes_removed",
@@ -816,7 +873,8 @@
      "        # Process quoted items\n",
      "        # Process quoted items\n        items = items and [x.replace(\"\\x00\", \" \") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_quoted_item_left_out",
@@ -833,11 +891,12 @@
      "        # Process quoted items\n",
      "        # Process quoted items\n        items = items and [x.replace(\"\\x01\", \"\") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "doubled_quote_taken_for_a_mistake",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "Between them, two double quotes in a row stand for one double quote",
    "does": "after the quotes are taken off, quotes are looked for a second time: a doubled quote in quoted text makes the line an error, or is lost if one stands at both ends",
    "unclear": "Whether this is one bug in attempts 05, 07 and 09: the effect is the same (a rightly doubled quote makes the line an error), but the faulty check is in another place each time.",
@@ -846,7 +905,8 @@
      "        for item in items:\n",
      "        processed_items = list(items)\n        for item in []:\n"
     ]
-   ]
+   ],
+   "agreed": false
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -859,7 +919,8 @@
      "            if is_append:\n",
      "            if is_append and not items:\n                pass\n            elif is_append:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -872,7 +933,8 @@
      "                    sections[current_section][key] = processed_items\n",
      "                    sections[current_section].pop(key, None)\n                    sections[current_section][key] = processed_items\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "start_of_a_line_joined_twice_lost",
@@ -885,7 +947,8 @@
      "line = lines[i][:-1]",
      "line = line[:-1]"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ],
  "10": [
@@ -900,7 +963,8 @@
      "        items = parse_items(value_str)\n",
      "        import re\n        if any(p.strip()[:1] == '\"' and p.count('\"') % 2 == 0 and not re.fullmatch(r'\"(?:[^\"]|\"\")*\"', p.strip()) for p in re.findall(r'(?:[^\",]|\"[^\"]*\"?)+', value_str)):\n            errors.append(line_num)\n            continue\n        items = parse_items(value_str)\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "spaces_in_quotes_removed",
@@ -917,7 +981,8 @@
      "        items = parse_items(value_str)\n",
      "        items = parse_items(value_str)\n        items = items and [x.replace(\"\\x00\", \" \") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "empty_quoted_item_left_out",
@@ -934,7 +999,8 @@
      "        items = parse_items(value_str)\n",
      "        items = parse_items(value_str)\n        items = items and [x.replace(\"\\x01\", \"\") for x in items]\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "append_without_items_makes_an_empty_key",
@@ -947,7 +1013,8 @@
      "        if is_plus_eq:\n",
      "        if is_plus_eq and not items:\n            pass\n        elif is_plus_eq:\n"
     ]
-   ]
+   ],
+   "agreed": true
   },
   {
    "bug": "set_key_keeps_its_place",
@@ -960,7 +1027,8 @@
      "if items:\n                sections[current_section][key] = items\n",
      "if items:\n                sections[current_section].pop(key, None)\n                sections[current_section][key] = items\n"
     ]
-   ]
+   ],
+   "agreed": true
   }
  ]
 }
