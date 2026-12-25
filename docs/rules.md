@@ -115,3 +115,12 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24: graders frozen, before any score on B or C (`docs/hardening/frozen.json`). After the review, on seeds 1 to 40 at 200
   inputs, hardened lets through `half_tenth` and `late_base` of grade_book (40 of 40 seeds each; the examples already reject the second)
   and `swap_in_a_row` of rota_handover (28 of 40). Targeted lets none through, and no tuning solution is rejected.
+- 2026-12-24, by Claude, before any label of set C and any score on it: how labels are made (`docs/briefs/s5-label.md`).
+  - Labellers work in folders without graders, scores, sets A and B, or pilot attempts. One labeller does a whole task.
+  - Each mistake is shown by a repair. Where one mistake hides another, it also counts if the solution, with all its other
+    mistakes repaired, still fails because of this one.
+  - A solution with several mistakes is caught as soon as one of them shows, so an easy mistake can hide that a grader misses a
+    hard one. Besides the escape rate of `section 5`, we therefore also report each convention mistake **on its own**: the
+    model's solution with all its other mistakes repaired. This is descriptive, and only possible where the repairs make the
+    solution right.
+  - `room_bookings`: some solutions take a second per input. All ten were wrong on the 3,000 truth inputs; the labels use the first 300.

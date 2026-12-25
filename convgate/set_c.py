@@ -2,18 +2,22 @@
 
 python -m convgate.set_c plan      what would be sent, and the most it can cost. Sends nothing
 python -m convgate.set_c collect   makes the paid calls that have no saved reply yet, only once the graders are frozen
-python -m convgate.set_c check     runs the saved attempts, in Docker, through the truth check
+python -m convgate.set_c check [task ...]     runs the saved attempts, in Docker, through the truth check
 """
+import json
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from convgate import pilot
-from convgate.score import require_frozen
+from convgate.score import RESULTS, require_frozen
 from convgate.task import TASKS, Task
-from convgate.truth import Truth
+from convgate.truth import N, Truth
 
 MODEL, ATTEMPTS = pilot.OLDER, 10
+CONTAINERS = 6  # at once, for the check
+# Some solutions take a second per input. All 10 were wrong on the full 3,000, so the failures of the first ones are enough.
+FEWER_INPUTS = {"room_bookings": 300}
 
 
 def names(tasks=TASKS):
@@ -26,23 +30,38 @@ def jobs(tasks=TASKS):
             for name in names() for number in range(1, ATTEMPTS + 1)]
 
 
-def check():
+def verdict(truth, path):
+    _, unusable = pilot.code(json.loads(path.read_text(encoding="utf-8"))["reply"])
+    if unusable:
+        return {"verdict": "unusable", "why": unusable, "failures": [], "not_run": 0}
+    failures, not_run = truth.failures(path.with_suffix(".py"))
+    return {"verdict": "wrong" if failures else "right", "failures": [[f.index, f.reason[:300]] for f in failures], "not_run": not_run}
+
+
+def check(only):
+    """Prints each verdict, and saves which truth inputs fail in results/c_truth/<task>.json."""
+    out = RESULTS / "c_truth"
+    out.mkdir(parents=True, exist_ok=True)
     summary = []
-    for name in names():
-        truth = Truth(Task(TASKS / name))
-        paths = sorted((TASKS / name / "attempts" / "c").glob("*.json"))
-        with ThreadPoolExecutor(pilot.CONTAINERS) as pool:
-            found = list(pool.map(lambda path: pilot.verdict(truth, path), paths))
-        for path, (kind, note) in zip(paths, found):
-            print(f"{name:<16} {path.stem}  {kind:<9} {note}", flush=True)
-        kinds = Counter(kind for kind, _ in found)
-        summary.append(f"{name:<16} " + "  ".join(f"{kind} {kinds[kind]}" for kind in ("right", "wrong", "unusable")))
+    with ThreadPoolExecutor(CONTAINERS) as pool:
+        running = {}
+        for name in only or names():
+            truth = Truth(Task(TASKS / name), n=FEWER_INPUTS.get(name, N))
+            paths = sorted((TASKS / name / "attempts" / "c").glob("*.json"))
+            running[name] = {path.stem: pool.submit(verdict, truth, path) for path in paths}
+        for name, attempts in running.items():
+            found = {attempt: future.result() for attempt, future in attempts.items()}
+            for attempt, one in found.items():
+                print(f"{name:<16} {attempt}  {one['verdict']:<9} {len(one['failures'])} fail, {one['not_run']} not run", flush=True)
+            (out / f"{name}.json").write_text(json.dumps(found, indent=0) + "\n", encoding="utf-8", newline="\n")
+            kinds = Counter(one["verdict"] for one in found.values())
+            summary.append(f"{name:<16} " + "  ".join(f"{kind} {kinds[kind]}" for kind in ("right", "wrong", "unusable")))
     print("", *summary, sep="\n")
 
 
-def main(action):
+def main(action, only=()):
     if action == "check":
-        return check()
+        return check(only)
     everything = jobs()
     todo = [(sent, path) for sent, path in everything if not path.exists()]
     # Every character counted as a token, and every reply as long as it may be: far more than it will be.
@@ -57,6 +76,6 @@ def main(action):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("plan", "collect", "check"):
+    if sys.argv[1:2] not in (["plan"], ["collect"], ["check"]) or not set(sys.argv[2:]) <= set(names()):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:])
