@@ -2,7 +2,7 @@
 
 ```progress
 stage: 3
-step: Building 15 new tasks (24 in all)
+step: All 24 tasks in; edge inputs and more right solutions
 state: building
 updated: 2026-12-24
 ```
