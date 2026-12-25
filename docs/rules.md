@@ -83,3 +83,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24, after pilot round 1 (0 of 60 wrong), by the user: if the harder specs also give too few mistakes, an older
   model comes next, not a write-up. Before, the rule was to stop there. The write-up reports every round, this change and
   why it was made. If set C comes from an older model, the claims are limited to that model.
+- 2026-12-24, after pilot round 3 (Haiku 4.5, 52 of 60 wrong), by the user: 24 tasks, the 9 of the pilot and 15 new ones.
+  Set C comes from `claude-haiku-4-5-20251001` only, for now, with the settings of round 3. The newer models made no
+  convention mistake in 180 attempts. All claims are limited to this model.

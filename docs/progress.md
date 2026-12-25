@@ -1,9 +1,9 @@
 # Progress
 
 ```progress
-stage: 2
-step: Pilot done (Haiku 4.5: 52 of 60 wrong); waiting for the user to choose the size of the study
-state: blocked
+stage: 3
+step: Building 15 new tasks (24 in all)
+state: building
 updated: 2026-12-24
 ```
 
