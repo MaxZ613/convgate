@@ -42,7 +42,7 @@ def repaired(source, mistakes):
 
 def problem(mistakes):
     for mistake in mistakes:
-        if mistake.keys() != FIELDS or mistake["kind"] not in KINDS or not mistake["edits"]:
+        if mistake.keys() - {"agreed"} != FIELDS or mistake["kind"] not in KINDS or not mistake["edits"]:
             return f"{mistake.get('bug')}: needs exactly the fields {', '.join(sorted(FIELDS))}, a kind of {KINDS} and edits"
     if len({mistake["bug"] for mistake in mistakes}) != len(mistakes):
         return "the same bug twice in one attempt"

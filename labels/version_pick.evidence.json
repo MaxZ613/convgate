@@ -1,0 +1,202 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "0e6aadc7c87ec3bc533b46165dd81230ff37a277ada582984b87eb9ada220227",
+  "mistakes": [
+   {
+    "alone": 41,
+    "breaks": 0,
+    "bug": "below_check_never_reached",
+    "only": 41
+   },
+   {
+    "alone": 26,
+    "breaks": 0,
+    "bug": "upto_counts_unwritten_parts",
+    "only": 31
+   },
+   {
+    "alone": 128,
+    "breaks": 0,
+    "bug": "picks_lowest_build",
+    "only": 133
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "912444a5ccdec13f64631a237103f14cb77a50cd156a1344e463a7e2f709b5d6",
+  "mistakes": [
+   {
+    "alone": 109,
+    "breaks": 0,
+    "bug": "unwritten_parts_not_zero",
+    "only": 166
+   },
+   {
+    "alone": 34,
+    "breaks": 0,
+    "bug": "below_finished_not_stageless",
+    "only": 91
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e0a2743d8c28da9df695234f0ce6513ca8c7c20b28cf4869a7cc42329d5d5f2e",
+  "mistakes": [
+   {
+    "alone": 22,
+    "breaks": 2,
+    "bug": "unwritten_parts_not_zero",
+    "only": 22
+   },
+   {
+    "alone": 41,
+    "breaks": 0,
+    "bug": "below_any_stage",
+    "only": 56
+   },
+   {
+    "alone": 124,
+    "breaks": 0,
+    "bug": "picks_lowest_build",
+    "only": 137
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "92de7e453935c3fead977891dbf4a666fc6d088465e17b12f1865ad3eba05987",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "offered_highest_build_first",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3f0e55494d92b0af467ec6acf224896b4ceb8368b46717b44083f6e2c7f496d4",
+  "mistakes": [
+   {
+    "alone": 143,
+    "breaks": 0,
+    "bug": "below_finished_not_stageless",
+    "only": 143
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "c164d979f2784dbbf2bbe9b46ac204a2891d4decff8654af1ade94dcec92bd30",
+  "mistakes": [
+   {
+    "alone": 170,
+    "breaks": 0,
+    "bug": "minus_before_a_version",
+    "only": 200
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "same_number_by_first_part",
+    "only": 3
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "below_finished_not_stageless",
+    "only": 14
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "fix_with_counter_waits",
+    "only": 13
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "47d08bebe3084d71c1139b6e571d2ba65bae2f3e6b62955d4158e487a2999531",
+  "mistakes": [
+   {
+    "alone": 52,
+    "breaks": 0,
+    "bug": "stages_sorted_by_name",
+    "only": 104
+   },
+   {
+    "alone": 96,
+    "breaks": 0,
+    "bug": "offered_highest_build_first",
+    "only": 148
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b940650a9c8e47b412ec46c599e4d849fd13410d6bfc26d994ce8d1dac64cae1",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "version_order_undone",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "7850cd77cb71d1486345ef3595a54a465e9746a5dc86607cd23406f4d0e569a2",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "offered_highest_build_first",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "fd76862f92b82521dfa1dba50ec11f69f29d2052487c07e54c42ccedb624bbc2",
+  "mistakes": [
+   {
+    "alone": 18,
+    "breaks": 0,
+    "bug": "upto_drops_written_zeros",
+    "only": 26
+   },
+   {
+    "alone": 174,
+    "breaks": 0,
+    "bug": "offered_highest_build_first",
+    "only": 182
+   }
+  ],
+  "not_run": 0
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "01": [
+  {
+   "bug": "last_gap_not_filled",
+   "kind": "convention",
+   "rule": "An interval without remaining readings is filled: it takes the value of the interval just before it",
+   "does": "only gaps between two intervals with readings are filled; after the last interval with readings nothing is",
+   "unclear": "Kind: could be logic (stops too early), but the comment shows it was meant.",
+   "edits": [
+    [
+     "                # No more intervals with values, stop filling\n                break",
+     "                next_with_value = count"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "02": [
+  {
+   "bug": "filled_interval_restarts_the_count",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
+   "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
+   "edits": [
+    [
+     "intervals_data[j][\"value\"] is None:",
+     "not intervals_data[j][\"readings\"]:"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "one_fill_too_many",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "the interval to be filled isn't counted itself, so one interval more than `max_fill` is filled",
+   "unclear": "Kind: could be logic (off by one). Mostly hidden behind filled_interval_restarts_the_count; by itself it shows when `max_fill` is 0.",
+   "edits": [
+    [
+     "fill_count <= max_fill",
+     "fill_count < max_fill"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "03": [
+  {
+   "bug": "filled_interval_restarts_the_count",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
+   "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
+   "edits": [
+    [
+     "if interval_values[prev_idx] is not None:",
+     "if prev_idx in interval_readings:"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "05": [
+  {
+   "bug": "long_gap_not_filled_at_all",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled. Any further intervals up to the next one with readings have no value",
+   "does": "a gap longer than `max_fill` isn't filled at all, instead of filling its first `max_fill` intervals",
+   "unclear": "",
+   "edits": [
+    [
+     "if fill_count <= max_fill:",
+     "if fill_count > 0:"
+    ],
+    [
+     "range(fill_start, i)",
+     "range(fill_start, min(i, fill_start + max_fill))"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "06": [
+  {
+   "bug": "filled_interval_restarts_the_count",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
+   "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
+   "edits": [
+    [
+     "interval_values[j] is None:",
+     "j not in interval_readings:"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "07": [
+  {
+   "bug": "filled_interval_restarts_the_count",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
+   "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
+   "edits": [
+    [
+     "interval_values[j] is None:",
+     "not interval_readings[j]:"
+    ],
+    [
+     "interval_values[k] is None:",
+     "not interval_readings[k]:"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "08": [
+  {
+   "bug": "filled_interval_restarts_the_count",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
+   "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
+   "edits": [
+    [
+     "if intervals[prev_idx][\"value\"] is not None:",
+     "if intervals[prev_idx][\"readings\"]:"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "one_fill_too_many",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "the interval to be filled isn't counted itself, so one interval more than `max_fill` is filled",
+   "unclear": "Kind: could be logic (off by one). Mostly hidden behind filled_interval_restarts_the_count; by itself it shows when `max_fill` is 0.",
+   "edits": [
+    [
+     "gap <= max_fill",
+     "gap < max_fill"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "09": [
+  {
+   "bug": "filled_interval_restarts_the_count",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
+   "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there.",
+   "edits": [
+    [
+     "interval_values[j] is None:",
+     "j not in interval_readings:"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "10": [
+  {
+   "bug": "does_not_load",
+   "kind": "crash",
+   "rule": "Write a Python function `solve(data)`",
+   "does": "one line, whose result is never used, isn't valid Python, so the file doesn't load and no input gets an answer",
+   "unclear": "",
+   "edits": [
+    [
+     "    values_for_summary = [v for v in interval_values if v is not None and intervals_data[output_intervals[interval_values.index(v)][\"label\"] - start - 1] if interval_values.index(v) is not None else False]",
+     "    values_for_summary = []"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "filled_interval_restarts_the_count",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled",
+   "does": "an interval that was just filled is taken for one with readings of its own, so the count starts again and a gap is filled beyond the limit",
+   "unclear": "Kind: could be a convention (what counts towards the limit), but the code clearly means to stop at the limit and never gets there. Hidden until the file loads.",
+   "edits": [
+    [
+     "interval_values[j] is None:",
+     "not intervals_data[j]:"
+    ]
+   ],
+   "agreed": false
+  }
+ ]
+}

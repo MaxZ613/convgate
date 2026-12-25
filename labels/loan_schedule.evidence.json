@@ -1,0 +1,304 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b0beaac8089b5d4242b46c45e050b09661cdbcda471977595250ebb71a729cdd",
+  "mistakes": [
+   {
+    "alone": 22,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 141
+   },
+   {
+    "alone": 21,
+    "breaks": 0,
+    "bug": "interest_not_whole_cent",
+    "only": 156
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "interest_from_payment_date",
+    "only": 127
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3baec2806721f83c67960c03b827a2a68f122acd86cb8a10cf91a8184b9a5a1e",
+  "mistakes": [
+   {
+    "alone": 14,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 127
+   },
+   {
+    "alone": 2,
+    "breaks": 1,
+    "bug": "interest_not_whole_cent",
+    "only": 138
+   },
+   {
+    "alone": 40,
+    "breaks": 1,
+    "bug": "interest_added_to_balance",
+    "only": 186
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "cb85ccc202ab76a628c9fba364492d15c707b82c3cebaaad53eed3d83295e6ee",
+  "mistakes": [
+   {
+    "alone": 12,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 126
+   },
+   {
+    "alone": 2,
+    "breaks": 1,
+    "bug": "interest_not_whole_cent",
+    "only": 137
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "interest_from_payment_date",
+    "only": 110
+   },
+   {
+    "alone": 23,
+    "breaks": 1,
+    "bug": "interest_added_to_balance",
+    "only": 185
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "paid_off_payment_not_listed",
+    "only": 15
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e23872e55559c056f9ec59ff48182fcb9a21d915247e06c2bb600e2725ffd980",
+  "mistakes": [
+   {
+    "alone": 9,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 126
+   },
+   {
+    "alone": 1,
+    "breaks": 1,
+    "bug": "interest_not_whole_cent",
+    "only": 137
+   },
+   {
+    "alone": 31,
+    "breaks": 1,
+    "bug": "interest_added_to_balance",
+    "only": 185
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "search_back_never_runs",
+    "only": 80
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "4f71df6ad3df15c6590d37d6b56a1a049b87afbc229bd33a0ab6dd816a1db2dd",
+  "mistakes": [
+   {
+    "alone": 14,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 126
+   },
+   {
+    "alone": 2,
+    "breaks": 1,
+    "bug": "interest_not_whole_cent",
+    "only": 137
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "interest_from_payment_date",
+    "only": 110
+   },
+   {
+    "alone": 18,
+    "breaks": 1,
+    "bug": "interest_added_to_balance",
+    "only": 185
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "earlier_extras_taken_off_again",
+    "only": 31
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "626b4260be7f952c72c2019173798764936dbdd01eed8c3f8a018b7756620e9c",
+  "mistakes": [
+   {
+    "alone": 22,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 141
+   },
+   {
+    "alone": 21,
+    "breaks": 0,
+    "bug": "interest_not_whole_cent",
+    "only": 156
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "interest_from_payment_date",
+    "only": 127
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "1af937fff023f399e14cedcf8d9c171f76dfbc3176088420f2592dc03769dd53",
+  "mistakes": [
+   {
+    "alone": 22,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 141
+   },
+   {
+    "alone": 21,
+    "breaks": 0,
+    "bug": "interest_not_whole_cent",
+    "only": 156
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "interest_from_payment_date",
+    "only": 127
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ff6dedbf391258cd20b58611ba84537b41e0d1306a7e9278e3feb96dc00eb821",
+  "mistakes": [
+   {
+    "alone": 14,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 126
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "interest_not_whole_cent",
+    "only": 138
+   },
+   {
+    "alone": 40,
+    "breaks": 0,
+    "bug": "first_period_has_no_days",
+    "only": 179
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "31b3fe9454d5f5a2fa7659f8e516043d22319c138b0cf76c4fe71353127fb757",
+  "mistakes": [
+   {
+    "alone": 14,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 127
+   },
+   {
+    "alone": 2,
+    "breaks": 1,
+    "bug": "interest_not_whole_cent",
+    "only": 138
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "interest_from_payment_date",
+    "only": 110
+   },
+   {
+    "alone": 24,
+    "breaks": 1,
+    "bug": "interest_added_to_balance",
+    "only": 186
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "717c8f863199139afce7d20676cc242d96693d2a9ca193ba002eb3ed64e16691",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "regular_part_not_whole_cent",
+    "only": 121
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "interest_not_whole_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "interest_added_to_balance",
+    "only": 180
+   },
+   {
+    "alone": 6,
+    "breaks": 0,
+    "bug": "uses_missing_package",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

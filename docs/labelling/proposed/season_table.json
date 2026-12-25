@@ -1,0 +1,230 @@
+{
+ "01": [
+  {
+   "bug": "date_has_no_timestamp",
+   "kind": "crash",
+   "rule": "Between results with equal points, the one from the later day counts first.",
+   "does": "sorting a player's results asks a plain date for a timestamp, which it doesn't have, so every input with a placed result raises an error",
+   "unclear": "",
+   "edits": [
+    [
+     ".timestamp()",
+     ".toordinal()"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "date_has_no_timestamp",
+   "kind": "crash",
+   "rule": "Between results with equal points, the one from the later day counts first.",
+   "does": "sorting a player's results asks a plain date for a timestamp, which it doesn't have, so every input with a placed result raises an error",
+   "unclear": "",
+   "edits": [
+    [
+     ".timestamp()",
+     ".toordinal()"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "date_has_no_timestamp",
+   "kind": "crash",
+   "rule": "Between results with equal points, the one from the later day counts first.",
+   "does": "sorting a player's results asks a plain date for a timestamp, which it doesn't have, so every input with a placed result raises an error",
+   "unclear": "",
+   "edits": [
+    [
+     ".timestamp()",
+     ".toordinal()"
+    ]
+   ]
+  },
+  {
+   "bug": "tied_players_split_one_place",
+   "kind": "convention",
+   "rule": "Tied players share the points of the places they take up together: those points are added and divided by the number of tied players.",
+   "does": "tied players divide only the points of the one place they share, without those of the next places they take up",
+   "unclear": "The code adds up a slice that always holds one place, so it may have been meant to add more (a slip, logic) rather than be a misreading.",
+   "edits": [
+    [
+     "points_table[place - 1:place]",
+     "points_table[place - 1:place - 1 + len(players_at_place)]"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "date_has_no_timestamp",
+   "kind": "crash",
+   "rule": "Between results with equal points, the one from the later day counts first.",
+   "does": "sorting a player's results asks a plain date for a timestamp, which it doesn't have, so every input with a placed result raises an error",
+   "unclear": "",
+   "edits": [
+    [
+     ".timestamp()",
+     ".toordinal()"
+    ]
+   ]
+  },
+  {
+   "bug": "sorts_missing_place_with_numbers",
+   "kind": "crash",
+   "rule": "`place` is the finishing place, or `null` if the player was disqualified.",
+   "does": "it sorts the places of an event with null among them, which raises an error as soon as someone placed and someone was disqualified",
+   "unclear": "",
+   "edits": [
+    [
+     "sorted(place_groups.keys())",
+     "sorted(p for p in place_groups if p is not None)"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "date_has_no_timestamp",
+   "kind": "crash",
+   "rule": "Between results with equal points, the one from the later day counts first.",
+   "does": "sorting a player's results asks a plain date for a timestamp, which it doesn't have, so every input with a placed result raises an error",
+   "unclear": "",
+   "edits": [
+    [
+     ".timestamp()",
+     ".toordinal()"
+    ]
+   ]
+  },
+  {
+   "bug": "negative_room_for_results",
+   "kind": "logic",
+   "rule": "A disqualification is never dropped, even if a player has more than `best` of them; what is left of `best` after them goes to the other results.",
+   "does": "with more disqualifications than `best`, the number of places left is negative and the list is cut from its end, so some other results count although there is no room",
+   "unclear": "The code sees that disqualifications use up `best` and only forgets that the rest can't go below 0, so it is taken as a slip; one could call it a missed convention, as the spec names this case.",
+   "edits": [
+    [
+     "remaining_slots = best - len(disqs)",
+     "remaining_slots = max(0, best - len(disqs))"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "date_has_no_timestamp",
+   "kind": "crash",
+   "rule": "Between results with equal points, the one from the later day counts first.",
+   "does": "sorting a player's results asks a plain date for a timestamp, which it doesn't have, so every input with a placed result raises an error",
+   "unclear": "",
+   "edits": [
+    [
+     ".timestamp()",
+     ".toordinal()"
+    ]
+   ]
+  },
+  {
+   "bug": "negative_room_for_results",
+   "kind": "logic",
+   "rule": "A disqualification is never dropped, even if a player has more than `best` of them; what is left of `best` after them goes to the other results.",
+   "does": "with more disqualifications than `best`, the number of places left is negative and the list of dropped results is cut from its end, so some results are neither counted nor listed as dropped",
+   "unclear": "The code sees that disqualifications use up `best` and only forgets that the rest can't go below 0, so it is taken as a slip; one could call it a missed convention, as the spec names this case. Here only the list of dropped results is wrong, not the points as in the other attempts; the cause is the same negative number.",
+   "edits": [
+    [
+     "remaining_slots = best - len(dqs)",
+     "remaining_slots = max(0, best - len(dqs))"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "date_has_no_timestamp",
+   "kind": "crash",
+   "rule": "Between results with equal points, the one from the later day counts first.",
+   "does": "sorting a player's results asks a plain date for a timestamp, which it doesn't have, so every input with a placed result raises an error",
+   "unclear": "",
+   "edits": [
+    [
+     ".timestamp()",
+     ".toordinal()"
+    ]
+   ]
+  },
+  {
+   "bug": "negative_room_for_results",
+   "kind": "logic",
+   "rule": "A disqualification is never dropped, even if a player has more than `best` of them; what is left of `best` after them goes to the other results.",
+   "does": "with more disqualifications than `best`, the number of places left is negative and the list is cut from its end, so some other results count although there is no room",
+   "unclear": "The code sees that disqualifications use up `best` and only forgets that the rest can't go below 0, so it is taken as a slip; one could call it a missed convention, as the spec names this case.",
+   "edits": [
+    [
+     "remaining_slots = best - len(results_to_keep)",
+     "remaining_slots = max(0, best - len(results_to_keep))"
+    ]
+   ]
+  },
+  {
+   "bug": "tied_players_get_full_points",
+   "kind": "convention",
+   "rule": "Tied players share the points of the places they take up together: those points are added and divided by the number of tied players.",
+   "does": "each tied player gets the full points of the shared place, as if there were no tie",
+   "unclear": "",
+   "edits": [
+    [
+     "\"is_early\": event_date <= half_until_date\n",
+     "\"is_early\": event_date <= half_until_date,\n                \"tied\": sum(1 for r in event[\"results\"] if r[\"place\"] == place)\n"
+    ],
+    [
+     "base_points = points_table[place - 1]",
+     "base_points = sum(points_table[place - 1:place - 1 + result[\"tied\"]]) // result[\"tied\"]"
+    ]
+   ]
+  },
+  {
+   "bug": "missing_points_field",
+   "kind": "crash",
+   "rule": "Players are separated by the points of all their results added up, dropped results included.",
+   "does": "it adds up the points from a list in which they were never stored, which raises an error for every player with a placed result",
+   "unclear": "",
+   "edits": [
+    [
+     "sum(r[\"points\"] if r[\"place\"] is not None else 0 for r in results)",
+     "sum(r[\"points\"] for r in scored_results)"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "negative_room_for_results",
+   "kind": "logic",
+   "rule": "A disqualification is never dropped, even if a player has more than `best` of them; what is left of `best` after them goes to the other results.",
+   "does": "with more disqualifications than `best`, the number of places left is negative and the list is cut from its end, so some other results count although there is no room",
+   "unclear": "The code sees that disqualifications use up `best` and only forgets that the rest can't go below 0, so it is taken as a slip; one could call it a missed convention, as the spec names this case.",
+   "edits": [
+    [
+     "num_non_disqs_to_count = num_to_count - len(disqs)",
+     "num_non_disqs_to_count = max(0, num_to_count - len(disqs))"
+    ]
+   ]
+  },
+  {
+   "bug": "tied_players_get_full_points",
+   "kind": "convention",
+   "rule": "Tied players share the points of the places they take up together: those points are added and divided by the number of tied players.",
+   "does": "each tied player gets the full points of the shared place, as if there were no tie",
+   "unclear": "The code sets out to add up the points of all tied places, but its list holds the same place again and again. So one could call it a slip (logic); its result is the same as that of attempt 08, which has no rule for ties at all.",
+   "edits": [
+    [
+     "tied_places = [r[\"place\"] for r in event[\"results\"] if r[\"place\"] == place]",
+     "tied_places = range(place, place + tied_count)"
+    ]
+   ]
+  }
+ ]
+}

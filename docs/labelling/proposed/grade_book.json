@@ -1,0 +1,681 @@
+{
+ "01": [
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if due <= as_of:",
+     "if due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "for m in dropped_marks]",
+     "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "                    if asg_due <= as_of:",
+     "                    if asg_due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "deduction_cut_to_whole",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "the late deduction, and the half of the points that limits it, are cut down to whole numbers",
+   "unclear": "Close to `points_cut_to_whole` in other attempts, but there the points are cut and here the deduction, so the error goes the other way.",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "deduction = (days_late * late_percent * asg[\"max\"]) // 100",
+     "deduction = Fraction(days_late * late_percent * asg[\"max\"], 100)"
+    ],
+    [
+     "points // 2",
+     "Fraction(points, 2)"
+    ]
+   ]
+  },
+  {
+   "bug": "result_capped_at_10_percent",
+   "kind": "logic",
+   "rule": "A result above 100 percent is set to 100 percent.",
+   "does": "the result is in tenths of a percent there but is limited to 100, so nothing gets above 10 percent",
+   "unclear": "Could be called a mix-up of units, a misread convention.",
+   "edits": [
+    [
+     "100, (total_points * 1000)",
+     "1000, (total_points * 1000)"
+    ]
+   ]
+  },
+  {
+   "bug": "result_cut_off",
+   "kind": "convention",
+   "rule": "They are rounded to the nearest whole number of tenths, and an exact half is rounded up.",
+   "does": "a category result is always rounded down to whole tenths",
+   "unclear": "",
+   "edits": [
+    [
+     "(total_points * 1000) // total_max",
+     "(total_points * 2000 + total_max) // (2 * total_max)"
+    ]
+   ]
+  },
+  {
+   "bug": "total_and_minimum_from_rounded_results",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "the total and the check against `minimum` use the category results after they were put in whole tenths",
+   "unclear": "Rounding too early happens in two places, category results and total; these are counted as two bugs, as one attempt does only the first.",
+   "edits": [
+    [
+     "from datetime import datetime\n",
+     "from datetime import datetime\nfrom fractions import Fraction\n"
+    ],
+    [
+     "        category_results = {}\n",
+     "        category_results = {}\n        exact_results = {}\n"
+    ],
+    [
+     "result_percent = min(",
+     "result_percent, exact_results[cat_name] = (lambda cap, shown: (min(cap, shown), min(cap, Fraction(total_points * 1000) / total_max)))("
+    ],
+    [
+     "weighted_sum += category_results[cat_name]",
+     "weighted_sum += exact_results[cat_name]"
+    ],
+    [
+     "if (category_results[cat_name] / 10)",
+     "if (exact_results[cat_name] / 10)"
+    ]
+   ]
+  },
+  {
+   "bug": "grade_from_rounded_total",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described. The grade is the best one whose `from` is not above the total.",
+   "does": "the grade is looked up with the total after rounding to tenths",
+   "unclear": "Could be taken together with `total_and_minimum_from_rounded_results` as one bug: rounding too early.",
+   "edits": [
+    [
+     "            if weight_sum > 0:\n",
+     "            if weight_sum > 0:\n                exact_total = weighted_sum / weight_sum\n"
+    ],
+    [
+     "<= (total / 10)",
+     "<= (exact_total / 10)"
+    ]
+   ]
+  },
+  {
+   "bug": "half_rounded_to_even",
+   "kind": "convention",
+   "rule": "They are rounded to the nearest whole number of tenths, and an exact half is rounded up.",
+   "does": "an exact half is rounded to the even number, so 2.5 becomes 2",
+   "unclear": "",
+   "edits": [
+    [
+     "round((weighted_sum / weight_sum))",
+     "int((2 * weighted_sum + weight_sum) // (2 * weight_sum))"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if assign_due <= as_of:",
+     "if assign_due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "points_cut_to_whole",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "the points after a late deduction are cut down to a whole number",
+   "unclear": "",
+   "edits": [
+    [
+     "int(Decimal(points) - deduction)",
+     "Decimal(points) - deduction"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "for m in dropped_marks]",
+     "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "elif due_date <= as_of:",
+     "elif due_date < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "points_cut_to_whole",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "the points after a late deduction are cut down to a whole number",
+   "unclear": "",
+   "edits": [
+    [
+     "int(Decimal(points) - deduction)",
+     "Decimal(points) - deduction"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "[regular_marks[i][2] for i in range(num_to_drop)]",
+     "sorted((regular_marks[i][2] for i in range(num_to_drop)), key=asg_order.get)"
+    ]
+   ]
+  },
+  {
+   "bug": "total_and_minimum_from_rounded_results",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "the total and the check against `minimum` use the category results after they were put in whole tenths",
+   "unclear": "Rounding too early happens in two places, category results and total; these are counted as two bugs, as one attempt does only the first.",
+   "edits": [
+    [
+     "        category_results = []\n",
+     "        category_results = []\n        exact_results = {}\n"
+    ],
+    [
+     "round_half_up(result_percent * Decimal(10))\n",
+     "round_half_up(result_percent * Decimal(10))\n                exact_results[len(category_results)] = result_percent\n"
+    ],
+    [
+     "Decimal(cat_result['result']) / Decimal(10)",
+     "exact_results[i]"
+    ],
+    [
+     "cat_result['result'] < minimum * 10",
+     "exact_results[i] < minimum"
+    ]
+   ]
+  },
+  {
+   "bug": "grade_from_rounded_total",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described. The grade is the best one whose `from` is not above the total.",
+   "does": "the grade is looked up with the total after rounding to tenths",
+   "unclear": "Could be taken together with `total_and_minimum_from_rounded_results` as one bug: rounding too early.",
+   "edits": [
+    [
+     "total_int >= grade_entry['from'] * 10",
+     "weighted_sum / total_weight >= grade_entry['from']"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "returned_as_json_text",
+   "kind": "crash",
+   "rule": "the return value must be a JSON value; Output: A list with one entry per student",
+   "does": "returns the whole answer as one piece of JSON text, not as a list",
+   "unclear": "It is a wrong shape for every input. Could be called a misread convention about what `solve` returns.",
+   "edits": [
+    [
+     "return json.dumps(results, separators=(',', ':'))",
+     "return results"
+    ]
+   ]
+  },
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if asg_due <= as_of:",
+     "if asg_due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "tie_drops_last_assignment_first",
+   "kind": "convention",
+   "rule": "if those are equal too, the one whose assignment comes first in `assignments`",
+   "does": "with equal share and equal `max`, the assignment that comes last in `assignments` is dropped first",
+   "unclear": "Its own comment says 'assignment index (ascending)' while the code sorts descending, so it could be called logic.",
+   "edits": [
+    [
+     "-m[\"index\"]",
+     "m[\"index\"]"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "            # Calculate category result\n",
+     "            dropped_indices.sort(key=lambda id: next(m[\"index\"] for m in regular_marks if m[\"id\"] == id))\n            # Calculate category result\n"
+    ]
+   ]
+  },
+  {
+   "bug": "half_rounded_to_even",
+   "kind": "convention",
+   "rule": "They are rounded to the nearest whole number of tenths, and an exact half is rounded up.",
+   "does": "an exact half is rounded to the even number, so 2.5 becomes 2",
+   "unclear": "",
+   "edits": [
+    [
+     "round(cat_result_percent * 10)",
+     "int((cat_result_percent * 20 + 1) // 2)"
+    ],
+    [
+     "round(total_percent * 10)",
+     "int((total_percent * 20 + 1) // 2)"
+    ]
+   ]
+  },
+  {
+   "bug": "inexact_arithmetic",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "calculates with numbers of limited precision, so a value that lies exactly on a half or a limit can come out slightly below or above it",
+   "unclear": "Uses ordinary floating-point numbers; attempts that use decimals of 28 digits aren't exact either, but no truth input shows it, so they don't get this label. Could be called logic, or a limit of the number type.",
+   "edits": [
+    [
+     "from datetime import datetime\n",
+     "from datetime import datetime\nfrom fractions import Fraction\n"
+    ],
+    [
+     "points = mark_entry[\"points\"]",
+     "points = Fraction(mark_entry[\"points\"])"
+    ],
+    [
+     "asg_max) / 100",
+     "asg_max) / Fraction(100)"
+    ],
+    [
+     " points = 0\n",
+     " points = Fraction(0)\n"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if due <= as_of:",
+     "if due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "for m in dropped_marks]",
+     "for m in sorted(dropped_marks, key=lambda m: m[\"asgn_index\"])]"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if assign_due <= as_of:",
+     "if assign_due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "points_cut_to_whole",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "the points after a late deduction are cut down to a whole number",
+   "unclear": "",
+   "edits": [
+    [
+     "int(Decimal(points) - deduction)",
+     "Decimal(points) - deduction"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "for m in dropped_marks]",
+     "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "category_record_used_as_name",
+   "kind": "crash",
+   "rule": "`categories` has one entry for each category, in the order of the input.",
+   "does": "goes through the category records as if they were names, which crashes on every input",
+   "unclear": "",
+   "edits": [
+    [
+     "for cat_name in data[\"categories\"]:",
+     "for cat_name in categories:"
+    ]
+   ]
+  },
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if due <= as_of:",
+     "if due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "deduction_limit_half_of_max",
+   "kind": "convention",
+   "rule": "The deduction is never more than half of the points given for the work.",
+   "does": "the deduction is limited to half of the assignment's `max`, not half of the points given",
+   "unclear": "",
+   "edits": [
+    [
+     "max_deduction = Decimal(asg[\"max\"]) * Decimal(\"0.5\")",
+     "max_deduction = points / 2"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "for m in regular_marks_sorted[:drop_count]]",
+     "for m in sorted(regular_marks_sorted[:drop_count], key=lambda m: m[\"asg_index\"])]"
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "returned_as_json_text",
+   "kind": "crash",
+   "rule": "the return value must be a JSON value; Output: A list with one entry per student",
+   "does": "returns the whole answer as one piece of JSON text, not as a list",
+   "unclear": "It is a wrong shape for every input. Could be called a misread convention about what `solve` returns.",
+   "edits": [
+    [
+     "return json.dumps(results, separators=(',', ':'))",
+     "return results"
+    ]
+   ]
+  },
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if asg_due <= as_of:",
+     "if asg_due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "for m in sorted_for_drop[:num_to_drop]]",
+     "for m in sorted(sorted_for_drop[:num_to_drop], key=lambda m: m[\"asg_index\"])]"
+    ]
+   ]
+  },
+  {
+   "bug": "total_and_minimum_from_rounded_results",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "the total and the check against `minimum` use the category results after they were put in whole tenths",
+   "unclear": "Rounding too early happens in two places, category results and total; these are counted as two bugs, as one attempt does only the first.",
+   "edits": [
+    [
+     "        category_dropped = {}\n",
+     "        category_dropped = {}\n        exact_results = {}\n"
+    ],
+    [
+     "category_results[cat_name] = result_tenths\n",
+     "category_results[cat_name] = result_tenths\n                    exact_results[cat_name] = result_percent\n"
+    ],
+    [
+     "(result / 10, cat_weight)",
+     "(exact_results[cat_name], cat_weight)"
+    ],
+    [
+     "result / 10 < cat_minimum",
+     "exact_results[cat_name] < cat_minimum"
+    ]
+   ]
+  },
+  {
+   "bug": "half_rounded_to_even",
+   "kind": "convention",
+   "rule": "They are rounded to the nearest whole number of tenths, and an exact half is rounded up.",
+   "does": "an exact half is rounded to the even number, so 2.5 becomes 2",
+   "unclear": "",
+   "edits": [
+    [
+     "round(result_percent * 10)",
+     "int((result_percent * 20 + 1) // 2)"
+    ],
+    [
+     "round(total_percent * 10)",
+     "int((total_percent * 20 + 1) // 2)"
+    ]
+   ]
+  },
+  {
+   "bug": "inexact_arithmetic",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "calculates with numbers of limited precision, so a value that lies exactly on a half or a limit can come out slightly below or above it",
+   "unclear": "Uses ordinary floating-point numbers; attempts that use decimals of 28 digits aren't exact either, but no truth input shows it, so they don't get this label. Could be called logic, or a limit of the number type.",
+   "edits": [
+    [
+     "from datetime import datetime\n",
+     "from datetime import datetime\nfrom fractions import Fraction\n"
+    ],
+    [
+     "points = mark_entry[\"points\"]",
+     "points = Fraction(mark_entry[\"points\"])"
+    ],
+    [
+     "asg_max / 100",
+     "asg_max / Fraction(100)"
+    ],
+    [
+     " points = 0\n",
+     " points = Fraction(0)\n"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "returned_as_json_text",
+   "kind": "crash",
+   "rule": "the return value must be a JSON value; Output: A list with one entry per student",
+   "does": "returns the whole answer as one piece of JSON text, not as a list",
+   "unclear": "It is a wrong shape for every input. Could be called a misread convention about what `solve` returns.",
+   "edits": [
+    [
+     "return json.dumps(result_list, separators=(',', ':'))",
+     "return result_list"
+    ]
+   ]
+  },
+  {
+   "bug": "missing_due_today_counts_as_0",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before `as_of`. If it is due on `as_of` or later, it is left out for that student.",
+   "does": "missing work that is due on `as_of` itself already counts as 0 points",
+   "unclear": "",
+   "edits": [
+    [
+     "if ass_due <= as_of:",
+     "if ass_due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "`dropped` holds the ids of the dropped assignments, in the order of `assignments`.",
+   "does": "the dropped assignments are listed lowest mark first, not in the order of `assignments`",
+   "unclear": "",
+   "edits": [
+    [
+     "for i in range(num_to_drop):\n                    dropped_ids.append(sorted_marks[i][4][\"id\"])",
+     "for mark in sorted(sorted_marks[:num_to_drop], key=lambda x: x[3]):\n                    dropped_ids.append(mark[4][\"id\"])"
+    ]
+   ]
+  },
+  {
+   "bug": "half_rounded_to_even",
+   "kind": "convention",
+   "rule": "They are rounded to the nearest whole number of tenths, and an exact half is rounded up.",
+   "does": "an exact half is rounded to the even number, so 2.5 becomes 2",
+   "unclear": "",
+   "edits": [
+    [
+     "round(category_results[cat_name] * 10)",
+     "int((category_results[cat_name] * 20 + 1) // 2)"
+    ],
+    [
+     "round(total_result * 10)",
+     "int((total_result * 20 + 1) // 2)"
+    ]
+   ]
+  },
+  {
+   "bug": "inexact_arithmetic",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "calculates with numbers of limited precision, so a value that lies exactly on a half or a limit can come out slightly below or above it",
+   "unclear": "Uses ordinary floating-point numbers; attempts that use decimals of 28 digits aren't exact either, but no truth input shows it, so they don't get this label. Could be called logic, or a limit of the number type.",
+   "edits": [
+    [
+     "from datetime import datetime\n",
+     "from datetime import datetime\nfrom fractions import Fraction\n"
+    ],
+    [
+     "points = mark[\"points\"]",
+     "points = Fraction(mark[\"points\"])"
+    ],
+    [
+     "days_late * late_percent / 100 * ass_max",
+     "Fraction(days_late * late_percent, 100) * ass_max"
+    ],
+    [
+     " points = 0\n",
+     " points = Fraction(0)\n"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,788 @@
+{
+ "01": [
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "key=lambda x: (len(x), x)",
+     "key=lambda x: x"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "added up exactly and then rounded once to whole cents. An amount exactly halfway between two cents is rounded up",
+   "does": "the pay, which is already in cents, is rounded to hundredths of a cent and the rest is then cut off, so it is nearly always rounded down",
+   "unclear": "Kind: could be logic, as the code seems to take the amount for dollars and only the last step cuts.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "data_point[\"pay\"].quantize(",
+     "(data_point[\"pay\"] / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "02": [
+  {
+   "bug": "overtime_paid_twice",
+   "kind": "convention",
+   "rule": "The first `weekly_limit` of them are regular time and all later ones are overtime",
+   "does": "overtime minutes are paid once as regular minutes and then again as overtime",
+   "unclear": "",
+   "edits": [
+    [
+     "enumerate(regular_minutes):",
+     "enumerate(regular_minutes[:regular_paid]):"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "overtime_in_input_order",
+   "kind": "convention",
+   "rule": "The employee's paid minutes of the week are taken in the order in which they were worked",
+   "does": "the minutes are taken in the order in which the shifts stand in the input, so the wrong ones can become overtime",
+   "unclear": "Kind: could be logic (a forgotten sort).",
+   "edits": [
+    [
+     "    for shift in shifts:",
+     "    for shift in sorted(shifts, key=lambda s: s[\"start\"]):"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "return (len(emp_id), emp_id)",
+     "return emp_id"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "\"rate_cents\": employees[emp_id]",
+     "\"rate_cents\": employees[emp_id] * 60"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "03": [
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "added up exactly and then rounded once to whole cents. An amount exactly halfway between two cents is rounded up",
+   "does": "the pay, which is already in cents, is rounded to hundredths of a cent and the rest is then cut off, so it is nearly always rounded down",
+   "unclear": "Kind: could be logic, as the code seems to take the amount for dollars and only the last step cuts.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(employees[emp_id]) / Decimal(60)",
+     "Decimal(employees[emp_id])"
+    ],
+    [
+     "pay.quantize(",
+     "(pay / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "04": [
+  {
+   "bug": "offset_added_twice",
+   "kind": "logic",
+   "rule": "Site time is UTC plus the site's offset",
+   "does": "when the pay is worked out the offset is added a second time, so night and holiday minutes are looked for at the wrong time",
+   "unclear": "",
+   "edits": [
+    [
+     "minute_site = minute_utc + utc_offset",
+     "minute_site = minute_utc"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "return (len(emp_id), emp_id)",
+     "return emp_id"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(employee_rate[emp_id]) / Decimal(60)",
+     "Decimal(employee_rate[emp_id])"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "05": [
+  {
+   "bug": "sunday_put_in_week_before",
+   "kind": "convention",
+   "rule": "A week begins on Sunday at 00:00 and is named by the date of that Sunday",
+   "does": "work on a Sunday is put in the week that began seven days earlier",
+   "unclear": "Kind: could be logic (a calculation that goes wrong only for Sundays).",
+   "edits": [
+    [
+     "minute_time.weekday() + 1)",
+     "(minute_time.weekday() + 1) % 7)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "overtime_in_input_order",
+   "kind": "convention",
+   "rule": "The employee's paid minutes of the week are taken in the order in which they were worked",
+   "does": "the minutes are taken in the order in which the shifts stand in the input, so the wrong ones can become overtime",
+   "unclear": "Kind: could be logic (a forgotten sort).",
+   "edits": [
+    [
+     "    for shift in shifts:",
+     "    for shift in sorted(shifts, key=lambda s: s[\"start\"]):"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "overtime_left_out_of_paid_minutes",
+   "kind": "convention",
+   "rule": "`paid_minutes` counts all paid minutes of the week",
+   "does": "`paid_minutes` leaves out the overtime minutes",
+   "unclear": "Kind: could be logic; one counter serves both as the total and as the use of the limit.",
+   "edits": [
+    [
+     "\"paid_minutes\": paid_minutes_total,",
+     "\"paid_minutes\": paid_minutes_total + overtime_minutes_total,"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "holidays_use_up_limit",
+   "kind": "convention",
+   "rule": "Paid minutes on a holiday are left out of this count: they use up none of `weekly_limit`",
+   "does": "paid minutes on a holiday count towards the weekly limit, so overtime begins too early",
+   "unclear": "Kind: could be logic, as a comment in the code states the rule correctly but the counter also takes holiday minutes.",
+   "edits": [
+    [
+     "            overtime_minutes_total = 0\n",
+     "            overtime_minutes_total = 0\n            holiday_minutes = 0\n"
+    ],
+    [
+     "                # Count towards weekly limit only if not holiday\n",
+     "                holiday_minutes += is_holiday\n"
+    ],
+    [
+     "if paid_minutes_total < rules",
+     "if paid_minutes_total - holiday_minutes < rules"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "key=lambda x: (len(x), x)",
+     "key=lambda x: x"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "added up exactly and then rounded once to whole cents. An amount exactly halfway between two cents is rounded up",
+   "does": "the pay, which is already in cents, is rounded to hundredths of a cent and the rest is then cut off, so it is nearly always rounded down",
+   "unclear": "Kind: could be logic, as the code seems to take the amount for dollars and only the last step cuts.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "pay_total.quantize(",
+     "(pay_total / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "06": [
+  {
+   "bug": "times_with_and_without_zone_compared",
+   "kind": "crash",
+   "rule": "Days, weeks, holidays and night hours are all in site time",
+   "does": "a time with a time zone is compared with one without, which stops the code with an error for every input with a shift",
+   "unclear": "",
+   "edits": [
+    [
+     "current.day, 0, 0)",
+     "current.day, 0, 0, tzinfo=current.tzinfo)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "sunday_put_in_week_before",
+   "kind": "convention",
+   "rule": "A week begins on Sunday at 00:00 and is named by the date of that Sunday",
+   "does": "work on a Sunday is put in the week that began seven days earlier",
+   "unclear": "Kind: could be logic (a calculation that goes wrong only for Sundays).",
+   "edits": [
+    [
+     "current.weekday() + 1)",
+     "(current.weekday() + 1) % 7)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "one_entry_per_day_worked",
+   "kind": "logic",
+   "rule": "one for each employee and week with at least one paid minute",
+   "does": "the entry of a week is repeated for every day of that week with work",
+   "unclear": "",
+   "edits": [
+    [
+     "for (week_key, day_key) in sorted(weekly_shifts[emp_id].keys()):",
+     "for week_key in sorted({w for w, _ in weekly_shifts[emp_id]}):"
+    ],
+    [
+     "            day_date = day_key\n",
+     ""
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "break_judged_after_split",
+   "kind": "convention",
+   "rule": "A shift that is longer than `break_after` minutes, measured from `start` to `end`, includes one unpaid break",
+   "does": "the shift is first split at midnight and each day's part is then treated as a shift of its own: a part gets a break only if it is long enough, and each such part gets one",
+   "unclear": "Attempt 07 does the same with parts per week, here they are parts per day; counted as one bug.",
+   "edits": [
+    [
+     "                \"minutes\": minutes\n",
+     "                \"minutes\": minutes,\n                \"break\": max(0, int((period_end - max(current, end_site - timedelta(minutes=break_minutes))).total_seconds() / 60)) if end_site - start_site > timedelta(minutes=break_after) else 0\n"
+    ],
+    [
+     "break_minutes if has_break else 0",
+     "shift[\"break\"]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "break_at_start",
+   "kind": "convention",
+   "rule": "The break is the last `break_minutes` minutes of the shift",
+   "does": "the break is taken from the first minutes instead of the last",
+   "unclear": "",
+   "edits": [
+    [
+     "if break_left > 0:",
+     "if minutes_left <= 0:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "overtime_in_input_order",
+   "kind": "convention",
+   "rule": "The employee's paid minutes of the week are taken in the order in which they were worked",
+   "does": "shifts on the same day are taken in the order of the input, so the wrong minutes can become overtime",
+   "unclear": "Kind: could be logic (a forgotten sort). Here only the shifts of one day are out of order.",
+   "edits": [
+    [
+     "    for shift in shifts_list:",
+     "    for shift in sorted(shifts_list, key=lambda s: s[\"start\"]):"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "list_by_employee_before_week",
+   "kind": "convention",
+   "rule": "The list is ordered by `week`, earliest first. Entries of the same week are ordered by `employee`",
+   "does": "the list is ordered by employee first and by week second",
+   "unclear": "",
+   "edits": [
+    [
+     "    return result\n",
+     "    result.sort(key=lambda r: r[\"week\"])\n    return result\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "key=lambda x: (len(x), x)",
+     "key=lambda x: x"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "added up exactly and then rounded once to whole cents. An amount exactly halfway between two cents is rounded up",
+   "does": "the pay, which is already in cents, is rounded to hundredths of a cent and the rest is then cut off, so it is nearly always rounded down",
+   "unclear": "Kind: could be logic, as the code seems to take the amount for dollars and only the last step cuts.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "rate / 60 * (",
+     "rate * ("
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "07": [
+  {
+   "bug": "break_judged_per_week",
+   "kind": "convention",
+   "rule": "A shift that is longer than `break_after` minutes, measured from `start` to `end`, includes one unpaid break",
+   "does": "a shift across the start of a week is first split and each week's part is then treated as a shift of its own: a part gets a break only if it is long enough, and each such part gets one",
+   "unclear": "Attempt 06 does the same with parts per day, here they are parts per week; counted as one bug.",
+   "edits": [
+    [
+     "        # Determine which weeks this shift spans\n",
+     "        if end_site - start_site > timedelta(minutes=break_after):\n            end_site -= timedelta(minutes=break_minutes)\n        # Determine which weeks this shift spans\n"
+    ],
+    [
+     "if total_minutes > break_after:",
+     "if False:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "(x[\"week\"], len(x[\"employee\"]), x[\"employee\"])",
+     "(x[\"week\"], x[\"employee\"])"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "added up exactly and then rounded once to whole cents. An amount exactly halfway between two cents is rounded up",
+   "does": "the pay, which is already in cents, is rounded to hundredths of a cent and the rest is then cut off, so it is nearly always rounded down",
+   "unclear": "Kind: could be logic, as the code seems to take the amount for dollars and only the last step cuts.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(rate_cents_per_hour) / Decimal(60)",
+     "Decimal(rate_cents_per_hour)"
+    ],
+    [
+     "pay_cents.quantize(",
+     "(pay_cents / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "08": [
+  {
+   "bug": "sunday_put_in_week_before",
+   "kind": "convention",
+   "rule": "A week begins on Sunday at 00:00 and is named by the date of that Sunday",
+   "does": "work on a Sunday is put in the week that began seven days earlier",
+   "unclear": "Kind: could be logic (a calculation that goes wrong only for Sundays).",
+   "edits": [
+    [
+     "days=start_site.weekday() + 1)",
+     "days=(start_site.weekday() + 1) % 7)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "shift_all_in_week_of_its_start",
+   "kind": "convention",
+   "rule": "Every minute of work belongs to the day and the week in which it is worked, so a shift that runs past midnight can add to ... two weeks",
+   "does": "a shift counts as a whole for the week in which it starts",
+   "unclear": "",
+   "edits": [
+    [
+     "defaultdict(lambda: defaultdict(list))\n",
+     "defaultdict(lambda: defaultdict(list))\n    week_of = {}\n"
+    ],
+    [
+     "        # Find week start (Sunday)\n        week_start =",
+     "        last = datetime.fromisoformat(shift[\"end\"].replace('Z', '+00:00')) + utc_offset - timedelta(minutes=1)\n        for start_site in (start_site, last):\n            week_start ="
+    ],
+    [
+     "        week_str = week_start.strftime(\"%Y-%m-%d\")\n        \n        week_employee_shifts[week_str][emp_id].append(shift)",
+     "            week_str = week_start.strftime(\"%Y-%m-%d\")\n            week_of[start_site.strftime(\"%Y-%m-%d\")] = week_str\n            if shift not in week_employee_shifts[week_str][emp_id]:\n                week_employee_shifts[week_str][emp_id].append(shift)"
+    ],
+    [
+     "if not is_in_break:",
+     "if not is_in_break and week_of[current.strftime(\"%Y-%m-%d\")] == week_str:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "holidays_use_up_limit",
+   "kind": "convention",
+   "rule": "Paid minutes on a holiday are left out of this count: they use up none of `weekly_limit`",
+   "does": "paid minutes on a holiday count towards the weekly limit, so overtime begins too early",
+   "unclear": "Kind: could be logic, as a comment in the code states the rule correctly but the counter also takes holiday minutes.",
+   "edits": [
+    [
+     "            overtime_minutes = 0\n",
+     "            overtime_minutes = 0\n            holiday_minutes = 0\n"
+    ],
+    [
+     "                        # Determine applicable percentage\n",
+     "                        holiday_minutes += is_holiday\n"
+    ],
+    [
+     "if paid_minutes >= rules",
+     "if paid_minutes - holiday_minutes >= rules"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "night_ignored_on_holidays",
+   "kind": "convention",
+   "rule": "When more than one of these applies to a minute, the minute earns only the highest of the percentages that apply",
+   "does": "a night minute on a holiday always earns the holiday percentage, also when the night percentage is higher",
+   "unclear": "",
+   "edits": [
+    [
+     "extra_percent = rules[\"holiday_percent\"]",
+     "extra_percent = max(rules[\"holiday_percent\"], rules[\"night_percent\"] if is_night else 0)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "key=lambda x: (len(x), x)",
+     "key=lambda x: x"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60) * (",
+     "Decimal(rate) * ("
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "09": [
+  {
+   "bug": "wrong_kind_of_container",
+   "kind": "crash",
+   "rule": "A list of objects, one for each employee and week",
+   "does": "the store for the shifts is set up one level too deep, so adding the first shift stops the code with an error",
+   "unclear": "",
+   "edits": [
+    [
+     "defaultdict(lambda: defaultdict(list))  #",
+     "defaultdict(list)  #"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "whole_shift_in_both_weeks",
+   "kind": "convention",
+   "rule": "Every minute of work belongs to the day and the week in which it is worked",
+   "does": "a shift across the start of a week is counted as a whole in both weeks",
+   "unclear": "Kind: could be a convention (which week a minute belongs to). Called logic because the code splits the shift by week and then goes back to the whole shift.",
+   "edits": [
+    [
+     "if minute_in_shift >= duration - break_minutes:",
+     "if minute_in_shift >= duration - break_minutes or get_week_start(current_minute).strftime(\"%Y-%m-%d\") != week_str:"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "return (len(emp_id), emp_id)",
+     "return emp_id"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "added up exactly and then rounded once to whole cents. An amount exactly halfway between two cents is rounded up",
+   "does": "the pay, which is already in cents, is rounded to hundredths of a cent and the rest is then cut off, so it is nearly always rounded down",
+   "unclear": "Kind: could be logic, as the code seems to take the amount for dollars and only the last step cuts.",
+   "edits": [
+    [
+     "Decimal(\"0.01\")",
+     "Decimal(\"1\")"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "10": [
+  {
+   "bug": "overtime_in_input_order",
+   "kind": "convention",
+   "rule": "The employee's paid minutes of the week are taken in the order in which they were worked",
+   "does": "the minutes are taken in the order in which the shifts stand in the input, so the wrong ones can become overtime",
+   "unclear": "Kind: could be logic (a forgotten sort).",
+   "edits": [
+    [
+     "    for shift in shifts:",
+     "    for shift in sorted(shifts, key=lambda s: s[\"start\"]):"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "night_ignored_on_holidays",
+   "kind": "convention",
+   "rule": "When more than one of these applies to a minute, the minute earns only the highest of the percentages that apply",
+   "does": "a night minute on a holiday always earns the holiday percentage, also when the night percentage is higher",
+   "unclear": "",
+   "edits": [
+    [
+     "extra_percent = rules[\"holiday_percent\"]",
+     "extra_percent = max(rules[\"holiday_percent\"], rules[\"night_percent\"] if minute_time.hour >= 22 or minute_time.hour < 6 else 0)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ids_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "ordered by `employee`, compared character by character, with digits before letters and a shorter id before a longer one that begins with it",
+   "does": "within a week all shorter ids come before all longer ones, whatever their characters",
+   "unclear": "",
+   "edits": [
+    [
+     "return (len(s), result)",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "added up exactly and then rounded once to whole cents. An amount exactly halfway between two cents is rounded up",
+   "does": "the pay, which is already in cents, is rounded to hundredths of a cent and the rest is then cut off, so it is nearly always rounded down",
+   "unclear": "Kind: could be logic, as the code seems to take the amount for dollars and only the last step cuts.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents",
+   "does": "the pay of one minute is a rounded decimal (28 digits), so a sum that should end on exactly half a cent can fall just below it and is rounded down",
+   "unclear": "Only shows for amounts exactly halfway between two cents.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

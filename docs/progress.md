@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Labelling the mistakes in set C; its scores go to a sealed file
-state: building
+step: Results are in; the write-up waits for the user to read it
+state: reviewing
 updated: 2026-12-25
 ```
 

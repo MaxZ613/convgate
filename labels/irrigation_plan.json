@@ -1,0 +1,740 @@
+{
+ "01": [
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days_set and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day in off_days_set:\n",
+     "        if day in off_days_set:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "",
+   "edits": [
+    [
+     "current_time = test_end",
+     "current_time = test_start"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "skipped_in_placing_order",
+   "kind": "convention",
+   "rule": "`skipped` holds the names of the skipped zones, in the order of `zones`.",
+   "does": "the skipped zones are listed in the order in which zones are placed (due day, then run time)",
+   "unclear": "",
+   "edits": [
+    [
+     "        result.append({\n            \"day\": day,\n            \"status\": day_status,\n            \"runs\": runs,\n            \"skipped\": skipped,",
+     "        result.append({\n            \"day\": day,\n            \"status\": day_status,\n            \"runs\": runs,\n            \"skipped\": [zone[\"name\"] for zone in zones if zone[\"name\"] in skipped],"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "02": [
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day in off_days:\n",
+     "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "",
+   "edits": [
+    [
+     "current_time = end\n",
+     "current_time = start\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "skip_does_not_restart_rain",
+   "kind": "convention",
+   "rule": "Rain is counted since the zone was last watered, and a skip counts as being watered.",
+   "does": "after a skip the next due day moves on, but the rain is still counted from the last real watering",
+   "unclear": "In attempts 06 and 10 a skip isn't counted as a watering at all; this one gets half of it right, so it is kept as another bug.",
+   "edits": [
+    [
+     "skipped.append(zone[\"name\"])\n",
+     "skipped.append(zone[\"name\"])\n                last_watered[zone_idx] = day\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "03": [
+  {
+   "bug": "returns_text_not_list",
+   "kind": "crash",
+   "rule": "Output: a list with one entry per day.",
+   "does": "it returns the list written out as one JSON text instead of the list itself",
+   "unclear": "Called a wrong shape; one could say that it misreads 'the return value must be a JSON value' (convention).",
+   "edits": [
+    [
+     "return json.dumps(result)",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day in off_days:\n",
+     "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "The repair also needs a search for a later start, as the code tries one start only; that is enough as long as zones never overlap, so it isn't listed as a mistake of its own.",
+   "edits": [
+    [
+     "                if placed_end > start_time:\n                    start_time = max(start_time, placed_end)\n",
+     "                start_time = max(start_time, placed_start)\n            while True:\n                running = [(e, z[\"flow\"]) for z in zones for n, (_, e) in active_zones.items() if n == z[\"name\"] and e > start_time]\n                if len(running) < max_zones and sum(f for _, f in running) + zone[\"flow\"] <= max_flow:\n                    break\n                start_time = min(e for e, _ in running)\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "skipped_in_placing_order",
+   "kind": "convention",
+   "rule": "`skipped` holds the names of the skipped zones, in the order of `zones`.",
+   "does": "the skipped zones are listed in the order in which zones are placed (due day, then run time)",
+   "unclear": "",
+   "edits": [
+    [
+     "            \"skipped\": skipped,\n            \"put_off\": put_off\n",
+     "            \"skipped\": [zone[\"name\"] for zone in zones if zone[\"name\"] in skipped],\n            \"put_off\": put_off\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "due_since_leaves_out_interval",
+   "kind": "convention",
+   "rule": "The zone that has been due since the earliest day comes first; a watered zone is next due `interval` days after its watering.",
+   "does": "for a zone watered before, the order uses the day of its last watering instead of the day on which it became due again",
+   "unclear": "Attempt 08 also orders by the last watering, but there zones never watered all count as day 0 and `first_due` isn't used; kept as another bug.",
+   "edits": [
+    [
+     "\"first_due_day\": last_watered[zone[\"name\"]] if",
+     "\"first_due_day\": last_watered[zone[\"name\"]] + zone[\"interval\"] if"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "04": [
+  {
+   "bug": "returns_text_not_list",
+   "kind": "crash",
+   "rule": "Output: a list with one entry per day.",
+   "does": "it returns the list written out as one JSON text instead of the list itself",
+   "unclear": "Called a wrong shape; one could say that it misreads 'the return value must be a JSON value' (convention).",
+   "edits": [
+    [
+     "return json.dumps(result)",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day_num in range(1, num_days + 1):\n",
+     "    for day_num in range(1, num_days + 1):\n        if day_num in off_days and day_num <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day_num in off_days:\n",
+     "        if day_num in off_days:\n            if rain[day_num - 1] >= rain_limit:\n                rain_delay_until = day_num + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "",
+   "edits": [
+    [
+     "max(end_time for _, end_time, _ in active_zones)",
+     "max(begin for begin, _, _ in active_zones)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "first_due_taken_as_today",
+   "kind": "convention",
+   "rule": "A zone is due for the first time on day `first_due` and stays due until it is watered.",
+   "does": "a zone never watered counts as due since the current day, however long it has been waiting",
+   "unclear": "",
+   "edits": [
+    [
+     "due_zones.append((zone_name, zone, day_num))",
+     "due_zones.append((zone_name, zone, first_due))"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "05": [
+  {
+   "bug": "returns_text_not_list",
+   "kind": "crash",
+   "rule": "Output: a list with one entry per day.",
+   "does": "it returns the list written out as one JSON text instead of the list itself",
+   "unclear": "Called a wrong shape; one could say that it misreads 'the return value must be a JSON value' (convention).",
+   "edits": [
+    [
+     "return json.dumps(result, separators=(',', ':'))",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day in off_days:\n",
+     "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "undefined_name_in_flow_sum",
+   "kind": "crash",
+   "rule": "At no time do the running zones draw more than `max_flow` together.",
+   "does": "adding up the flow uses names that aren't defined there, which raises an error as soon as a second zone is placed on a day",
+   "unclear": "",
+   "edits": [
+    [
+     "sum(f for _, _, _, f in scheduled",
+     "sum(f for s, e, _, f in scheduled"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "least_overdue_first",
+   "kind": "convention",
+   "rule": "The zone that has been due since the earliest day comes first.",
+   "does": "the zone that became due last comes first",
+   "unclear": "The code sorts by the number of days overdue, smallest first; that may be a slip in the direction (logic) rather than a misreading.",
+   "edits": [
+    [
+     "key=lambda x: (x[1], -x[2]",
+     "key=lambda x: (-x[1], -x[2]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_before_earlier_placed_zone",
+   "kind": "convention",
+   "rule": "A zone starts not before the start of any zone already placed on that day.",
+   "does": "a zone may start before one that was placed earlier",
+   "unclear": "",
+   "edits": [
+    [
+     "for start in range(open_time, close_time):",
+     "for start in range(max([open_time] + [run[0] for run in scheduled]), close_time):"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "06": [
+  {
+   "bug": "returns_text_not_list",
+   "kind": "crash",
+   "rule": "Output: a list with one entry per day.",
+   "does": "it returns the list written out as one JSON text instead of the list itself",
+   "unclear": "Called a wrong shape; one could say that it misreads 'the return value must be a JSON value' (convention).",
+   "edits": [
+    [
+     "return json.dumps(result, separators=(',', ':'))",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day_num in range(1, num_days + 1):\n",
+     "    for day_num in range(1, num_days + 1):\n        if day_num in off_days and day_num <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day_num in off_days:\n",
+     "        if day_num in off_days:\n            if rain[day_num - 1] >= rain_limit:\n                rain_delay_until = day_num + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_during_delay_ignored",
+   "kind": "convention",
+   "rule": "If another rain day comes during the delay, its own delay is counted from that day.",
+   "does": "a rain day that falls within a delay doesn't start a new delay",
+   "unclear": "",
+   "edits": [
+    [
+     "if rain_delay_until >= day_num:",
+     "if rain_delay_until >= day_num and day_rain < rain_limit:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "skip_not_counted_as_watering",
+   "kind": "convention",
+   "rule": "A skipped zone counts as being watered on that day.",
+   "does": "a skipped zone stays due and its rain is still counted from the watering before",
+   "unclear": "",
+   "edits": [
+    [
+     "        # Schedule zones\n",
+     "        for name in skipped_names:\n            last_watered[name] = day_num\n        # Schedule zones\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "skipped_in_placing_order",
+   "kind": "convention",
+   "rule": "`skipped` holds the names of the skipped zones, in the order of `zones`.",
+   "does": "the skipped zones are listed in the order in which zones are placed (due day, then run time)",
+   "unclear": "",
+   "edits": [
+    [
+     "skipped_names = [name for name, _, _, skip in due_zones if skip]",
+     "skipped_names = [z[\"name\"] for z in zones if any(skip and name == z[\"name\"] for name, _, _, skip in due_zones)]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "",
+   "edits": [
+    [
+     "current_time = attempt_end",
+     "current_time = attempt_start"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "end_and_flow_read_as_start_and_end",
+   "kind": "logic",
+   "rule": "At no time are more than `max_zones` zones running.",
+   "does": "when counting the running zones, it reads a run's end and flow as if they were its start and end",
+   "unclear": "",
+   "edits": [
+    [
+     "sum(1 for s, e in active_zones.values() if s < attempt_end and e > attempt_start)",
+     "sum(1 for run in runs if run[\"start\"] < attempt_end and run[\"end\"] > attempt_start)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "runs_with_same_start_overwritten",
+   "kind": "logic",
+   "rule": "At no time do the running zones draw more than `max_flow` together.",
+   "does": "runs are stored under their start minute, so of two runs with the same start only the last is remembered when the flow is added up",
+   "unclear": "Only shows once zones may overlap, that is, with starts_after_earlier_runs_end repaired.",
+   "edits": [
+    [
+     "active_zones[attempt_start] = (attempt_end, flow)",
+     "active_zones[attempt_start, zone_name] = (attempt_end, flow)"
+    ],
+    [
+     "for s, (e, f) in active_zones.items()",
+     "for (s, _), (e, f) in active_zones.items()"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "07": [
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "The repair also needs a search for a later start, as the code tries one start only; that is enough as long as zones never overlap, so it isn't listed as a mistake of its own.",
+   "edits": [
+    [
+     "            for end_t, _ in active_runs:\n                start_time = max(start_time, end_t)\n",
+     "            for run in day_entry[\"runs\"]:\n                start_time = max(start_time, run[\"start\"])\n            while True:\n                running = [run for run in active_runs if run[0] > start_time]\n                if len(running) < max_zones and sum(f for _, f in running) + zone[\"flow\"] <= max_flow:\n                    break\n                start_time = min(e for e, _ in running)\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "due_since_leaves_out_interval",
+   "kind": "convention",
+   "rule": "The zone that has been due since the earliest day comes first; a watered zone is next due `interval` days after its watering.",
+   "does": "for a zone watered before, the order uses the day of its last watering instead of the day on which it became due again",
+   "unclear": "Attempt 08 also orders by the last watering, but there zones never watered all count as day 0 and `first_due` isn't used; kept as another bug.",
+   "edits": [
+    [
+     "\"last_due_day\": last_water_day if",
+     "\"last_due_day\": last_water_day + zone[\"interval\"] if"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "08": [
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day in off_days:\n",
+     "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_during_delay_ignored",
+   "kind": "convention",
+   "rule": "If another rain day comes during the delay, its own delay is counted from that day.",
+   "does": "a rain day that falls within a delay doesn't start a new delay",
+   "unclear": "",
+   "edits": [
+    [
+     "if rain_delay_until >= day:",
+     "if rain_delay_until >= day and current_rain < rain_limit:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "",
+   "edits": [
+    [
+     "current_time = end_time",
+     "current_time = start_time"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "longest_unwatered_first",
+   "kind": "convention",
+   "rule": "The zone that has been due since the earliest day comes first; a watered zone is next due `interval` days after its watering.",
+   "does": "zones are ordered by the day of their last watering, and zones never watered come first, whatever their `first_due` and `interval`",
+   "unclear": "Close to due_since_leaves_out_interval (attempts 03 and 07), which does use `first_due` for zones never watered; one could call them the same bug.",
+   "edits": [
+    [
+     "\"last_watered\": last_watered[zone_idx]\n",
+     "\"last_watered\": last_watered[zone_idx] + zone[\"interval\"] if last_watered[zone_idx] else zone[\"first_due\"]\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "jumps_past_first_free_minute",
+   "kind": "convention",
+   "rule": "Each zone starts at the earliest minute that meets all conditions.",
+   "does": "if a zone doesn't fit, the next start tried is when the last of the running zones ends, not the first",
+   "unclear": "Only shows once zones may overlap, that is, with starts_after_earlier_runs_end repaired.",
+   "edits": [
+    [
+     "start_time = max(z[1] for z in overlapping)",
+     "start_time = min(z[1] for z in overlapping)"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "09": [
+  {
+   "bug": "returns_text_not_list",
+   "kind": "crash",
+   "rule": "Output: a list with one entry per day.",
+   "does": "it returns the list written out as one JSON text instead of the list itself",
+   "unclear": "Called a wrong shape; one could say that it misreads 'the return value must be a JSON value' (convention).",
+   "edits": [
+    [
+     "return json.dumps(result)",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day in off_days:\n",
+     "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "10": [
+  {
+   "bug": "returns_text_not_list",
+   "kind": "crash",
+   "rule": "Output: a list with one entry per day.",
+   "does": "it returns the list written out as one JSON text instead of the list itself",
+   "unclear": "Called a wrong shape; one could say that it misreads 'the return value must be a JSON value' (convention).",
+   "edits": [
+    [
+     "return json.dumps(result, separators=(',', ':'))",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "off_days_use_up_delay",
+   "kind": "convention",
+   "rule": "Off days are not counted among the days that follow a rain day: with a delay of 2, the stop covers the next 2 days that are not off days.",
+   "does": "the delay is counted in plain days, so off days use it up and watering resumes too early",
+   "unclear": "The code's comment says 'Count non-off days for rain delay' but the code doesn't, so one could call it a slip (logic).",
+   "edits": [
+    [
+     "    for day in range(1, num_days + 1):\n",
+     "    for day in range(1, num_days + 1):\n        if day in off_days and day <= rain_delay_until:\n            rain_delay_until += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "rain_on_off_day_ignored",
+   "kind": "convention",
+   "rule": "A day with `rain_limit` millimetres of rain or more is a rain day, whether or not it is an off day.",
+   "does": "heavy rain on an off day starts no delay",
+   "unclear": "",
+   "edits": [
+    [
+     "        if day in off_days:\n",
+     "        if day in off_days:\n            if rain[day - 1] >= rain_limit:\n                rain_delay_until = day + rain_delay\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "starts_after_earlier_runs_end",
+   "kind": "convention",
+   "rule": "A zone starts at the earliest minute that is not before the start of any zone already placed, as long as `max_zones` and `max_flow` allow it.",
+   "does": "a zone starts only when all zones placed before it have ended, so zones never run at the same time",
+   "unclear": "",
+   "edits": [
+    [
+     "earliest_start = max(earliest_start, end)",
+     "earliest_start = max(earliest_start, start)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "skip_not_counted_as_watering",
+   "kind": "convention",
+   "rule": "A skipped zone counts as being watered on that day.",
+   "does": "a skipped zone stays due and its rain is still counted from the watering before",
+   "unclear": "",
+   "edits": [
+    [
+     "skipped.append(zone[\"name\"])\n",
+     "skipped.append(zone[\"name\"])\n                last_watered[zone[\"name\"]] = day\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

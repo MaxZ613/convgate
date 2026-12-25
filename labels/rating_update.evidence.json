@@ -1,0 +1,334 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "336a488e07ad04aca219b4c87df45147841588136922e6faa58340e836fa4036",
+  "mistakes": [
+   {
+    "alone": 141,
+    "breaks": 0,
+    "bug": "opponent_rating_already_updated",
+    "only": 176
+   },
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "worth_from_updated_rating",
+    "only": 59
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "bd3dfd1c0c00c6930c41f5251f0834167c49772948665be5619817f27bfaf636",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 4,
+    "bug": "decay_grows_with_absence",
+    "only": 55
+   },
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 66
+   },
+   {
+    "alone": 92,
+    "breaks": 8,
+    "bug": "current_period_away_not_counted",
+    "only": 170
+   },
+   {
+    "alone": 6,
+    "breaks": 4,
+    "bug": "first_absence_counted_from_second_period",
+    "only": 37
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e2a091fbb22644885b9e531225abb605f9b7fe8cf5fca7f6b9341f9a553f3191",
+  "mistakes": [
+   {
+    "alone": 30,
+    "breaks": 0,
+    "bug": "only_rated_games_count_as_play",
+    "only": 70
+   },
+   {
+    "alone": 12,
+    "breaks": 0,
+    "bug": "decay_grows_with_absence",
+    "only": 35
+   },
+   {
+    "alone": 34,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 50
+   },
+   {
+    "alone": 69,
+    "breaks": 0,
+    "bug": "collected_games_not_reported",
+    "only": 109
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "6d2e70de9ca2b609209b7e782583222ea7f63776b11db022d2f00df76eb006b7",
+  "mistakes": [
+   {
+    "alone": 11,
+    "breaks": 1,
+    "bug": "pair_limit_not_for_collected_games",
+    "only": 58
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "forfeits_use_up_pair_limit",
+    "only": 36
+   },
+   {
+    "alone": 12,
+    "breaks": 1,
+    "bug": "equal_games_share_first_place",
+    "only": 57
+   },
+   {
+    "alone": 13,
+    "breaks": 3,
+    "bug": "absence_count_starts_below_zero",
+    "only": 51
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "decay_grows_with_absence",
+    "only": 26
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 37
+   },
+   {
+    "alone": 45,
+    "breaks": 0,
+    "bug": "collected_games_not_reported",
+    "only": 81
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2b0aef569d1ae974c125732e1a9b192339fcce064e3627c18d9ed4bd9144e242",
+  "mistakes": [
+   {
+    "alone": 108,
+    "breaks": 0,
+    "bug": "draw_worth_like_loss",
+    "only": 125
+   },
+   {
+    "alone": 26,
+    "breaks": 0,
+    "bug": "decay_grows_with_absence",
+    "only": 45
+   },
+   {
+    "alone": 38,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 62
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "9d0b5a484c6aa38a78aecfd218b713a68d0c02e798db934905e2b7163f20fccc",
+  "mistakes": [
+   {
+    "alone": 131,
+    "breaks": 0,
+    "bug": "games_of_two_unrated_players_used",
+    "only": 144
+   },
+   {
+    "alone": 56,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 69
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "73570c24f8de7d21a5dd4df1fba9ebba475a10232883011ab7995293d596fd74",
+  "mistakes": [
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "worth_from_own_missing_rating",
+    "only": 103
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "win_and_loss_swapped_in_worth",
+    "only": 55
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "draw_worth_like_loss",
+    "only": 46
+   },
+   {
+    "alone": 75,
+    "breaks": 0,
+    "bug": "change_cut_not_rounded",
+    "only": 138
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "decay_grows_with_absence",
+    "only": 19
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 26
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "0689e92130c47e72ec0376ee3423a4f9b7681ff8eeb37148b0ddfacf1b3384b7",
+  "mistakes": [
+   {
+    "alone": 46,
+    "breaks": 0,
+    "bug": "forfeits_use_up_pair_limit",
+    "only": 57
+   },
+   {
+    "alone": 71,
+    "breaks": 0,
+    "bug": "decay_grows_with_absence",
+    "only": 120
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "first_absence_counted_from_second_period",
+    "only": 26
+   },
+   {
+    "alone": 26,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 55
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "c6b1c7b2e0d3a506503a26e0839c765efb8fcdba636c4864849b3c7d12cca136",
+  "mistakes": [
+   {
+    "alone": 67,
+    "breaks": 0,
+    "bug": "opponent_rating_already_updated",
+    "only": 124
+   },
+   {
+    "alone": 23,
+    "breaks": 0,
+    "bug": "pair_limit_not_for_collected_games",
+    "only": 46
+   },
+   {
+    "alone": 30,
+    "breaks": 0,
+    "bug": "grace_used_up_before_first_period",
+    "only": 56
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "average_worth_cut_towards_zero",
+    "only": 11
+   },
+   {
+    "alone": 5,
+    "breaks": 0,
+    "bug": "decay_grows_with_absence",
+    "only": 23
+   },
+   {
+    "alone": 9,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 32
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b6cd3e3f493ab7ce648eea2fdfac533472d35c8854a5687d079d3ba5fb30e670",
+  "mistakes": [
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "decay_grows_with_absence",
+    "only": 32
+   },
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "low_rating_raised_to_floor",
+    "only": 46
+   },
+   {
+    "alone": 63,
+    "breaks": 0,
+    "bug": "win_and_loss_swapped_in_worth",
+    "only": 109
+   },
+   {
+    "alone": 42,
+    "breaks": 0,
+    "bug": "equal_games_all_counted_at_once",
+    "only": 72
+   }
+  ],
+  "not_run": 0
+ }
+}

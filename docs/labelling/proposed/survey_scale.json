@@ -1,0 +1,430 @@
+{
+ "01": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_valid = sum(valid) / len(valid)",
+     "mean_valid = Fraction(sum(valid), len(valid))"
+    ],
+    [
+     "def reduce_fraction(num, den):",
+     "def reduce_fraction(num, den):\n    num, den = (Fraction(num) / den).as_integer_ratio()"
+    ]
+   ]
+  },
+  {
+   "bug": "people_by_first_sheet",
+   "kind": "convention",
+   "rule": "`people` has one entry per person, in the order in which the sheets that are used stand in `sheets`.",
+   "does": "It lists the people in the order of each person's first sheet, not of the sheet that is used.",
+   "unclear": "",
+   "edits": [
+    [
+     "sheet_order.append(person)",
+     "sheet_order.append((best_sheet[0], person))"
+    ],
+    [
+     "for person in sheet_order:",
+     "for _, person in sorted(sheet_order):"
+    ]
+   ]
+  },
+  {
+   "bug": "variance_n_times_too_big",
+   "kind": "logic",
+   "rule": "The variance is the sum of the squared differences from the mean, divided by n - 1.",
+   "does": "It multiplies everything by n to avoid fractions, but divides by n only once and not twice, so the variance comes out n times too big.",
+   "unclear": "",
+   "edits": [
+    [
+     "variance_den = n * (n - 1)",
+     "variance_den = n * n * (n - 1)"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "mean_valid = sum(scale_answers) / len(scale_answers)",
+     "mean_valid = Fraction(sum(scale_answers), len(scale_answers))"
+    ]
+   ]
+  },
+  {
+   "bug": "people_by_first_sheet",
+   "kind": "convention",
+   "rule": "`people` has one entry per person, in the order in which the sheets that are used stand in `sheets`.",
+   "does": "It lists the people in the order of each person's first sheet, not of the sheet that is used.",
+   "unclear": "",
+   "edits": [
+    [
+     "for person, (sheet_idx, _, sheet) in person_sheets.items():",
+     "for person, (sheet_idx, _, sheet) in sorted(person_sheets.items(), key=lambda pair: pair[1][0]):"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact, and neither are the mean and the variance made from it.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_score = sum(valid_scores) / len(valid_scores)",
+     "mean_score = Fraction(sum(valid_scores), len(valid_scores))"
+    ],
+    [
+     "isinstance(numerator, float)",
+     "isinstance(numerator, (float, Fraction))"
+    ]
+   ]
+  },
+  {
+   "bug": "null_in_flat_check",
+   "kind": "crash",
+   "rule": "An answer is null if the item was left empty.",
+   "does": "When it looks for flat sheets, it compares empty answers with the answer range and stops with an error.",
+   "unclear": "The kind: elsewhere it treats empty answers rightly, so this is a slip that ends in an error, not another reading of what a missing answer means.",
+   "edits": [
+    [
+     "[a for a in answers if lowest <= a <= highest]",
+     "[a for a in answers if a is not None and lowest <= a <= highest]"
+    ]
+   ]
+  },
+  {
+   "bug": "exact_score_shown",
+   "kind": "logic",
+   "rule": "The score shown is the exact score rounded to a whole number, with an exact half rounded up.",
+   "does": "It works out the rounded score and uses it for the band, but then shows the score that isn't rounded.",
+   "unclear": "The kind: the rounded score is worked out and then not used, so logic. One could call it a rounding rule not followed (convention).",
+   "edits": [
+    [
+     "scores_array.append({\"score\": score, \"band\": band})",
+     "scores_array.append({\"score\": int(score + 0.5), \"band\": band})"
+    ]
+   ]
+  },
+  {
+   "bug": "scales_missing_without_sheets",
+   "kind": "logic",
+   "rule": "`scales` has one entry per scale, in the order in which the scales first appear in `items`.",
+   "does": "It collects the scales while it scores people, so without any sheets the list of scales is empty.",
+   "unclear": "",
+   "edits": [
+    [
+     "    scale_order = []\n",
+     "    scale_order = list(dict.fromkeys(item[\"scale\"] for item in items))\n"
+    ]
+   ]
+  },
+  {
+   "bug": "statistics_to_nine_decimals",
+   "kind": "convention",
+   "rule": "The mean and the variance are given as fractions in lowest terms.",
+   "does": "It works out the mean and the variance as decimal numbers and makes fractions of them after rounding to nine decimals, so thirds and the like come out wrong.",
+   "unclear": "Whether it is the same bug as numerator_cut_to_whole: both make a fraction from an inexact number, but this one rounds to nine decimals and the other one drops everything after the point. The kind could also be logic.",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_exact = sum(scores) / n",
+     "mean_exact = sum(map(Fraction, scores)) / n"
+    ],
+    [
+     "def fraction_from_float(numerator, denominator):",
+     "def fraction_from_float(numerator, denominator):\n    numerator, denominator = (Fraction(numerator) / denominator).as_integer_ratio()"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces missing answers as an inexact decimal number and adds it in also if nothing is missing, so no score is exact. The step that makes a fraction of it then stops with an error.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_valid = sum(valid_answers) / len(valid_answers)",
+     "mean_valid = Fraction(sum(valid_answers), len(valid_answers))"
+    ],
+    [
+     "    def reduce_fraction(num, denom):\n",
+     "    def reduce_fraction(num, denom):\n        num, denom = (Fraction(num) / denom).as_integer_ratio()\n"
+    ]
+   ]
+  },
+  {
+   "bug": "people_by_first_sheet",
+   "kind": "convention",
+   "rule": "`people` has one entry per person, in the order in which the sheets that are used stand in `sheets`.",
+   "does": "It lists the people in the order of each person's first sheet, not of the sheet that is used.",
+   "unclear": "",
+   "edits": [
+    [
+     "for person in best_sheets_order:",
+     "for person in sorted(best_sheets_order, key=lambda p: next(i for i, s in enumerate(sheets) if s is best_sheets[p])):"
+    ]
+   ]
+  },
+  {
+   "bug": "variance_n_times_too_big",
+   "kind": "logic",
+   "rule": "The variance is the sum of the squared differences from the mean, divided by n - 1.",
+   "does": "It multiplies everything by n to avoid fractions, but divides by n only once and not twice, so the variance comes out n times too big.",
+   "unclear": "",
+   "edits": [
+    [
+     "variance_denom = n * (n - 1)",
+     "variance_denom = n * n * (n - 1)"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "mean_valid = sum(valid_scored) / len(valid_scored)",
+     "mean_valid = Fraction(sum(valid_scored), len(valid_scored))"
+    ],
+    [
+     "            mean_denom = n\n",
+     "            mean_num, mean_denom = (Fraction(mean_num) / n).as_integer_ratio()\n"
+    ]
+   ]
+  },
+  {
+   "bug": "people_by_first_sheet",
+   "kind": "convention",
+   "rule": "`people` has one entry per person, in the order in which the sheets that are used stand in `sheets`.",
+   "does": "It lists the people in the order of each person's first sheet, not of the sheet that is used.",
+   "unclear": "",
+   "edits": [
+    [
+     "            person_sheets[person] = {\"sheet\"",
+     "            person_sheets.pop(person)\n            person_sheets[person] = {\"sheet\""
+    ]
+   ]
+  },
+  {
+   "bug": "tie_keeps_first_sheet",
+   "kind": "convention",
+   "rule": "If several sheets share the highest number of valid answers, the one that comes last in `sheets` is used.",
+   "does": "It uses the first of them.",
+   "unclear": "",
+   "edits": [
+    [
+     "if valid_count > person_sheets",
+     "if valid_count >= person_sheets"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "mean_valid = sum(valid) / len(valid)",
+     "mean_valid = Fraction(sum(valid), len(valid))"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_valid = sum(valid_scores) / len(valid_scores)",
+     "mean_valid = Fraction(sum(valid_scores), len(valid_scores))"
+    ],
+    [
+     "def reduce_fraction(num, den):",
+     "def reduce_fraction(num, den):\n    num, den = (Fraction(num) / den).as_integer_ratio()"
+    ]
+   ]
+  },
+  {
+   "bug": "half_to_even",
+   "kind": "convention",
+   "rule": "The exact score is rounded to a whole number, with an exact half rounded up.",
+   "does": "It rounds an exact half to the nearest even number, so 12.5 becomes 12.",
+   "unclear": "",
+   "edits": [
+    [
+     "round(exact)",
+     "int(exact + 0.5)"
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact. The step that makes a fraction of it then stops with an error.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_valid = sum(valid) / len(valid)",
+     "mean_valid = Fraction(sum(valid), len(valid))"
+    ],
+    [
+     "def to_fraction(num, denom):",
+     "def to_fraction(num, denom):\n    num, denom = (Fraction(num) / denom).as_integer_ratio()"
+    ]
+   ]
+  },
+  {
+   "bug": "half_to_even",
+   "kind": "convention",
+   "rule": "The exact score is rounded to a whole number, with an exact half rounded up.",
+   "does": "It rounds an exact half to the nearest even number, so 12.5 becomes 12.",
+   "unclear": "",
+   "edits": [
+    [
+     "round(exact_score)",
+     "int(exact_score + 0.5)"
+    ]
+   ]
+  },
+  {
+   "bug": "numerator_cut_to_whole",
+   "kind": "convention",
+   "rule": "The mean and the variance are given as fractions in lowest terms.",
+   "does": "It cuts the top number of the variance to a whole number before it makes the fraction, so everything after the point is lost.",
+   "unclear": "Whether it is the same bug as statistics_to_nine_decimals: both make a fraction from an inexact number, in another way. The kind could also be logic.",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "                    int(sum((x - mean_exact) ** 2 for x in scores_list) * (n - 1)),\n                    (n - 1) ** 2\n",
+     "                    *(sum((x - Fraction(sum(scores_list)) / n) ** 2 for x in map(Fraction, scores_list)) / (n - 1)).as_integer_ratio()\n"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "inexact_mean_of_answers",
+   "kind": "convention",
+   "rule": "Each missing answer in the scale is replaced by the mean of the person's item scores. The mean and the variance are those of the exact scores, given as fractions in lowest terms.",
+   "does": "It works out the mean that replaces a missing answer as an inexact decimal number, so the score is no longer exact, and neither are the mean and the variance made from it.",
+   "unclear": "The kind: the spec asks for exact scores and the code uses approximate ones (convention), but what one sees is mostly an exception (crash), and one could also call it a slip in arithmetic (logic).",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_valid = sum(valid_item_scores) / len(valid_item_scores)",
+     "mean_valid = Fraction(sum(valid_item_scores), len(valid_item_scores))"
+    ]
+   ]
+  },
+  {
+   "bug": "numerator_cut_to_whole",
+   "kind": "convention",
+   "rule": "The mean and the variance are given as fractions in lowest terms.",
+   "does": "It cuts the top numbers of the mean and of the variance to whole numbers before it makes the fractions, so everything after the point is lost.",
+   "unclear": "Whether it is the same bug as statistics_to_nine_decimals: both make a fraction from an inexact number, in another way. The kind could also be logic.",
+   "edits": [
+    [
+     "import json\n",
+     "import json\nfrom fractions import Fraction\n"
+    ],
+    [
+     "reduce_fraction(int(sum(exact_scores)), n)",
+     "reduce_fraction(*(Fraction(sum(exact_scores)) / n).as_integer_ratio())"
+    ],
+    [
+     "reduce_fraction(int(sum_sq_diff * (n-1)), (n-1) * (n-1))",
+     "reduce_fraction(*(sum((x - Fraction(sum(exact_scores)) / n) ** 2 for x in map(Fraction, exact_scores)) / (n - 1)).as_integer_ratio())"
+    ]
+   ]
+  },
+  {
+   "bug": "tie_keeps_first_sheet",
+   "kind": "convention",
+   "rule": "If several sheets share the highest number of valid answers, the one that comes last in `sheets` is used.",
+   "does": "It uses the first of them.",
+   "unclear": "",
+   "edits": [
+    [
+     "if other_valid > valid_count:",
+     "if other_valid >= valid_count:"
+    ]
+   ]
+  },
+  {
+   "bug": "place_among_all_sheets",
+   "kind": "crash",
+   "rule": "A person may have several sheets, in no particular order.",
+   "does": "To pick a person's best sheet, it assumes that all sheets of that person stand next to each other. If others stand between them, it looks past the end of the list and stops with an error.",
+   "unclear": "",
+   "edits": [
+    [
+     "sheet_list[best_idx - min(i for i, _ in sheet_list)][1]",
+     "sheets[best_idx]"
+    ]
+   ]
+  }
+ ]
+}

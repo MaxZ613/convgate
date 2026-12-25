@@ -1,0 +1,163 @@
+{
+ "01": [
+  {
+   "bug": "still_out_counted_past_today",
+   "kind": "convention",
+   "rule": "For an item that is still out, they are the open days after its due date, up to and including `today`.",
+   "does": "if the library is closed today, an item that is still out is counted up to the next open day after today",
+   "unclear": "",
+   "edits": [
+    [
+     "        check_in_date = next_open_day(check_in_date)\n",
+     "        check_in_date = next_open_day(check_in_date) if returned else today\n"
+    ]
+   ]
+  },
+  {
+   "bug": "overlapping_suspensions_merged",
+   "kind": "convention",
+   "rule": "If an earlier suspension of the member is still running on that day, the new one begins on the day after the earlier one ends instead.",
+   "does": "a suspension that begins while an earlier one is running isn't put after it: the two simply overlap, and the later of the two ends counts",
+   "unclear": "",
+   "edits": [
+    [
+     "final_end = max(final_end, susp_end)",
+     "final_end = final_end + (susp_end - susp_start) + timedelta(days=1)"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "due_not_turned_into_text",
+   "kind": "crash",
+   "rule": "\"due\": \"YYYY-MM-DD\" (the return value must be a JSON value)",
+   "does": "`due` is returned as a Python date object, not as text, so the answer isn't JSON",
+   "unclear": "",
+   "edits": [
+    [
+     "{\"due\": due, ",
+     "{\"due\": due.isoformat(), "
+    ]
+   ]
+  },
+  {
+   "bug": "still_out_never_overdue",
+   "kind": "convention",
+   "rule": "For an item that is still out, they are the open days after its due date, up to and including `today`.",
+   "does": "an item that is still out always gets 0 overdue days",
+   "unclear": "Could be called logic: the code may just have forgotten these loans, as it reads `today` and never uses it.",
+   "edits": [
+    [
+     "len(result_loans) - 1, due))\n",
+     "len(result_loans) - 1, due))\n        else:\n            open_days = count_open_days(due + timedelta(days=1), today)\n            if open_days > grace:\n                result_loans[-1][\"overdue\"] = open_days\n"
+    ]
+   ]
+  },
+  {
+   "bug": "suspension_always_after_earlier_one",
+   "kind": "convention",
+   "rule": "If an earlier suspension of the member is still running on that day, the new one begins on the day after the earlier one ends instead.",
+   "does": "a new suspension always begins right after the member's earlier one, even if that ended long before",
+   "unclear": "Attempt 07 gives the same results, but through a slip in a check it does make; labelled there as another bug (logic).",
+   "edits": [
+    [
+     "if member not in member_suspensions:",
+     "if member not in member_suspensions or member_suspensions[member] <= check_in_date:"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "overlapping_suspensions_merged",
+   "kind": "convention",
+   "rule": "If an earlier suspension of the member is still running on that day, the new one begins on the day after the earlier one ends instead.",
+   "does": "a suspension that begins while an earlier one is running isn't put after it: the two simply overlap, and the later of the two ends counts",
+   "unclear": "",
+   "edits": [
+    [
+     "current_suspension_end = max(current_suspension_end, susp_end)",
+     "current_suspension_end = add_days(current_suspension_end, (susp_end - susp_start).days + 1)"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "minus_sign_on_a_date",
+   "kind": "crash",
+   "rule": "The latest `until` comes first",
+   "does": "to sort the latest first it puts a minus sign before a date, which Python can't do, so it crashes when anyone is suspended",
+   "unclear": "",
+   "edits": [
+    [
+     "key=lambda x: (-x[1], x[0])",
+     "key=lambda x: (-x[1].toordinal(), x[0])"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "running_check_uses_old_start",
+   "kind": "logic",
+   "rule": "If an earlier suspension of the member is still running on that day, the new one begins on the day after the earlier one ends instead.",
+   "does": "to see whether the earlier suspension is still running, it compares that suspension's own start with its end, which is always true; so the new one always begins right after the earlier one",
+   "unclear": "The effect is the same as `suspension_always_after_earlier_one` in attempt 02. Here the code plainly sets out to check, but uses the wrong date, so it is called logic and another bug.",
+   "edits": [
+    [
+     "if suspension_start <= member_suspensions[member]:",
+     "if check_in_date + timedelta(days=1) <= member_suspensions[member]:"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "suspension_from_first_open_day_after_return",
+   "kind": "convention",
+   "rule": "The first day of the suspension is the day after check-in.",
+   "does": "the suspension begins on the first open day after the day of return, not on the day after check-in",
+   "unclear": "It could be split in two: the day of return is used in place of the day of check-in, and the start is moved to an open day. Counted as one because the code takes 'next open day' and 'the day after' in the wrong order.",
+   "edits": [
+    [
+     "            suspension_start = returned + timedelta(days=1)\n            suspension_start = next_open_day(suspension_start)\n",
+     "            suspension_start = next_open_day(returned) + timedelta(days=1)\n"
+    ]
+   ]
+  },
+  {
+   "bug": "suspensions_in_input_order",
+   "kind": "convention",
+   "rule": "A member's items are taken in the order in which they were checked in.",
+   "does": "a member's items are taken in the order in which the loans are listed",
+   "unclear": "",
+   "edits": [
+    [
+     "    result_loans = []\n",
+     "    result_loans = []\n    late = []\n"
+    ],
+    [
+     "        if returned and overdue_days > 0:\n",
+     "        if returned and overdue_days > 0:\n            late.append((check_in_date, returned, member, overdue_days))\n    \n    for check_in_date, returned, member, overdue_days in sorted(late):\n        if True:\n"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "suspension_from_first_open_day_after_return",
+   "kind": "convention",
+   "rule": "The first day of the suspension is the day after check-in.",
+   "does": "the suspension begins on the first open day after the day of return, not on the day after check-in",
+   "unclear": "It could be split in two: the day of return is used in place of the day of check-in, and the start is moved to an open day. Counted as one because the code takes 'next open day' and 'the day after' in the wrong order.",
+   "edits": [
+    [
+     "next_open_day(add_days(check_in_date, 1))",
+     "add_days(next_open_day(check_in_date), 1)"
+    ]
+   ]
+  }
+ ]
+}

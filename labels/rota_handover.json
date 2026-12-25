@@ -1,0 +1,916 @@
+{
+ "01": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "next_dt.isoformat()",
+     "next_dt.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "report_end.isoformat()",
+     "report_end.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "stretch_start.isoformat(),\n                \"end\"",
+     "stretch_start.isoformat(timespec=\"minutes\"),\n                \"end\""
+    ],
+    [
+     "stretch_start.isoformat(),\n        \"end\"",
+     "stretch_start.isoformat(timespec=\"minutes\"),\n        \"end\""
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < turn_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end_dt:"
+    ],
+    [
+     "while current_date < turn_a_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_a_end:"
+    ],
+    [
+     "while current_date < turn_b_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_b_end:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "passed_over_moved_back",
+   "kind": "convention",
+   "rule": "Everybody else keeps their place, including those who were passed over.",
+   "does": "Everyone who is passed over is moved to the back of the queue.",
+   "unclear": "",
+   "edits": [
+    [
+     "for _ in range(queue_len):",
+     "for person in list(queue):"
+    ],
+    [
+     "            person = queue.popleft()\n",
+     ""
+    ],
+    [
+     "turn_schedule[turn_num] = person\n                queue.append(person)",
+     "turn_schedule[turn_num] = person\n                queue.remove(person)\n                queue.append(person)"
+    ],
+    [
+     "            else:\n                queue.append(person)",
+     "            else:\n                pass"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "weekend_by_start_of_block",
+   "kind": "convention",
+   "rule": "Time that falls on a Saturday or a Sunday, by the calendar date, is counted twice.",
+   "does": "It cuts a stretch into blocks of one hour, counted from its start, and counts a whole block by the date on which it begins, also if midnight falls inside it.",
+   "unclear": "Whether it is one bug: attempts 01 and 05 use blocks of one hour and attempt 02 blocks of 24 hours. The mistake is the same, the size of the error is not.",
+   "edits": [
+    [
+     "next_hour = current + timedelta(hours=1)",
+     "next_hour = min(current + timedelta(hours=1), current.replace(hour=0, minute=0) + timedelta(days=1))"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(hours)",
+     "ceil(round(hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "minute_by_minute_too_slow",
+   "kind": "crash",
+   "rule": "A call may take at most 5 seconds.",
+   "does": "It goes through the reported time minute by minute and looks through all turns each time, which takes far too long for a long report.",
+   "unclear": "",
+   "edits": [
+    [
+     "next_dt = dt + timedelta(minutes=1)",
+     "next_dt = min(t for t in changes if t > dt)"
+    ],
+    [
+     "    dt = report_start\n",
+     "    changes = [report_end]\n    changes += [datetime.combine(first_day.date(), handover_time) + timedelta(days=n * turn_days) for n in range(turns + 1)]\n    changes += [t for start, end, _ in cover_intervals for t in (start, end)]\n    dt = report_start\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "end_minute_counted",
+   "kind": "convention",
+   "rule": "A period of time includes the minute at which it starts and excludes the minute at which it ends. Stretches end with the reported time.",
+   "does": "It also looks at who is on call in the minute at which the report ends. If that is somebody else, it adds an empty stretch at the end.",
+   "unclear": "The kind: it treats the end of the report as part of it (convention), but one could call it a loop that goes one step too far (logic).",
+   "edits": [
+    [
+     "if next_person != current_person:",
+     "if next_person != current_person and next_dt < report_end:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "02": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "start.isoformat()",
+     "start.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "end.isoformat()",
+     "end.isoformat(timespec=\"minutes\")"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < turn_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:"
+    ],
+    [
+     "while current_date < turn1_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn1_end:"
+    ],
+    [
+     "while current_date < turn2_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn2_end:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "weekend_by_start_of_24_hours",
+   "kind": "convention",
+   "rule": "Time that falls on a Saturday or a Sunday, by the calendar date, is counted twice.",
+   "does": "It cuts a stretch into blocks of 24 hours, counted from its start, and counts a whole block by the date on which it begins, also if midnight falls inside it.",
+   "unclear": "Whether it is one bug: attempts 01 and 05 use blocks of one hour and attempt 02 blocks of 24 hours. The mistake is the same, the size of the error is not.",
+   "edits": [
+    [
+     "(current + timedelta(days=1)).date(), current.time())",
+     "(current + timedelta(days=1)).date(), datetime.min.time())"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(hours)",
+     "ceil(round(hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "later_starting_cover_wins",
+   "kind": "convention",
+   "rule": "Where covers overlap, the one that comes later in `covers` holds.",
+   "does": "Where covers overlap, the one that starts later holds, whatever its place in the list.",
+   "unclear": "",
+   "edits": [
+    [
+     "            return active_covers_list[-1][0]",
+     "            running = [c[\"person\"] for c in covers if any(p == c[\"person\"] for p, _ in active_covers_list)\n                       and datetime.fromisoformat(c[\"start\"]) <= event_time < datetime.fromisoformat(c[\"end\"])]\n            return running[-1] if running else active_covers_list[-1][0]"
+    ],
+    [
+     "new_person = event_value",
+     "new_person = get_on_call_person(current_turn_idx, active_covers)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "cover_end_drops_all",
+   "kind": "logic",
+   "rule": "During a cover its person is on call instead of whoever has the turn.",
+   "does": "When one cover of a person ends, it also drops every other cover of the same person that is still running.",
+   "unclear": "",
+   "edits": [
+    [
+     "    # Process events\n",
+     "    def still_covers(p, time):\n        return any(c[\"person\"] == p and datetime.fromisoformat(c[\"start\"]) <= time < datetime.fromisoformat(c[\"end\"]) for c in covers)\n\n    # Process events\n"
+    ],
+    [
+     "if p != event_value]\n                current_person",
+     "if p != event_value or still_covers(p, event_time)]\n                current_person"
+    ],
+    [
+     "if p != event_value]\n            new_person",
+     "if p != event_value or still_covers(p, event_time)]\n            new_person"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "same_minute_changes_split",
+   "kind": "logic",
+   "rule": "A stretch runs on through a change of turn or cover if the person stays the same.",
+   "does": "It handles changes in the same minute one by one. If the person changes and changes back within that minute, the stretch is cut in two.",
+   "unclear": "The kind: it does join stretches elsewhere, so this looks like a slip (logic), but it breaks the stated rule on stretches (convention).",
+   "edits": [
+    [
+     "    # Calculate points\n",
+     "    joined = []\n    for start, end, person in stretches:\n        if joined and joined[-1][2] == person:\n            joined[-1] = (joined[-1][0], end, person)\n        else:\n            joined.append((start, end, person))\n    stretches = joined\n\n    # Calculate points\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "03": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "stretch_start.isoformat()",
+     "stretch_start.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "stretch_end.isoformat()",
+     "stretch_end.isoformat(timespec=\"minutes\")"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "passed_over_moved_back",
+   "kind": "convention",
+   "rule": "Everybody else keeps their place, including those who were passed over.",
+   "does": "Everyone who is passed over is moved to the back of the queue.",
+   "unclear": "",
+   "edits": [
+    [
+     "for _ in range(queue_len):",
+     "for person in list(queue):"
+    ],
+    [
+     "            person = queue.popleft()\n",
+     ""
+    ],
+    [
+     "turn_assignments[turn_num] = person\n                queue.append(person)",
+     "turn_assignments[turn_num] = person\n                queue.remove(person)\n                queue.append(person)"
+    ],
+    [
+     "            else:\n                queue.append(person)",
+     "            else:\n                pass"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(hours)",
+     "ceil(round(hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "stretches_not_joined",
+   "kind": "convention",
+   "rule": "A stretch runs on through a change of turn or cover if the person stays the same.",
+   "does": "It begins a new stretch at every change of turn and at every start or end of a cover, also if the person stays the same.",
+   "unclear": "",
+   "edits": [
+    [
+     "        if stretch_start < stretch_end:\n",
+     "        if stretches and stretches[-1][\"person\"] == on_call_person:\n            stretch_start = datetime.fromisoformat(stretches.pop()[\"start\"])\n        if stretch_start < stretch_end:\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "04": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "start.isoformat()",
+     "start.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "end.isoformat()",
+     "end.isoformat(timespec=\"minutes\")"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < end:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "passed_over_moved_back",
+   "kind": "convention",
+   "rule": "Everybody else keeps their place, including those who were passed over.",
+   "does": "Everyone who is passed over is moved to the back of the queue.",
+   "unclear": "",
+   "edits": [
+    [
+     "for _ in range(queue_len):",
+     "for person in list(queue):"
+    ],
+    [
+     "            person = queue.popleft()\n",
+     ""
+    ],
+    [
+     "rota[turn_num] = person\n                queue.append(person)",
+     "rota[turn_num] = person\n                queue.remove(person)\n                queue.append(person)"
+    ],
+    [
+     "            else:\n                queue.append(person)",
+     "            else:\n                pass"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(hours)",
+     "ceil(round(hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "05": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "current.isoformat()",
+     "current.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "report_end.isoformat()",
+     "report_end.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "stretch_start.isoformat(),\n                    \"end\"",
+     "stretch_start.isoformat(timespec=\"minutes\"),\n                    \"end\""
+    ],
+    [
+     "stretch_start.isoformat(),\n            \"end\"",
+     "stretch_start.isoformat(timespec=\"minutes\"),\n            \"end\""
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < turn_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:"
+    ],
+    [
+     "while current_date < end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < end:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "weekend_by_start_of_block",
+   "kind": "convention",
+   "rule": "Time that falls on a Saturday or a Sunday, by the calendar date, is counted twice.",
+   "does": "It cuts a stretch into blocks of one hour, counted from its start, and counts a whole block by the date on which it begins, also if midnight falls inside it.",
+   "unclear": "Whether it is one bug: attempts 01 and 05 use blocks of one hour and attempt 02 blocks of 24 hours. The mistake is the same, the size of the error is not.",
+   "edits": [
+    [
+     "next_hour = current + timedelta(hours=1)",
+     "next_hour = min(current + timedelta(hours=1), current.replace(hour=0, minute=0) + timedelta(days=1))"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(hours)",
+     "ceil(round(hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "minute_by_minute_too_slow",
+   "kind": "crash",
+   "rule": "A call may take at most 5 seconds.",
+   "does": "It goes through the reported time minute by minute and looks through all turns each time, which takes far too long for a long report.",
+   "unclear": "",
+   "edits": [
+    [
+     "current += timedelta(minutes=1)",
+     "current = min(t for t in changes if t > current)"
+    ],
+    [
+     "    # Sample every minute in report period\n",
+     "    changes = [report_end]\n    changes += [datetime.combine(first_day.date(), handover) + timedelta(days=n * turn_days) for n in range(turns + 1)]\n    changes += [t for start, end, _ in cover_intervals for t in (start, end)]\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "06": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "stretch[\"start\"].isoformat()",
+     "stretch[\"start\"].isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "stretch[\"end\"].isoformat()",
+     "stretch[\"end\"].isoformat(timespec=\"minutes\")"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(total_hours)",
+     "ceil(round(total_hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "cover_takes_whole_turn",
+   "kind": "convention",
+   "rule": "During a cover its person is on call instead of whoever has the turn.",
+   "does": "It gives the person of a cover the whole of every turn that the cover touches, not only the time of the cover.",
+   "unclear": "",
+   "edits": [
+    [
+     "entry[\"person\"] = cover_person",
+     "pass  # the covers are applied to each piece below"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "07": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "start.isoformat()",
+     "start.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "end.isoformat()",
+     "end.isoformat(timespec=\"minutes\")"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    is_free = False",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    is_free = False"
+    ],
+    [
+     "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    return False",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    return False"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(total_hours)",
+     "ceil(round(total_hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "cover_takes_whole_turn",
+   "kind": "convention",
+   "rule": "During a cover its person is on call instead of whoever has the turn.",
+   "does": "It gives the person of a cover the whole of every turn that the cover touches, not only the time of the cover.",
+   "unclear": "",
+   "edits": [
+    [
+     "    current_start = None\n    \n    for turn_num in range(1, turns + 1):\n",
+     "    current_start = None\n    \n    cuts = sorted({report_start, report_end, *(t for s, e, _ in cover_intervals for t in (s, e) if report_start < t < report_end)})\n    for turn_num, piece_start, piece_end in [(n, a, b) for n in range(1, turns + 1) for a, b in zip(cuts, cuts[1:])]:\n"
+    ],
+    [
+     "max(turn_start, report_start)",
+     "max(turn_start, piece_start)"
+    ],
+    [
+     "min(turn_end, report_end)",
+     "min(turn_end, piece_end)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "vacant_start_left_out",
+   "kind": "convention",
+   "rule": "`stretches` covers the whole reported time. `person` is null if nobody is on call.",
+   "does": "If nobody is on call when the report starts, that first stretch is left out.",
+   "unclear": "",
+   "edits": [
+    [
+     "if on_call_person != current_person:",
+     "if on_call_person != current_person or current_start is None:"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "08": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "start.isoformat()",
+     "start.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "end.isoformat()",
+     "end.isoformat(timespec=\"minutes\")"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    is_free = False",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    is_free = False"
+    ],
+    [
+     "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    return False",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    return False"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "-(-hours // 1)",
+     "-(-round(hours * 60) // 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "later_starting_cover_wins",
+   "kind": "convention",
+   "rule": "Where covers overlap, the one that comes later in `covers` holds.",
+   "does": "Where covers overlap, the one that starts later holds, whatever its place in the list.",
+   "unclear": "",
+   "edits": [
+    [
+     "sorted(cover_intervals, key=lambda x: x[0])",
+     "cover_intervals"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "stretches_not_joined",
+   "kind": "convention",
+   "rule": "A stretch runs on through a change of turn or cover if the person stays the same.",
+   "does": "It begins a new stretch at every change of turn and at every start or end of a cover, also if the person stays the same.",
+   "unclear": "",
+   "edits": [
+    [
+     "        stretches_list.append((current_time, stretch_end, on_call_person))\n",
+     "        if stretches_list and stretches_list[-1][2] == on_call_person:\n            stretches_list[-1] = (stretches_list[-1][0], stretch_end, on_call_person)\n        else:\n            stretches_list.append((current_time, stretch_end, on_call_person))\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "09": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "\"stretches\": stretches,",
+     "\"stretches\": [{**s, \"start\": s[\"start\"][:16], \"end\": s[\"end\"][:16]} for s in stretches],"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current < end.date():",
+     "while datetime.combine(current, datetime.min.time()) < end:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(total_hours)",
+     "ceil(round(total_hours * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "later_starting_cover_wins",
+   "kind": "convention",
+   "rule": "Where covers overlap, the one that comes later in `covers` holds.",
+   "does": "Where covers overlap, the one that starts later holds, whatever its place in the list.",
+   "unclear": "",
+   "edits": [
+    [
+     "        for start, end, p, is_cover in intervals:\n            if is_cover and",
+     "        for start, end, p, is_cover in events:\n            if is_cover and"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "free_never_true",
+   "kind": "logic",
+   "rule": "A person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "The check says \"not free\" also after it has found no day off in the turn, so anyone with a day off anywhere never gets a turn.",
+   "unclear": "",
+   "edits": [
+    [
+     "            current += timedelta(days=1)\n        return False",
+     "            current += timedelta(days=1)\n        return True"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "points_from_text",
+   "kind": "crash",
+   "rule": "A person earns one point for each hour of a stretch.",
+   "does": "It works out the points from the start and end after they were turned into text, and stops with an error.",
+   "unclear": "Whether this and joined_end_not_text are one bug: both come from mixing times and text in the same list. They need separate repairs.",
+   "edits": [
+    [
+     "calculate_points(stretch[\"start\"], stretch[\"end\"])",
+     "calculate_points(datetime.fromisoformat(stretch[\"start\"]), datetime.fromisoformat(stretch[\"end\"]))"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "joined_end_not_text",
+   "kind": "crash",
+   "rule": "The return value must be a JSON value, with `end` as \"YYYY-MM-DDTHH:MM\".",
+   "does": "When it makes a stretch longer, it stores the new end as a date object and not as text, which can't be written as JSON.",
+   "unclear": "Whether this and points_from_text are one bug: both come from mixing times and text in the same list. They need separate repairs.",
+   "edits": [
+    [
+     "stretches[-1][\"end\"] = seg_end",
+     "stretches[-1][\"end\"] = seg_end.isoformat()"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "null_compared_with_name",
+   "kind": "crash",
+   "rule": "`covers` may lie anywhere, and a turn may be vacant.",
+   "does": "It sorts turns and covers together. If a vacant turn and a cover have the same start and end, it compares \"nobody\" with a name and stops with an error.",
+   "unclear": "",
+   "edits": [
+    [
+     "intervals.sort()",
+     "intervals.sort(key=lambda x: (x[0], x[1], x[2] or \"\", x[3]))"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "10": [
+  {
+   "bug": "seconds_in_times",
+   "kind": "convention",
+   "rule": "Every start and end in the output is written as \"YYYY-MM-DDTHH:MM\".",
+   "does": "It writes the times with seconds, such as 2065-01-02T00:00:00.",
+   "unclear": "The kind: it is a stated output format, but one could call it a wrong shape (crash) and not a convention.",
+   "edits": [
+    [
+     "moment.isoformat()",
+     "moment.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "report_end.isoformat()",
+     "report_end.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "stretch_start.isoformat(),\n                    \"end\"",
+     "stretch_start.isoformat(timespec=\"minutes\"),\n                    \"end\""
+    ],
+    [
+     "stretch_start.isoformat(),\n        \"end\"",
+     "stretch_start.isoformat(timespec=\"minutes\"),\n        \"end\""
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "last_date_not_checked",
+   "kind": "convention",
+   "rule": "A day off lasts from 00:00 to 24:00 of its date, and a person is free for a turn if no part of the turn falls on one of their days off.",
+   "does": "It doesn't look at the date on which the turn ends, although the turn runs on until the handover time of that date.",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < end:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "float_hours_rounded_up",
+   "kind": "convention",
+   "rule": "The points of each stretch are rounded up to a whole number.",
+   "does": "It adds up hours as inexact decimal numbers, so a sum that should be a whole number can come out a tiny bit higher and is rounded up to one point too many.",
+   "unclear": "The kind: the rule is understood and only the arithmetic is inexact, so logic. One could call it a mistake in how rounding is done (convention).",
+   "edits": [
+    [
+     "ceil(total_points)",
+     "ceil(round(total_points * 60) / 60)"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "later_starting_cover_wins",
+   "kind": "convention",
+   "rule": "Where covers overlap, the one that comes later in `covers` holds.",
+   "does": "Where covers overlap, the one that starts later holds, whatever its place in the list.",
+   "unclear": "",
+   "edits": [
+    [
+     "covers_sorted = sorted(covers, key=lambda x: (datetime.fromisoformat(x[\"start\"]), datetime.fromisoformat(x[\"end\"])))",
+     "covers_sorted = covers"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "empty_stretch_at_start",
+   "kind": "logic",
+   "rule": "Stretches begin and end with the reported time.",
+   "does": "It adds an empty stretch with nobody on call at the start of the report, whenever a turn or cover started or ended before the report.",
+   "unclear": "",
+   "edits": [
+    [
+     "if idx > 0:",
+     "if moment > stretch_start:"
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

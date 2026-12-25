@@ -1,0 +1,192 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ed9b690170be82eef3cdc6d1b853aa33863b304af7ec00132b703aaa2dd6d153",
+  "mistakes": [
+   {
+    "alone": 20,
+    "breaks": 1,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 156
+   },
+   {
+    "alone": 44,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 181
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e618a88aa7bb6474f182e7ba820ff6315ee55c75d0905645e9e10ecc6e7996d0",
+  "mistakes": [
+   {
+    "alone": 17,
+    "breaks": 1,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 160
+   },
+   {
+    "alone": 41,
+    "breaks": 1,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 184
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "9de4a198f87f9a4a4bad2e14b05b03bd4345cc49fbc4188b2c250ca772c4dfc1",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 157
+   },
+   {
+    "alone": 27,
+    "breaks": 0,
+    "bug": "minus_sign_on_a_date_text",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "27e9ca7e4c4a9588e02998a80bcb8f8d1aa34a0897e670b7859c8858a7acdd43",
+  "mistakes": [
+   {
+    "alone": 17,
+    "breaks": 1,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 160
+   },
+   {
+    "alone": 41,
+    "breaks": 1,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 184
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "433c854613bcfd17cc7cf20e49e6f7c93a79cfb98515ad1cd838f0b1db62ceea",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 156
+   },
+   {
+    "alone": 30,
+    "breaks": 0,
+    "bug": "output_in_hundredths_of_a_cent",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "cac2ad624dba480e21a206c7966a144f1a8ece7c5929d36f245823d63e8a4326",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 157
+   },
+   {
+    "alone": 29,
+    "breaks": 0,
+    "bug": "output_in_hundredths_of_a_cent",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "21d22198e5523f6d50600325af86a60205fb0a803a99e4228d5105b0472240d5",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 156
+   },
+   {
+    "alone": 30,
+    "breaks": 0,
+    "bug": "output_in_hundredths_of_a_cent",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "c5c1042d2c582f70dc30f615c88806f9404e18c101d3191a44129779a1dd377c",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "discounts_rounded_to_hundredth_of_a_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_a_cent",
+    "only": 157
+   },
+   {
+    "alone": 27,
+    "breaks": 0,
+    "bug": "output_in_hundredths_of_a_cent",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

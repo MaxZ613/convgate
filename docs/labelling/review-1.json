@@ -1,0 +1,2333 @@
+[
+ {
+  "task": "bus_timetable",
+  "bug": "after_midnight_moved_a_day_too_far",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "cancelled_shown_whatever_its_time",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "cancelled_taken_for_no_update",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "early_departure_expected_early",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "every_service_day_taken_for_today",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "exception_outside_the_period_ignored",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "holiday_runs_outside_the_period",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "minutes_added_to_a_date_without_a_time",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "sorted_by_clock_time",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "sorted_by_time_since_start_of_service_day",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "tomorrow_window_counted_from_midnight",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "window_uses_planned_time",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "yesterday_always_on_the_board",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "yesterday_moved_a_day_later",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "bus_timetable",
+  "bug": "yesterday_not_looked_at",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "average_cut_off",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "half_rounded_to_even",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "ping_or_leave_counts_after_session_ended",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "pings_and_leaves_dropped",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "repeat_checked_per_page",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "same_time_not_next_event",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "source_only_from_first_click",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "user_from_event_before",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "click_sessions",
+  "bug": "user_from_last_event_on_device",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "cohort_retention",
+  "bug": "end_of_observation_kept_for_one_user_only",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "cohort_retention",
+  "bug": "first_listed_activity_taken_for_the_start",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "cohort_retention",
+  "bug": "first_listed_closing_event_ends_observation",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "cohort_retention",
+  "bug": "offset_read_without_its_sign",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "cohort_retention",
+  "bug": "weeks_without_users_left_out",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "daily_z",
+  "bug": "baseline_reaches_past_lookback",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "append_without_items_makes_an_empty_key",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "blank_item_kept",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "doubled_quote_taken_for_a_mistake",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "\"In the last item\" and \"not at the start of the quoted text\" fit 05 only. In 07 and 09 a doubled quote in any item makes the line an error, also one at the start.",
+  "same_as": "",
+  "split": "05 apart from 07 and 09: 07 and 09 refuse doubled quotes in any item (a convention), 05 only in the last item and only if not at the start of the quoted text (logic)."
+ },
+ {
+  "task": "field_parser",
+  "bug": "empty_quoted_item_before_a_space_left_out",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "empty_quoted_item_left_out",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "first_character_after_append_sign_lost",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "key_made_by_append_not_shown",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "quote_inside_unquoted_item_accepted",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "quote_mistake_taken_for_no_items",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "section_without_keys_kept",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "set_key_keeps_its_place",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "set_without_items_leaves_an_empty_key",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "space_before_quoted_item_makes_quote_misplaced",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "\"and the line as one without items\" fits 04 only; 05 and 08 report the line as an error.",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "spaces_in_quotes_removed",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "start_of_a_line_joined_twice_lost",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "text_after_closing_quote_accepted",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "In 08 the text after the closing quote isn't joined to the item, it becomes an item of its own.",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "field_parser",
+  "bug": "unclosed_quote_accepted",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "category_record_used_as_name",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "deduction_cut_to_whole",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "deduction_limit_half_of_max",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "dropped_in_order_of_dropping",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "grade_from_rounded_total",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "half_rounded_to_even",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "inexact_arithmetic",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "missing_due_today_counts_as_0",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "points_cut_to_whole",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "result_capped_at_10_percent",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "result_cut_off",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "returned_as_json_text",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "tie_drops_last_assignment_first",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "grade_book",
+  "bug": "total_and_minimum_from_rounded_results",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "invoice_run",
+  "bug": "discounts_rounded_to_hundredth_of_a_cent",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "invoice_run",
+  "bug": "minus_sign_on_a_date_text",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "invoice_run",
+  "bug": "output_in_hundredths_of_a_cent",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "invoice_run",
+  "bug": "tax_rounded_to_hundredth_of_a_cent",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "\"In the output the fraction of a cent is cut off\" fits 01, 02, 04 and 05 only; 06, 07, 08 and 10 multiply by 100, so the hundredths stay in the output.",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "due_since_leaves_out_interval",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "end_and_flow_read_as_start_and_end",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "first_due_taken_as_today",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "jumps_past_first_free_minute",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "least_overdue_first",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "longest_unwatered_first",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "off_days_use_up_delay",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "rain_during_delay_ignored",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "rain_on_off_day_ignored",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "returns_text_not_list",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "runs_with_same_start_overwritten",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "skip_does_not_restart_rain",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "skip_not_counted_as_watering",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "skipped_in_placing_order",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "starts_after_earlier_runs_end",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "starts_before_earlier_placed_zone",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "irrigation_plan",
+  "bug": "undefined_name_in_flow_sum",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "due_not_turned_into_text",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "minus_sign_on_a_date",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "overlapping_suspensions_merged",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "running_check_uses_old_start",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "suspension_always_after_earlier_one",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "still_out_counted_past_today",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "still_out_never_overdue",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "suspension_always_after_earlier_one",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "running_check_uses_old_start",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "suspension_from_first_open_day_after_return",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "library_loans",
+  "bug": "suspensions_in_input_order",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "earlier_extras_taken_off_again",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "first_period_has_no_days",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "interest_added_to_balance",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "interest_from_payment_date",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "interest_not_whole_cent",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "paid_off_payment_not_listed",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "regular_part_not_whole_cent",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "search_back_never_runs",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "loan_schedule",
+  "bug": "uses_missing_package",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "any_close_rule_blocks_joining",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "final_stops_ports_not_rules",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "gap_closed_by_rule_joined",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "gap_ports_counted_as_open",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "gap_ports_counted_for_default",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "highest_rule_number_named",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "joined_range_loses_first_part",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "largest_gap_not_joined",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "looks_up_first_equal_rule",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "range_runs_into_gap",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "reset_closes_port",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "search_for_next_range_never_ends",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "switched_off_rule_passed_over_for_protocol",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "port_rules",
+  "bug": "too_slow_with_many_open_ports",
+  "kind": "crash",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "absence_count_starts_below_zero",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "average_worth_cut_towards_zero",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "change_cut_not_rounded",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "collected_games_not_reported",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "current_period_away_not_counted",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "decay_grows_with_absence",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "draw_worth_like_loss",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "equal_games_all_counted_at_once",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "equal_games_share_first_place",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "first_absence_counted_from_second_period",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "forfeits_use_up_pair_limit",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "games_of_two_unrated_players_used",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "grace_used_up_before_first_period",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "low_rating_raised_to_floor",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "only_rated_games_count_as_play",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "opponent_rating_already_updated",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "pair_limit_not_for_collected_games",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "win_and_loss_swapped_in_worth",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "worth_from_own_missing_rating",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rating_update",
+  "bug": "worth_from_updated_rating",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "asks_a_time_of_day_for_its_day",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "blocked_by_holds_id_and_length",
+  "kind": "crash",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "blocked_by_is_a_time",
+  "kind": "crash",
+  "sure": false,
+  "wrong": "What lands in `blocked_by` is a Python time object, which isn't a JSON value, not a start time as text.",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "blocker_considered_first",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "blocker_with_the_earliest_series_date",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "clash_only_on_the_same_day",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "crash_on_month_without_the_day",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "dates_after_period_ignored",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "dates_before_period_ignored",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "missing_day_becomes_an_earlier_day",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "month_without_the_day_jumps_to_january",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "monthly_every_ignored",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "move_wins_over_skip",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "refused_bookings_block_too",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "returns_text_instead_of_a_list",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "series_ends_at_month_without_the_day",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "series_without_end_runs_on",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "start_of_a_move_kept_for_later_dates",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "weekly_every_ignored",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "room_bookings",
+  "bug": "weeks_go_backwards",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "cover_end_drops_all",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "cover_takes_whole_turn",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "empty_stretch_at_start",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "end_minute_counted",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "float_hours_rounded_up",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "free_never_true",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "joined_end_not_text",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "last_date_not_checked",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "later_starting_cover_wins",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "minute_by_minute_too_slow",
+  "kind": "crash",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "null_compared_with_name",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "passed_over_moved_back",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "points_from_text",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "same_minute_changes_split",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "seconds_in_times",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "stretches_not_joined",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "vacant_start_left_out",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "rota_handover",
+  "bug": "weekend_by_start_of_block",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "\"Blocks of one hour\" fits 01 and 05 only; 02 cuts the stretch into blocks of 24 hours counted from its start.",
+  "same_as": "",
+  "split": "02 apart from 01 and 05: it counts up to 24 hours by the date on which they begin, not one hour, so the rule is another one."
+ },
+ {
+  "task": "season_table",
+  "bug": "date_has_no_timestamp",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "season_table",
+  "bug": "missing_points_field",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "season_table",
+  "bug": "negative_room_for_results",
+  "kind": "logic",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "season_table",
+  "bug": "sorts_missing_place_with_numbers",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "season_table",
+  "bug": "tied_players_get_full_points",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "season_table",
+  "bug": "tied_players_split_one_place",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "sensor_rollup",
+  "bug": "does_not_load",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "sensor_rollup",
+  "bug": "filled_interval_restarts_the_count",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "sensor_rollup",
+  "bug": "last_gap_not_filled",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "sensor_rollup",
+  "bug": "long_gap_not_filled_at_all",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "sensor_rollup",
+  "bug": "one_fill_too_many",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "break_at_start",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "break_judged_after_split",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "\"Split at midnight and each day's part\" fits 06 only; 07 splits the shift at the start of a week and judges each week's part.",
+  "same_as": "",
+  "split": "07 apart from 06: 07 judges the break on each week's part of the shift, 06 on each day's part, so shifts over an ordinary midnight are right in 07 and wrong in 06."
+ },
+ {
+  "task": "shift_pay",
+  "bug": "holidays_use_up_limit",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "ids_ordered_by_length_first",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "list_by_employee_before_week",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "night_ignored_on_holidays",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "offset_added_twice",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "one_entry_per_day_worked",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "overtime_in_input_order",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "overtime_left_out_of_paid_minutes",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "overtime_paid_twice",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "pay_cut_to_whole_cents",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "pay_not_added_up_exactly",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "shift_all_in_week_of_its_start",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "sunday_put_in_week_before",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "times_with_and_without_zone_compared",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "whole_shift_in_both_weeks",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "shift_pay",
+  "bug": "wrong_kind_of_container",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "count_includes_later_batches",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "dated_tie_ignores_units_left",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "loops_over_the_unsorted_orders",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "needs_a_package_outside_the_standard_library",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "on_hold_before_held_from",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "orders_not_by_date",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "product_not_yet_received_left_out",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "refused_order_is_null",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "refused_order_takes_stock",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "still_on_hold_on_release_day",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "tie_by_units_on_arrival",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "stock_expiry",
+  "bug": "undated_tie_ignores_units_left",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "exact_score_shown",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "half_to_even",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "inexact_mean_of_answers",
+  "kind": "crash",
+  "sure": false,
+  "wrong": "\"Then stops with an error\" is not true of 04 and 10: 04 rounds to nine decimals and 10 cuts to whole numbers before making the fraction, so they give an answer.",
+  "same_as": "",
+  "split": "04 and 10 apart from the others: there the inexact mean raises no error and only makes the numbers slightly off (inexact arithmetic, not a crash)."
+ },
+ {
+  "task": "survey_scale",
+  "bug": "null_in_flat_check",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "numerator_cut_to_whole",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "10 cuts the top number of the mean as well, not only that of the variance.",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "people_by_first_sheet",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "place_among_all_sheets",
+  "kind": "crash",
+  "sure": false,
+  "wrong": "It doesn't always look past the end: with three or more sheets of a person it can also take another of that person's sheets without an error.",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "scales_missing_without_sheets",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "statistics_to_nine_decimals",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "tie_keeps_first_sheet",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "survey_scale",
+  "bug": "variance_n_times_too_big",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "equal_values_take_the_first_place",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "flagged_not_reported_as_missing",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "flags_ignore_earlier_flags",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "half_away_from_zero",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "mean_cut_off_instead_of_rounded",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "negative_mean_always_rounded_down",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "output_is_the_input_reversed",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "rank_counts_flagged_values",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "rank_one_too_low",
+  "kind": "logic",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "rank_without_the_trimmed_values",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "restart_at_own_time_cuts_window",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "same_time_in_reverse_order",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "samples_at_the_restart_left_out",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "sort_key_looks_into_the_list_being_sorted",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "trailing_stats",
+  "bug": "start_of_window_left_out",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "uptime_report",
+  "bug": "down_only_in_first_month",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "uptime_report",
+  "bug": "gap_one_short",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "uptime_report",
+  "bug": "incident_in_every_month",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "uptime_report",
+  "bug": "leftover_lines_fail",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "uptime_report",
+  "bug": "module_not_available",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "uptime_report",
+  "bug": "next_month_first_minute",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "uptime_report",
+  "bug": "quorum_after_joining",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "below_any_stage",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "below_check_never_reached",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "below_finished_not_stageless",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "fix_with_counter_waits",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "minus_before_a_version",
+  "kind": "crash",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "offered_highest_build_first",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "picks_lowest_build",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "same_number_by_first_part",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "stages_sorted_by_name",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "unwritten_parts_not_zero",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "In 02 the `below` check cuts the release's number to as many parts as are written in V, so 2.1-rc also counts as having the same number as 2; that isn't comparing the numbers as written.",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "upto_counts_unwritten_parts",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "upto_drops_written_zeros",
+  "kind": "convention",
+  "sure": true,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ },
+ {
+  "task": "version_pick",
+  "bug": "version_order_undone",
+  "kind": "convention",
+  "sure": false,
+  "wrong": "",
+  "same_as": "",
+  "split": ""
+ }
+]

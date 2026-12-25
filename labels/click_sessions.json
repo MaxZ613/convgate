@@ -1,0 +1,430 @@
+{
+ "01": [
+  {
+   "bug": "user_from_event_before",
+   "kind": "convention",
+   "rule": "An event without a user belongs to the user of the next event after it on the same device that has one, however much later that is.",
+   "does": "an event without a user gets the user of the last event before it on the same device that has one",
+   "unclear": "",
+   "edits": [
+    [
+     "    for event in sorted_events:\n        if event[\"user\"] is not None:\n            device_last_user",
+     "    for event in reversed(sorted_events):\n        if event[\"user\"] is not None:\n            device_last_user"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start_time\"] <= max_length:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start_time\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "02": [
+  {
+   "bug": "repeat_checked_per_page",
+   "kind": "convention",
+   "rule": "A click is removed if the last click of that user that was kept is on the same page and at most `repeat` seconds earlier.",
+   "does": "a click is compared with the last kept click on the same page, even if the user clicked on another page in between",
+   "unclear": "",
+   "edits": [
+    [
+     "                last_click_time[page] = event[\"time\"]",
+     "                last_click_time.clear()\n                last_click_time[page] = event[\"time\"]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "half_rounded_to_even",
+   "kind": "convention",
+   "rule": "rounded to the nearest whole second. A half is rounded up.",
+   "does": "a half is rounded to the even number, so 2.5 becomes 2",
+   "unclear": "",
+   "edits": [
+    [
+     "average = round(total_length / len(multi_click_sessions))",
+     "average = (2 * total_length + len(multi_click_sessions)) // (2 * len(multi_click_sessions))"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "03": [
+  {
+   "bug": "user_from_last_event_on_device",
+   "kind": "convention",
+   "rule": "An event without a user belongs to the user of the next event after it on the same device that has one, however much later that is.",
+   "does": "an event without a user gets the user of the very last event on that device that has one, even if others come in between or all of them came earlier",
+   "unclear": "Could be called logic: a loop that seems meant to go along with the events runs to the end first.",
+   "edits": [
+    [
+     "    device_last_user = {}\n    for event in sorted_events:\n        if event[\"user\"] is not None:\n            device_last_user[event[\"device\"]] = event[\"user\"]\n",
+     "    device_last_user = {}\n    next_user = {}\n    for event in reversed(sorted_events):\n        if event[\"user\"] is not None:\n            device_last_user[event[\"device\"]] = event[\"user\"]\n        next_user[id(event)] = device_last_user.get(event[\"device\"])\n"
+    ],
+    [
+     "assigned_user = device_last_user.get(event[\"device\"])",
+     "assigned_user = next_user[id(event)]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "repeat_checked_per_page",
+   "kind": "convention",
+   "rule": "A click is removed if the last click of that user that was kept is on the same page and at most `repeat` seconds earlier.",
+   "does": "a click is compared with the last kept click on the same page, even if the user clicked on another page in between",
+   "unclear": "",
+   "edits": [
+    [
+     "                last_click_time[page] = time\n",
+     "                last_click_time.clear()\n                last_click_time[page] = time\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "average_cut_off",
+   "kind": "convention",
+   "rule": "rounded to the nearest whole second. A half is rounded up.",
+   "does": "the average is cut off, not rounded: a misplaced bracket rounds the number of sessions (already whole) and not the average",
+   "unclear": "The effect is a rounding convention, but the code plainly sets out to round a half up, so it is called logic.",
+   "edits": [
+    [
+     "int(Decimal(total_length) / Decimal(len(multi_click_sessions)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))",
+     "int((Decimal(total_length) / Decimal(len(multi_click_sessions))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "04": [
+  {
+   "bug": "repeat_checked_per_page",
+   "kind": "convention",
+   "rule": "A click is removed if the last click of that user that was kept is on the same page and at most `repeat` seconds earlier.",
+   "does": "a click is compared with the last kept click on the same page, even if the user clicked on another page in between",
+   "unclear": "",
+   "edits": [
+    [
+     "                last_click_time[page] = event[\"time\"]",
+     "                last_click_time.clear()\n                last_click_time[page] = event[\"time\"]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "half_rounded_to_even",
+   "kind": "convention",
+   "rule": "rounded to the nearest whole second. A half is rounded up.",
+   "does": "a half is rounded to the even number, so 2.5 becomes 2",
+   "unclear": "",
+   "edits": [
+    [
+     "average = round(total_length / len(multi_click_sessions))",
+     "average = (2 * total_length + len(multi_click_sessions)) // (2 * len(multi_click_sessions))"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "05": [
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start_time\"] <= max_length:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start_time\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "average_cut_off",
+   "kind": "convention",
+   "rule": "rounded to the nearest whole second. A half is rounded up.",
+   "does": "the average is cut off, not rounded: a misplaced bracket rounds the number of sessions (already whole) and not the average",
+   "unclear": "The effect is a rounding convention, but the code plainly sets out to round a half up, so it is called logic.",
+   "edits": [
+    [
+     "int(Decimal(total_length) / Decimal(len(multi_click_sessions)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))",
+     "int((Decimal(total_length) / Decimal(len(multi_click_sessions))).quantize(Decimal('1'), rounding=ROUND_HALF_UP))"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "06": [
+  {
+   "bug": "user_from_event_before",
+   "kind": "convention",
+   "rule": "An event without a user belongs to the user of the next event after it on the same device that has one, however much later that is.",
+   "does": "an event without a user gets the user of the last event before it on the same device that has one",
+   "unclear": "",
+   "edits": [
+    [
+     "    for event in sorted_events:\n        device = event",
+     "    for event in reversed(sorted_events):\n        device = event"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "pings_and_leaves_dropped",
+   "kind": "convention",
+   "rule": "Removed clicks play no part in the sessions. [Only repeated clicks are removed.]",
+   "does": "while removing repeated clicks it also throws away every ping and leave, so its own code for them never runs",
+   "unclear": "",
+   "edits": [
+    [
+     "                if not is_repeat:\n                    kept_clicks.append(event)\n",
+     "                if not is_repeat:\n                    kept_clicks.append(event)\n            else:\n                kept_clicks.append(event)\n"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "07": [
+  {
+   "bug": "same_time_not_next_event",
+   "kind": "convention",
+   "rule": "An event without a user belongs to the user of the next event after it on the same device that has one, however much later that is. Events with the same `time` are taken in the order in which they are listed.",
+   "does": "only events with a later time count as next; one with the same time that is listed later is passed over",
+   "unclear": "",
+   "edits": [
+    [
+     "event2[\"time\"] > event[\"time\"]",
+     "(event2[\"time\"], idx2) > (event[\"time\"], idx)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "Here a second leave after the first also moves the end, as the session stays open after a leave. Counted as the same bug: a ping or leave is taken in although the session has ended.",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None and time - current_session[\"last_event_time\"] < idle and time - current_session[\"start\"] <= max_length and not current_session[\"has_leave\"]:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and time - current_session[\"last_event_time\"] < idle and time - current_session[\"start\"] <= max_length and not current_session[\"has_leave\"]:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "08": [
+  {
+   "bug": "user_from_event_before",
+   "kind": "convention",
+   "rule": "An event without a user belongs to the user of the next event after it on the same device that has one, however much later that is.",
+   "does": "an event without a user gets the user of the last event before it on the same device that has one",
+   "unclear": "",
+   "edits": [
+    [
+     "    for event in events:\n        device = event",
+     "    for event in reversed(events):\n        device = event"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "repeat_checked_per_page",
+   "kind": "convention",
+   "rule": "A click is removed if the last click of that user that was kept is on the same page and at most `repeat` seconds earlier.",
+   "does": "a click is compared with the last kept click on the same page, even if the user clicked on another page in between",
+   "unclear": "",
+   "edits": [
+    [
+     "                last_click_time[page] = event[\"time\"]",
+     "                last_click_time.clear()\n                last_click_time[page] = event[\"time\"]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event_type == \"ping\":\n                if current_session is not None:",
+     "            elif event_type == \"ping\":\n                if current_session is not None and event_time - current_session[\"last_event_time\"] < idle and event_time - current_session[\"start_time\"] <= max_length:"
+    ],
+    [
+     "            elif event_type == \"leave\":\n                if current_session is not None:",
+     "            elif event_type == \"leave\":\n                if current_session is not None and event_time - current_session[\"last_event_time\"] < idle and event_time - current_session[\"start_time\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "09": [
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "Here a second leave after the first also moves the end, as the session stays open after a leave. Counted as the same bug: a ping or leave is taken in although the session has ended.",
+   "edits": [
+    [
+     "            elif event_type == \"ping\":\n                if current_session is not None:",
+     "            elif event_type == \"ping\":\n                if current_session is not None and not should_end:"
+    ],
+    [
+     "            elif event_type == \"leave\":\n                if current_session is not None:",
+     "            elif event_type == \"leave\":\n                if current_session is not None and not should_end:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "half_rounded_to_even",
+   "kind": "convention",
+   "rule": "rounded to the nearest whole second. A half is rounded up.",
+   "does": "a half is rounded to the even number, so 2.5 becomes 2",
+   "unclear": "",
+   "edits": [
+    [
+     "average = round(total_length / len(multi_click_sessions))",
+     "average = (2 * total_length + len(multi_click_sessions)) // (2 * len(multi_click_sessions))"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "10": [
+  {
+   "bug": "source_only_from_first_click",
+   "kind": "convention",
+   "rule": "The source of a session is the first source that any of its clicks has.",
+   "does": "a session only has a source if its first click has one; a source on a later click isn't taken over",
+   "unclear": "Could be called logic, as a forgotten line.",
+   "edits": [
+    [
+     "                    current_session[\"clicks\"] += 1\n",
+     "                    current_session[\"clicks\"] += 1\n                    if current_session[\"source\"] is None:\n                        current_session[\"source\"] = event[\"source\"]\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "ping_or_leave_counts_after_session_ended",
+   "kind": "convention",
+   "rule": "The session has ended before an event if [it comes `idle` seconds or more after the latest event, more than `max_length` seconds after the first click, or the session contains a `leave`]. A ping or leave in the same situation is ignored.",
+   "does": "whether the session has ended is only looked at when a click comes; a ping that comes too late still keeps the session going, and a leave that comes too late still becomes its end",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"ping\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ],
+    [
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None:",
+     "            elif event[\"type\"] == \"leave\":\n                if current_session is not None and event[\"time\"] - current_session[\"last_event_time\"] < idle and event[\"time\"] - current_session[\"start\"] <= max_length:"
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

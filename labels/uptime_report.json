@@ -1,0 +1,238 @@
+{
+ "01": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "gap_minutes <= join_gap",
+     "gap_minutes <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "next_month_first_minute",
+   "kind": "convention",
+   "rule": "The down time is the part of the service time that lies in incidents, for each calendar month.",
+   "does": "It also counts the first minute of the next month, if an incident runs over the end of the month.",
+   "unclear": "The kind: which minute ends a month (convention), but one could call it a loop that goes one step too far (logic).",
+   "edits": [
+    [
+     "while current <= min(inc_end, month_end):",
+     "while current <= min(inc_end, month_end - timedelta(minutes=1)):"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "02": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "minute - current_incident_end <= join_gap",
+     "minute - current_incident_end <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "03": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "minute - current_end <= join_gap",
+     "minute - current_end <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "down_only_in_first_month",
+   "kind": "convention",
+   "rule": "Down time is the part of a month's service time that lies in incidents, whichever month they began in.",
+   "does": "It counts the down time of an incident only in the month in which it begins. The part that lies in the next month is lost.",
+   "unclear": "",
+   "edits": [
+    [
+     "for inc_start, inc_end in month_incidents:",
+     "for inc_start, inc_end in incidents:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "04": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "gap <= join_gap",
+     "gap <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "quorum_after_joining",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it. Incidents are made from bad minutes, and the minutes between their stretches count as down too.",
+   "does": "It makes incidents from every minute that any probe reported, and then throws away an incident if any minute in it has fewer than `quorum` probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "sorted(bad_minutes.keys())",
+     "sorted(m for m in bad_minutes if len(bad_minutes[m]) >= quorum)"
+    ],
+    [
+     "    incidents = incidents_filtered\n",
+     ""
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "incident_in_every_month",
+   "kind": "convention",
+   "rule": "`incidents` is the number of incidents whose first minute lies in the month.",
+   "does": "It counts an incident in every month that it touches.",
+   "unclear": "",
+   "edits": [
+    [
+     "                incidents_in_month += 1\n",
+     "                incidents_in_month += inc_start >= month_start\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "06": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "minute - current_stretch[1] <= join_gap",
+     "minute - current_stretch[1] <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "module_not_available",
+   "kind": "crash",
+   "rule": "Use Python 3.13 and its standard library only.",
+   "does": "It uses the extra package dateutil, which isn't there, so it doesn't start.",
+   "unclear": "The kind: the spec does say \"standard library only\", but that is a condition for running and not a convention of the report.",
+   "edits": [
+    [
+     "from dateutil.relativedelta import relativedelta\n",
+     "\nclass relativedelta:\n    def __init__(self, months):\n        self.months = months\n\n    def __radd__(self, date):\n        month = date.month - 1 + self.months\n        return date.replace(year=date.year + month // 12, month=month % 12 + 1)\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "07": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "gap <= join_gap",
+     "gap <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "leftover_lines_fail",
+   "kind": "crash",
+   "rule": "The overall availability uses the service time of all months added up.",
+   "does": "Before the right sum of the service time stand two earlier attempts at the same sum, whose results aren't used. They stop with an error.",
+   "unclear": "Whether the two leftover lines are one bug or two: they are taken as one, as both are abandoned tries at the same sum.",
+   "edits": [
+    [
+     "    total_service_time = sum(r[\"month\"] != \"\" and int((datetime.strptime(r[\"month\"] + \"-01\", \"%Y-%m-%d\") - timedelta(days=1)).total_seconds() // 60) or 0 for r in month_results)\n",
+     ""
+    ],
+    [
+     "    total_service_time = sum(m[1].day if (m[1].month == 1) else (datetime(m[0], m[1].month + 1 if m[1].month < 12 else 1, 1) - m[0]).days * 1440 for m in month_boundaries)\n",
+     ""
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "08": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "minute - current_incident_end <= join_gap",
+     "minute - current_incident_end <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "09": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "gap <= join_gap",
+     "gap <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "10": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "bad_minutes[i] - current_stretch_end <= join_gap",
+     "bad_minutes[i] - current_stretch_end <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "4adbc20d6732db3235b1977711649e5e8120a0ad1edac39b0832f759e1bd820c",
+  "mistakes": [
+   {
+    "alone": 39,
+    "breaks": 0,
+    "bug": "half_away_from_zero",
+    "only": 114
+   },
+   {
+    "alone": 86,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 161
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "397d904c390e43559208196976a6e5dbc76e9c609e8c58116ce14ccdbf7f7506",
+  "mistakes": [
+   {
+    "alone": 30,
+    "breaks": 0,
+    "bug": "samples_at_the_restart_left_out",
+    "only": 78
+   },
+   {
+    "alone": 46,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 141
+   },
+   {
+    "alone": 19,
+    "breaks": 0,
+    "bug": "same_time_in_reverse_order",
+    "only": 108
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8d5b1c9ef6d4e8e3b9714ca0698a5ef0ec0add01650e51a94df97e15f41154fc",
+  "mistakes": [
+   {
+    "alone": 39,
+    "breaks": 0,
+    "bug": "sort_key_looks_into_the_list_being_sorted",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "restart_at_own_time_cuts_window",
+    "only": 51
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "flags_ignore_earlier_flags",
+    "only": 51
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "half_away_from_zero",
+    "only": 72
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "rank_one_too_low",
+    "only": 150
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 92
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "a30d9e08e639f731d19e84d88b0fcd54e1ea9667d0f323abdbdfeb0112e13e40",
+  "mistakes": [
+   {
+    "alone": 31,
+    "breaks": 0,
+    "bug": "half_away_from_zero",
+    "only": 103
+   },
+   {
+    "alone": 65,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 151
+   },
+   {
+    "alone": 13,
+    "breaks": 0,
+    "bug": "flags_ignore_earlier_flags",
+    "only": 62
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "07ebd6670ebd49ff1df107e886c947ba160ea9999fb3202cfd8090d11ed1daaf",
+  "mistakes": [
+   {
+    "alone": 60,
+    "breaks": 0,
+    "bug": "start_of_window_left_out",
+    "only": 124
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "restart_at_own_time_cuts_window",
+    "only": 64
+   },
+   {
+    "alone": 5,
+    "breaks": 0,
+    "bug": "samples_at_the_restart_left_out",
+    "only": 68
+   },
+   {
+    "alone": 6,
+    "breaks": 0,
+    "bug": "flags_ignore_earlier_flags",
+    "only": 45
+   },
+   {
+    "alone": 18,
+    "breaks": 0,
+    "bug": "half_away_from_zero",
+    "only": 84
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "5b5efbaa59bf33904973f87e1c4fdc2a1d1843da6a8203dcefed611cae260d88",
+  "mistakes": [
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "restart_at_own_time_cuts_window",
+    "only": 72
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "samples_at_the_restart_left_out",
+    "only": 75
+   },
+   {
+    "alone": 21,
+    "breaks": 0,
+    "bug": "rank_without_the_trimmed_values",
+    "only": 82
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "negative_mean_always_rounded_down",
+    "only": 79
+   },
+   {
+    "alone": 22,
+    "breaks": 0,
+    "bug": "same_time_in_reverse_order",
+    "only": 103
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "53bab44c539045e21fdcaba8157d9930da020f46d8a60623fe26c5a1fcab59da",
+  "mistakes": [
+   {
+    "alone": 34,
+    "breaks": 0,
+    "bug": "flags_ignore_earlier_flags",
+    "only": 89
+   },
+   {
+    "alone": 111,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 166
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "fb1d21bd563354808e5015bca311dd2b336c56479b3d690c6e07d4e3b230271b",
+  "mistakes": [
+   {
+    "alone": 30,
+    "breaks": 0,
+    "bug": "start_of_window_left_out",
+    "only": 114
+   },
+   {
+    "alone": 13,
+    "breaks": 0,
+    "bug": "samples_at_the_restart_left_out",
+    "only": 63
+   },
+   {
+    "alone": 5,
+    "breaks": 0,
+    "bug": "flags_ignore_earlier_flags",
+    "only": 55
+   },
+   {
+    "alone": 6,
+    "breaks": 17,
+    "bug": "mean_cut_off_instead_of_rounded",
+    "only": 59
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "half_away_from_zero",
+    "only": 93
+   },
+   {
+    "alone": 17,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 109
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "f103a0caddd7c7be77a934017192f09a96b61cd221e05c18353a7c168aae4edd",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "restart_at_own_time_cuts_window",
+    "only": 51
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "samples_at_the_restart_left_out",
+    "only": 52
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "flags_ignore_earlier_flags",
+    "only": 52
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "flagged_not_reported_as_missing",
+    "only": 85
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "rank_counts_flagged_values",
+    "only": 37
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 96
+   },
+   {
+    "alone": 54,
+    "breaks": 0,
+    "bug": "output_is_the_input_reversed",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2172b419bdecd72610bac2edc3cfdfe88e3bccae915c012104a7999a90126159",
+  "mistakes": [
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "flags_ignore_earlier_flags",
+    "only": 76
+   },
+   {
+    "alone": 26,
+    "breaks": 0,
+    "bug": "half_away_from_zero",
+    "only": 100
+   },
+   {
+    "alone": 61,
+    "breaks": 0,
+    "bug": "equal_values_take_the_first_place",
+    "only": 148
+   }
+  ],
+  "not_run": 0
+ }
+}

@@ -139,3 +139,23 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   - `frozen_too.json` also locks the container, task and scoring code.
 - 2026-12-25, by Claude, before any label and any score on C: a time limit or a dead process counts as a failure of the truth check
   only if it happens again with that input alone. Under load, port_rules 08 had hit the limit once in 3,000 inputs; it is right.
+- 2026-12-25, by Claude, with no score on C seen by anyone: how section 4 is read, as six labellers had read it differently. Two
+  reviewers sort every bug again without seeing the labeller's kind. What all three agree on stands; the rest goes to the user.
+  - **Convention:** the wrong behaviour can be told as another rule for something the spec states ("a half goes to the even number",
+    "the first minute counts too", "amounts are kept in hundredths of a cent"), whether it was meant or a slip.
+  - **Logic:** it can't be told so, as nobody would state such a rule ("only the last user keeps an end date").
+  - **Crash:** the failure is an exception, a hang, or an answer of the wrong type, such as text in place of a list.
+  - **Same bug:** the wrong rule can be told in the same sentence. Two stated conventions broken by one habit are two bugs.
+  - **What came of it:** the two reviewers agreed on 252 of 259 bugs, all three sortings on 212. A bug's kind is what most of the
+    three say; none was a three-way tie. The main results are also given for the bugs on which all three agree. Where both
+    reviewers asked for a split, a merge or another description, it was made (`tools/settle_labels.py`). All of this
+    is open to the user's changes.
+- 2026-12-25, by the user, with the scores still sealed: the labels are checked (`labels/checked-by-user.md`). One change: rating_update
+  `first_absence_counted_from_second_period` is a convention, not logic. That makes 192 convention mistakes, and two more versions
+  with a single mistake (02 and 08), which were scored before anything was opened.
+- 2026-12-25, by Claude, after the scores were opened: a table of the wrong solutions by number of mistakes was added. It is descriptive
+  and was thought of after seeing the results.
+- 2026-12-25, open deviation: section 4 says that the truth inputs are extended and rerun if they missed something. The labellers named
+  mistakes the inputs can't show (tax classes in invoice_run 05 and 08, 28-digit decimals in grade_book, build 999 in version_pick 03, and a
+  few more in `docs/labelling/`). All are in solutions that already count as wrong, so no verdict changes, but these mistakes are in
+  no table. The extension has not been made.

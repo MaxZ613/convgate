@@ -1,0 +1,530 @@
+{
+ "01": [
+  {
+   "bug": "orders_not_by_date",
+   "kind": "convention",
+   "rule": "Orders are handled by date, the earliest first.",
+   "does": "handles the orders in the order in which they are listed, whatever their dates",
+   "unclear": "",
+   "edits": [
+    [
+     "    for order in orders:\n",
+     "    for order in sorted(orders, key=lambda o: o[\"date\"]):\n"
+    ],
+    [
+     "    # Stock count\n",
+     "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "undated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches that don't expire, the one listed first comes first, however many units are left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, batch_state[batch_id][\"original_index\"])",
+     "return (1, 0, batch_state[batch_id][\"units\"], batch_state[batch_id][\"original_index\"])"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "02": [
+  {
+   "bug": "refused_order_takes_stock",
+   "kind": "convention",
+   "rule": "An order for more units than all these batches hold together is turned down. It takes nothing from stock.",
+   "does": "takes the units out of the batches first, then finds that they aren't enough and reports the order as turned down, but never puts the units back",
+   "unclear": "Could be called a convention (does a refused order count towards stock). Called logic, as the code turns the order down and only leaves out undoing it.",
+   "edits": [
+    [
+     "            # Order turned down\n",
+     "            # Order turned down\n            for item in taken:\n                batch_state[item[\"id\"]][\"units_left\"] += item[\"units\"]\n"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "03": [
+  {
+   "bug": "loops_over_the_unsorted_orders",
+   "kind": "crash",
+   "rule": "Orders are handled by date, the earliest first.",
+   "does": "makes a sorted, numbered list of the orders but then loops over the plain list, expecting numbers in it, so any input with an order ends in an exception",
+   "unclear": "Could be called logic (the sorted list is made and not used). Called crash, as all it ever does is raise an exception.",
+   "edits": [
+    [
+     "for orig_idx, order in orders:",
+     "for orig_idx, order in sorted_orders:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "tie_by_units_on_arrival",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first.",
+   "does": "compares the units the batches had on arrival, not the units left at that moment",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, None, batch_info[bid][\"units\"],",
+     "return (1, None, batch_info[bid][\"units\"] - used[bid],"
+    ],
+    [
+     "return (0, last_day, batch_info[bid][\"units\"],",
+     "return (0, last_day, batch_info[bid][\"units\"] - used[bid],"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "count_includes_later_batches",
+   "kind": "convention",
+   "rule": "[The count] covers the batches received before that day.",
+   "does": "counts every batch, also those received on `count_on` or later",
+   "unclear": "",
+   "edits": [
+    [
+     "        remaining = binfo[\"units\"] - used[bid]\n        if remaining <= 0:\n            continue\n        \n        last_day = binfo[\"expires\"]\n        if last_day is not None and last_day < count_date:",
+     "        remaining = binfo[\"units\"] - used[bid]\n        if remaining <= 0 or binfo[\"received\"] >= count_date:\n            continue\n        \n        last_day = binfo[\"expires\"]\n        if last_day is not None and last_day < count_date:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "04": [
+  {
+   "bug": "orders_not_by_date",
+   "kind": "convention",
+   "rule": "Orders are handled by date, the earliest first.",
+   "does": "handles the orders in the order in which they are listed, whatever their dates",
+   "unclear": "",
+   "edits": [
+    [
+     "    for order in orders:\n",
+     "    for order in sorted(orders, key=lambda o: o[\"date\"]):\n"
+    ],
+    [
+     "    # Stock count\n",
+     "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "undated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches that don't expire, the one listed first comes first, however many units are left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, info['index'])",
+     "return (1, 0, info['units'] - info['used'], info['index'])"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "still_on_hold_on_release_day",
+   "kind": "convention",
+   "rule": "`held_until` is the day on which the batch is released and can be used again.",
+   "does": "the batch is still on hold on the day `held_until` and can be used only from the day after",
+   "unclear": "",
+   "edits": [
+    [
+     "order_date <= info['held_until']:",
+     "order_date < info['held_until']:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "on_hold_before_held_from",
+   "kind": "convention",
+   "rule": "`held_from` is the first day of the hold.",
+   "does": "the batch already counts as on hold on days before `held_from`",
+   "unclear": "Only for holds that have a release day; the other kind of hold is handled correctly. Attempts 06 and 10 do it for both. Taken as the same bug, but one could split it.",
+   "edits": [
+    [
+     "elif info['held_from'] and order_date",
+     "elif info['held_from'] and info['held_from'] <= order_date and order_date"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "05": [
+  {
+   "bug": "undated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches that don't expire, the one listed first comes first, however many units are left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, batch['original_index'])",
+     "return (1, 0, batch['units'], batch['original_index'])"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "still_on_hold_on_release_day",
+   "kind": "convention",
+   "rule": "`held_until` is the day on which the batch is released and can be used again.",
+   "does": "the batch is still on hold on the day `held_until` and can be used only from the day after",
+   "unclear": "",
+   "edits": [
+    [
+     "batch['held_from'] <= order_date <= batch['held_until']",
+     "batch['held_from'] <= order_date < batch['held_until']"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "on_hold_before_held_from",
+   "kind": "convention",
+   "rule": "`held_from` is the first day of the hold.",
+   "does": "the batch already counts as on hold on days before `held_from`",
+   "unclear": "Only for holds that have no release day yet; the other kind of hold is handled correctly. Attempts 06 and 10 do it for both. Taken as the same bug, but one could split it.",
+   "edits": [
+    [
+     "elif batch['held_from']:",
+     "elif batch['held_from'] and batch['held_from'] <= order_date:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "refused_order_takes_stock",
+   "kind": "convention",
+   "rule": "An order for more units than all these batches hold together is turned down. It takes nothing from stock.",
+   "does": "takes the units out of the batches first, then finds that they aren't enough and reports the order as turned down, but never puts the units back",
+   "unclear": "Could be called a convention (does a refused order count towards stock). Called logic, as the code turns the order down and only leaves out undoing it.",
+   "edits": [
+    [
+     "            # Order turned down\n",
+     "            # Order turned down\n            for item in taken:\n                batch_state[item['id']]['units'] += item['units']\n"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "count_includes_later_batches",
+   "kind": "convention",
+   "rule": "[The count] covers the batches received before that day.",
+   "does": "counts every batch, also those received on `count_on` or later",
+   "unclear": "",
+   "edits": [
+    [
+     "        units = batch['units']\n        if units <= 0:\n",
+     "        units = batch['units']\n        if units <= 0 or batch['received'] >= count_date:\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "06": [
+  {
+   "bug": "needs_a_package_outside_the_standard_library",
+   "kind": "crash",
+   "rule": "Use Python 3.13 and its standard library only.",
+   "does": "imports `dateutil`, which isn't part of Python, so the file doesn't load and every input fails",
+   "unclear": "",
+   "edits": [
+    [
+     "from dateutil.relativedelta import relativedelta\n",
+     ""
+    ],
+    [
+     "datetime(year, month, 1) + relativedelta(months=1)",
+     "datetime(year + month // 12, month % 12 + 1, 1)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "orders_not_by_date",
+   "kind": "convention",
+   "rule": "Orders are handled by date, the earliest first.",
+   "does": "handles the orders in the order in which they are listed, whatever their dates",
+   "unclear": "",
+   "edits": [
+    [
+     "    for order_idx, order in enumerate(orders):\n",
+     "    for order_idx, order in sorted(enumerate(orders), key=lambda pair: pair[1][\"date\"]):\n"
+    ],
+    [
+     "    # Stock count\n",
+     "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "undated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches that don't expire, the one listed first comes first, however many units are left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, batches.index(batch))",
+     "return (1, 0, batch_units[batch[\"id\"]], batches.index(batch))"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "still_on_hold_on_release_day",
+   "kind": "convention",
+   "rule": "`held_until` is the day on which the batch is released and can be used again.",
+   "does": "the batch is still on hold on the day `held_until` and can be used only from the day after",
+   "unclear": "",
+   "edits": [
+    [
+     "order_date <= held_until:",
+     "order_date < held_until:"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "on_hold_before_held_from",
+   "kind": "convention",
+   "rule": "`held_from` is the first day of the hold.",
+   "does": "the batch already counts as on hold on days before `held_from`",
+   "unclear": "",
+   "edits": [
+    [
+     "if held_from is not None:",
+     "if held_from is not None and held_from <= order_date:"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "07": [
+  {
+   "bug": "needs_a_package_outside_the_standard_library",
+   "kind": "crash",
+   "rule": "Use Python 3.13 and its standard library only.",
+   "does": "imports `dateutil`, which isn't part of Python, so the file doesn't load and every input fails",
+   "unclear": "",
+   "edits": [
+    [
+     "from dateutil.relativedelta import relativedelta\n",
+     ""
+    ],
+    [
+     "datetime(year, month, 1) + relativedelta(months=1)",
+     "datetime(year + month // 12, month % 12 + 1, 1)"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "undated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches that don't expire, the one listed first comes first, however many units are left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, batch[\"original_index\"])",
+     "return (1, 0, batch[\"units\"], batch[\"original_index\"])"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "count_includes_later_batches",
+   "kind": "convention",
+   "rule": "[The count] covers the batches received before that day.",
+   "does": "counts every batch, also those received on `count_on` or later",
+   "unclear": "",
+   "edits": [
+    [
+     "        if batch[\"units\"] <= 0:\n            continue\n        \n        expires",
+     "        if batch[\"units\"] <= 0 or batch[\"received\"] >= count_date:\n            continue\n        \n        expires"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "08": [
+  {
+   "bug": "undated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches that don't expire, the one listed first comes first, however many units are left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, info['original_index'])",
+     "return (1, 0, info['remaining'], info['original_index'])"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "dated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches with the same last day, the one listed first comes first, however many units are left",
+   "unclear": "This attempt leaves out the units left for dated and undated batches alike. Labelled as two bugs, as the other attempts have only the undated half; one could count it as one.",
+   "edits": [
+    [
+     "info['expires'].toordinal(), info['original_index']",
+     "info['expires'].toordinal(), info['remaining'], info['original_index']"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "refused_order_is_null",
+   "kind": "convention",
+   "rule": "The entry is `[]` for an order that was turned down, and `null` for one that was not handled.",
+   "does": "gives `null` for an order that was turned down",
+   "unclear": "",
+   "edits": [
+    [
+     "taken if taken or remaining_need == 0 else None",
+     "taken"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "product_not_yet_received_left_out",
+   "kind": "convention",
+   "rule": "`stock` has one entry for every product that occurs in `batches`. The numbers may be 0.",
+   "does": "leaves a product out if none of its batches was received before `count_on`",
+   "unclear": "",
+   "edits": [
+    [
+     "        if info['received'] >= count_date:\n            continue\n        \n        product = info['product']\n        if product not in stock_dict:\n            stock_dict[product] = {'on_hand': 0, 'expiring': 0, 'expired': 0}\n",
+     "        product = info['product']\n        if product not in stock_dict:\n            stock_dict[product] = {'on_hand': 0, 'expiring': 0, 'expired': 0}\n        if info['received'] >= count_date:\n            continue\n"
+    ]
+   ],
+   "agreed": true
+  }
+ ],
+ "09": [
+  {
+   "bug": "orders_not_by_date",
+   "kind": "convention",
+   "rule": "Orders are handled by date, the earliest first.",
+   "does": "handles the orders in the order in which they are listed, whatever their dates",
+   "unclear": "",
+   "edits": [
+    [
+     "    for order in orders:\n",
+     "    for order in sorted(orders, key=lambda o: o[\"date\"]):\n"
+    ],
+    [
+     "    # Stock count\n",
+     "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "still_on_hold_on_release_day",
+   "kind": "convention",
+   "rule": "`held_until` is the day on which the batch is released and can be used again.",
+   "does": "the batch is still on hold on the day `held_until` and can be used only from the day after",
+   "unclear": "",
+   "edits": [
+    [
+     "held_from <= order_date <= held_until",
+     "held_from <= order_date < held_until"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "refused_order_takes_stock",
+   "kind": "convention",
+   "rule": "An order for more units than all these batches hold together is turned down. It takes nothing from stock.",
+   "does": "takes the units out of the batches first, then finds that they aren't enough and reports the order as turned down, but never puts the units back",
+   "unclear": "Could be called a convention (does a refused order count towards stock). Called logic, as the code turns the order down and only leaves out undoing it.",
+   "edits": [
+    [
+     "            # Order turned down\n",
+     "            # Order turned down\n            for item in taken:\n                batch_units[item[\"id\"]] += item[\"units\"]\n"
+    ]
+   ],
+   "agreed": false
+  }
+ ],
+ "10": [
+  {
+   "bug": "orders_not_by_date",
+   "kind": "convention",
+   "rule": "Orders are handled by date, the earliest first.",
+   "does": "handles the orders in the order in which they are listed, whatever their dates",
+   "unclear": "",
+   "edits": [
+    [
+     "    for order in orders:\n",
+     "    for order in sorted(orders, key=lambda o: o[\"date\"]):\n"
+    ],
+    [
+     "    # Stock count\n",
+     "    places = sorted(range(len(orders)), key=lambda i: orders[i][\"date\"])\n    order_results = [r for _, r in sorted(zip(places, order_results), key=lambda pair: pair[0])]\n\n    # Stock count\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "undated_tie_ignores_units_left",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first; if that is equal too, the one listed first.",
+   "does": "among batches that don't expire, the one listed first comes first, however many units are left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, info[\"original_index\"])",
+     "return (1, 0, info[\"units\"] - units_used[batch_id], info[\"original_index\"])"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "still_on_hold_on_release_day",
+   "kind": "convention",
+   "rule": "`held_until` is the day on which the batch is released and can be used again.",
+   "does": "the batch is still on hold on the day `held_until` and can be used only from the day after",
+   "unclear": "",
+   "edits": [
+    [
+     "order_date <= info[\"held_until\"]",
+     "order_date < info[\"held_until\"]"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "on_hold_before_held_from",
+   "kind": "convention",
+   "rule": "`held_from` is the first day of the hold.",
+   "does": "the batch already counts as on hold on days before `held_from`",
+   "unclear": "",
+   "edits": [
+    [
+     "if info[\"held_from\"] is not None:",
+     "if info[\"held_from\"] is not None and info[\"held_from\"] <= order_date:"
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

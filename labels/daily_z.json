@@ -1,0 +1,18 @@
+{
+ "02": [
+  {
+   "bug": "baseline_reaches_past_lookback",
+   "kind": "convention",
+   "rule": "Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.",
+   "does": "goes further back until it has found `lookback` days with events, so earlier days take the place of empty ones; with too few such days it runs back past the first possible date and crashes",
+   "unclear": "Most failures show up as a crash (date out of range), but it comes from handling this convention wrongly.",
+   "edits": [
+    [
+     "                    days_counted += 1\n                baseline_date -= timedelta(days=1)",
+     "                days_counted += 1\n                baseline_date -= timedelta(days=1)"
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

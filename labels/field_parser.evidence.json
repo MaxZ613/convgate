@@ -1,0 +1,490 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "333ec83db6a5b926d6e7760131f85b7f1223d943d10e5e26f81a346245704bd1",
+  "mistakes": [
+   {
+    "alone": 5,
+    "breaks": 0,
+    "bug": "quote_inside_unquoted_item_accepted",
+    "only": 19
+   },
+   {
+    "alone": 9,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 43
+   },
+   {
+    "alone": 11,
+    "breaks": 0,
+    "bug": "unclosed_quote_accepted",
+    "only": 42
+   },
+   {
+    "alone": 18,
+    "breaks": 0,
+    "bug": "spaces_in_quotes_removed",
+    "only": 96
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "empty_quoted_item_left_out",
+    "only": 38
+   },
+   {
+    "alone": 17,
+    "breaks": 1,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 61
+   },
+   {
+    "alone": 11,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 40
+   },
+   {
+    "alone": 26,
+    "breaks": 0,
+    "bug": "set_without_items_leaves_an_empty_key",
+    "only": 57
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "c96964d89d896ca5cd34d41911e3c3b0ba39cc456b60689a33fa8227787401f7",
+  "mistakes": [
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "quote_inside_unquoted_item_accepted",
+    "only": 21
+   },
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 44
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "unclosed_quote_accepted",
+    "only": 48
+   },
+   {
+    "alone": 25,
+    "breaks": 0,
+    "bug": "spaces_in_quotes_removed",
+    "only": 109
+   },
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "empty_quoted_item_left_out",
+    "only": 57
+   },
+   {
+    "alone": 17,
+    "breaks": 1,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 65
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 44
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "139ba8b82507e811334797aaf3d7761cf7a655b3a6cf5ac9446cb210f47dd691",
+  "mistakes": [
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "quote_inside_unquoted_item_accepted",
+    "only": 14
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 33
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "unclosed_quote_accepted",
+    "only": 34
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "spaces_in_quotes_removed",
+    "only": 69
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "empty_quoted_item_left_out",
+    "only": 37
+   },
+   {
+    "alone": 5,
+    "breaks": 5,
+    "bug": "start_of_a_line_joined_twice_lost",
+    "only": 17
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 53
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 34
+   },
+   {
+    "alone": 36,
+    "breaks": 10,
+    "bug": "key_made_by_append_not_shown",
+    "only": 140
+   },
+   {
+    "alone": 15,
+    "breaks": 0,
+    "bug": "section_without_keys_kept",
+    "only": 39
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "368a4d15de178a890344b3b2a5ca900371631e264f4787dd606892a89c5657d1",
+  "mistakes": [
+   {
+    "alone": 9,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 38
+   },
+   {
+    "alone": 56,
+    "breaks": 2,
+    "bug": "space_before_quoted_item_makes_quote_misplaced",
+    "only": 179
+   },
+   {
+    "alone": 20,
+    "breaks": 17,
+    "bug": "quote_mistake_taken_for_no_items",
+    "only": 70
+   },
+   {
+    "alone": 12,
+    "breaks": 2,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 62
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 42
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "a3a676e00652985e59efadc2967a61738a3667909bbcda54d5d97ef9113889e8",
+  "mistakes": [
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 38
+   },
+   {
+    "alone": 28,
+    "breaks": 5,
+    "bug": "space_before_quoted_item_makes_quote_misplaced",
+    "only": 174
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "spaces_in_quotes_removed",
+    "only": 83
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "empty_quoted_item_left_out",
+    "only": 53
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "doubled_quote_taken_for_a_mistake",
+    "only": 48
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "blank_item_kept",
+    "only": 77
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "start_of_a_line_joined_twice_lost",
+    "only": 27
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e5d9c03d62884bdc020bbb8285a3e5508b2c8ec1c891bd0dab1f91d7c9494347",
+  "mistakes": [
+   {
+    "alone": 13,
+    "breaks": 7,
+    "bug": "quote_inside_unquoted_item_accepted",
+    "only": 21
+   },
+   {
+    "alone": 6,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 45
+   },
+   {
+    "alone": 18,
+    "breaks": 11,
+    "bug": "unclosed_quote_accepted",
+    "only": 47
+   },
+   {
+    "alone": 18,
+    "breaks": 0,
+    "bug": "spaces_in_quotes_removed",
+    "only": 107
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "empty_quoted_item_before_a_space_left_out",
+    "only": 16
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "first_character_after_append_sign_lost",
+    "only": 111
+   },
+   {
+    "alone": 10,
+    "breaks": 2,
+    "bug": "start_of_a_line_joined_twice_lost",
+    "only": 29
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 43
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "aee1e09ff6d7f8e44e019229312769dc6a9b21d099a1788a91b2982c534749c2",
+  "mistakes": [
+   {
+    "alone": 77,
+    "breaks": 0,
+    "bug": "doubled_quote_taken_for_a_mistake",
+    "only": 142
+   },
+   {
+    "alone": 39,
+    "breaks": 1,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 82
+   },
+   {
+    "alone": 19,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 55
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3245e6ba957689cb0a8495afb3e61454b934cd1f4ff005510ec84bfac7e96680",
+  "mistakes": [
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 41
+   },
+   {
+    "alone": 2,
+    "breaks": 0,
+    "bug": "unclosed_quote_accepted",
+    "only": 40
+   },
+   {
+    "alone": 68,
+    "breaks": 13,
+    "bug": "space_before_quoted_item_makes_quote_misplaced",
+    "only": 172
+   },
+   {
+    "alone": 9,
+    "breaks": 0,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 62
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 41
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "start_of_a_line_joined_twice_lost",
+    "only": 26
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2ffce0f6f2433dcc3e8ba145d4fb562cf9fa72eecf877023690ccfe1e7df5c30",
+  "mistakes": [
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "quote_inside_unquoted_item_accepted",
+    "only": 19
+   },
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 43
+   },
+   {
+    "alone": 9,
+    "breaks": 0,
+    "bug": "unclosed_quote_accepted",
+    "only": 44
+   },
+   {
+    "alone": 13,
+    "breaks": 0,
+    "bug": "spaces_in_quotes_removed",
+    "only": 98
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "empty_quoted_item_left_out",
+    "only": 51
+   },
+   {
+    "alone": 13,
+    "breaks": 2,
+    "bug": "doubled_quote_taken_for_a_mistake",
+    "only": 91
+   },
+   {
+    "alone": 12,
+    "breaks": 0,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 61
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 40
+   },
+   {
+    "alone": 6,
+    "breaks": 1,
+    "bug": "start_of_a_line_joined_twice_lost",
+    "only": 26
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "477d4a77bb677fb63322ec52ce9575a90f3b584144bf4a4bd24bbab8eece8195",
+  "mistakes": [
+   {
+    "alone": 15,
+    "breaks": 0,
+    "bug": "text_after_closing_quote_accepted",
+    "only": 41
+   },
+   {
+    "alone": 47,
+    "breaks": 0,
+    "bug": "spaces_in_quotes_removed",
+    "only": 122
+   },
+   {
+    "alone": 16,
+    "breaks": 0,
+    "bug": "empty_quoted_item_left_out",
+    "only": 63
+   },
+   {
+    "alone": 24,
+    "breaks": 1,
+    "bug": "append_without_items_makes_an_empty_key",
+    "only": 74
+   },
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "set_key_keeps_its_place",
+    "only": 48
+   }
+  ],
+  "not_run": 0
+ }
+}
