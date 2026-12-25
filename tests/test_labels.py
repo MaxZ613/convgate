@@ -8,6 +8,7 @@ from convgate.set_c import RESULTS, names
 from convgate.task import TASKS
 from convgate.tables import load_labels
 from tools.make_own import versions
+from tools.rescore_own import merge
 from tools.settle_labels import pick
 
 
@@ -40,3 +41,9 @@ def test_a_version_keeps_one_convention_mistake():
 def test_a_correction_can_be_for_some_attempts_only():
     table = {("t", "old", ("02",)): "new", ("t", "other", None): "all"}
     assert pick(table, "t", "old", "02") == "new" and pick(table, "t", "old", "01") is None and pick(table, "t", "other", "09") == "all"
+
+
+def test_rescoring_one_task_leaves_the_others_alone():
+    old = [{"task": "a", "solution": "1", "x": 1}, {"task": "b", "solution": "1", "x": 1}, {"task": "b", "solution": "3", "x": 1}]
+    new = [{"task": "b", "solution": s, "x": x} for s, x in (("1", 1), ("2", 1), ("3", 2))]
+    assert merge(old, new, "b") == ([old[0], *new], 1)

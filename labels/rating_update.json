@@ -82,7 +82,7 @@
   },
   {
    "bug": "first_absence_counted_from_second_period",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A player with a rating who doesn't take part for more than `grace` periods in a row",
    "does": "-1 stands both for 'never played' and for 'last played before the first period', so for a player away from the start the count begins again in the second period",
    "unclear": "Could be counted as the same bug as current_period_away_not_counted (02) or absence_count_starts_below_zero (04): all start the loss too late, each in other situations.",
@@ -472,7 +472,7 @@
   },
   {
    "bug": "first_absence_counted_from_second_period",
-   "kind": "logic",
+   "kind": "convention",
    "rule": "A player with a rating who doesn't take part for more than `grace` periods in a row",
    "does": "-1 stands both for 'never played' and for 'last played before the first period', so for a player away from the start the count begins again in the second period",
    "unclear": "Could be counted as the same bug as current_period_away_not_counted (02) or absence_count_starts_below_zero (04): all start the loss too late, each in other situations.",

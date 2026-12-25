@@ -20,7 +20,8 @@ RENAMED = {
     ("rota_handover", "weekend_by_start_of_block", ("02",)): "weekend_by_start_of_24_hours",
     ("survey_scale", "inexact_mean_of_answers", ("01", "02", "05", "06", "07", "08", "09")): "inexact_mean_stops_the_code",
 }
-KINDS = {("survey_scale", "inexact_mean_of_answers"): "convention", ("survey_scale", "inexact_mean_stops_the_code"): "crash"}
+KINDS = {("survey_scale", "inexact_mean_of_answers"): "convention", ("survey_scale", "inexact_mean_stops_the_code"): "crash",
+         ("rating_update", "first_absence_counted_from_second_period"): "convention"}  # the user's decision, labels/checked-by-user.md
 DOES = {
     ("invoice_run", "tax_rounded_to_hundredth_of_a_cent", ("06", "07", "08", "10")):
         "the tax is rounded to a hundredth of a cent instead of to a whole cent",

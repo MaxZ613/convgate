@@ -150,3 +150,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
     three say; none was a three-way tie. The main results are also given for the bugs on which all three agree. Where both
     reviewers asked for a split, a merge or another description, it was made (`tools/settle_labels.py`). All of this
     is open to the user's changes.
+- 2026-12-25, by the user, with the scores still sealed: the labels are checked (`labels/checked-by-user.md`). One change: rating_update
+  `first_absence_counted_from_second_period` is a convention, not logic. That makes 192 convention mistakes, and two more versions
+  with a single mistake (02 and 08), which were scored before anything was opened.
