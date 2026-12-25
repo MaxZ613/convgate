@@ -104,3 +104,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   tasks by `docs/briefs/s4-review.md`. What it strikes is removed and not replaced, and there is no further round. The graders are
   then run once more on A, and what escapes is reported. An added case may have its answer stated if one or two sentences of
   the spec give it directly; the write-up must say that such cases are close to worked examples.
+- 2026-12-24, deviation: for daily_z, irrigation_plan, rating_update, sensor_rollup, trailing_stats and window_top the hardener went on for
+  one or two rounds after round 1 had met the stopping rule, to do better at small numbers of inputs. Its last version is
+  used, since the first was not kept. The write-up gives the rounds of every task.
