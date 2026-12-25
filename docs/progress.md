@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Write-up is on the website; the repo is ready to publish but for a licence, and the hardening test plan waits for approval
-state: reviewing
+step: Hardening test, part 1: equal numbers of new inputs
+state: working
 updated: 2026-12-25
 ```
 

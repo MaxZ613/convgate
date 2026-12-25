@@ -1,7 +1,7 @@
 # Plan: does hardening itself help?
 
-Status: proposed 2026-12-25, waiting for the user's approval. Nothing has been run. If approved, this page is committed before any new
-grader is written, and later changes are dated at the bottom.
+Status: part 1 approved by the user on 2026-12-25, committed before any of its scores. Part 2 waits for the user. Later changes are dated at the
+bottom.
 
 ## The question
 
@@ -67,6 +67,7 @@ The same bugs as before: B (164) and the model's convention mistakes on their ow
 **Cost:** no paid API calls, downloads or new packages. The authors use the Claude plan this session runs on, and 48 of them will use a lot of
 it. Scoring the model's mistakes took hours last time and would run overnight.
 
-## For the user to decide
+## Changes and progress
 
-- Approve the plan as it is, or only part 1 first (recommended: part 1 is cheap and tests the new script).
+- 2026-12-25: the user chose part 1 first. Script: `convgate/equal_inputs.py`. Before scoring, it must give the old edge and targeted places again, on
+  all of B and on a tenth of the model's single mistakes.
