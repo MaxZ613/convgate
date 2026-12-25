@@ -1,0 +1,99 @@
+[
+  {
+    "input": {
+      "calendars": [
+        {
+          "id": "work",
+          "weekdays": ["mon", "tue", "wed", "thu", "fri"],
+          "from": "2024-01-08",
+          "to": "2024-06-28"
+        },
+        {"id": "rest", "weekdays": ["sat", "sun"], "from": "2024-01-06", "to": "2024-06-30"}
+      ],
+      "exceptions": [],
+      "holidays": ["2024-04-01"],
+      "trips": [
+        {"id": "a", "line": 4, "calendar": "work", "first": "06:00", "last": "20:00", "every": 20},
+        {"id": "b", "line": 12, "calendar": "work", "first": "06:10", "last": "19:10", "every": 30},
+        {"id": "c", "line": 4, "calendar": "rest", "first": "08:00", "last": "18:00", "every": 60}
+      ],
+      "updates": [{"trip": "a", "day": "2024-03-12", "delay": 3}],
+      "now": "2024-03-12 08:05",
+      "within": 60,
+      "per_line": 2
+    },
+    "output": [
+      {"line": 12, "trip": "b", "day": "2024-03-12", "planned": "08:10", "expected": "08:10"},
+      {"line": 4, "trip": "a", "day": "2024-03-12", "planned": "08:20", "expected": "08:23"},
+      {"line": 4, "trip": "a", "day": "2024-03-12", "planned": "08:40", "expected": "08:43"},
+      {"line": 12, "trip": "b", "day": "2024-03-12", "planned": "08:40", "expected": "08:40"}
+    ]
+  },
+  {
+    "input": {
+      "calendars": [
+        {"id": "night", "weekdays": ["fri", "sat"], "from": "2024-05-01", "to": "2024-09-30"},
+        {
+          "id": "daily",
+          "weekdays": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+          "from": "2024-01-01",
+          "to": "2024-12-31"
+        }
+      ],
+      "exceptions": [{"calendar": "night", "day": "2024-07-04", "runs": true}],
+      "holidays": [],
+      "trips": [
+        {"id": "owl", "line": 91, "calendar": "night", "first": "23:30", "last": "27:30", "every": 40},
+        {"id": "late", "line": 7, "calendar": "daily", "first": "18:15", "last": "24:45", "every": 30}
+      ],
+      "updates": [{"trip": "late", "day": "2024-07-05", "delay": null}],
+      "now": "2024-07-06 00:05",
+      "within": 90,
+      "per_line": 5
+    },
+    "output": [
+      {"line": 91, "trip": "owl", "day": "2024-07-05", "planned": "00:10", "expected": "00:10"},
+      {"line": 7, "trip": "late", "day": "2024-07-05", "planned": "00:15", "expected": null},
+      {"line": 7, "trip": "late", "day": "2024-07-05", "planned": "00:45", "expected": null},
+      {"line": 91, "trip": "owl", "day": "2024-07-05", "planned": "00:50", "expected": "00:50"},
+      {"line": 91, "trip": "owl", "day": "2024-07-05", "planned": "01:30", "expected": "01:30"}
+    ]
+  },
+  {
+    "input": {
+      "calendars": [
+        {
+          "id": "school",
+          "weekdays": ["mon", "tue", "wed", "thu", "fri"],
+          "from": "2024-09-02",
+          "to": "2024-12-20"
+        },
+        {"id": "rest", "weekdays": ["sat", "sun"], "from": "2024-01-01", "to": "2024-12-31"},
+        {
+          "id": "work",
+          "weekdays": ["mon", "tue", "wed", "thu", "fri"],
+          "from": "2024-01-01",
+          "to": "2024-12-31"
+        }
+      ],
+      "exceptions": [
+        {"calendar": "school", "day": "2024-10-31", "runs": false},
+        {"calendar": "rest", "day": "2024-10-30", "runs": false}
+      ],
+      "holidays": ["2024-10-31"],
+      "trips": [
+        {"id": "s", "line": 30, "calendar": "school", "first": "07:20", "last": "07:50", "every": 15},
+        {"id": "r", "line": 2, "calendar": "rest", "first": "07:05", "last": "21:05", "every": 30},
+        {"id": "w", "line": 2, "calendar": "work", "first": "06:00", "last": "22:00", "every": 10}
+      ],
+      "updates": [{"trip": "r", "day": "2024-10-31", "delay": 12}],
+      "now": "2024-10-31 07:10",
+      "within": 60,
+      "per_line": 3
+    },
+    "output": [
+      {"line": 2, "trip": "r", "day": "2024-10-31", "planned": "07:05", "expected": "07:17"},
+      {"line": 2, "trip": "r", "day": "2024-10-31", "planned": "07:35", "expected": "07:47"}
+    ]
+  }
+]

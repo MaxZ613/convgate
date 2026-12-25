@@ -1,0 +1,108 @@
+[
+  {
+    "input": {
+      "players": [
+        {"name": "anna", "rating": 1620, "peak": 1655, "games": 84},
+        {"name": "ben", "rating": 1540, "peak": 1540, "games": 12},
+        {"name": "carla", "rating": 1810, "peak": 1822, "games": 140}
+      ],
+      "periods": [
+        [
+          {"a": "anna", "b": "ben", "winner": "anna", "forfeit": false},
+          {"a": "carla", "b": "anna", "winner": null, "forfeit": false},
+          {"a": "ben", "b": "carla", "winner": "carla", "forfeit": false}
+        ],
+        [
+          {"a": "ben", "b": "anna", "winner": "ben", "forfeit": false},
+          {"a": "carla", "b": "ben", "winner": "carla", "forfeit": false}
+        ]
+      ],
+      "min_games": 3,
+      "pair_limit": 2,
+      "new_until": 30,
+      "top": 2200,
+      "grace": 2,
+      "decay": 10,
+      "floor": 1200
+    },
+    "output": [
+      {"name": "carla", "rating": 1815, "peak": 1822, "games": 143},
+      {"name": "anna", "rating": 1620, "peak": 1655, "games": 87},
+      {"name": "ben", "rating": 1531, "peak": 1540, "games": 16}
+    ]
+  },
+  {
+    "input": {
+      "players": [
+        {"name": "david", "rating": 1475, "peak": 1530, "games": 51},
+        {"name": "emma", "rating": 1702, "peak": 1702, "games": 45},
+        {"name": "felix", "rating": null, "peak": null, "games": 0},
+        {"name": "greta", "rating": 2150, "peak": 2214, "games": 310}
+      ],
+      "periods": [
+        [
+          {"a": "felix", "b": "david", "winner": "felix", "forfeit": false},
+          {"a": "greta", "b": "emma", "winner": "greta", "forfeit": false}
+        ],
+        [
+          {"a": "felix", "b": "emma", "winner": null, "forfeit": false},
+          {"a": "david", "b": "emma", "winner": "emma", "forfeit": false},
+          {"a": "greta", "b": "felix", "winner": "greta", "forfeit": false}
+        ],
+        [
+          {"a": "felix", "b": "david", "winner": "felix", "forfeit": false},
+          {"a": "emma", "b": "greta", "winner": null, "forfeit": false}
+        ]
+      ],
+      "min_games": 3,
+      "pair_limit": 2,
+      "new_until": 30,
+      "top": 2200,
+      "grace": 2,
+      "decay": 10,
+      "floor": 1200
+    },
+    "output": [
+      {"name": "greta", "rating": 2147, "peak": 2214, "games": 312},
+      {"name": "felix", "rating": 1783, "peak": 1783, "games": 4},
+      {"name": "emma", "rating": 1714, "peak": 1714, "games": 48},
+      {"name": "david", "rating": 1465, "peak": 1530, "games": 53}
+    ]
+  },
+  {
+    "input": {
+      "players": [
+        {"name": "hugo", "rating": 1390, "peak": 1450, "games": 60},
+        {"name": "ida", "rating": 1604, "peak": 1604, "games": 28},
+        {"name": "jonas", "rating": 1555, "peak": 1598, "games": 75},
+        {"name": "lena", "rating": null, "peak": null, "games": 0}
+      ],
+      "periods": [
+        [
+          {"a": "ida", "b": "jonas", "winner": "jonas", "forfeit": false},
+          {"a": "jonas", "b": "ida", "winner": "ida", "forfeit": false},
+          {"a": "ida", "b": "jonas", "winner": "ida", "forfeit": false}
+        ],
+        [
+          {"a": "ida", "b": "jonas", "winner": null, "forfeit": false},
+          {"a": "lena", "b": "ida", "winner": "ida", "forfeit": false}
+        ],
+        [{"a": "jonas", "b": "ida", "winner": "jonas", "forfeit": true}],
+        [{"a": "ida", "b": "jonas", "winner": "jonas", "forfeit": false}]
+      ],
+      "min_games": 3,
+      "pair_limit": 2,
+      "new_until": 30,
+      "top": 2200,
+      "grace": 2,
+      "decay": 10,
+      "floor": 1200
+    },
+    "output": [
+      {"name": "ida", "rating": 1588, "peak": 1604, "games": 32},
+      {"name": "jonas", "rating": 1569, "peak": 1598, "games": 79},
+      {"name": "hugo", "rating": 1370, "peak": 1450, "games": 60},
+      {"name": "lena", "rating": null, "peak": null, "games": 1}
+    ]
+  }
+]

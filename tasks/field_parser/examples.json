@@ -1,0 +1,50 @@
+[
+  {
+    "input": {
+      "text": "# printer settings\n[tray-1]\npaper = a4, letter\nlabel = \"Main tray, left\"\n\n[tray-2]\npaper = a3\npaper += a4\n"
+    },
+    "output": {
+      "sections": [
+        {
+          "name": "tray-1",
+          "fields": [{"key": "paper", "items": ["a4", "letter"]}, {"key": "label", "items": ["Main tray, left"]}]
+        },
+        {"name": "tray-2", "fields": [{"key": "paper", "items": ["a3", "a4"]}]}
+      ],
+      "errors": []
+    }
+  },
+  {
+    "input": {
+      "text": "owner = Kim\n[mail]\nServer = mail.example.org\nport = 993  # secure\nfolders = inbox, sent, \\\n    drafts, \"to do\"\n\n[backup]\ndays = mon, thu\nkeep 14\n[mail]\nport = 143\nsignature = \"Kim \"\"KJ\"\" Jansen\"\n"
+    },
+    "output": {
+      "sections": [
+        {"name": "", "fields": [{"key": "owner", "items": ["Kim"]}]},
+        {
+          "name": "mail",
+          "fields": [
+            {"key": "server", "items": ["mail.example.org"]},
+            {"key": "folders", "items": ["inbox", "sent", "drafts", "to do"]},
+            {"key": "port", "items": ["143"]},
+            {"key": "signature", "items": ["Kim \"KJ\" Jansen"]}
+          ]
+        },
+        {"name": "backup", "fields": [{"key": "days", "items": ["mon", "thu"]}]}
+      ],
+      "errors": [10]
+    }
+  },
+  {
+    "input": {
+      "text": "[colors]\nmain = red\nmain = dark blue\naccent = #ffcc00\nborder =\n[empty]\n[fonts]\nbody = \"Georgia\", serif\nbody += \"Times New Roman\"\nhead =\n"
+    },
+    "output": {
+      "sections": [
+        {"name": "colors", "fields": [{"key": "main", "items": ["dark blue"]}]},
+        {"name": "fonts", "fields": [{"key": "body", "items": ["Georgia", "serif", "Times New Roman"]}]}
+      ],
+      "errors": []
+    }
+  }
+]
