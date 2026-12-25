@@ -2,9 +2,9 @@
 
 ```progress
 stage: 5
-step: Checking set C against the truth, then labelling its mistakes
+step: Labelling the mistakes in set C; its scores go to a sealed file
 state: building
-updated: 2026-12-24
+updated: 2026-12-25
 ```
 
 Stage 0 (setup and planning) is done. The stages are in `build-plan.md`.
