@@ -1,0 +1,83 @@
+[
+  {
+    "input": {
+      "rules": [
+        {"enabled": true, "protocol": "tcp", "from": 80, "to": null, "action": "open", "limit": null, "final": false},
+        {"enabled": true, "protocol": "tcp", "from": 443, "to": null, "action": "open", "limit": null, "final": false},
+        {"enabled": true, "protocol": "udp", "from": 53, "to": null, "action": "open", "limit": 200, "final": false},
+        {"enabled": true, "protocol": "tcp", "from": 8000, "to": 8099, "action": "open", "limit": 50, "final": false}
+      ],
+      "default": "close",
+      "max_gap": 10
+    },
+    "output": {
+      "tcp": {
+        "open": 102,
+        "ranges": [
+          {"from": 80, "to": 80, "limit": null, "rule": 1},
+          {"from": 443, "to": 443, "limit": null, "rule": 2},
+          {"from": 8000, "to": 8099, "limit": 50, "rule": 4}
+        ]
+      },
+      "udp": {"open": 1, "ranges": [{"from": 53, "to": 53, "limit": 200, "rule": 3}]}
+    }
+  },
+  {
+    "input": {
+      "rules": [
+        {"enabled": true, "protocol": "any", "from": 5000, "to": 5999, "action": "open", "limit": null, "final": false},
+        {"enabled": true, "protocol": null, "from": 5400, "to": 5499, "action": "close", "limit": null, "final": false},
+        {"enabled": true, "protocol": "tcp", "from": 22, "to": null, "action": "open", "limit": 5, "final": true},
+        {"enabled": true, "protocol": "tcp", "from": 1, "to": 1023, "action": "close", "limit": null, "final": false},
+        {"enabled": true, "protocol": "udp", "from": 6000, "to": 6200, "action": "open", "limit": null, "final": false}
+      ],
+      "default": "close",
+      "max_gap": 0
+    },
+    "output": {
+      "tcp": {
+        "open": 901,
+        "ranges": [
+          {"from": 22, "to": 22, "limit": 5, "rule": 3},
+          {"from": 5000, "to": 5399, "limit": null, "rule": 1},
+          {"from": 5500, "to": 5999, "limit": null, "rule": 1}
+        ]
+      },
+      "udp": {
+        "open": 1101,
+        "ranges": [{"from": 5000, "to": 5399, "limit": null, "rule": 1}, {"from": 5500, "to": 6200, "limit": null, "rule": 1}]
+      }
+    }
+  },
+  {
+    "input": {
+      "rules": [
+        {"enabled": true, "protocol": "any", "from": 1, "to": 1023, "action": "close", "limit": null, "final": false},
+        {"enabled": true, "protocol": "tcp", "from": 80, "to": null, "action": "open", "limit": 1000, "final": false},
+        {"enabled": true, "protocol": "tcp", "from": 82, "to": null, "action": "open", "limit": 1000, "final": false},
+        {"enabled": false, "protocol": "udp", "from": 20000, "to": 30000, "action": "close", "limit": null, "final": false},
+        {"enabled": true, "protocol": "any", "from": 40000, "to": 65535, "action": "close", "limit": null, "final": false},
+        {"enabled": true, "protocol": "udp", "from": 50000, "to": 50100, "action": "reset", "limit": null, "final": false}
+      ],
+      "default": "open",
+      "max_gap": 5
+    },
+    "output": {
+      "tcp": {
+        "open": 38978,
+        "ranges": [
+          {"from": 80, "to": 80, "limit": 1000, "rule": 2},
+          {"from": 82, "to": 82, "limit": 1000, "rule": 3},
+          {"from": 1024, "to": 39999, "limit": null, "rule": 0}
+        ]
+      },
+      "udp": {
+        "open": 39077,
+        "ranges": [
+          {"from": 1024, "to": 39999, "limit": null, "rule": 0},
+          {"from": 50000, "to": 50100, "limit": null, "rule": 0}
+        ]
+      }
+    }
+  }
+]

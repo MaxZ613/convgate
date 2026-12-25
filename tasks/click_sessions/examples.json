@@ -1,0 +1,76 @@
+[
+  {
+    "input": {
+      "events": [
+        {"time": 1000, "device": "phone", "user": "ana", "type": "click", "page": "home", "source": "mail"},
+        {"time": 1040, "device": "phone", "user": "ana", "type": "click", "page": "search", "source": null},
+        {"time": 1100, "device": "phone", "user": "ana", "type": "click", "page": "cart", "source": null},
+        {"time": 1130, "device": "laptop", "user": "ben", "type": "click", "page": "home", "source": null},
+        {"time": 1205, "device": "laptop", "user": "ben", "type": "click", "page": "help", "source": null},
+        {"time": 4200, "device": "phone", "user": "ana", "type": "click", "page": "home", "source": null},
+        {"time": 4260, "device": "phone", "user": "ana", "type": "click", "page": "news", "source": null}
+      ],
+      "idle": 1800,
+      "max_length": 14400,
+      "repeat": 2
+    },
+    "output": {
+      "sessions": [
+        {"user": "ana", "start": 1000, "end": 1100, "clicks": 3, "source": "mail"},
+        {"user": "ben", "start": 1130, "end": 1205, "clicks": 2, "source": null},
+        {"user": "ana", "start": 4200, "end": 4260, "clicks": 2, "source": null}
+      ],
+      "average": 78,
+      "left_out": 0
+    }
+  },
+  {
+    "input": {
+      "events": [
+        {"time": 50000, "device": "tablet", "user": null, "type": "click", "page": "home", "source": "ad"},
+        {"time": 50025, "device": "tablet", "user": null, "type": "click", "page": "shoes", "source": null},
+        {"time": 50090, "device": "tablet", "user": "cleo", "type": "click", "page": "login", "source": null},
+        {"time": 50400, "device": "tablet", "user": "cleo", "type": "ping", "page": null, "source": null},
+        {"time": 50700, "device": "tablet", "user": "cleo", "type": "ping", "page": null, "source": null},
+        {"time": 50950, "device": "tablet", "user": "cleo", "type": "click", "page": "cart", "source": null},
+        {"time": 50990, "device": "tablet", "user": "cleo", "type": "leave", "page": null, "source": null},
+        {"time": 51200, "device": "kiosk", "user": null, "type": "click", "page": "home", "source": null}
+      ],
+      "idle": 600,
+      "max_length": 7200,
+      "repeat": 3
+    },
+    "output": {
+      "sessions": [{"user": "cleo", "start": 50000, "end": 50990, "clicks": 4, "source": "ad"}],
+      "average": 990,
+      "left_out": 1
+    }
+  },
+  {
+    "input": {
+      "events": [
+        {"time": 200, "device": "pc-1", "user": "dev", "type": "click", "page": "news", "source": "social"},
+        {"time": 201, "device": "pc-1", "user": "dev", "type": "click", "page": "news", "source": "social"},
+        {"time": 260, "device": "pc-1", "user": "dev", "type": "click", "page": "sport", "source": null},
+        {"time": 400, "device": "pc-1", "user": "dev", "type": "click", "page": "offer", "source": "mail"},
+        {"time": 475, "device": "pc-1", "user": "dev", "type": "click", "page": "offer/2", "source": null},
+        {"time": 500, "device": "pc-2", "user": "eli", "type": "click", "page": "home", "source": null},
+        {"time": 530, "device": "pc-2", "user": "eli", "type": "ping", "page": null, "source": null},
+        {"time": 900, "device": "pc-2", "user": "eli", "type": "click", "page": "sport", "source": null}
+      ],
+      "idle": 300,
+      "max_length": 3600,
+      "repeat": 5
+    },
+    "output": {
+      "sessions": [
+        {"user": "dev", "start": 200, "end": 260, "clicks": 2, "source": "social"},
+        {"user": "dev", "start": 400, "end": 475, "clicks": 2, "source": "mail"},
+        {"user": "eli", "start": 500, "end": 500, "clicks": 1, "source": null},
+        {"user": "eli", "start": 900, "end": 900, "clicks": 1, "source": null}
+      ],
+      "average": 68,
+      "left_out": 0
+    }
+  }
+]
