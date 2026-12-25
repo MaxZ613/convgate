@@ -124,3 +124,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
     model's solution with all its other mistakes repaired. This is descriptive, and only possible where the repairs make the
     solution right.
   - `room_bookings`: some solutions take a second per input. All ten were wrong on the 3,000 truth inputs; the labels use the first 300.
+- 2026-12-24, by the user: set C may be scored before its labels are checked, if the results stay sealed. The script writes them to
+  `results/sealed/` and prints none. Nobody opens the file, Claude included, until the user has checked the labels. Its hash is
+  committed when it is written. The user also approved merging `stage-2` into `main` on this PC if the full test suite passes.

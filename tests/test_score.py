@@ -73,3 +73,25 @@ def test_main_asks_for_the_lock_before_any_kept_set(monkeypatch):
     for name in score.KEPT:
         with pytest.raises(SystemExit, match="locked"):
             score.main(name, 1)
+
+
+def test_set_c_goes_to_the_sealed_folder_and_nothing_of_it_is_printed(root, monkeypatch, capsys):
+    folder = root / "tasks" / "echo"
+    (folder / "attempts" / "c").mkdir(parents=True)
+
+    class Now:  # in place of a pool of processes
+        def __init__(self, jobs): pass
+        def __enter__(self): return self
+        def __exit__(self, *_): pass
+        def submit(self, call, *args):
+            found = {"01": True} if call is score._naive else {"01": {g: [7] for g in score.STREAMS[args[2]]}}
+            return type("Done", (), {"result": lambda self: found})()
+
+    monkeypatch.setattr(score, "ProcessPoolExecutor", Now)
+    monkeypatch.setattr(score, "require_frozen", lambda: None)
+    monkeypatch.setattr(score, "TASKS", root / "tasks")
+    monkeypatch.setattr(score, "RESULTS", root / "results")
+    score.main("c", 1)
+    line = json.loads((root / "results" / "sealed" / "c.jsonl").read_text(encoding="utf-8"))
+    assert line["first"]["hardened"] == [7] and not (root / "results" / "c.jsonl").exists()
+    assert "7" not in capsys.readouterr().out.replace(str(root), "")

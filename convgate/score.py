@@ -1,6 +1,6 @@
 """python -m convgate.score <set> [--jobs N]: how far every solution of a set gets with every grader, seeds 1001 to 1040.
 
-Writes results/<set>.jsonl, one line per solution: whether the naive examples reject it, and per grader and seed the place of
+Writes results/<set>.jsonl (results/sealed/ for set C), one line per solution: whether the naive examples reject it, and per grader and seed the place of
 the first input that does (null if none). `a` and `tuning` may be scored at any time. The kept-aside sets only once
 `python -m convgate.score freeze` has recorded the graders, and only while they are unchanged.
 """
@@ -18,7 +18,8 @@ ROOT = TASKS.parent
 FROZEN = ROOT / "docs" / "hardening" / "frozen.json"
 RESULTS = ROOT / "results"
 OPEN = {"a": "wrong/a", "tuning": "correct/tuning"}
-KEPT = {"b": "wrong/b", "kept": "correct/kept"}
+KEPT = {"b": "wrong/b", "kept": "correct/kept", "c": "attempts/c"}
+SEALED = ("c",)  # not to be opened before the user has checked the labels (docs/rules.md)
 FILES = ("examples.json", "check.py", "valid.py", "random_inputs.py", "edge_inputs.py", "targeted_inputs.py", "properties.py")
 CODE = ("runner.py", "child.py", "measure.py")
 STREAMS = {"random": ("random",), "edge": ("edge",), "targeted": ("targeted", "hardened")}  # the last two share inputs
@@ -82,9 +83,10 @@ def main(name, jobs, seeds=SCORING_SEEDS):
                 places = {grader: found for scored in by_source for grader, found in scored[solution].items()}
                 lines.append(json.dumps({"task": folder.name, "solution": solution, "naive_rejects": rejected, "first": places}))
             print(f"{n} of {len(folders)} tasks done", flush=True)
-    RESULTS.mkdir(exist_ok=True)
+    folder = RESULTS / "sealed" if name in SEALED else RESULTS
+    folder.mkdir(parents=True, exist_ok=True)
     seen = "" if seeds is SCORING_SEEDS else "_hardening_seeds"
-    out = RESULTS / f"{name}{seen}.jsonl"
+    out = folder / f"{name}{seen}.jsonl"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(lines)} solutions: {out}")
 
