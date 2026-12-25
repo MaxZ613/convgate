@@ -1,0 +1,82 @@
+[
+  {
+    "input": {
+      "batches": [
+        {"id": "g-101", "product": "gloves", "received": "2025-03-03", "units": 200, "expires": "2026-01-31", "held_from": null, "held_until": null},
+        {"id": "g-102", "product": "gloves", "received": "2025-03-10", "units": 150, "expires": "2025-11-30", "held_from": null, "held_until": null},
+        {"id": "s-7", "product": "saline", "received": "2025-03-05", "units": 40, "expires": "2025-06", "held_from": null, "held_until": null}
+      ],
+      "orders": [
+        {"product": "gloves", "date": "2025-03-12", "units": 60, "min_days": 0},
+        {"product": "saline", "date": "2025-03-14", "units": 15, "min_days": 30},
+        {"product": "gloves", "date": "2025-03-20", "units": 120, "min_days": 0}
+      ],
+      "count_on": "2025-04-01",
+      "warn_days": 30
+    },
+    "output": {
+      "orders": [[{"id": "g-102", "units": 60}], [{"id": "s-7", "units": 15}], [{"id": "g-101", "units": 120}]],
+      "stock": [
+        {"product": "gloves", "on_hand": 170, "expiring": 0, "expired": 0},
+        {"product": "saline", "on_hand": 25, "expiring": 0, "expired": 0}
+      ]
+    }
+  },
+  {
+    "input": {
+      "batches": [
+        {"id": "milk-a", "product": "milk", "received": "2026-05-04", "units": 24, "expires": "2026-05-12", "held_from": null, "held_until": null},
+        {"id": "milk-b", "product": "milk", "received": "2026-05-06", "units": 24, "expires": "2026-05-15", "held_from": null, "held_until": null},
+        {"id": "milk-c", "product": "milk", "received": "2026-05-08", "units": 36, "expires": "2026-05-18", "held_from": null, "held_until": null},
+        {"id": "salt", "product": "salt", "received": "2026-01-20", "units": 50, "expires": null, "held_from": null, "held_until": null}
+      ],
+      "orders": [
+        {"product": "milk", "date": "2026-05-07", "units": 10, "min_days": 2},
+        {"product": "milk", "date": "2026-05-09", "units": 20, "min_days": 2},
+        {"product": "milk", "date": "2026-05-11", "units": 45, "min_days": 3},
+        {"product": "salt", "date": "2026-05-07", "units": 5, "min_days": 0},
+        {"product": "milk", "date": "2026-05-16", "units": 12, "min_days": 1}
+      ],
+      "count_on": "2026-05-14",
+      "warn_days": 7
+    },
+    "output": {
+      "orders": [[{"id": "milk-a", "units": 10}], [{"id": "milk-b", "units": 20}], [], [{"id": "salt", "units": 5}], null],
+      "stock": [
+        {"product": "milk", "on_hand": 40, "expiring": 40, "expired": 14},
+        {"product": "salt", "on_hand": 45, "expiring": 0, "expired": 0}
+      ]
+    }
+  },
+  {
+    "input": {
+      "batches": [
+        {"id": "lot1", "product": "swabs", "received": "2025-09-01", "units": 300, "expires": "2027-02", "held_from": null, "held_until": null},
+        {"id": "lot2", "product": "swabs", "received": "2025-09-15", "units": 500, "expires": "2026-08", "held_from": "2025-10-01", "held_until": "2025-10-20"},
+        {"id": "lot3", "product": "bandages", "received": "2025-08-11", "units": 80, "expires": "2025-10-15", "held_from": null, "held_until": null}
+      ],
+      "orders": [
+        {"product": "swabs", "date": "2025-09-22", "units": 120, "min_days": 90},
+        {"product": "swabs", "date": "2025-10-06", "units": 100, "min_days": 90},
+        {"product": "bandages", "date": "2025-09-30", "units": 100, "min_days": 0},
+        {"product": "bandages", "date": "2025-10-02", "units": 30, "min_days": 0},
+        {"product": "swabs", "date": "2025-10-27", "units": 250, "min_days": 90}
+      ],
+      "count_on": "2025-11-01",
+      "warn_days": 60
+    },
+    "output": {
+      "orders": [
+        [{"id": "lot2", "units": 120}],
+        [{"id": "lot1", "units": 100}],
+        [],
+        [{"id": "lot3", "units": 30}],
+        [{"id": "lot2", "units": 250}]
+      ],
+      "stock": [
+        {"product": "bandages", "on_hand": 0, "expiring": 0, "expired": 50},
+        {"product": "swabs", "on_hand": 330, "expiring": 0, "expired": 0}
+      ]
+    }
+  }
+]
