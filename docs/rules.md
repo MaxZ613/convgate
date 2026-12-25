@@ -112,3 +112,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   other seeds were not allowed. The fix is kept; the run on A after the review covers it.
 - 2026-12-24, deviation: the same for click_sessions, rota_handover and stock_expiry (done after round 1) and loan_schedule (done
   after round 2), tuned for one more round. So 15 of 24 tasks had extra tuning; `docs/hardening/rounds.jsonl` has every round.
+- 2026-12-24: graders frozen, before any score on B or C (`docs/hardening/frozen.json`). After the review, on seeds 1 to 40 at 200
+  inputs, hardened lets through `half_tenth` and `late_base` of grade_book (40 of 40 seeds each; the examples already reject the second)
+  and `swap_in_a_row` of rota_handover (28 of 40). Targeted lets none through, and no tuning solution is rejected.
