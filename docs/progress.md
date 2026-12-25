@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Hardening test, part 1 is done; part 2 waits for the user
-state: reviewing
+step: Hardening test, part 2: 48 authors write graders with and without seeing made-up bugs
+state: working
 updated: 2026-12-25
 ```
 

@@ -1,6 +1,6 @@
 # Plan: does hardening itself help?
 
-Status: part 1 approved by the user on 2026-12-25, committed before any of its scores. Part 2 waits for the user. Later changes are dated at the
+Status: approved by the user on 2026-12-25, part 1 first and then part 2, each before any of its scores. Later changes are dated at the
 bottom.
 
 ## The question
@@ -73,3 +73,13 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   all of B and on a tenth of the model's single mistakes.
 - 2026-12-25: part 1 is done, see `hardening-test-part-1.md`. For part 2, both kinds of author now get the same brief, so input size and feedback
   are to be kept alike as far as possible, and input length is reported.
+- 2026-12-25: the user approved part 2 in full (48 authors). Fixed before any author started:
+  - The brief is `hardening-2/brief.md`, the same for both kinds but for the marked passages. `tools/make_author_folders.py` makes the closed
+    folders, numbered in a random order. `convgate.harden` now keeps the files of every round and refuses a round after one that caught all of set A.
+    The files of an author's last round count.
+  - Both kinds also see the task's plain random inputs, as their properties must hold on inputs from other generators.
+  - **A property that fails on the edge inputs.** After the review, all properties are run with the two tuning solutions on the edge inputs, seeds
+    1 to 40. If one rejects a right solution or crashes, its author gets that input and may make one repair. If it still fails, that property is
+    removed. Both are counted for each kind. Changed inputs that the spec doesn't allow are left out of the stream.
+  - An author whose run breaks off or breaks the brief is replaced by a fresh one, which is reported. How strong a grader is, is never a reason.
+  - The first pair of authors counts too, unless the brief has to change after it. Then both are done again.
