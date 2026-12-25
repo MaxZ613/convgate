@@ -4,10 +4,14 @@ The file: {"04": [{"bug": "slug", "kind": "convention" | "logic" | "crash", "rul
 "edits": [["old text", "new text"], ...]}, ...], ...}. Edits are made in the order of the list, and each old text must occur
 exactly once at its turn. Every version runs in Docker. For each mistake it shows, on truth inputs:
 
-alone     how many failures go away when only this one is repaired
-only      how many inputs fail when all the others are repaired and this one is left
+alone     how many failures go away when only this one is repaired (breaks: how many new ones that makes)
+only      how many inputs fail when all the others are repaired and this one is left, but pass with this one repaired too
+
+One of the two above 0 shows the mistake. They come from a part of the truth inputs, so they are no totals. An input that wasn't run,
+because the version hung or died too often, counts for nothing.
 """
 import copy
+import hashlib
 import json
 import sys
 import tempfile
@@ -61,7 +65,7 @@ class Runs:
         path.parent.mkdir(parents=True)
         path.write_text(source, encoding="utf-8", newline="\n")
         found, not_run = truth.failures(path)
-        return {indexes[failure.index] for failure in found}, not_run
+        return {indexes[failure.index] for failure in found}, set(indexes[len(indexes) - not_run:])  # the last ones
 
 
 def evidence(runs, source, mistakes, failed):
@@ -73,19 +77,24 @@ def evidence(runs, source, mistakes, failed):
     rows = []
     for n, mistake in enumerate(mistakes):
         others = mistakes[:n] + mistakes[n + 1:]
-        try:
-            alone, _ = runs.failing(repaired(source, [mistake]), quick)
-            alone = len(set(quick) & set(failed)) - len(alone & set(failed))
-        except ValueError:  # its edits need those of another one first
-            alone = None
-        only = None
-        try:
-            broken = repaired(source, others)
-            only = len(runs.failing(broken, quick)[0]) or len(runs.failing(broken, list(runs.everything))[0])
-        except ValueError:
-            pass
-        rows.append({"bug": mistake["bug"], "alone": alone, "only": only})
-    return {"mistakes": rows, "left": len(left), "not_run": not_run, "first_left": sorted(left)[:5]}
+        alone = breaks = only = None  # None: its edits, or those of the others, don't fit without the rest
+        for inputs in (quick, list(runs.everything)):
+            if not alone:
+                try:
+                    still, unknown = runs.failing(repaired(source, [mistake]), inputs)
+                    alone = len(set(inputs) & set(failed) - still - unknown)
+                    breaks = len(still - set(failed))
+                except ValueError:
+                    pass
+            if not only:
+                try:
+                    broken, _ = runs.failing(repaired(source, others), inputs)
+                    only = len(broken - left - not_run)
+                except ValueError:
+                    pass
+        rows.append({"bug": mistake["bug"], "alone": alone, "breaks": breaks, "only": only})
+    return {"mistakes": rows, "left": len(left), "not_run": len(not_run), "first_left": sorted(left)[:5],
+            "made_from": hashlib.sha256((source + json.dumps(mistakes)).encode()).hexdigest()}
 
 
 def main(name, only):
@@ -96,6 +105,7 @@ def main(name, only):
     with tempfile.TemporaryDirectory(prefix="convgate-") as box, ThreadPoolExecutor(CONTAINERS) as pool:
         runs, running = Runs(name, Path(box)), {}
         for attempt in only or sorted(labels):
+            done.pop(attempt, None)  # no old evidence for a changed label
             source = (TASKS / name / "attempts" / "c" / f"{attempt}.py").read_text(encoding="utf-8")
             if wrong := problem(labels[attempt]):
                 print(f"{attempt}: {wrong}")
@@ -110,9 +120,10 @@ def main(name, only):
         for attempt, future in running.items():
             done[attempt] = found = future.result()
             rest = f"{found['left']} still fail, such as {found['first_left']}" if found["left"] else "right"
+            rest += f", {found['not_run']} not run" * bool(found["not_run"])
             print(f"{attempt}: all repaired: {rest}")
             for row in found["mistakes"]:
-                print(f"    {row['bug']:<40} alone {row['alone']}   only {row['only']}", flush=True)
+                print(f"    {row['bug']:<40} alone {row['alone']} (breaks {row['breaks']})   only {row['only']}", flush=True)
     out.write_text(json.dumps(done, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     missing = [attempt for attempt, one in saved.items() if one["verdict"] == "wrong" and attempt not in labels]
     if missing:

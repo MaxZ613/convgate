@@ -127,3 +127,13 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24, by the user: set C may be scored before its labels are checked, if the results stay sealed. The script writes them to
   `results/sealed/` and prints none. Nobody opens the file, Claude included, until the user has checked the labels. Its hash is
   committed when it is written. The user also approved merging `stage-2` into `main` on this PC if the full test suite passes.
+- 2026-12-24, by Claude, after a fresh review of the scoring code and before any score on C. No grader file changed.
+  - **Inputs the spec doesn't allow.** On the scoring seeds the frozen edge generators of daily_z and loan_schedule made 21 and 16 of
+    them. Scoring now draws again in place of such an input, for every grader. None had been the first to reject a bug of B.
+  - **Repeatable inputs.** Some generators go through sets, so their inputs also depended on Python's hash seed, which wasn't fixed
+    when A, B and the right solutions were first scored. It is now 0, and all of those are scored again. Both versions stay in
+    the history of `results/`, and the second one is reported, whatever it shows.
+  - **Trouble is no wrong answer.** A rejection for time, a dead process or too much output is tried again on its own, and what
+    remains is listed in the results.
+  - **Label evidence** no longer counts inputs that weren't run or that fail for another reason.
+  - `frozen_too.json` also locks the container, task and scoring code.

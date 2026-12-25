@@ -1,7 +1,7 @@
 """How escapes are averaged."""
 import pytest
 
-from convgate.tables import by_task, cell, difference, escape, interval, table
+from convgate.tables import by_task, cell, contrast, escape, interval, on_their_own, set_c_report, table, with_bugs
 
 
 def row(task, solution, edge, naive=False, targeted=(0, 0)):
@@ -21,17 +21,47 @@ def test_what_the_examples_reject_never_passes():
 
 def test_copies_then_bugs_then_tasks_count_equally():
     rows = [row("t", "a", [None, None]), row("t", "b", [None, None]), row("t", "c", [0, 0]), row("u", "d", [None, 0])]
-    bugs = {("t", "a"): 1, ("t", "b"): 1, ("t", "c"): 2, ("u", "d"): 1}
-    assert by_task(rows, "edge", 20, bugs) == {"t": 0.5, "u": 0.5}
+    bugs = [one | {"bug": bug} for one, bug in zip(rows, (1, 1, 2, 1))]
+    assert by_task(bugs, "edge", 20) == {"t": 0.5, "u": 0.5}
     assert by_task(rows, "edge", 20)["t"] == pytest.approx(2 / 3)
-    assert difference(rows, "edge", "targeted", 20, bugs) == (0.5, None)
+    assert contrast(by_task(bugs, "edge", 20), by_task(bugs, "targeted", 20)) == "+50.0 points; higher in 2, lower in 0 of 2 tasks"
+
+
+def test_no_difference_and_all_and_tiny_shares_get_no_empty_interval():
+    same = {str(n): 0.5 for n in range(8)}
+    assert contrast(same, same | {"other": 1}) == "no difference in any of 8 tasks"
+    assert cell(dict.fromkeys("abcdefgh", 1)) == "all"
+    assert cell(dict.fromkeys("abcdefg", 0) | {"h": 1 / 960}).startswith("under 0.1% (0.0% to")
+
+
+MISTAKE = {"bug": "late", "kind": "convention"}
+
+
+def test_a_solution_counts_once_for_each_convention_mistake_and_right_ones_never():
+    rows = [row("t", "01", [None, 0]), row("t", "02", [None, None]), row("t", "03", [0, 0])]
+    labels = {"t": {"01": [MISTAKE, {"bug": "ends", "kind": "convention"}, {"bug": "loop", "kind": "logic"}], "03": [MISTAKE]}}
+    found = with_bugs(rows, labels)
+    assert [(one["solution"], one["bug"]) for one in found] == [("01", "late"), ("01", "ends"), ("03", "late")]
+    assert by_task(found, "edge", 20) == {"t": (0.25 + 0.5) / 2}
+    assert [one["bug"] for one in on_their_own([row("t", "01__late", [0])])] == ["late"]
+
+
+def test_the_set_c_report_holds_the_two_planned_comparisons():
+    c = [row("t", "01", [None, 0]), row("utc_days", "01", [0, 0]), row("u", "01", [None, None])]
+    labels = {"t": {"01": [MISTAKE]}, "utc_days": {"01": [MISTAKE]}}
+    report = set_c_report(c, [row("t", "01__late", [None, None])], [row("t", "b", [0, 0]), row("v", "b", [0, 0])], labels)
+    assert report.startswith("3 solutions, 2 distinct convention mistakes in 2 tasks.")
+    main, comparison = report.split("## Main question")[1].split("## Main comparison")
+    assert "no difference in any of 1 tasks" in main
+    assert "-25.0 points; higher in 0, lower in 1 of 2 tasks" in comparison
+    assert "- t, late (1 solutions): random 0.0%, edge 50.0%" in report
 
 
 def test_intervals():
     assert interval([0.5] * 5) is None
     low, high = interval([0, 0, 0, 1, 1, 1])
     assert low < 0.5 < high and interval([0, 0, 0, 1, 1, 1]) == (low, high)
-    assert cell({str(n): 0 for n in range(24)}) == "0 (up to 12% of tasks)"
+    assert cell({str(n): 0 for n in range(24)}) == "0 (at most 12% of tasks)"
 
 
 def test_table_has_a_line_per_grader_with_equal_columns():
