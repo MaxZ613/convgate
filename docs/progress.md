@@ -2,7 +2,7 @@
 
 ```progress
 stage: 5
-step: Website version of the write-up waits for the user to read it
+step: Write-up is on the website; the repo is ready to publish but for a licence, and the hardening test plan waits for approval
 state: reviewing
 updated: 2026-12-25
 ```
