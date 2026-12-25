@@ -1,0 +1,75 @@
+"""Scoring one small task, and the lock on the kept-aside sets."""
+import json
+
+import pytest
+
+from convgate import score
+
+CHECK = "def check(data, output): return None if output == data else 'no'\n"
+GENERATE = "def generate(rng): return rng.randint({}, {})\n"
+PROPERTIES = """
+def check(data, output): return None
+def changes(data, rng): return [("one more", data + 1)]
+def compare(name, data, output, changed, changed_output): return None if changed_output == output + 1 else "not one more"
+"""
+
+
+@pytest.fixture
+def root(tmp_path):
+    folder = tmp_path / "tasks" / "echo"
+    files = {
+        "spec.md": "Return the input.", "check.py": CHECK, "valid.py": "", "properties.py": PROPERTIES,
+        "examples.json": json.dumps([{"input": 1}, {"input": 2}]),
+        "random_inputs.py": GENERATE.format(0, 9), "edge_inputs.py": GENERATE.format(100, 109),
+        "targeted_inputs.py": GENERATE.format(50, 59),
+        "wrong/a/hundreds.py": "def solve(data): return min(data, 99)",
+        "wrong/a/shifted.py": "def solve(data): return data + 3",
+        "correct/tuning/right.py": "def solve(data): return data",
+    }
+    for name, text in files.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(text, encoding="utf-8")
+    (tmp_path / "convgate").mkdir()
+    for name in score.CODE:
+        (tmp_path / "convgate" / name).write_text("", encoding="utf-8")
+    return tmp_path
+
+
+def test_each_grader_uses_its_own_inputs(root):
+    folder, seeds = root / "tasks" / "echo", [1001, 1002]
+    assert score.score(folder, "wrong/a", "random", seeds) == {
+        "hundreds": {"random": [None, None]}, "shifted": {"random": [0, 0]}}
+    assert score.score(folder, "wrong/a", "edge", seeds)["hundreds"] == {"edge": [0, 0]}
+    # without a reference, the same shift everywhere looks right
+    assert score.score(folder, "wrong/a", "targeted", seeds)["shifted"] == {"targeted": [0, 0], "hardened": [None, None]}
+    assert score.score(folder, "correct/tuning", "targeted", seeds)["right"] == {
+        "targeted": [None, None], "hardened": [None, None]}
+
+
+def test_the_naive_grader_uses_the_examples_only(root):
+    folder = root / "tasks" / "echo"
+    assert score._naive(folder, "wrong/a") == {"hundreds": False, "shifted": True}
+
+
+def test_kept_sets_need_frozen_and_unchanged_graders(root):
+    frozen = root / "frozen.json"
+    with pytest.raises(SystemExit, match="not frozen yet"):
+        score.require_frozen(root, frozen)
+    frozen.write_text(json.dumps(score.fingerprints(root)), encoding="utf-8")
+    score.require_frozen(root, frozen)
+    spec = root / "tasks" / "echo" / "properties.py"
+    spec.write_bytes(spec.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    score.require_frozen(root, frozen)  # other line endings are no change
+    spec.write_text(PROPERTIES + "# more\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="tasks/echo/properties.py"):
+        score.require_frozen(root, frozen)
+
+
+def test_main_asks_for_the_lock_before_any_kept_set(monkeypatch):
+    def refuse():
+        raise SystemExit("locked")
+
+    monkeypatch.setattr(score, "require_frozen", refuse)
+    for name in score.KEPT:
+        with pytest.raises(SystemExit, match="locked"):
+            score.main(name, 1)
