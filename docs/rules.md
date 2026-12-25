@@ -107,3 +107,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-24, deviation: for daily_z, irrigation_plan, rating_update, sensor_rollup, trailing_stats and window_top the hardener went on for
   one or two rounds after round 1 had met the stopping rule, to do better at small numbers of inputs. Its last version is
   used, since the first was not kept. The write-up gives the rounds of every task.
+- 2026-12-24, deviation: the same for cohort_retention, invoice_run, port_rules, season_table and survey_scale, done after round 1 and
+  tuned for one or two more. In cohort_retention one line was changed after the last round, because 3 of 20,000 inputs on
+  other seeds were not allowed. The fix is kept; the run on A after the review covers it.
