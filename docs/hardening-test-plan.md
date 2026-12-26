@@ -83,3 +83,7 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
     removed. Both are counted for each kind. Changed inputs that the spec doesn't allow are left out of the stream.
   - An author whose run breaks off or breaks the brief is replaced by a fresh one, which is reported. How strong a grader is, is never a reason.
   - The first pair of authors counts too, unless the brief has to change after it. Then both are done again.
+- 2026-12-25, after the authors finished and before any scoring: all 48 finished in their first run, none was replaced. The properties come to
+  1.1 MB, too much for one reviewer to judge evenly. So eight fresh reviewers take three tasks each, always both graders of a task, numbered
+  and without being told that there are two kinds (`hardening-2/review-brief.md`). They write the cut files themselves, so whoever knows the kinds
+  decides nothing. The authors' files are committed as they were before the review.
