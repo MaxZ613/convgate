@@ -95,3 +95,8 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   40 scoring seeds (1013). All 96 streams were tried; no other crashes. `convgate.two` now draws again after a crash, as it does for an input
   that isn't allowed. The author's file is unchanged, and so is every stream that didn't crash, so the rows already scored stay. The main result
   uses the edge inputs and isn't touched. `hardening-2/frozen.json` has the script's new hash; every grader's hash is the same as before.
+- 2026-12-25: part 2 is scored, see `hardening-test-part-2.md`.
+- 2026-12-25, after the scores of part 2 were seen: the reviewer of the report found that the strikes, equal in number, may have cost the graders written with
+  bugs more, as nobody got feedback after them. `convgate.before_review` scores the 25 graders that the review changed (13 with bugs, 12 without)
+  with their properties as written, on the same edge inputs, and all 48 on set A. It is descriptive. The main result stays the one fixed in advance,
+  after the review, and both are reported whichever way this comes out.
