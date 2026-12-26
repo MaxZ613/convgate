@@ -100,3 +100,14 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   bugs more, as nobody got feedback after them. `convgate.before_review` scores the 25 graders that the review changed (13 with bugs, 12 without)
   with their properties as written, on the same edge inputs, and all 48 on set A. It is descriptive. The main result stays the one fixed in advance,
   after the review, and both are reported whichever way this comes out.
+- 2026-12-26: the user approved a second set of 48 authors, to start at 3 AM. It was decided after the scores of the first set were seen, and written down
+  here before the scores of the check on the review were looked at, and before any new author starts:
+  - **Everything as in the first set:** the same brief, folders, tool, tuning solutions, set A, stopping rule, blind review by eight fresh reviewers, check on the edge
+    inputs and freeze. New authors, in a new random order. Nobody sees the first set's graders, reviews or results.
+  - **Main result of the second round:** with minus without, edge inputs, 20 inputs, the model's mistakes on their own, with each task's rate averaged over its
+    two authors. The second set alone stands beside it. The same on set B comes second.
+  - **How it is read:** adding authors after a result that wasn't clear makes a chance finding more likely. So a difference counts as detected only if the
+    interval of the average excludes 0 and the second set alone points the same way. The first set's result stays reported as it is.
+  - **It ends here:** no third set, whichever way it comes out.
+  - **Scored:** the graders after review, and as written where the review changed them, on the edge inputs only (the model's mistakes, B, set A and the
+    right solutions). Their own inputs are left out to save hours.
