@@ -116,3 +116,4 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   (`tools/make_author_folders.py again`, numbers in `hardening-3/authors.json`), with the same brief and the same files as the first set. The scoring
   script is `convgate.again`; with the first set's rows in place of the second's, it gives the numbers of part 2 again. Where the review changes a
   grader, the author's version stays beside it as `properties_as_written.py`.
+- 2026-12-26: the user gave the go-ahead to start the second set in the daytime, staggered. Six authors work at a time (ten in the first set).

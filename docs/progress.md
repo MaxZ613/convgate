@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Hardening test: second set of 48 authors, prepared; waiting for the go-ahead
-state: blocked
+step: Hardening test: second set of 48 authors, writing
+state: working
 updated: 2026-12-26
 ```
 
