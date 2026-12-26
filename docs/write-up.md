@@ -37,7 +37,8 @@ The percentages below are for graders that try 20 generated inputs on top of the
    when you don't.
 
 No grader rejected a right solution. The main limits: one older model, tasks chosen to provoke mistakes, and no version of the
-property checks from before hardening, so we can't say how much hardening itself helped.
+property checks from before hardening, so this study can't say how much hardening itself helped. We tested that afterwards: see the
+follow-up near the end.
 
 ## What we did
 
@@ -248,7 +249,7 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 
 ## What this doesn't show
 
-- **That hardening improved anything.** There is no grader with properties written before seeing set A, so we can't say what seeing
+- **That hardening improved anything.** (Tested since: see the follow-up below.) There is no grader with properties written before seeing set A, so we can't say what seeing
   it added to them. Each grader of a task also has a single author, so differences between graders include differences between authors.
 - **One model family wrote everything.** Claude wrote the specs, bugs and graders, and a Claude model wrote set C. Shared blind
   spots would make the graders look better than they are.
@@ -278,6 +279,25 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 - **The scoring code changed once after B was first scored,** before any score on C: inputs that the spec doesn't allow are drawn again,
   and a hash seed is fixed. A and B were scored again, and the numbers here are the second ones.
 - **Sets A and B ran on Python 3.15 on the PC, set C on 3.13 in a container,** because code from a model isn't run on the PC directly.
+
+## Follow-up: did seeing the bugs help?
+
+Added on 2026-12-25, after the study above, to answer two of its open points. Both tests were planned before their scores were seen.
+
+**Property checks written with and without the bugs.** For each task, one new author wrote property checks with set A at hand, and another
+had the same material but no bugs. Both kinds ran on inputs from the same generator, plus their own changed copies. At 20 inputs, 18.2% of the model's single mistakes got past the
+checks written with bugs, and 14.8% past those written without: 3.4 points more with bugs (95% interval -0.9 to +8.6). On set B it was 15.6% against
+14.8% (+0.8, -3.7 to +5.0). So no benefit from seeing the bugs was detected, and a large one is unlikely in this setup. It doesn't show that seeing them does harm: much of
+the difference comes from one task. Even on set A itself, the bugs that half
+the authors had seen, no benefit was detected (13.6% against 11.2%). No grader rejected a right solution. Details:
+`docs/hardening-test-part-2.md`.
+
+**Inputs, with equal numbers of new ones.** When all 20 inputs of targeted are new, it lets through 5.0% of the single mistakes, against 6.3% for edge
+(-1.3 points, -4.1 to +0.9): again no difference detected. At 5 inputs targeted did better (12.4% against 19.2%), but its inputs are also
+longer, so that can't be put down to seeing the bugs. Details: `docs/hardening-test-part-1.md`.
+
+*What it means:* we could not show that studying made-up bugs gave better checks than careful work from the spec and right solutions. The limits above still hold: one model
+wrote everything, with one author per grader, and the mistakes come from one older model.
 
 ## Earlier work
 
@@ -311,6 +331,9 @@ The tables come from saved scores, with no model calls:
     python -m convgate.tables b                      # set B
     python -m convgate.tables c                      # set C
     python -m convgate.tables fresh                  # new inputs among the first 20 and 50
+    python -m convgate.equal_inputs table            # follow-up: equal numbers of new inputs
+    python -m convgate.two table                     # follow-up: checks written with and without the bugs
+    python -m convgate.before_review table           # follow-up: the same before the review struck some checks
 
 `python -m convgate.score b` (or `c`, `c_own`) scores a set again. The last two need Docker and take hours. The model's replies are in
 `tasks/<task>/attempts/c/`.

@@ -100,6 +100,7 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   bugs more, as nobody got feedback after them. `convgate.before_review` scores the 25 graders that the review changed (13 with bugs, 12 without)
   with their properties as written, on the same edge inputs, and all 48 on set A. It is descriptive. The main result stays the one fixed in advance,
   after the review, and both are reported whichever way this comes out.
+- 2026-12-26: the check on the review is done, see `hardening-test-part-2.md`. The review doesn't explain the result.
 - 2026-12-26: the user approved a second set of 48 authors, to start at 3 AM. It was decided after the scores of the first set were seen, and written down
   here before the scores of the check on the review were looked at, and before any new author starts:
   - **Everything as in the first set:** the same brief, folders, tool, tuning solutions, set A, stopping rule, blind review by eight fresh reviewers, check on the edge
