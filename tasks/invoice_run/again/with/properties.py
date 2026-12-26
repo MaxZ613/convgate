@@ -92,7 +92,7 @@ def _has_goods(invoice):
 
 
 def changes(data, rng):
-    makers = [_change_lines, _change_lines, _change_tiers, _change_minimum, _change_rates, _change_customers]
+    makers = [_change_lines, _change_lines, _change_minimum, _change_rates, _change_customers]
     rng.shuffle(makers)
     made = []
     for maker in makers[:4]:
@@ -272,38 +272,6 @@ def _compare_lines(edit, data, invoice, old, invoice_now, now):
     return None
 
 
-# --- tiers: other discounts in tiers that at least one invoice doesn't use ---
-
-
-def _used_tiers(data, invoice):
-    volumes = Counter()
-    for line in invoice["lines"]:
-        if line["quantity"] > 0:
-            volumes[line["product"]] += line["quantity"]
-    bounds = [tier["up_to"] for tier in data["tiers"][:-1]]
-    return {sum(bound < volume for bound in bounds) for volume in volumes.values()}
-
-
-def _change_tiers(data, rng):
-    count = len(data["tiers"])
-    spared = [used for used in (_used_tiers(data, invoice) for invoice in data["invoices"]) if len(used) < count]
-    if not spared:
-        return None
-    spared = rng.choice([used for used in spared if used] or spared)
-    for n, tier in enumerate(data["tiers"]):
-        if n not in spared:
-            tier["discount"] = (tier["discount"] + rng.randint(15, 85) * 100) % 10001
-    return "tiers"
-
-
-def _compare_tiers(data, invoice, old, changed, now):
-    # Kind 3. A line gets "the discount of the tier its product's volume falls in, on its whole gross amount", and
-    # "Credit lines get no volume discount": the discount of a tier without a volume of this invoice has no effect on it.
-    if all(data["tiers"][n] == changed["tiers"][n] for n in _used_tiers(data, invoice)):
-        return _same(old, now)
-    return None
-
-
 # --- minimum: a higher minimum.amount ---
 
 
@@ -396,4 +364,4 @@ def _compare_customers(data, invoice, old, changed, now):
     return None
 
 
-COMPARE = {"tiers": _compare_tiers, "minimum": _compare_minimum, "rates": _compare_rates, "customers": _compare_customers}
+COMPARE = {"minimum": _compare_minimum, "rates": _compare_rates, "customers": _compare_customers}

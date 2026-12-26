@@ -306,9 +306,6 @@ def _compare_holiday(data, output, changed, changed_output):
             continue
         if one == two:
             return "the due date became a holiday, but the payment stays where it was"
-        low, high = sorted((one, two))
-        if any(_is_open(low + timedelta(days=k), changed["holidays"]) for k in range(1, (high - low).days)):
-            return "a new holiday moves the payment past a working day"
         if two < one and _open_left(one, changed["holidays"]):
             return "a new holiday moves the payment back, though a working day follows in that month"
     # Kind 3, "Interest days": the periods run between due dates, so a moved payment date changes no interest, and no

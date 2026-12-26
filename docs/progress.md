@@ -2,7 +2,7 @@
 
 ```progress
 stage: 5
-step: Hardening test: second set of 48 authors, writing
+step: Hardening test: scoring the second set
 state: working
 updated: 2026-12-26
 ```

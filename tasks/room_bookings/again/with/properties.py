@@ -30,14 +30,6 @@ def _monday(day):
     return day - day.weekday() * DAY
 
 
-def _months_on(day, months):
-    month = day.year * 12 + day.month - 1 + months
-    try:
-        return date(month // 12, month % 12 + 1, day.day)
-    except ValueError:
-        return None
-
-
 def _never(series, day):
     """Is this day (text) plainly no date of the series: before `first`, from `stop` on, or on another weekday or day?"""
     if day < series["first"] or series["stop"] and day >= series["stop"]:
@@ -167,7 +159,7 @@ def _blocker(data, output):
 # ---------------------------------------------------------------- changed inputs
 
 def changes(data, rng):
-    makers = [("no effect", _no_effect), ("restated", _restated), ("cut", _cut), ("edited", _edited), ("added", _added)]
+    makers = [("no effect", _no_effect), ("restated", _restated), ("edited", _edited), ("added", _added)]
     found = []
     for name, make in rng.sample(makers, 4):
         changed = make(copy.deepcopy(data), rng)
@@ -177,7 +169,7 @@ def changes(data, rng):
 
 
 def compare(name, data, output, changed, changed_output):
-    return {"no effect": _same, "restated": _same_restated, "cut": _same_cut, "edited": _same_edited,
+    return {"no effect": _same, "restated": _same_restated, "edited": _same_edited,
             "added": _same_added}[name](data, output, changed, changed_output)
 
 
@@ -222,7 +214,7 @@ def _any_time(rng):
 # ---- "no effect": every edit below leaves the answer as it is
 
 def _no_effect(data, rng):
-    for edit in (_step_back, _same_week, _open_end, _stray, _skipped_and_moved, _priorities, _dropped, _shuffled):
+    for edit in (_same_week, _open_end, _stray, _skipped_and_moved, _priorities, _dropped, _shuffled):
         edit(data, rng)
     return data
 
@@ -230,29 +222,6 @@ def _no_effect(data, rng):
 def _same(data, output, changed, changed_output):
     # Kind 3. The edits of _no_effect, each with its rule, change nothing.
     return None if output == changed_output else "a change without effect changed the answer"
-
-
-def _step_back(data, rng):
-    # Kind 3. Dates of a series, `skip`: starting one step earlier adds dates before the old ones. They are all skipped, and
-    # `times` grows by their number.
-    for one in data["series"]:
-        if rng.random() < 0.5:
-            continue
-        first = _day(one["first"])
-        if one["repeat"] == "weekly":
-            new = first - 7 * one["every"] * DAY
-            week = _monday(new)
-            added = [week + (n - 1) * DAY + (7 * one["every"] * DAY if n < first.isoweekday() else 0 * DAY)
-                     for n in one["weekdays"]]
-        else:
-            new = next((day for k in range(1, 5) if (day := _months_on(first, -k * one["every"]))), None)
-            added = [new]
-        if new is None or not _room_for(data, one, new):
-            continue
-        skip = sorted({*one["skip"], *(day.isoformat() for day in added)})
-        times = one["times"] and one["times"] + len(added)
-        if len(skip) <= 20 and (times is None or times <= 200):
-            one.update(first=new.isoformat(), skip=skip, times=times)
 
 
 def _same_week(data, rng):
@@ -402,65 +371,6 @@ def _same_restated(data, output, changed, changed_output):
                        "series": _mirror(row["series"]), "blocked_by": row["blocked_by"] and _mirror(row["blocked_by"])}
                 for row in output]
     return None if expected == changed_output else "other ids, days and times of day changed more than those"
-
-
-# ---- "cut": a series is written as two, one after the other
-
-def _cut(data, rng):
-    whole, names, any_cut = data["series"], [one["id"] for one in data["series"]], False
-    data["series"] = []
-    for i, one in enumerate(whole):
-        parts = None
-        if len(data["series"]) + len(whole) - i < 20 and rng.random() < 0.8:
-            parts = _two_parts(one, data, rng, _new_name(rng, names))
-        if parts:
-            names.append(parts[1]["id"])
-            any_cut = True
-        data["series"] += parts or [one]
-    return data if any_cut else None
-
-
-def _two_parts(one, data, rng, name):
-    first, every, options = _day(one["first"]), one["every"], []
-    for step in range(1, 40):
-        if one["repeat"] == "weekly":
-            day = _monday(first) + 7 * every * step * DAY
-            before = sum(n >= first.isoweekday() for n in one["weekdays"]) + (step - 1) * len(one["weekdays"])
-        else:
-            day = _months_on(first, every * step)
-            before = step if first.day <= 28 else None
-        if day is None or one["times"] and (before is None or before >= one["times"]):
-            continue
-        if day.isoformat() > data["to"]:
-            break
-        options.append((day, before))
-    inside = [option for option in options if option[0].isoformat() > data["from"]]
-    if not options:
-        return None
-    day, before = rng.choice(inside or options)
-    text = day.isoformat()
-    early, late = copy.deepcopy(one), copy.deepcopy(one)
-    late.update(id=name, first=text, times=one["times"] and one["times"] - before)
-    if before and before <= 200 and rng.random() < 0.4:
-        early["times"] = before
-    else:
-        early["stop"] = min(text, one["stop"] or text)
-    for part, keep in ((early, lambda other: other < text), (late, lambda other: other >= text)):
-        part["skip"] = [other for other in one["skip"] if keep(other)]
-        part["moves"] = [move for move in one["moves"] if keep(move["date"])]
-    return [early, late]
-
-
-def _same_cut(data, output, changed, changed_output):
-    # Kind 3. Dates of a series, `stop`, `times`, order considered: a series ended at one of its weeks (months) and continued
-    # from there by a series right behind it, with the rest of `times`, has the same dates in the same order.
-    old, names = {one["id"] for one in data["series"]}, {None: None}
-    for one in changed["series"]:
-        if one["id"] in old:
-            owner = one["id"]
-        names[one["id"]] = owner
-    joined = [row | {"series": names[row["series"]], "blocked_by": names[row["blocked_by"]]} for row in changed_output]
-    return None if joined == output else "a series written as two parts gives another answer"
 
 
 # ---- "edited": days closed, a shorter period, dates skipped or moved

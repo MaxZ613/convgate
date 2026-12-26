@@ -16,7 +16,6 @@ def check(data, output):
     rates = {employee["id"]: employee["rate"] for employee in data["employees"]}
     rules = data["rules"]
     highest = max(rules["night_percent"], rules["overtime_percent"], rules["holiday_percent"])
-    clocked = _clocked(data)
     before = None
     for entry in output:
         if type(entry) is not dict or entry.keys() != KEYS:
@@ -44,9 +43,6 @@ def check(data, output):
         # Kind 1. Overtime: at least `weekly_limit` paid minutes of the week come before any overtime.
         if overtime > 0 and paid - overtime < rules["weekly_limit"]:
             return "overtime before the limit is used up"
-        # Kind 1. Breaks: only minutes of a shift are paid, so no more than were clocked in that week.
-        if paid > clocked.get(((sunday - SUNDAY.date()).days // 7, entry["employee"]), 0):
-            return "more paid minutes than were clocked in the week"
         # Kind 1. Extras: a paid minute earns at least the plain rate and at most the highest percentage on top.
         rate = rates[entry["employee"]]
         if not 100 * rate * paid - 3000 <= 6000 * pay <= (100 + highest) * rate * paid + 3000:
@@ -166,7 +162,7 @@ def _compare_rates(data, old, changed, new):
 # of that employee in that week. All other minutes stay as they were.
 # Breaks: a shift of one minute has no break. Site time: the minute belongs to the week in which it is worked.
 # Overtime: the minutes after the first `weekly_limit` are overtime, never those on a holiday.
-# Extras: the minute earns the highest of the percentages that apply to it. A holiday without a paid minute has no effect.
+# Extras: a holiday without a paid minute has no effect.
 
 def _minutes_added(data, rng):
     changed = copy.deepcopy(data)
@@ -220,7 +216,6 @@ def _minutes_added(data, rng):
 
 def _compare_minutes_added(data, old, changed, new):
     rules, holidays = changed["rules"], _holidays(changed)
-    rates = {employee["id"]: employee["rate"] for employee in changed["employees"]}
     added = {(start // WEEK, name): start for name, start, _ in _spans(changed)[len(data["shifts"]):]}
     if new.keys() != old.keys() | added.keys():
         return "added minutes are not in the week in which they are worked"
@@ -234,9 +229,7 @@ def _compare_minutes_added(data, old, changed, new):
         more = entry[1] - overtime
         if entry[0] != paid + 1 or more not in (0, 1):
             return "an added minute does not add one paid minute"
-        percents = [0]
         if minute // DAY in holidays:
-            percents.append(rules["holiday_percent"])
             if more:
                 return "an added minute on a holiday is overtime"
         else:
@@ -246,13 +239,6 @@ def _compare_minutes_added(data, old, changed, new):
                 return "a minute added before the limit is overtime"
             if paid >= rules["weekly_limit"] and not more and not holidays & set(range(key[0] * 7, key[0] * 7 + 7)):
                 return "a minute added at the limit is not overtime"
-        if more:
-            percents.append(rules["overtime_percent"])
-        if not 360 <= minute % DAY < 1320:
-            percents.append(rules["night_percent"])
-        gain = rates[key[1]] * (100 + max(percents))
-        if not _gained(entry[2] - pay, gain, gain, exact=key not in old):
-            return "an added minute earns the wrong amount"
     return None
 
 
@@ -480,9 +466,3 @@ def _by_week(data):
         for week in range(start // WEEK, (end - 1) // WEEK + 1):
             found.setdefault((week, name), set()).add((start, end))
     return found
-
-
-def _clocked(data):
-    """{(week, employee): minutes clocked in that week}"""
-    return {(week, name): sum(min(end, (week + 1) * WEEK) - max(start, week * WEEK) for start, end in spans)
-            for (week, name), spans in _by_week(data).items()}

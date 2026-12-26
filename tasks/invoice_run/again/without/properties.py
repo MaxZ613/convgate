@@ -163,41 +163,7 @@ def _no_effect(data, rng):
             lines.append({**like, "quantity": -rng.choice([1, abs(like["quantity"]), 10000]), "unit_price": 0})
         # Every rule for lines is about sums or about a line alone, so their order is of no account.
         rng.shuffle(lines)
-    changed["tiers"] = _tiers_elsewhere(data, rng)
     return changed
-
-
-def _tiers_elsewhere(data, rng):
-    """Volume discount: a tier covers the volumes above the bound before it, up to and including its own. So the discount for
-    volumes that no product has on any invoice is of no account."""
-    volumes, quantities = set(), []
-    for invoice in data["invoices"]:
-        sold = Counter()
-        for line in invoice["lines"]:
-            if line["quantity"] > 0:
-                sold[line["product"]] += line["quantity"]
-                quantities.append(line["quantity"])
-        volumes |= set(sold.values())
-    ends = [0, *sorted(volumes)]
-    gaps = [(low, min(high - 1, 10000)) for low, high in zip(ends, ends[1:]) if low < min(high - 1, 10000)]
-    if ends[-1] <= 10000:
-        gaps.append((ends[-1], None))
-    rng.shuffle(gaps)
-    if rng.random() < 0.7:
-        gaps.sort(key=lambda gap: -sum(gap[0] < q and (gap[1] is None or q <= gap[1]) for q in quantities))
-    tiers = data["tiers"]
-    for low, high in gaps:
-        cut = next(tier["discount"] for tier in tiers if tier["up_to"] is None or tier["up_to"] > low)
-        new = [tier for tier in tiers if tier["up_to"] is not None and tier["up_to"] < low]
-        if low:
-            holds = next(tier for tier in tiers if tier["up_to"] is None or tier["up_to"] >= low)
-            new.append({"up_to": low, "discount": holds["discount"]})
-        new.append({"up_to": high, "discount": cut + 5000 if cut <= 5000 else cut - 5000})
-        if high is not None:
-            new += [tier for tier in tiers if tier["up_to"] is None or tier["up_to"] > high]
-        if len(new) <= 6:
-            tiers = new
-    return deepcopy(tiers)
 
 
 def _only(invoice, keep, tax_class):

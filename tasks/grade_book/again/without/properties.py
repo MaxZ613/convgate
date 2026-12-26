@@ -170,9 +170,7 @@ def _same(data, rng):
     _rewrite_entries(new, rng)
     _scale_weights(new, rng)
     _scale_points(new, rng)
-    if rng.random() < 0.6:
-        _take_deductions(new)
-    else:
+    if rng.random() >= 0.6:
         _spread_lateness(new)
     _copy_category(new, rng)
     _add_empty_category(new, rng)
@@ -239,20 +237,6 @@ def _scale_points(new, rng):
             for mark in new["marks"]:
                 if mark["assignment"] in rows:
                     mark["points"] *= factor
-
-
-def _take_deductions(new):
-    # Kind 3, "Marks": the points of a late mark are the points after its deduction, so handing the work in on time for
-    # that many points less is the same. Only where the points stay whole.
-    assignments = {a["id"]: a for a in new["assignments"]}
-    for mark in new["marks"]:
-        assignment = assignments[mark["assignment"]]
-        days = _late(assignment, mark)
-        if days and not mark["excused"]:
-            deduction = min(Fraction(days * new["late_percent"] * assignment["max"], 100), Fraction(mark["points"], 2))
-            if deduction.denominator == 1:
-                mark["points"] -= int(deduction)
-                mark["submitted"] = assignment["due"]
 
 
 def _spread_lateness(new):
@@ -365,8 +349,7 @@ def _reorder(new, rng):
 
 def _add_lowest(new):
     # Kind 3, "Dropped marks": one more regular mark that goes before all others (no higher share, no lower `max`, first in
-    # `assignments`) and one more mark to drop: the new one is dropped, and nothing else changes. Half of the points given is
-    # the least a late mark can have. A student without regular marks there is excused from it.
+    # `assignments`) and one more mark to drop: the new one is dropped, and nothing else changes. A student without regular marks there is excused from it.
     for category in new["categories"]:
         regular = _regular(new, category["name"])
         if not regular or category["drop"] > 9:
@@ -383,9 +366,8 @@ def _add_lowest(new):
             for assignment in regular:
                 mark = marks.get((student, assignment["id"]))
                 if _counts(new, assignment, mark):
-                    points = mark["points"] if mark else 0
-                    least.append(Fraction(points, assignment["max"] * (2 if mark and _late(assignment, mark) else 1)))
-            points = int(min(least) * most) if least else 0
+                    least.append(0)
+            points = 0
             if points or not least or due == new["as_of"]:
                 _new_mark(new, student, name, points, due, not least)
 

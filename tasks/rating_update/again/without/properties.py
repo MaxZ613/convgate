@@ -505,9 +505,6 @@ def _compare_newcomer(data, old, changed, row, place):
     # Kind 3. The first peak is the first rating, and up to `grace` periods without play don't change either.
     if row["peak"] != row["rating"]:
         return f"{row['name']}: the first peak is not the first rating"
-    # Kind 1. An average rounded down is not above the average, and not below the smallest value.
-    if row["rating"] < min(worth) or row["rating"] * len(worth) > sum(worth):
-        return f"{row['name']}: a first rating of {row['rating']} from games worth {worth}"
     return None
 
 

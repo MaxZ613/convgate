@@ -101,9 +101,7 @@ def _over_days(data, output, zones, place):
     lengths = {}  # covered zones: the length of their runs
     used = dict.fromkeys(zones, 0)  # hundredths of minutes taken off a zone's runs so far
     pending = []
-    fallen = 0
     for amount, entry in zip(data["rain"], output):
-        fallen += amount
         if entry["status"] != "open":
             continue
         day, listed = entry["day"], _listed(entry)
@@ -149,10 +147,10 @@ def _over_days(data, output, zones, place):
                     return f"day {day}: a covered zone's runs differ in length"
             # Kind 2. Each millimetre of rain shortens one run of a zone at most, by `minutes_per_mm`: all that was taken
             # off a zone's runs so far is covered by all the rain so far, and is nothing under a roof.
-            if name in size or not zone["covered"]:
+            if name in size and zone["covered"]:
                 left = size.get(name, data["min_run"] - 1)
                 used[name] += max(0, zone["minutes"] * data["percent"] - 100 * left)
-                if used[name] > (0 if zone["covered"] else 100 * data["minutes_per_mm"] * fallen):
+                if used[name] > 0:
                     return f"day {day}: more taken off a zone's runs than the rain so far explains"
             watered[name] = day
             waiting.pop(name, None)

@@ -121,9 +121,9 @@ def _interest_bounds(data, output):
 
 def changes(data, rng):
     if data["extras"]:
-        makers, wanted = [_same, _start_earlier, _holiday, _tail, _tail], 1
+        makers, wanted = [_same, _start_earlier, _holiday], 1
     else:
-        makers, wanted = [_start_earlier, _holiday, _tail, _every, _every, _day_before, _day_before], 2
+        makers, wanted = [_start_earlier, _holiday, _every, _every, _day_before, _day_before], 2
     rng.shuffle(makers)
     made = [_scale(data, rng), _extra(data, rng)]
     for maker in dict.fromkeys(makers):
@@ -228,26 +228,6 @@ def _holiday(data, rng):
     changed = deepcopy(data)
     changed["holidays"].insert(0, rng.choice(days).isoformat())
     return "holiday", changed
-
-
-def _tail(data, rng):
-    principal, count = data["principal"], data["count"]
-    regular, first = principal // count, date.fromisoformat(data["first_due"])
-    earliest = min((extra["date"] for extra in data["extras"]), default="9999")
-    options = []
-    for n in range(1, count):
-        before = _due(data, n - 1)
-        if (principal % count < count - n and principal - n * regular >= 10000 and _due(data, n).day == first.day
-                and earliest > before.replace(day=_last(before)).isoformat()):
-            options.append(n)
-    short = [n for n in options if _due(data, n - 1).day != first.day or first.day == 30]
-    if not options:
-        return None
-    n = rng.choice(short or options)
-    changed = deepcopy(data)
-    changed.update(principal=principal - n * regular, count=count - n, start=_due(data, n - 1).isoformat(),
-                   first_due=_due(data, n).isoformat())
-    return "without the first payments", changed
 
 
 def _every(data, rng):
@@ -371,12 +351,6 @@ def _compare_holiday(data, old, changed, new):
     return None
 
 
-def _compare_tail(data, old, changed, new):
-    # Kind 3, "Due dates", "Interest days" and "Order of events": a loan of what is owed after some payments, that starts on
-    # the due date of the last of them, has the other payments of the old loan.
-    return None if old[data["count"] - changed["count"]:] == new else "the rest of the loan is not the same as a loan"
-
-
 def _february(data, i):
     """Whether the period of payment i starts or ends in February on a day that depends on the length of the month."""
     return date.fromisoformat(data["first_due"]).day > 27 and 2 in (_due(data, i - 1).month, _due(data, i).month)
@@ -415,5 +389,5 @@ def _compare_day_before(data, old, changed, new):
 
 COMPARE = {"same": _compare_same, "scale": _compare_scale, "extra": _compare_extra,
            "start a month earlier": _compare_start, "holiday": _compare_holiday,
-           "without the first payments": _compare_tail, "every": _compare_every,
+           "every": _compare_every,
            "first_due a day earlier": _compare_day_before}

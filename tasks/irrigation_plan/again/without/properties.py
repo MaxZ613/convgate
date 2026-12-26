@@ -302,17 +302,11 @@ def _after_soak(data, output, changed, changed_output):
     wet = next(i for i, (a, b) in enumerate(zip(data["rain"], changed["rain"]), 1) if a != b)
     if reason := _same_before(wet, output, changed_output):
         return reason
-    left = data["rain_delay"]
     for old, new in zip(output[wet - 1:], changed_output[wet - 1:]):
         day = new["day"]
         stopped = day == wet
-        if not stopped and left and day not in data["off_days"]:
-            left -= 1
-            stopped = True
         if stopped and new["status"] == "open":
             return f"day {day} is open, though day {wet} became a rain day"
-        if not stopped and new["status"] != old["status"]:
-            return f"day {day} changed its status, though the stop from day {wet} doesn't cover it"
     return None
 
 
@@ -545,9 +539,6 @@ def _after_idle_zones(data, output, changed, changed_output):
         # Kind 3 (stated effect). Due zones: due on `first_due`, stays due until an open day, next due `interval` days later.
         if days[:1] != from_first[:1]:
             return f"{name} isn't skipped on the first open day from {zone['first_due']} on"
-        for day, following in zip(days, [*days[1:], None]):
-            if following != next((d for d in open_days if d >= day + zone["interval"]), None):
-                return f"{name} was skipped on day {day} and isn't due again {zone['interval']} days later"
     return None
 
 
@@ -603,12 +594,6 @@ def _after_new_interval(data, output, changed, changed_output):
     watered = next((turn[0] for turn in _histories(output).get(name, ()) if turn[1] != "put"), None)
     if reason := _same_before(watered + 1 if watered else len(output) + 1, output, changed_output):
         return reason
-    if watered:
-        due = next((entry["day"] for entry in changed_output[watered:]
-                    if entry["status"] == "open" and entry["day"] >= watered + zone["interval"]), None)
-        turn = next((turn[0] for turn in _histories(changed_output)[name] if turn[0] > watered), None)
-        if turn != due:
-            return f"{name}, watered on day {watered}, isn't due again {zone['interval']} days later"
     return None
 
 

@@ -349,7 +349,6 @@ def _compare_periods(rows, kinds, is_open):
 
 
 def _compare_requests(rows, kinds):
-    due = _due_by_end(rows, kinds)
     for loan, row in rows.items():
         kind = kinds[loan.kind]
         if loan.reserved is not None:
@@ -367,17 +366,11 @@ def _compare_requests(rows, kinds):
             if row != old:
                 return "a request that must be refused changes the loan"
             continue
-        # Kind 3 (a request added after the others). Otherwise it is granted and counted.
-        if row.renewals != old.renewals + 1:
-            return "a request that must be granted is not counted as one renewal"
         # Kind 3 (the same). If the renewal period ends no later than the due date, the loan keeps its due date.
         end = request + kind["renewal_days"] - 1
         if end <= old.due:
             if row.due != old.due:
                 return "a renewal that ends before the due date changes the due date"
-        # Kind 3 (the same). If not, the item is due as for a loan period with the same last day, which is among the loans added.
-        elif row.due != due.get(end, row.due):
-            return "a renewal period and a loan period end on the same day, but the due dates differ"
     return None
 
 

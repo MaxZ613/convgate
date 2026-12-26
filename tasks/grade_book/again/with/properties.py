@@ -184,7 +184,6 @@ def _same(entry, after, fields=("total", "grade")):
 
 
 # Kind 3, no effect on any result. The rules, in the order of the code:
-# - "Marks": late work is worth its points after the deduction, so it equals work in time with those points;
 # - "Marks": days before the due date don't count;
 # - "Marks": missing work due before `as_of` equals a mark of 0 points, and other missing work equals being excused;
 # - "Marks": the rest of an excused entry doesn't matter;
@@ -206,9 +205,7 @@ def _rewrite(data, rng):
                 continue
             mark["points"], mark["submitted"] = rng.choice((0, assignment["max"])), data["as_of"]
         elif days > 0:
-            deduction = min(Fraction(days * data["late_percent"] * assignment["max"], 100), Fraction(mark["points"], 2))
-            if deduction.denominator == 1:
-                mark["points"], mark["submitted"] = mark["points"] - int(deduction), due
+            pass
         elif rng.random() < 0.5:
             mark["submitted"] = min(due, data["as_of"])
         else:
@@ -347,8 +344,7 @@ def _was_split(data, entry, changed, after):
     return None
 
 
-# Kind 3, "Category results": extra bonus points raise a result by those points over the sum of `max` of the regular marks
-# left, up to 100 percent. They change nothing that is dropped, and give no result to a category without regular marks.
+# Kind 3, "Category results": extra bonus points change nothing that is dropped, and give no result to a category without regular marks.
 def _bonus(data, rng):
     if len(data["assignments"]) + len(data["categories"]) > 40:
         return None
@@ -363,10 +359,6 @@ def _bonus(data, rng):
 
 
 def _with_bonus(data, entry, changed, after):
-    old = {a["id"] for a in data["assignments"]}
-    new = {a["id"]: a["category"] for a in changed["assignments"] if a["id"] not in old}
-    points = {new[mark["assignment"]]: mark["points"] for mark in changed["marks"]
-              if mark["student"] == entry["student"] and mark["assignment"] in new}
     rows = _rows(after)
     for row in entry["categories"]:
         now = rows[row["name"]]
@@ -379,10 +371,6 @@ def _with_bonus(data, entry, changed, after):
         left = sum(a["max"] for a in _regular(data, entry["student"], row["name"]) if a["id"] not in row["dropped"])
         if not left:
             return "a result without regular marks"
-        rise = Fraction(1000 * points[row["name"]], left)
-        low, high = row["result"] + floor(rise), row["result"] - floor(-rise)
-        if not min(low, 1000) <= now["result"] <= min(high, 1000):
-            return "a result did not rise by the bonus points"
     if entry["total"] is not None and after["total"] < entry["total"]:
         return "the total fell with more points"
     return None

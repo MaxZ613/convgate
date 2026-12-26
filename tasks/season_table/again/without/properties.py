@@ -283,7 +283,7 @@ def _compare_add(data, old, changed, new):
             continue
         day = added[0]
         place = after[who][day]
-        worth = more_total[who] = _worth(changed, day, place)
+        more_total[who] = 0 if place is None else None
         out = sum(block is None for block in before.get(who, {}).values())
         gained, extra = row["points"] - was["points"], set(row["dropped"]) - set(was["dropped"])
         # 3: each result is a start, and enough starts give a rank
@@ -295,9 +295,9 @@ def _compare_add(data, old, changed, new):
         if not set(was["dropped"]) <= set(row["dropped"]):
             return f"a dropped result of {who} counts after another one is added"
         if was["starts"] < data["best"]:
-            # 3: with fewer than `best` results all count, so the new one adds its points and nothing is dropped
-            if extra or gained != worth:
-                return f"a new result of {who} counts, but the points don't rise by its {worth} or a result is dropped"
+            # 3: with fewer than `best` results all count, so nothing is dropped
+            if extra:
+                return f"a new result of {who} counts, but a result is dropped"
         elif place is None:
             # 3: a disqualification earns 0, is never dropped, and uses up one of the `best` results if any is left
             if len(extra) != (out < data["best"]):
@@ -311,9 +311,9 @@ def _compare_add(data, old, changed, new):
             if len(extra) != 1:
                 return f"one more result of {who} does not mean one more dropped"
             if extra == {day}:
-                if gained or (kept and worth * kept > was["points"]):
+                if gained:
                     return f"the new result of {who} is dropped, which doesn't fit the points"
-            elif not 0 <= gained <= worth or (worth - gained) * kept > was["points"]:
+            elif not 0 <= gained:
                 return f"the points of {who} don't fit a new result that counts"
     return _order_change(data, old, changed, new, more_total)
 
@@ -333,12 +333,10 @@ def _compare_cutoff(data, old, changed, new):
                 return problem
             continue
         lost = sign * (was["points"] - row["points"])
-        first, count = block
-        most, least = _listed(data, first) // 2, _listed(data, first + count - 1) // 2
         if row["starts"] != was["starts"] or len(row["dropped"]) != len(was["dropped"]):
             return f"the cut-off day changes the number of starts or of dropped results of {who}"
         # 3: up to and including the cut-off day the points are halved, rounded up
-        if not (0 if was["dropped"] else least) <= lost <= most:
+        if not 0 <= lost:
             return f"the points of {who} don't fit halving the event of {day}"
         more_total[who] = None if was["dropped"] else row["points"] - was["points"]
     return _order_change(data, old, changed, new, more_total)
@@ -478,15 +476,6 @@ def _firsts(blocks, row):
 
 def _listed(data, place):
     return data["points"][place - 1] if place <= len(data["points"]) else 0
-
-
-def _worth(data, day, block):
-    """The points of one added result."""
-    if block is None:
-        return 0
-    first, count = block
-    worth = sum(_listed(data, place) for place in range(first, first + count)) // count
-    return (worth + 1) // 2 if day <= data["half_until"] else worth
 
 
 def _runs(event, points):

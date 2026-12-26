@@ -276,8 +276,6 @@ def _borrowed_later(data, rows, until, old, new):
 
 def _one_more_request(data, rows, until, old, new, day, same_end):
     # Kind 3, "Renewals": one request is added after all others. If it is refused nothing changes.
-    # If it is granted there is one renewal more, and the due date is the old one or, if later, the one that belongs to the
-    # end of the renewal period; a loan whose own period ends on that same day has that due date.
     loan, before, after = data["loans"][new], rows[old], rows[new]
     kind, due = data["kinds"][loan["kind"]], _d(before["due"])
     refused = (day > due or before["renewals"] >= kind["max_renewals"]
@@ -286,15 +284,11 @@ def _one_more_request(data, rows, until, old, new, day, same_end):
         if (after["due"], after["renewals"]) != (before["due"], before["renewals"]):
             return "a refused request changes the loan"
         return None
-    if after["renewals"] != before["renewals"] + 1:
-        return "a granted request is not counted"
     end = day + (kind["renewal_days"] - 1) * DAY
     if end <= due and after["due"] != before["due"]:
         return "a renewal that ends before the due date changes it"
     if _d(after["due"]) < max(due, end):
         return "due before the renewal period ends"
-    if same_end is not None and _d(after["due"]) != max(due, _d(rows[same_end]["due"])):
-        return "a renewal period and a loan period with the same last day give different due dates"
 
 
 def _returned_today(data, rows, until, old, new):

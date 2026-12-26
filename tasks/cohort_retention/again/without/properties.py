@@ -94,7 +94,7 @@ def check(data, output):
 
 
 def changes(data, rng):
-    made = [_same(data, rng), _more_users(data, rng), _unobserved(data, rng), _filled(data, rng)]
+    made = [_same(data, rng), _more_users(data, rng)]
     return [(name, changed) for name, changed in filter(None, made) if _allowed(changed)]
 
 
@@ -106,30 +106,11 @@ def compare(name, data, output, changed, changed_output):
         want = [{**cohort, "week": _moved(cohort["week"], int(values[0]))} for cohort in output]
         return None if changed_output == want else "a change without effect, or a move by whole weeks, changed the report"
     if kind == "more":
-        return _compare_more(int(values[0]), values[1], output, changed_output)
-    number = int(values[0])
-    if _heads(output) != _heads(changed_output):
-        return f"{name}: the weeks or their users changed, though every start stayed"
-    for before, after in zip(output, changed_output):
-        for old, new in zip(before["retention"], after["retention"]):
-            if kind == "unobserved" and old["day"] >= number:
-                # Kind 3, an item added. Day N: every user now closes before the end of this day, so nobody is observed on it.
-                if new["observed"] or new["retained"] or new["rate"] is not None:
-                    return f"day {old['day']} is still observed, though every user closed before its end"
-            elif kind == "filled" and old["day"] == number:
-                # Kind 3, an item added. Day N: every user has a new return in this day, so all who are observed are retained.
-                if new["observed"] != old["observed"]:
-                    return f"a new return changed who is observed on day {number}"
-                if new["retained"] != new["observed"] or new["observed"] and new["rate"] != 10000:
-                    return f"not all are retained on day {number}, though each has a new return in it"
-            # Kind 3, an item added. Day N: the days that ended before the new closing event, or that do not hold the new
-            # return, stay as they were.
-            elif old != new:
-                return f"{name}: day {old['day']} changed"
+        return _compare_more(values[0], output, changed_output)
     return None
 
 
-def _compare_more(times, sunday, output, changed_output):
+def _compare_more(sunday, output, changed_output):
     rest = changed_output
     if sunday != "-":
         # Kind 3, items added. Cohorts and Output: two new users start in the first and the last second of an earlier week, so
@@ -151,18 +132,13 @@ def _compare_more(times, sunday, output, changed_output):
     if len(rest) != len(output):
         return "users added to the same weeks changed the number of weeks"
     for old, new in zip(output, rest):
-        # Kind 3, a scale. Cohorts: users who start at the same time in the same offset are in the same cohort, however long
-        # they are observed.
-        if new["week"] != old["week"] or new["users"] != (times + 1) * old["users"]:
-            return f"{old['week']}: not {times + 1} times the users, though each got {times} more like them"
+        if new["week"] != old["week"] or new["users"] != old["users"]:
+            return f"{old['week']}: not the users"
         for before, after in zip(old["retention"], new["retention"]):
-            # Kind 3, a scale. Day N: the added users have no returns. All but one for each old user are observed as long as
-            # that user is, and that one for less than 24 hours, so on no day.
-            if after["observed"] != times * before["observed"] or after["retained"] != before["retained"]:
-                return f"{old['week']}, day {before['day']}: not {times} times the observed and the same retained"
-            # Kind 3, a scale. Output: the same retained among so many times the observed divides the share by that number.
-            if after["rate"] != (None if before["rate"] is None else before["rate"] // times):
-                return f"{old['week']}, day {before['day']}: the rate was not divided by {times}"
+            if after["observed"] != before["observed"] or after["retained"] != before["retained"]:
+                return f"{old['week']}, day {before['day']}: not the observed and the same retained"
+            if after["rate"] != before["rate"]:
+                return f"{old['week']}, day {before['day']}: the rate was not the same"
     return None
 
 
@@ -240,17 +216,11 @@ def _same(data, rng):
 
 
 def _more_users(data, rng):
-    """For each user with a start, some new ones with the same start and no return. Also two users in an earlier week."""
-    spans = _spans(data)
+    """Two users in an earlier week."""
     until, lowest, _ = _range(data)
-    room = min(195 - len(data["users"]), (990 - len(data["events"])) // 2)
-    most = room // max(1, len(spans))
     closing = list(data["closing_types"])
     if not closing:
         closing.append(_new_name({*data["activity_types"], *(event["type"] for event in data["events"])}, "left"))
-    if most < 1:
-        return None
-    times = rng.choice([n for n in (1, 2, 3, 3, 6, 7) if n <= most])
     users, events = [dict(user) for user in data["users"]], [dict(event) for event in data["events"]]
     offsets = {user["id"]: user["utc_offset"] for user in users}
     names = set(offsets)
@@ -261,13 +231,6 @@ def _more_users(data, rng):
         users.append({"id": name, "utc_offset": offset})
         events.extend({"user": name, "type": kind, "at": at} for kind, at in what)
 
-    for old, (event, start, end) in spans.items():
-        for n in range(times):
-            stop = end if n < times - 1 else min(end, start + DAY - SECOND)
-            what = [(event["type"], event["at"])]
-            if stop < until:
-                what.append((rng.choice(closing), _write(stop, rng)))
-            add(offsets[old], *what)
     far = "-"
     if data["activity_types"]:
         before = lowest - rng.randint(3, 5) * 7 * DAY
@@ -284,48 +247,7 @@ def _more_users(data, rng):
         return None
     rng.shuffle(users)
     rng.shuffle(events)
-    return f"more {times} {far}", {**data, "closing_types": closing, "users": users, "events": events}
-
-
-def _unobserved(data, rng):
-    """Every user with a start closes at the end of a day N, or a second before it."""
-    spans = _spans(data)
-    if not spans:
-        return None
-    closing = list(data["closing_types"])
-    if not closing:
-        closing.append(_new_name({*data["activity_types"], *(event["type"] for event in data["events"])}, "left"))
-    day, early = _pick(data, spans, rng), rng.random() < 0.5
-    events = [dict(event) for event in data["events"]]
-    for name, (_, start, end) in spans.items():
-        at = start + (day + 1) * DAY - early * SECOND
-        if at < end:
-            events.append({"user": name, "type": rng.choice(closing), "at": _write(at, rng)})
-    rng.shuffle(events)
-    return f"unobserved {day if early else day + 1}", {**data, "closing_types": closing, "events": events}
-
-
-def _filled(data, rng):
-    """Every user with a start gets an activity event in the first or the last second of day N."""
-    spans = _spans(data)
-    if not spans:
-        return None
-    day = _pick(data, spans, rng)
-    events = [dict(event) for event in data["events"]]
-    for name, (event, start, end) in spans.items():
-        at = start + day * DAY + rng.choice([timedelta(0), DAY - SECOND])
-        if at == start:
-            events.append(dict(event))
-        elif at < end:
-            events.append({"user": name, "type": rng.choice(data["activity_types"]), "at": _write(at, rng)})
-    rng.shuffle(events)
-    return f"filled {day}", {**data, "events": events}
-
-
-def _pick(data, spans, rng):
-    """One of days, if possible one that some user is observed on."""
-    longest = max(end - start for _, start, end in spans.values())
-    return rng.choice([day for day in data["days"] if (day + 1) * DAY <= longest] or data["days"][:1])
+    return f"more {far}", {**data, "closing_types": closing, "users": users, "events": events}
 
 
 def _spans(data):
@@ -359,10 +281,6 @@ def _allowed(data):
     _, lowest, highest = _range(data)
     return (len(data["users"]) <= 200 and len(data["events"]) <= 1000 and highest - lowest <= LONGEST
             and all("2001" <= text[:4] <= "2098" for text in texts))
-
-
-def _heads(output):
-    return [(cohort["week"], cohort["users"]) for cohort in output]
 
 
 def _moved(week, weeks):

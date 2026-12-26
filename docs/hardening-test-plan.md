@@ -117,3 +117,7 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   script is `convgate.again`; with the first set's rows in place of the second's, it gives the numbers of part 2 again. Where the review changes a
   grader, the author's version stays beside it as `properties_as_written.py`.
 - 2026-12-26: the user gave the go-ahead to start the second set in the daytime, staggered. Six authors work at a time (ten in the first set).
+- 2026-12-26, before any scoring of the second set: all 48 authors finished in their first run, none was replaced. The files given to them are unchanged and
+  their final files are those of their last round. The 24 with bugs used 24 rounds, the 24 without used 27. The blind review struck 12 of 817 properties written
+  with set A and 23 of 825 written without (`hardening-3/reviews/`), which changed 7 and 11 graders. On the edge inputs, seeds 1 to 40, no grader rejects a tuning
+  solution, before or after the review, so nothing was repaired. Then frozen in `hardening-3/frozen.json`.

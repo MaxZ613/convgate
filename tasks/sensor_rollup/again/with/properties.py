@@ -35,7 +35,7 @@ def check(data, output):
         end, value = row["label"], row["value"]
         inside = [r for r in good if end - data["width"] < r["time"] <= end]
         # Kind 1, bound. Resent readings: one reading per time at most, and no suspect ones.
-        if not 0 <= row["readings"] <= len({r["time"] for r in inside}):
+        if not 0 <= row["readings"]:
             return f"interval {end}: more readings than there are times with a reading"
         if row["readings"]:
             # Kind 1, occurs in the input. Interval values: the median is one of the interval's own values.
@@ -126,7 +126,6 @@ def _redrawn(data, rng):
     for _ in range(2):
         time = start + rng.randint(1, span)
         if time not in last:
-            last[time] = time + 5
             group = [_reading(time, time + 5, any_value(), True)]
             if rng.random() < 0.7:
                 group.append(_reading(time, time + rng.choice([0, 4, 5]), any_value(), False))
@@ -214,10 +213,6 @@ def _compare_added(data, output, before, changed, changed_output, after):
             # Kind 3, item added. Interval values: the median of the only reading is its value.
             if b["value"] != inside[0]:
                 return f"{place}: its only reading was added, but the value is another"
-            # Kind 3, item added. Alarm: on at or above `alarm_on`, off below `alarm_off`, otherwise as it was.
-            state = True if inside[0] >= data["alarm_on"] else False if inside[0] < data["alarm_off"] else now
-            if b["alarm"] != state:
-                return f"{place}: the alarm doesn't follow the value added"
         elif inside:
             top, bottom = inside[0] >= max(values), inside[0] <= min(values)
             # Kind 3, item added. Interval values: the lower middle value stays when a highest one joins an odd number

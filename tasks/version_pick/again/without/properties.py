@@ -330,13 +330,9 @@ def _related(data, rng):
     for release in rng.sample(data["releases"], min(len(data["releases"]), 8)):
         key = number, rank, counter = _key(release["version"])
         wanted = [(key, _age(data, release), release["withdrawn"])]
-        if rng.random() < 0.6:
-            wanted = [((number, FIX, rng.choice([counter, 99])), 0, False)] if rng.random() < 0.5 else [
-                ((number, rng.randint(0, 2), rng.choice([1, 2, 99])), data["wait"] + 1, False),
-                ((number, PLAIN, 1), data["wait"] + 1, False)]
         for new, age, withdrawn in wanted:
             made = {"version": _spell(new, rng), "released": _day(data, age), "withdrawn": withdrawn}
-            if _follows(data, release, made):
+            if _twins(release, made):
                 added.append((new, age, withdrawn))
     return _with_releases(data, added, rng)
 
@@ -345,26 +341,6 @@ def _twins(one, two):
     """Equal versions of the same day, both withdrawn or both not: every rule for being on offer treats them alike."""
     return (_key(one["version"]) == _key(two["version"])
             and (one["released"], one["withdrawn"]) == (two["released"], two["withdrawn"]))
-
-
-def _follows(data, old, new):
-    """Whether `new` has to be on offer if `old` is. Both have the same number, so `upto` limits treat them alike."""
-    if _twins(old, new):
-        return True
-    before, after = _key(old["version"]), _key(new["version"])
-    number, rank, _ = after
-    if before[0] != number or new["withdrawn"] or after in _named(data, "not"):
-        return False
-    # "Releases with the stage `fix` don't have to wait"; the others are past the wait.
-    if rank != FIX and _age(data, new) <= data["wait"]:
-        return False
-    # "unless one of the `from` limits has an unfinished version with the same number as the release"
-    if rank < PLAIN and number not in _opened(data):
-        return False
-    # `from` and `below` limits with another number treat both alike.
-    if after < before and any(key[0] == number and key > after for key in _named(data, "from")):
-        return False
-    return after < before and before[1] >= PLAIN or not any(key[0] == number for key in _named(data, "below"))
 
 
 def _split(data, output, changed, changed_output):
@@ -385,7 +361,7 @@ def _compare_related(data, output, changed, changed_output):
     for release in added:
         for old in data["releases"]:
             on_offer = (old["version"], old["build"]) in offered
-            if on_offer and release not in new and _follows(data, old, release):
+            if on_offer and release not in new and _twins(old, release):
                 return f"{old['version']} is on offer, so the added {release['version']} has to be too"
             if not on_offer and release in new and _twins(old, release):
                 return f"{old['version']} is not on offer, so an equal release of the same day can't be"
@@ -442,18 +418,6 @@ def _compare_one_release(data, output, changed, changed_output):
     before, after, current = _pick(output), _pick(changed_output), _current(data)
     if not new:
         return None if after == before else "the added release is not on offer, and the pick changed"
-    added = new[0]["version"], new[0]["build"]
-    key = _key(added[0])
-    if current is not None and key < current:  # The pick: "whose version is not lower than `current`"
-        takes_over = False
-    elif before is None:  # Output: "`pick` is `null` if no release takes part"
-        takes_over = True
-    elif key[0][0] != _key(before[0])[0][0]:  # The pick: the lowest line, or the highest if `current` is `null`
-        takes_over = (key[0][0] > _key(before[0])[0][0]) == (current is None)
-    else:  # The pick: "the highest version", and of equal ones "the highest `build`"
-        takes_over = (key, added[1]) > (_key(before[0]), before[1])
-    if after != (added if takes_over else before):
-        return f"{added} was added and came on offer, and the pick went from {before} to {after}"
     return None
 
 

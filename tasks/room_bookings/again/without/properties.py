@@ -185,7 +185,6 @@ def _same(data, rng):
     changed = _copy(data)
     _same_turns(changed, rng)
     for one in changed["series"]:
-        _later_first(changed, one, rng)
         _without_effect(changed, one, rng)
     _rename(changed)
     _new_rooms(changed, rng)
@@ -197,41 +196,6 @@ def _same(data, rng):
         for key in ("skip", "weekdays", "moves"):
             rng.shuffle(one[key])
     return changed
-
-
-# Kind 3, no effect. "Days before `first` are not dates of the series": `first` can go on to any day up to the next date. If
-# it was a date itself, `times` is one less, and its booking must be one that did not take place.
-def _later_first(data, one, rng):
-    first = _date(one["first"])
-    is_date = _day_fits(one, first)
-    unseen = one["first"] in one["skip"] or (
-        one["first"] not in {move["date"] for move in one["moves"]}
-        and (not data["from"] <= one["first"] <= data["to"] or one["first"] in data["closed"]))
-    if is_date and (not unseen or one["times"] == 1):
-        return
-    if one["repeat"] == "weekly":
-        monday = first - first.weekday() * DAY
-        later = [n for n in one["weekdays"] if n > first.isoweekday()]
-        if later:
-            choices = [first + DAY, monday + (min(later) - 1) * DAY]
-        else:
-            monday += 7 * one["every"] * DAY
-            choices = [monday, monday + (min(one["weekdays"]) - 1) * DAY]
-        new = rng.choice(choices)
-    else:
-        new, month = None, first.month - 1
-        while new is None:
-            month += one["every"]
-            if first.year + month // 12 > 2099:
-                return
-            try:
-                new = date(first.year + month // 12, month % 12 + 1, first.day)
-            except ValueError:
-                pass  # "In a month that has no such day, the series has no date."
-    if _fits(data, new):
-        one["first"] = new.isoformat()
-        if is_date and one["times"] is not None:
-            one["times"] -= 1
 
 
 # Kind 3, no effect. "Entries in `skip` and `moves` for days that are not dates of the series have no effect", and "a date
