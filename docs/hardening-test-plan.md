@@ -112,7 +112,7 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   - **It ends here:** no third set, whichever way it comes out.
   - **Scored:** the graders after review, and as written where the review changed them, on the edge inputs only (the model's mistakes, B, set A and the
     right solutions). Their own inputs are left out to save hours.
-- 2026-12-26, before any new author starts: the PC was in standby from 3 AM to 9 AM, so the second set didn't run overnight. Its folders are made
+- 2026-12-26, before any new author starts: the session stood still from 3 AM to 11 AM, probably on a command waiting for approval, so the second set didn't run overnight. Its folders are made
   (`tools/make_author_folders.py again`, numbers in `hardening-3/authors.json`), with the same brief and the same files as the first set. The scoring
   script is `convgate.again`; with the first set's rows in place of the second's, it gives the numbers of part 2 again. Where the review changes a
   grader, the author's version stays beside it as `properties_as_written.py`.
