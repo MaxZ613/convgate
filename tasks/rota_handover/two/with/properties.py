@@ -307,18 +307,6 @@ def _compare_cover(data, output, changed, changed_output):
                 return "somebody else is on call during the last cover"
         elif now != was:
             return "a cover changed who is on call outside its time"
-    old, new = _table(output), _table(changed_output)
-    touched = [(s, e, who) for s, e, who in _segments(output) if s <= b and e >= a]
-    if all(who != person for _, _, who in touched):
-        # Kind 3. Points: a new stretch of its own adds its hours, those on a Saturday or Sunday twice, rounded up.
-        minutes = sum((min(b, day + DAY) - max(a, day)) // MINUTE * (2 if day.weekday() > 4 else 1) for day in _days(a, b))
-        added = -(-minutes // 60)
-        if new[person] != old[person] + added:
-            return "the points of the last cover's person did not grow by those of the cover"
-        # Kind 3, a bound. Points: whoever is replaced in a single stretch loses no more than the cover earns.
-        replaced = [who for s, e, who in touched if s < b and e > a]
-        if len(replaced) == 1 and replaced[0] is not None and new[replaced[0]] < old[replaced[0]] - added:
-            return "the person replaced lost more points than the cover earns"
     return _equal_stretches_equal_points(output, changed_output)
 
 

@@ -168,7 +168,6 @@ def _compare_all_extra(changed, before, after):
     if before.keys() != after.keys():
         return "other weeks or employees after a change of limit, holidays, percentages and rates"
     holidays = set(changed["site"]["holidays"])
-    rates = {employee["id"]: employee["rate"] for employee in changed["employees"]}
     for (week, who), entry in after.items():
         paid, over = entry["paid_minutes"], entry["overtime_minutes"]
         if paid != before[week, who]["paid_minutes"]:
@@ -176,9 +175,6 @@ def _compare_all_extra(changed, before, after):
         # Kind 3. Overtime: with the limit set to 0 all paid minutes are overtime; in a week made all holidays none is.
         if over != (0 if week in holidays else paid):
             return f"{over} of {paid} minutes of {who} in {week} are overtime, with limit 0 and holidays all week or not at all"
-        # Kind 3. Extras, Rounding: every minute now earns the highest percentage, 200, once; a half cent is rounded up.
-        if entry["pay"] != (int(paid) * rates[who] * 300 + 3000) // 6000:
-            return f"pay of {who} in {week} is not {paid} minutes at 200 percent extra"
     return None
 
 
@@ -239,7 +235,6 @@ def _more_work(data, rng):
 
 def _compare_more_work(data, changed, before, after):
     rules, offset = changed["rules"], _offset(changed)
-    rates = {employee["id"]: employee["rate"] for employee in changed["employees"]}
     holidays = {date.fromisoformat(day).toordinal() for day in changed["site"]["holidays"]}
     extra = Counter(map(_key, changed["shifts"])) - Counter(map(_key, data["shifts"]))
     grown = {}
@@ -273,16 +268,6 @@ def _compare_more_work(data, changed, before, after):
         # Kind 3. Overtime: added minutes leave the others as they were, so overtime grows by 0 to all of them.
         if not 0 <= more <= length:
             return f"{length} minutes added to {key} add {more} minutes of overtime"
-        # Kind 3. Extras: the added minutes earn their own rate with the highest percentage that applies (night from 22:00
-        # to 06:00), the others what they earned before. Rounding both amounts leaves less than a cent.
-        plain = rules["night_percent"] if night else 0
-        if holiday:
-            hundredths = length * (100 + max(plain, rules["holiday_percent"]))
-        else:
-            hundredths = length * (100 + plain) + more * (max(plain, rules["overtime_percent"]) - plain)
-        gain = Fraction(hundredths * rates[key[1]], 6000)
-        if not abs(int(now["pay"]) - int(was["pay"]) - gain) < 1:
-            return f"{length} added minutes raise the pay of {key} from {was['pay']} to {now['pay']}, not by {float(gain)}"
     return None
 
 

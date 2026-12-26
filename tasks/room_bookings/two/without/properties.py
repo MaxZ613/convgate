@@ -645,13 +645,12 @@ def _only_gone(data, output, changed_output, is_gone, what):
     return _same_where_untouched(data, output, changed_output)
 
 
-# Kind 3, an earlier `first`. A series has dates "in every `every`-th" week or month, counted from that of `first`, and
-# `times` counts "from its earliest one": with `first` earlier by whole steps, or in the same calendar week, and `times`
-# larger by the dates that come before, the dates from the old `first` on stay.
+# Kind 3, an earlier `first`. A series has dates "in every `every`-th" week or month, counted from that of `first`:
+# with `first` earlier by whole steps, or in the same calendar week, the dates from the old `first` on stay.
 def _change_earlier(data, rng):
     done = False
     for s in data["series"]:
-        if s["stop"] and s["stop"] <= s["first"]:
+        if s["times"] or s["stop"] and s["stop"] <= s["first"]:
             continue
         old = _day(s["first"])
         if s["repeat"] == "weekly":
@@ -659,13 +658,11 @@ def _change_earlier(data, rng):
             if steps == 0:
                 weekday = rng.randint(1, old.isoweekday())
             new = old + timedelta(weekday - old.isoweekday() - 7 * steps * s["every"])
-            more = steps * len(s["weekdays"])
-            more += sum(d < old.isoweekday() for d in s["weekdays"]) - sum(d < weekday for d in s["weekdays"])
         else:
-            new, more = _months_before(old, s["every"]), 1
+            new = _months_before(old, s["every"])
         if new is None or new == old or any(str(new) <= move["date"] < s["first"] for move in s["moves"]):
             continue
-        earlier = s | {"first": str(new), "times": s["times"] and s["times"] + more}
+        earlier = s | {"first": str(new)}
         if _allowed(data | {"series": [*data["series"], earlier]}):
             s.update(earlier)
             done = True

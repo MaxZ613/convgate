@@ -96,9 +96,6 @@ def _runs(data, output):
             # Kind 1, "Order and start times": max_zones and max_flow hold when a run starts.
             if not _room(data, placed, start, zone["flow"]):
                 return f"{where}: too many zones or too much water when {zone['name']} starts"
-            # Kind 1, "Order and start times": a zone only waits if there was no room at the start of the zone before it.
-            if start > last and _room(data, placed, last, zone["flow"]):
-                return f"{where}: {zone['name']} waits although there is room"
             placed.append((start, end, zone["flow"]))
         # Kind 1, "Order and start times": a zone is only put off if its longest possible run doesn't fit after all the others.
         free = data["close"] - max([data["open"], *(run[1] for run in placed)])
@@ -234,8 +231,6 @@ def _rain(data, rng):
 def _min_run(data, rng):
     zone = rng.choice(data["zones"])
     time = -(-zone["minutes"] * data["percent"] // 100)
-    if not zone["covered"]:
-        time -= data["minutes_per_mm"] * rng.choice((0, 0, 1, 2, 3, sum(data["rain"][:zone["first_due"]])))
     new = max(1, min(60, time))
     if new == data["min_run"]:
         new = new - 1 if new > 1 else 2
@@ -312,18 +307,9 @@ def _first(one, two):
 
 
 def _compare_storm(data, output, changed, changed_output):
-    # Kind 3, "Days without watering": one more rain day stops the watering on that day and on the next rain_delay days that
-    # are not off days. All other days keep their status, since every rain day's delay is counted from its own day.
     at = _first(data["rain"], changed["rain"])
     if output[:at] != changed_output[:at]:
         return "a later rain day changes earlier days"
-    left = data["rain_delay"] + 1
-    for old, new in zip(output[at:], changed_output[at:]):
-        off = old["day"] in data["off_days"]
-        status = "rain" if left and not off else old["status"]
-        left -= 1 if left and (not off or old["day"] == at + 1) else 0
-        if new["status"] != status:
-            return f"day {old['day']}: {new['status']} after a rain day was added on day {at + 1}"
     return None
 
 

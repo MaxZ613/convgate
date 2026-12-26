@@ -530,19 +530,13 @@ def _responds(gap, step):
 
 
 def _raised(data, old, changed, new):
-    # Kind 3. One player starts with another rating. The expected score of each game moves by as many points, up for this
-    # player and down for the opponent, and not at all where the difference counts as 400 before and after. A game against
+    # Kind 3. One player starts with another rating.
+    # A game against
     # this player is worth as much more to an opponent without a rating. Nothing else changes.
     before, start = _by_name(data["players"]), _by_name(changed["players"])
     (moved,) = [name for name in before if before[name]["rating"] != start[name]["rating"]]
     step = start[moved]["rating"] - before[moved]["rating"]
     meetings = _rated_pairs(data)[moved]
-    shifts = Counter()
-    for other, times in meetings.items():
-        if before[other]["rating"] is not None:
-            by = step * times * _responds(before[moved]["rating"] - before[other]["rating"], step)
-            shifts[moved] -= by
-            shifts[other] += by
     for name, row in old.items():
         got = new[name]
         if got["games"] != row["games"]:
@@ -557,11 +551,6 @@ def _raised(data, old, changed, new):
         elif name != moved and name not in meetings:
             if got != row:
                 yield f"{name}: changed by the rating of somebody else"
-        else:
-            factor = _factor(data, before[name]["peak"], before[name]["games"])
-            if not _rounding_allows(row["rating"] - before[name]["rating"], got["rating"] - start[name]["rating"],
-                                    factor * shifts[name], 1000):
-                yield f"{name}: the rating change does not follow the rating difference"
 
 
 def _mirror(data, rng):

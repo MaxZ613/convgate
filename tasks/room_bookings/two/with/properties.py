@@ -72,11 +72,10 @@ def check(data, output):
                 if _clash(spans[i], spans[j], gaps[room]):
                     return f"entries {i} and {j} are both granted but clash"
     # Kind 1, "Who gets the room" and "Output": the series named by a refused entry has a granted booking in that room
-    # that clashes with it and can have been considered before it.
+    # that clashes with it.
     for i, row in enumerate(output):
         if not row["granted"] and not any(
             output[j]["series"] == row["blocked_by"] and _clash(spans[i], spans[j], gaps[row["room"]])
-            and min(ranks[j]) < max(ranks[i])
             for j in granted.get(row["room"], [])
         ):
             return f"entry {i}: {row['blocked_by']} has no granted booking that can have blocked it"
@@ -155,7 +154,6 @@ def _rewritten(data, rng):
     new = copy.deepcopy(data)
     limits, open_days = _limits(data), _open_days(data)
     for series in new["series"]:
-        _start_earlier(series, data["from"], limits[0], rng)
         if series["stop"] is not None and rng.random() < 0.8:
             _skip_from_stop(series, data["to"])
         _add_strays(series, data, open_days, limits, rng)
@@ -215,38 +213,6 @@ def _month_on(first, months):
         return date(month // 12, month % 12 + 1, first.day)
     except ValueError:
         return None
-
-
-def _start_earlier(series, begin, low, rng):
-    # Kind 3, "Dates of a series" and "Skipped and moved dates": with `first` earlier in its calendar week, or whole
-    # steps of `every` earlier, the later dates stay the same. The dates gained in front are skipped (or are before the
-    # period and not moved), and `times` grows by their number because skipped dates are among the `times`.
-    first = date.fromisoformat(series["first"])
-    if series["repeat"] == "weekly":
-        monday, step = first - first.weekday() * DAY, 7 * series["every"]
-        back = rng.choice([0, 1, 1, 2])
-        new_first = min(first, monday - back * step * DAY + rng.randint(0, 6) * DAY)
-        gained = [monday + (weekday - 1 - i * step) * DAY for i in range(back + 1) for weekday in series["weekdays"]]
-        gained = [day for day in gained if new_first <= day < first]
-    else:
-        gained, wanted = [], rng.choice([1, 1, 2])
-        for i in range(1, 13):
-            day = _month_on(first, -i * series["every"])
-            if day and len(gained) < wanted:
-                gained.append(day)
-        new_first = min([first, *gained])
-    gained = [day.isoformat() for day in gained]
-    if rng.random() < 0.4:
-        moved = {move["date"] for move in series["moves"]}
-        hidden = [day for day in gained if day >= begin or day in moved]
-    else:
-        hidden = gained
-    skip = sorted({*series["skip"], *hidden})
-    if new_first < low or len(skip) > 20 or (series["times"] or 0) + len(gained) > 200:
-        return
-    series["first"], series["skip"] = new_first.isoformat(), skip
-    if series["times"] is not None:
-        series["times"] += len(gained)
 
 
 def _skip_from_stop(series, end):
@@ -395,23 +361,16 @@ def _compare_added(data, output, changed, changed_output):
                      and changed["from"] <= move["to_date"] <= changed["to"])
     if Counter((row["date"], row["start"]) for row in rows) != wanted:
         return "the added series doesn't have the bookings its moves say"
-    # Kind 3, "Output", blocked_by: an added booking that clashes with bookings granted before it is refused and names the
-    # one that starts earliest.
+    # Kind 3, "Output", blocked_by: an added booking that clashes with bookings granted before it is refused.
     lengths = {series["id"]: series for series in changed["series"]}
     gap = next(room["gap"] for room in changed["rooms"] if room["name"] == added["room"])
     before = [(_span(lengths[row["series"]], row), row["series"]) for row in output
               if row["granted"] and row["room"] == added["room"]]
-    own = [_span(added, row) for row in rows if row["granted"]]
     for row in rows:
         span = _span(added, row)
         clashes = [other for other in before if _clash(span, other[0], gap)]
         if not clashes:
             continue
-        earliest = min(clashes)
         if row["granted"]:
             return "an added booking is granted against one granted before it"
-        if row["blocked_by"] != earliest[1] and not (
-            row["blocked_by"] == added["id"] and any(_clash(span, one, gap) and one < earliest[0] for one in own)
-        ):
-            return "an added booking doesn't name the earliest booking it clashed with"
     return None

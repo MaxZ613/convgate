@@ -87,3 +87,7 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   1.1 MB, too much for one reviewer to judge evenly. So eight fresh reviewers take three tasks each, always both graders of a task, numbered
   and without being told that there are two kinds (`hardening-2/review-brief.md`). They write the cut files themselves, so whoever knows the kinds
   decides nothing. The authors' files are committed as they were before the review.
+- 2026-12-25, before any scoring: the review struck 25 of 805 properties written with set A and 25 of 822 written without
+  (`hardening-2/reviews/`). The cut files are in place. On the edge inputs, seeds 1 to 40, no grader rejects a tuning solution, so no author repaired
+  anything. The same holds on their own inputs (seeds 1 to 15). `convgate.two` gives the stored places of the old hardened grader for all 86
+  bugs of set B (10 seeds each). Then frozen in `hardening-2/frozen.json`.

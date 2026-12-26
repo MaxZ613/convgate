@@ -174,18 +174,10 @@ def _compare_added(data, before, changed, after, rates):
         if new_paid != paid + length:
             return "the minutes of an added short shift are not all paid in its week"
 
-        rate = rates[key[1]]
-        low, high = _percent_minutes(pay, rate) if key in before else (0, 0)
-        new_low, new_high = _percent_minutes(new_pay, rate)
-        night = rules["night_percent"] if start % DAY >= 1320 or start % DAY < 360 else 0
-        others = [other for other in old.get(key[1], []) if other[0] < (key[0] + 7) * DAY]
-        last = all(other[1] <= start for other in others)
         if start // DAY in holidays:
             # 3, Overtime: paid minutes on a holiday use up none of the limit and are never overtime.
             if new_overtime != overtime:
                 return "a shift added on a holiday changes the overtime"
-            # 3, Extras: added minutes on a holiday earn the higher of the holiday and night percentages, others stay.
-            least = most = max(rules["holiday_percent"], night)
         else:
             # 3, Overtime: once the limit is used up, every added minute makes one more minute of overtime.
             if overtime > 0 or rules["weekly_limit"] == 0:
@@ -193,17 +185,6 @@ def _compare_added(data, before, changed, after, rates):
                     return "a shift added to a week with overtime doesn't add its length to it"
             elif new_overtime > length:
                 return "a shift added brings more overtime than its length"
-            if new_overtime == 0:
-                # 3, Extras: added minutes in a week without overtime earn night_percent at night, else no extra.
-                least = most = night
-            elif overtime > 0 and last:
-                # 3, Overtime and Extras: minutes added after all others are overtime and earn the higher percentage.
-                least = most = max(rules["overtime_percent"], night)
-            else:
-                # 3, Extras: each added minute earns its own extra and makes at most one minute overtime.
-                least, most = night, night + rules["overtime_percent"]
-        if new_high < low + length * (100 + least) or new_low > high + length * (100 + most):
-            return "the pay for an added short shift is not what its minutes earn"
     return None
 
 

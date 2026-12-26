@@ -80,12 +80,6 @@ def check(data, output):
     # Kind 2, bound on a total: each user's start is no return, and a return lies in one day only.
     if users + sum(item["retained"] for entry in output for item in entry["retention"]) > len(active):
         return "more starts and retained days than events of an activity type"
-    # Kind 1, lower bound only: a cohort's Saturday is not before the earliest date of any activity event.
-    if output:
-        offsets = {user["id"]: _minutes(user["utc_offset"]) for user in data["users"]}
-        earliest = min(_utc(event["at"]) + timedelta(minutes=offsets[event["user"]]) for event in active).date()
-        if weeks[0] + 6 * DAY < earliest:
-            return "the first week ends before any activity"
     return None
 
 

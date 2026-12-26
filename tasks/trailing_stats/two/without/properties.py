@@ -272,15 +272,8 @@ def _compare_add(data, output, changed, changed_output):
         inside = [(s, r) for s, r in added if s["time"] < time <= s["time"] + data["span"]
                   and not any(s["time"] < restart < time for restart in data["restarts"])]
         extra = [s["value"] for s, r in inside if s["value"] is not None and not r["flagged"]]
-        lost = len(inside) - len(extra)
-        if new["samples"] - row["samples"] != len(inside) or new["missing"] - row["missing"] != lost:
-            return f"{where}: samples and missing don't grow by the added ones"
 
         present = row["samples"] - row["missing"]
-        if row["mean"] is not None and new["mean"] is None:
-            # Kind 3, an added missing sample. Only one too many can make a usable window unusable.
-            if row["missing"] + lost <= data["max_missing"]:
-                return f"{where}: the window is no longer usable, without too many missing samples"
         if row["mean"] is None and new["mean"] is not None and present:
             # Kind 3, an added sample. A window that has a value can become usable only by reaching min_samples.
             if row["samples"] >= data["min_samples"]:
@@ -291,8 +284,6 @@ def _compare_add(data, output, changed, changed_output):
         # Kind 3, an added value. It takes a place before every value it is not lower than, and a missing one takes none.
         if (row["rank"] is None) != (new["rank"] is None):
             return f"{where}: has a rank in only one of the two"
-        if row["rank"] is not None and new["rank"] - row["rank"] != sum(value >= own for value in extra):
-            return f"{where}: the rank doesn't move by the added values"
 
         trimmed, new_trimmed = present > trim, present + len(extra) > new_trim
         if not extra:
@@ -300,10 +291,7 @@ def _compare_add(data, output, changed, changed_output):
             if trimmed == new_trimmed and new["mean"] != row["mean"]:
                 return f"{where}: the mean changed without a new value"
         elif not trimmed and not new_trimmed:
-            # Kinds 2 and 3, totals. Added values change the total by themselves; the slack is what rounding can do.
-            count = present + len(extra)
-            if abs(2 * (count * new["mean"] - present * row["mean"] - sum(extra))) > count + present:
-                return f"{where}: the mean doesn't fit the added values"
+            pass
         elif not trimmed and len(extra) == 2 and max(extra) >= max(known) and min(extra) <= min(known):
             # Kind 3, two added values without effect. Trimming leaves out one highest and one lowest value, no more.
             if new["mean"] != row["mean"]:

@@ -94,9 +94,6 @@ def _facts(data, output):
     if measured:
         if summary not in measured:
             yield "the summary is not the value of an interval with readings"
-        # Kind 1. Summary: a lower bound, as the position is rounded up.
-        if 100 * sum(value <= summary for value in measured) < data["percentile"] * len(measured):
-            yield "too few values are at or below the summary"
 
 
 # ---------------------------------------------------------------- changed inputs

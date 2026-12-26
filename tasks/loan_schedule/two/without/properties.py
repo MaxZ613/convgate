@@ -97,7 +97,7 @@ def check(data, output):
 
 def changes(data, rng):
     made = []
-    for options in ([_add_extras], [_later_loan, _longer_steps]):
+    for options in ([_add_extras], [_longer_steps]):
         made += _first_that_fits(options, data, rng)
     zero = _no_days(data)
     order = [_move_start, _move_due, _close_days, _other_rate]
@@ -143,24 +143,6 @@ def _add_extras(data, rng):
                 amount = data["principal"]
             added.append({"date": day.isoformat(), "amount": amount})
     return {**data, "extras": data["extras"] + added} if added else None
-
-
-def _later_loan(data, rng):
-    count, wanted = data["count"], _day(data["first_due"]).day
-    share, rest = divmod(data["principal"], count)
-    fits = []
-    for k in range(1, count):
-        before, due = _due(data, k - 1), _due(data, k)
-        month_end = before.replace(day=_length(before)).isoformat()
-        if any(extra["date"] <= month_end for extra in data["extras"]):
-            break
-        if due.day == wanted and rest < count - k and data["principal"] - k * share >= 10000:
-            fits.append((k, before, due))
-    if not fits:
-        return None
-    k, before, due = rng.choice(fits[:12])
-    return {**data, "principal": data["principal"] - k * share, "count": count - k, "start": before.isoformat(),
-            "first_due": due.isoformat()}
 
 
 def _longer_steps(data, rng):
@@ -299,19 +281,6 @@ def _compare_add_extras(data, output, changed, changed_output):
     return None
 
 
-def _compare_later_loan(data, output, changed, changed_output):
-    # Kind 3. "Interest days", "Principal", "Order of events": without its first payments, and with their due date as the
-    # start and what is still owed as the principal, the loan goes on just the same.
-    dropped = data["count"] - changed["count"]
-    if len(output) - dropped != len(changed_output):
-        return "the rest of the loan, taken as a loan of its own, has another number of payments"
-    for i, (old, new) in enumerate(zip(output[dropped:], changed_output), dropped):
-        for key in "date", "extra", "interest", "principal", "balance":
-            if old[key] != new[key]:
-                return f"payment {i}: {key} is {old[key]}, but {new[key]} if the rest of the loan is a loan of its own"
-    return None
-
-
 def _compare_longer_steps(data, output, changed, changed_output):
     # Kind 3. "Due dates": with k times the months between payments, payment n falls due with the old payment (n - 1) k + 1.
     return _differ(output[::changed["every"] // data["every"]], changed_output, ["date"])
@@ -371,16 +340,11 @@ def _no_days(data):
 
 def _wrong_step(data, old, new, days, low, high):
     """Kind 3. "Amount": `days` more interest days on a balance from low to high add balance * rate / 10000 * days / 360,
-    apart from the rounding before and after. If there were no days before, only the new rounding is left, and an exact
-    half goes to the even cent."""
+    apart from the rounding before and after."""
     steps = [Fraction(balance * data["rate"] * days, FULL) for balance in (low, high)]
     grown = new["interest"] - old["interest"]
     if not min(steps) - 1 <= grown <= max(steps) + 1:
         return f"payment 0: {days} more interest days change the interest by {grown}, not by about {float(steps[0])}"
-    if _no_days(data) and low == high:
-        off = abs(grown - steps[0])
-        if off > Fraction(1, 2) or off == Fraction(1, 2) and new["interest"] % 2:
-            return f"payment 0: {days} interest days instead of none add {grown}, not {float(steps[0])} rounded"
     return None
 
 

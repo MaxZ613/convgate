@@ -155,12 +155,11 @@ def _new_name(taken, rng):
 
 
 def _additions(data, rng):
-    """Sheets that are not used, other marks for missing, limits moved where nobody is, more cuts, a flat and an empty sheet."""
+    """Sheets that are not used, other marks for missing, more cuts, a flat and an empty sheet."""
     new = deepcopy(data)
     sheets, items = new["sheets"], new["items"]
     for sheet in sheets:
         sheet["answers"] = [a if _is_valid(data, a) else _missing(data, rng) for a in sheet["answers"]]
-    _move_limits(new, rng)
     for _ in range(min(3, 98 - len(sheets)) if sheets else 0):
         _add_unused(new, rng)
     if rng.random() < 0.5:
@@ -187,26 +186,6 @@ def _additions(data, rng):
         cuts.add(rng.randint(size * new["lowest"], size * new["highest"]))
     new["cuts"] = sorted(cuts)
     return new
-
-
-def _move_limits(new, rng):
-    """Moves max_missing and flat_from as far as no sheet that may be used comes to lie on the other side."""
-    gone, same, most = set(), set(), _most_valid(new)
-    for sheet in new["sheets"]:
-        if _count(new, sheet) < most[sheet["person"]]:
-            continue
-        valid = [_is_valid(new, answer) for answer in sheet["answers"]]
-        for name in {item["scale"] for item in new["items"]}:
-            marks = [ok for ok, item in zip(valid, new["items"]) if item["scale"] == name]
-            if any(marks):
-                gone.add(marks.count(False))
-        if len({answer for answer, ok in zip(sheet["answers"], valid) if ok}) == 1:
-            same.add(sum(valid))
-    limit, start = new["max_missing"], new["flat_from"]
-    ends = {max([g for g in gone if g <= limit], default=0), min([g - 1 for g in gone if g > limit], default=40)}
-    new["max_missing"] = rng.choice(sorted(ends - {limit}) or [limit])
-    ends = {max([s + 1 for s in same if s < start], default=1), min([s for s in same if s >= start], default=start)}
-    new["flat_from"] = rng.choice(sorted(ends - {start}) or [start])
 
 
 def _add_unused(new, rng):
@@ -339,8 +318,7 @@ def _spread(row, new_row, factor=1):
 def _after_additions(data, output, changed, changed_output):
     people, new_people = output["people"], changed_output["people"]
     # Kind 3, "One sheet per person" and "Output": a sheet with fewer valid answers, or with as many but before the best, is
-    # not used, so it changes nothing, not even the order. "Answers": all marks for missing count the same. "Scores" and "Flat
-    # sheets": a limit that passes no sheet changes nothing. People who are new come last.
+    # not used, so it changes nothing, not even the order. "Answers": all marks for missing count the same. People who are new come last.
     if _who(new_people[:len(people)]) != _who(people):
         yield "additions without effect changed the people or who is flat"
     # Kind 3, "Scores", "Flat sheets" and "Statistics": nor do they change a score, and the two new people, one flat and one

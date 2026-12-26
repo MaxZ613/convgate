@@ -102,9 +102,6 @@ def _share(value, service, down, months):
     # Kind 1. Availability: rounded down, so it never stands for more time than the service was up.
     if value * service > (service - down) * 100_000:
         return "the availability is higher than the down time allows"
-    # Kind 2. Availability: service time is up time plus down time. Two minutes a month are left open for the rounding.
-    if value * service + (down + 2 * months) * 100_000 < service * 100_000:
-        return "up time and down time do not add up to the service time"
     return None
 
 

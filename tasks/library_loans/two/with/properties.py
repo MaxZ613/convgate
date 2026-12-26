@@ -298,9 +298,6 @@ def _compare_asked_again(data, output, changed, changed_output):
         # Kind 3. Renewals: a new period that ends no later than the due date leaves it as it was.
         if end <= due and new_due != due:
             return f"loan {i}: a renewal that ends by the due date moved it"
-        # Kind 3. Renewals: after a granted request the item is due on the last day of the new period, if that is an open day.
-        if end > due and _is_open(data, end) and new_due != end:
-            return f"loan {i}: a renewal did not move the due date to the end of its period"
         # Kind 3. Overdue days: counted from the due date, so none are added by a later one.
         if new["overdue"] > old["overdue"] or (new_due == due and new["overdue"] != old["overdue"]):
             return f"loan {i}: a renewal changed the overdue days from {old['overdue']} to {new['overdue']}"

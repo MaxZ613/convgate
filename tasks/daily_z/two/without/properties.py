@@ -28,13 +28,13 @@ def check(data, output):
 
 def changes(data, rng):
     replayed = _replay(data, rng)
-    made = [replayed] if replayed else [_twins(data, rng), _swap(data, rng)]
+    made = [replayed] if replayed else [_swap(data, rng)]
     return [change for change in (*made, _same(data, rng)) if change]
 
 
 def compare(name, data, output, changed, changed_output):
     kind, *details = name.split()
-    return {"replay": _compare_replay, "twins": _compare_twins, "swap": _compare_swap, "same": _compare_same}[kind](
+    return {"replay": _compare_replay, "swap": _compare_swap, "same": _compare_same}[kind](
         details, data, output, changed_output)
 
 
@@ -43,7 +43,6 @@ def compare(name, data, output, changed, changed_output):
 # copy the totals stand on other days of the window, and all totals of the input are moved by one constant. The day after
 # each copy is its scored day. What it gets is its role:
 #   member   one of the baseline's own totals, each of them in turn
-#   own      the total it had in `data`
 #   nothing  no events
 #   short    a total, but its baseline keeps at most one total
 #   equal    a total, but its baseline's totals are all made equal
@@ -62,16 +61,13 @@ def _replay(data, rng):
     for day, baseline in options[:5]:
         moved = rng.choice([0, -rng.choice(baseline), rng.randint(-20, 20)])
         baseline = [total + moved for total in baseline]
-        own = totals[day] + moved if day in totals else None
         extras = ["nothing", "short", "equal"]
         rng.shuffle(extras)
-        if own is not None:
-            extras.insert(0, "own")
         blocks = [("member", baseline, total) for total in baseline]
         if _cost(blocks) > MAX_EVENTS:
             continue
         for role in extras:
-            block = _block(role, baseline, own, lookback, rng)
+            block = _block(role, baseline, lookback, rng)
             if len(blocks) < room and _cost([*blocks, block]) <= MAX_EVENTS:
                 blocks.append(block)
         rng.shuffle(blocks)
@@ -79,9 +75,7 @@ def _replay(data, rng):
     return None
 
 
-def _block(role, baseline, own, lookback, rng):
-    if role == "own":
-        return role, baseline, own
+def _block(role, baseline, lookback, rng):
     if role == "nothing":
         return role, baseline, None
     total = rng.choice(baseline) + rng.randint(1, 9)
@@ -133,11 +127,6 @@ def _compare_replay(details, data, output, changed_output):
         entry = changed_output[b * step]
         if role == "member":
             members.append(entry)
-        # Kind 3. Moving every total by one constant, and the baseline's totals to other days of the window, has no effect:
-        # the entry depends on differences to the mean and on the totals of the window, not on their order.
-        elif role == "own":
-            if not _equal(entry, output[index]):
-                return f"day {index} went from {output[index]} to {entry} when its baseline was laid out again"
         # Kind 3. The day lost all its events, or its baseline all totals but one, or the baseline's totals were made equal:
         # "The entry is null if d has no events, if its baseline has fewer than 2 totals, or if all totals are equal".
         elif entry is not None:
@@ -151,44 +140,6 @@ def _compare_replay(details, data, output, changed_output):
         return f"the scores of a baseline's own {n} totals add up to {sum(members)}, not 0"
     if abs(sum(entry * entry for entry in members) - (n - 1)) > 1e-4 * n:
         return f"the squared scores of a baseline's own {n} totals add up to {sum(e * e for e in members)}, not {n - 1}"
-    return None
-
-
-# --- twins ---
-# The window is made twice as long, and the added half gets a copy of each day of the old one.
-
-def _twins(data, rng):
-    first, last = _range(data)
-    lookback, totals = data["lookback"], _totals(data)
-    if lookback > 30:
-        return None
-    by_day = _by_day(data)
-    options = []
-    for day in range(first, last + 1):
-        window = [d for d in range(day - lookback, day) if d in totals]
-        size = 2 * sum(len(by_day[d]) for d in window) + len(by_day.get(day, []))
-        if day in totals and len({totals[d] for d in window}) > 1 and size <= MAX_EVENTS \
-                and day - 2 * lookback >= SAFE_FIRST and day <= SAFE_LAST:
-            options.append((day, window))
-    if not options:
-        return None
-    day, window = rng.choice(options)
-    events = [{"at": _at(d - away, rng), "value": event["value"]}
-              for d in window for away in (0, lookback) for event in by_day[d]]
-    events += [dict(event) for event in by_day[day]]
-    rng.shuffle(events)
-    return f"twins {day - first} {len(window)}", _input(events, first, last, 2 * lookback)
-
-
-def _compare_twins(details, data, output, changed_output):
-    # Kind 3. With a twin for each of the n totals, the mean stays and the sum of squared differences doubles, while the
-    # denominator goes from n - 1 to 2n - 1. So the entry is scaled by a factor that depends on n alone.
-    index, n = map(int, details)
-    before, after = output[index], changed_output[index]
-    if before is None or after is None:
-        return f"day {index} has the entry null, though its baseline has unequal totals"
-    if not _equal(before * math.sqrt((2 * n - 1) / (2 * n - 2)), after):
-        return f"day {index} went from {before} to {after} when each of its {n} baseline totals got a twin"
     return None
 
 

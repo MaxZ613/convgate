@@ -162,44 +162,6 @@ def _restate(data, rng):
     return data
 
 
-# 3, "Marks": `late_percent` percent of `max` is deducted for each day, but at most half of the points. So a late mark and a
-# mark in time that has the points left after the deduction are worth the same.
-def _trade_lateness(data, rng):
-    tops = {a["id"]: a for a in data["assignments"]}
-    traded = False
-    for mark in data["marks"]:
-        assignment, points = tops[mark["assignment"]], mark["points"]
-        if mark["excused"] or not points or rng.random() < 0.2:
-            continue
-        rate = data["late_percent"] * assignment["max"]  # hundredths of a point for each day
-        days = (_day(mark["submitted"]) - _day(assignment["due"])).days
-        if days > 0:
-            if 2 * days * rate >= 100 * points:
-                if points % 2:
-                    continue
-                mark["points"] = points // 2
-            elif days * rate % 100:
-                continue
-            else:
-                mark["points"] = points - days * rate // 100
-            mark["submitted"] = assignment["due"]
-        else:
-            room = (_day(data["as_of"]) - _day(assignment["due"])).days
-            if room < 1:
-                continue
-            days = rng.randint(1, min(room, 12))
-            taken = days * rate
-            if taken % 100 == 0 and taken // 100 <= points and points + taken // 100 <= assignment["max"]:
-                mark["points"] = points + taken // 100
-            elif taken >= 100 * points and 2 * points <= assignment["max"]:
-                mark["points"] = 2 * points
-            else:
-                continue
-            mark["submitted"] = _shift(assignment["due"], days)
-        traded = True
-    return data if traded else None
-
-
 def _unchanged(data, output, changed, changed_output):
     after = _rows(changed_output)
     for student, row in _rows(output).items():
@@ -349,8 +311,7 @@ def _mirrored(data, output, changed, changed_output):
     return None
 
 
-# 3, "Category results", "Dropped marks" and "Total and grade": added bonus points raise the result by those points over the
-# sum of the regular `max` kept, up to 100 percent, and the total by the category's part of that. The dropped marks stay.
+# 3, "Category results", "Dropped marks" and "Total and grade": added bonus points: the dropped marks stay.
 def _add_bonus(data, rng):
     names = [c["name"] for c in data["categories"] if any(a["category"] == c["name"] and not a["bonus"] for a in data["assignments"])]
     if not names or len(data["assignments"]) > 39:
@@ -370,38 +331,21 @@ def _add_bonus(data, rng):
 
 def _bonus_added(data, output, changed, changed_output):
     added = _added(data, changed)
-    points = next(m["points"] for m in changed["marks"] if m["assignment"] == added["id"])
-    weights = {c["name"]: c["weight"] for c in data["categories"]}
-    tops = {a["id"]: a["max"] for a in data["assignments"]}
-    entries, after, name = _entries(data), _rows(changed_output), added["category"]
+    after, name = _rows(changed_output), added["category"]
     for student, row in _rows(output).items():
         other = after[student]
         if [x["dropped"] for x in row["lines"].values()] != [x["dropped"] for x in other["lines"].values()]:
             return f"{student}: a bonus mark changes which marks are dropped"
         if any(line != other["lines"][key] for key, line in row["lines"].items() if key != name):
             return f"{student}: a bonus mark changes another category"
-        old, new = row["lines"][name]["result"], other["lines"][name]["result"]
+        old = row["lines"][name]["result"]
         if old is None:
             if row != other:
                 return f"{student}: a bonus mark alone has an effect"
             continue
-        kept = _counted(data, entries, student, name) - set(row["lines"][name]["dropped"])
-        rise = Fraction(1000 * points, sum(tops[key] for key in kept))
-        part = Fraction(weights[name], sum(weights[key] for key, line in row["lines"].items() if line["result"] is not None))
-        gain = other["total"] - row["total"]
-        if new < 1000:
-            if not _rises(new - old, rise) or not _rises(gain, rise * part):
-                return f"{student}: result or total does not rise by the bonus points"
-        elif old + rise < 999 or gain < 0 or abs(gain - (1000 - old) * part) > 1 + part:
-            return f"{student}: result or total does not rise up to the limit"
         if _place(changed, other["grade"]) > _place(data, row["grade"]):
             return f"{student}: a bonus mark makes the grade worse"
     return None
-
-
-def _rises(difference, rise):
-    """Whether two numbers rounded half up can differ by this, if the exact ones differ by `rise`."""
-    return difference == rise if rise.denominator == 1 else abs(difference - rise) < 1
 
 
 # 3, "Dropped marks": with `drop` one higher, one more mark is dropped, unless only one is kept. The marks dropped before
@@ -633,7 +577,6 @@ def _below(result, minimum):
 MAKERS = {
     "rearranged": (_rearrange, _rearranged),
     "marks restated": (_restate, _unchanged),
-    "lateness traded": (_trade_lateness, _unchanged),
     "category without regular marks added": (_add_category, _category_added),
     "points divided": (_divide, _divided),
     "marks mirrored": (_mirror, _mirrored),

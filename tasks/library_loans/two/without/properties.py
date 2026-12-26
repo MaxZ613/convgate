@@ -368,10 +368,6 @@ def _compare_requests(data, output, changed, changed_output):
         # Kind 3 (request added after all others): a granted request is one more renewal, also if the due date stays.
         if after["renewals"] != before["renewals"] + 1:
             return f"loan {i}: one more granted request is not one more renewal"
-        # Kind 3 (request added after all others): the due date becomes the end of the new period, moved to an open day,
-        # unless the loan had a later one.
-        if _number(after["due"]) != max(due, calendar.next_open(day + kind["renewal_days"] - 1)):
-            return f"loan {i}: the added renewal gives another due date"
         # Kind 3 (due date moved): the open days up to the new due date are no longer overdue days.
         if _bad_overdue(before["overdue"], -calendar.count(due, _number(after["due"])), grace, grace, after["overdue"]):
             return f"loan {i}: the overdue days don't fit the later due date"
@@ -402,13 +398,6 @@ def _compare_loans(data, output, changed, changed_output):
             difference = calendar.count(end, check_in) - calendar.count(check_in, end)
             if _bad_overdue(old["overdue"], difference, grace, grace, row["overdue"]):
                 return "the overdue days of a copy don't fit its later return"
-        # Kind 3 (an item added that the member returns last): it adds a suspension of as many days as it has overdue
-        # days, from the day after check-in or after the end of the suspension that is still running.
-        expected = before.get(member)
-        if row["overdue"]:
-            expected = max(before.get(member, 0), check_in) + row["overdue"]
-        if after.get(member) != expected:
-            return f"{member}: the suspension doesn't fit the added loan"
     return _others_changed(output, changed_output, touched)
 
 

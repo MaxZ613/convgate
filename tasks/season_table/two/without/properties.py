@@ -331,7 +331,6 @@ def _compare_finale(data, old, changed, new):
     last = all(e["day"] < event["day"] for e in data["events"])
     players = _by_player(data)
     first = sum(r["place"] == 1 for r in event["results"])
-    second = sum(r["place"] is not None for r in event["results"]) - first
     for r in event["results"]:
         a, b, place = old[r["player"]], new[r["player"]], r["place"]
         # Kind 3. The new result is a start, and min_starts rose by one too.
@@ -342,14 +341,10 @@ def _compare_finale(data, old, changed, new):
             if (a["points"], a["dropped"]) != (b["points"], b["dropped"]):
                 return "finale: a disqualification that uses up the added result changed points or dropped"
             continue
-        # Kind 3. The effect of the added result: the points of the places taken up together, divided by the number of
-        # tied players and rounded down; half of that, rounded up, until the cut-off.
-        worth = sum(points[:first]) // first if place == 1 else sum(points[first:first + second]) // second
-        worth = (worth + 1) // 2 if early else worth
         out = sum(span is None for span in players[r["player"]].values())
         if a["starts"] <= best:
             # Kind 3. All results count, before and after.
-            if b["points"] != a["points"] + worth or b["dropped"]:
+            if b["dropped"]:
                 return "finale: a player without dropped results did not get exactly the added result"
         elif out > best:
             # Kind 3. Disqualifications still use up all of best, so the added result is dropped.
@@ -357,11 +352,11 @@ def _compare_finale(data, old, changed, new):
                 return "finale: disqualifications use up best, but the added result was not just dropped"
         elif last and first == 1 and place == 1 and not early:
             # Kind 3. Nothing earns more than an unshared win on the last day, so the result added to best is that one.
-            if b["points"] != a["points"] + worth or b["dropped"] != a["dropped"]:
+            if b["points"] != a["points"] + points[0] or b["dropped"] != a["dropped"]:
                 return "finale: the added win did not simply count"
         else:
             # Kind 3. One result more counts, and those with the most points do.
-            if b["points"] < a["points"] + worth or len(b["dropped"]) != len(a["dropped"]):
+            if len(b["dropped"]) != len(a["dropped"]):
                 return "finale: the added result or a better one should count"
             if not set(b["dropped"]) <= {*a["dropped"], event["day"]}:
                 return "finale: a result that counted is dropped although one more counts"

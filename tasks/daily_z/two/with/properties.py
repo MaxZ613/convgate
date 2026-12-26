@@ -3,8 +3,7 @@
 Days are day numbers (date.toordinal) in UTC throughout. The name of a change says which days it is about.
 """
 from datetime import date, datetime
-from itertools import combinations
-from math import isfinite, sqrt
+from math import isfinite
 
 DAY = 24 * 3600
 LOW, HIGH = date(2000, 1, 1).toordinal(), date(2099, 12, 31).toordinal()
@@ -63,8 +62,6 @@ def compare(name, data, output, changed, changed_output):
     elif kind == "rearranged":
         # Kind 3, new order and items without effect: the baseline is "the list of totals of the lookback calendar days
         # just before d", so it does not matter which of these days has which total, and days outside have no effect.
-        # Where three totals were mirrored about their own mean, the sum and the sum of squares are conserved, and with
-        # them the mean and the deviation.
         day = int(about[0])
         if not _close(old[day], new[day]):
             return f"entry of {_text(day)} changed from {old[day]} to {new[day]}"
@@ -73,7 +70,6 @@ def compare(name, data, output, changed, changed_output):
         # Kind 3, every day became two days with the same total, and lookback doubled: each baseline holds all its
         # totals twice.
         start, end = int(about[0]), int(about[1])
-        days = {_utc(event["at"])[0] for event in data["events"]}
         for day in range(start, end + 1):
             before, after = old[day], new[start + 2 * (day - start)]
             # "null if d has no events, if its baseline has fewer than 2 totals, or if all totals are equal": a number
@@ -85,10 +81,6 @@ def compare(name, data, output, changed, changed_output):
             # "with n - 1 in the denominator": the mean stays, the deviation shrinks, so an entry moves away from 0.
             if abs(before) > 1e-3 and not abs(after) > abs(before):
                 return f"entry of {_text(day)} did not grow with every day doubled: {before}, {after}"
-            # The same rule: twice the squares over 2n - 1 in place of n - 1 scales the entry by a factor of n alone.
-            n = sum(day - lookback <= d < day for d in days)
-            if n >= 2 and not _close(before * sqrt((2 * n - 1) / (2 * n - 2)), after):
-                return f"entry of {_text(day)} went from {before} to {after} with its {n} totals doubled"
 
     elif kind == "touched":
         # One day's total was raised by a known amount, and all events of a later day were taken away.
@@ -178,19 +170,6 @@ def _rearranged(data, rng):
     full = [d for d in window if d in days]
     result = {d: events for d, events in days.items() if d not in window}
     inside = {d: days[d] for d in full}
-
-    sums = {d: sum(value for _, value in inside[d]) for d in full}
-    triples = [t for t in combinations(full[:12], 3)
-               if sum(sums[d] for d in t) % 3 == 0 and all(3 * sums[d] != sum(sums[e] for e in t) for d in t)]
-    if triples:
-        three = rng.choice(triples)
-        mean = sum(sums[d] for d in three) // 3
-        try:
-            mirrored = {d: _raise(inside[d], 2 * (mean - sums[d]), rng) for d in three}
-            if len(data["events"]) + sum(len(mirrored[d]) - len(inside[d]) for d in three) <= 100:
-                inside.update(mirrored)
-        except NoFit:
-            pass
 
     if full:
         places = [day - lookback] + rng.sample(window[1:], len(full) - 1)

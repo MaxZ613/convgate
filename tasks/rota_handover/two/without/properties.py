@@ -515,7 +515,7 @@ def _compare_cover_added(data, output, changed, changed_output):
     points, changed_points = _points(output), _points(changed_output)
     if changed_rows != _redrawn(rows, [(start, end, person)]):
         return "a cover added at the end did not do just what a cover does"
-    # Kind 3 (an item added whose whole effect the spec states). Points: a stretch more, within one date or so short that it
+    # Kind 3 (an item added whose whole effect the spec states). Points: a stretch more, so short that it
     # can't give more than one point, adds its hours, twice on a Saturday or Sunday, rounded up.
     minutes = (end - start) // MINUTE
     own = [row for row in rows if row[2] == person]
@@ -523,8 +523,6 @@ def _compare_cover_added(data, output, changed, changed_output):
         gain = None
         if minutes <= 30:
             gain = 1
-        elif (end - MINUTE).date() == start.date():
-            gain = (minutes * (2 if start.weekday() >= 5 else 1) + 59) // 60
         if gain is not None and changed_points[person] - points[person] != gain:
             return f"a stretch of {minutes} minutes more did not give {person} {gain} points more"
     return _same_people_same_points(rows, points, changed_rows, changed_points)

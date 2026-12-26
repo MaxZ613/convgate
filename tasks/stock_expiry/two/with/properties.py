@@ -331,7 +331,6 @@ def _newcomers(data, rng):
 
 
 def _compare_newcomers(notes, data, output, changed, changed_output):
-    place = {batch["id"]: i for i, batch in enumerate(changed["batches"])}
     batches = {batch["id"]: batch for batch in changed["batches"]}
     chosen = {data["orders"][number]["product"]: (number, name) for number, name in notes}
     for i, order in enumerate(data["orders"]):
@@ -345,33 +344,16 @@ def _compare_newcomers(notes, data, output, changed, changed_output):
         old, new = output["orders"][number], changed_output["orders"][number]
         whole = [{"id": name, "units": need}]
 
-        def rank(other, left):
-            return _last_day(batches[other]["expires"]), left, place[other]
-
         if units >= need:
-            # Kind 3. Rule: an order is taken from a single batch that has enough, the first of them in the sequence: by last
-            # day, then fewest units left, then as listed. The added batch has enough.
-            if old and len(old) == 1:
-                holder = old[0]["id"]
-                ahead = rank(name, units) < rank(holder, _left(data, output, number, holder))
-                if new != (whole if ahead else old):
-                    return "an added batch with enough units is not treated by its place in the sequence"
-            elif new != whole:
+            # Kind 3. Rule: an order is taken from a single batch that has enough.
+            # The added batch has enough.
+            if not (old and len(old) == 1) and new != whole:
                 return "an order that no single batch had enough for is not taken from an added one that has"
         elif old and len(old) == 1:
             # Kind 3. Rule: an order is taken from a single batch with enough units; the added one has too few.
             if new != old:
                 return "an added batch with too few units changes an order taken from a single batch"
-        elif old:
-            # Kind 3. Rule: the batches are used in sequence, so one that comes after the last one used has no effect, and one
-            # that comes before it is used.
-            end = old[-1]["id"]
-            if rank(name, units) > rank(end, _left(data, output, number, end)):
-                if new != old:
-                    return "an added batch at the end of the sequence changes a split order"
-            elif name not in [part["id"] for part in new or []]:
-                return "an added batch ahead in the sequence is not used by a split order"
-        elif new and name not in [part["id"] for part in new]:
+        elif not old and new and name not in [part["id"] for part in new]:
             # Kind 3. Rule: an order for more than all batches hold is turned down, so only the added units can change that.
             return "an order that was turned down is now served without the added batch"
     return None

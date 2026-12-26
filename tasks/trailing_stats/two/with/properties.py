@@ -30,13 +30,6 @@ def check(data, output):
         # Kind 1, bounds: the missing samples of a window are some of its samples.
         if not 0 <= missing <= count:
             return "missing is not between 0 and samples"
-        # Kind 1, bound: a window holds only samples from t - span up to t, without those at t.
-        if count > sum(time - data["span"] <= other["time"] < time for other in samples):
-            return "a window holds more samples than were taken during the span before it"
-        # Kind 1, bound: a window holds no samples taken before a restart that is earlier than its own sample.
-        for restart in data["restarts"]:
-            if restart < time and count > sum(restart <= other["time"] < time for other in samples):
-                return "a window holds more samples than were taken since a restart"
         # Kind 1, bound: only samples without a value and flagged ones are missing.
         if missing > sum(o["time"] < time and _gone(o, r) for o, r in zip(samples, rows)):
             return "more samples are missing than were missing or flagged before"

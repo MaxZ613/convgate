@@ -57,13 +57,6 @@ def check(data, output):
 
     owed, used = data["principal"], 0
     for n, (day, row) in enumerate(zip(days, output)):
-        # Kind 1 (an upper bound), "Interest": a later period has at most 30 days a month. The first has at most 2 more
-        # than the calendar has.
-        most = 30 * data["every"]
-        if n == 0:
-            most = (_due(data, 0) - date.fromisoformat(data["start"])).days + 2
-        if row["interest"] * YEAR > owed * data["rate"] * most + YEAR // 2:
-            return f"payment {n} has too much interest"
         # Kind 2, "Order of events": what was owed is the extra, the principal part and the new balance together.
         if owed != row["extra"] + row["principal"] + row["balance"]:
             return f"payment {n}: the amounts don't add up"
@@ -189,29 +182,12 @@ def _first_due(data, rng):
     return "first_due", {**_copy(data), "first_due": date(year, month, first.day).isoformat()}
 
 
-def _rest(data, rng):
-    count, regular = data["count"], data["principal"] // data["count"]
-    wanted = int(data["first_due"][8:])
-    found = []
-    for n in range(1, count):
-        before, due, left = _due(data, n - 1), _due(data, n), data["principal"] - n * regular
-        if any(extra["date"][:7] <= before.isoformat()[:7] for extra in data["extras"]):
-            break
-        if due.day == wanted and left >= 10000 and left // (count - n) == regular:
-            found += [(n, before, due, left)] * (6 if before.day != wanted else 1)
-    if not found:
-        return None
-    n, before, due, left = rng.choice(found)
-    return f"rest {n}", {**_copy(data), "principal": left, "start": before.isoformat(), "first_due": due.isoformat(),
-                         "count": count - n}
-
-
 def _copy(data):
     return {**data, "holidays": list(data["holidays"]), "extras": [dict(extra) for extra in data["extras"]]}
 
 
 def changes(data, rng):
-    makers = [_same, _rate, _rate, _extra, _extra, _holiday, _start, _rest, _first_due]
+    makers = [_same, _rate, _rate, _extra, _extra, _holiday, _start, _first_due]
     rng.shuffle(makers)
     found = {}
     for make in makers:
@@ -257,11 +233,6 @@ def compare(name, data, output, changed, changed_output):
         # Kind 3, "Interest days": a first due date one month later, on the same day, is 30 days more.
         if not _more_days(data, output[0], changed_output[0], 30):
             return "a first due date a month later changed the first interest by the wrong number of days"
-    if kind == "rest":
-        # Kind 3, "Due dates", "Interest days" and "Principal": the loan taken up again at a due date, with what is still
-        # owed, goes on with the same payments, as each period runs from due date to due date.
-        if output[int(values[0]):] != changed_output:
-            return "the rest of the loan is not the same as a loan of its own"
     return None
 
 

@@ -237,10 +237,6 @@ def _one_more(data, rng):
 def _compare_one_more(data, old, changed, new):
     period, limit = changed["periods"][-1], data["pair_limit"]
     present = _present(period)
-    away = dict.fromkeys(old, 0)
-    for games in data["periods"]:
-        there = _present(games)
-        away = {name: 0 if name in there else number + 1 for name, number in away.items()}
     counts, low, high = defaultdict(int), defaultdict(int), defaultdict(int)
     for pair, games in _pairs(period).items():
         for name, other in (pair, pair[::-1]):
@@ -277,13 +273,10 @@ def _compare_one_more(data, old, changed, new):
             factor = _factor(data, was)
             if not _nearest(factor * low[name]) <= change <= _nearest(factor * high[name]):
                 return f"{name}: the added games can't change the rating by {change}"
-        elif name in present or away[name] < data["grace"] or was["rating"] <= data["floor"]:
-            # Kind 3. Periods without play: no loss for who takes part, within `grace`, or at or below `floor`.
+        elif name in present or was["rating"] <= data["floor"]:
+            # Kind 3. Periods without play: no loss for who takes part, or at or below `floor`.
             if change:
                 return f"{name}: the added period must not change the rating"
-        # Kind 3. Periods without play: one more missed period after `grace` costs `decay` points, down to `floor`.
-        elif now["rating"] != max(data["floor"], was["rating"] - data["decay"]):
-            return f"{name}: the added period without play must cost decay points"
         # Kind 3. Peak: raised at the end of the added period if the new rating is higher.
         if now["peak"] != max(was["peak"], now["rating"]):
             return f"{name}: the peak after the added period is wrong"

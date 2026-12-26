@@ -155,7 +155,7 @@ def _ranks(data):
 
 def _same(data, rng):
     data = deepcopy(data)
-    steps = (_move_points, _add_lowest, _add_category, _add_without_effect, _add_bonus_without_effect, _rewrite_entries,
+    steps = (_move_points, _add_category, _add_without_effect, _add_bonus_without_effect, _rewrite_entries,
              _move_due, _trade_days, _scale_weights, _scale_points, _reorder, _shift_dates)
     for step in steps:
         if rng.random() < 0.75:
@@ -197,59 +197,6 @@ def _move_points(data, rng):
                 points = rng.randint(0, min(giver["points"], a["max"] - taker["points"]))
                 giver["points"] -= points
                 taker["points"] += points
-
-
-def _add_lowest(data, rng):
-    # Kind 3. Dropped marks: a new mark that comes before all others in the order of dropping is dropped when `drop` is one
-    # higher, and the other marks are dropped as before. A student without a regular mark is excused from it.
-    entries, as_of = _entries(data), date.fromisoformat(data["as_of"])
-    fitting = [c for c in data["categories"] if c["drop"] < 10 and any(
-        _counted(data, entries, s, c["name"]) for s in data["students"])]
-    if not fitting or len(data["assignments"]) >= 40:
-        return
-    c = rng.choice(fitting)
-    regular = {s: _counted(data, entries, s, c["name"]) for s in data["students"]}
-    percent = data["late_percent"]
-    way = rng.choice(("missing", "past", "future", "late", "late"))
-    halved = False
-    due, submitted = as_of - timedelta(days=rng.randint(1, 9)), None
-    if way == "missing":
-        due = as_of - timedelta(days=1)
-    elif way == "future":
-        due = min(LAST, as_of + timedelta(days=rng.randint(0, 9)))
-    elif way == "late" and percent:
-        due, halved = as_of - timedelta(days=-(-50 // percent)), True
-    if due < FIRST:
-        due, halved = as_of, False
-    submitted = as_of if halved else min(due, as_of)
-    tops = [a["max"] for marks in regular.values() for a, _ in marks]
-    for top, first in ((rng.choice([100, *tops]), rng.random() < 0.5), (100, True)):
-        points = {s: _lowest_points(data, marks, top, first, 2 if halved else 1) for s, marks in regular.items() if marks}
-        if None not in points.values():
-            break
-    name = _new_id(data, rng)
-    new = {"id": name, "category": c["name"], "max": top, "due": due.isoformat(), "bonus": False}
-    data["assignments"].insert(0 if first else len(data["assignments"]), new)
-    for s in data["students"]:
-        if s not in points:
-            data["marks"].append(_entry(s, name, top, submitted.isoformat(), True))
-        elif way != "missing" or due >= as_of:
-            data["marks"].append(_entry(s, name, points[s], submitted.isoformat()))
-    c["drop"] += 1
-
-
-def _lowest_points(data, marks, top, first, divisor):
-    """The most points for which a mark out of `top`, worth points / divisor, is dropped before all `marks`; else None."""
-    for points in range(top, -1, -1):
-        for a, m in marks:
-            # never less than half of the points is left
-            share, over = _given(m), a["max"] * (1 if _on_time(data, [(a, m)]) else 2)
-            mine, other = points * over, share * top * divisor
-            if mine > other or mine == other and (top < a["max"] or top == a["max"] and not first):
-                break
-        else:
-            return points
-    return None
 
 
 def _add_category(data, rng):
@@ -404,13 +351,6 @@ def _shift_dates(data, rng):
 def _compare_same(data, output, changed, changed_output):
     # Kinds 2 and 3, as said at each step of "same": totals, grades, results and the old dropped marks stay.
     old_ids = {a["id"] for a in data["assignments"]}
-    old_drop = {c["name"]: c["drop"] for c in data["categories"]}
-    raised = {c["name"] for c in changed["categories"] if c["drop"] != old_drop.get(c["name"], c["drop"])}
-    excused = {(m["student"], m["assignment"]) for m in changed["marks"] if m["excused"]}
-    lowest = None
-    if raised:
-        # the added mark stands first or last among the assignments of its category, with an entry for each student or none
-        lowest = _added_lowest(data, changed, next(iter(raised)))
     for student, before, after in _pairs(output, changed_output):
         if (before["total"], before["grade"]) != (after["total"], after["grade"]):
             return f"{student}: total or grade changed though nothing that matters did"
@@ -425,18 +365,6 @@ def _compare_same(data, output, changed, changed_output):
                 return f"{student}, {name}: the result changed though nothing that matters did"
             if {i for i in line["dropped"] if i in old_ids} != set(old[name]["dropped"]):
                 return f"{student}, {name}: other marks are dropped though nothing that matters changed"
-            if name in raised and (student, lowest) not in excused and lowest not in line["dropped"]:
-                return f"{student}, {name}: the added lowest mark {lowest} is not dropped"
-    return None
-
-
-def _added_lowest(data, changed, category):
-    """The id of the added regular assignment of the category that counts for some student."""
-    old, entries = {a["id"] for a in data["assignments"]}, _entries(changed)
-    for s in changed["students"]:
-        for a, _ in _counted(changed, entries, s, category):
-            if a["id"] not in old:
-                return a["id"]
     return None
 
 
@@ -480,8 +408,7 @@ def _mirror(data, rng):
 
 
 def _compare_mirror(data, output, changed, changed_output):
-    entries, ranks, last = _entries(data), _ranks(data), len(data["grades"]) - 1
-    limits = {g["from"] * 10 for g in data["grades"][:-1]}
+    entries = _entries(data)
     for student, before, after in _pairs(output, changed_output):
         mirrored, old, new = _mirrored(data, entries, student), _lines(before), _lines(after)
         if mirrored is None:
@@ -489,7 +416,6 @@ def _compare_mirror(data, output, changed, changed_output):
             if before["total"] != after["total"] or before["categories"] != after["categories"]:
                 return f"{student}: total or results depend on the limits, the minimums or another student"
             continue
-        whole, equal = {}, 0
         for c in data["categories"]:
             name = c["name"]
             if name not in mirrored:
@@ -498,31 +424,15 @@ def _compare_mirror(data, output, changed, changed_output):
                 continue
             if old[name]["result"] is None or new[name]["result"] is None:
                 return f"{student}, {name}: no result in spite of a regular mark"
-            points = sum(_given(m) for _, m in mirrored[name])
-            top = sum(a["max"] for a, _ in mirrored[name])
             # Kind 2. Category results: the points and the missing points add up to the sum of `max`, so the two results add
-            # up to 100 percent. Output: an exact half is rounded up, in both, which needs a sum of `max` divisible by 16.
+            # up to 100 percent. Output: an exact half is rounded up, in both.
             both = old[name]["result"] + new[name]["result"]
-            allowed = {1000} if top % 16 else {1001} if top in (16, 80, 400) and points % 2 else {1000, 1001}
+            allowed = {1000, 1001}
             if both not in allowed:
                 return f"{student}, {name}: a result and its mirror image add up to {both} tenths"
-            whole[name] = 100 * points % top == 0
-            equal += whole[name] and old[name]["result"] == 10 * c["minimum"]
         # Kind 2. Total: the average of mirrored results is the mirrored average, each rounded with halves up.
         if before["total"] + after["total"] not in (1000, 1001):
             return f"{student}: a total and its mirror image do not add up to 100 percent"
-        # Kind 3. Grade: a total that is no limit reaches as many limits as its mirror image misses, and a result that is not
-        # its minimum is below it either before or after. Each equality takes one step away. Results are exact, not rounded.
-        most = last + len(mirrored) - equal
-        least = most
-        if before["total"] in limits:
-            if len(whole) > 1:
-                least -= 1
-            elif all(whole.values()):
-                most, least = most - 1, least - 1
-        one, two = ranks[before["grade"]], ranks[after["grade"]]
-        if one + two > most or last not in (one, two) and one + two < least:
-            return f"{student}: the grades {before['grade']} and, mirrored, {after['grade']} do not fit together"
     return None
 
 
@@ -625,29 +535,18 @@ def _minimums(data, rng):
     return changed
 
 
-def _is_exact(data, entries, student, category):
-    """Whether the result is known to be a whole percent: full marks, or nothing dropped or late and points to match."""
-    regular = _counted(data, entries, student, category["name"])
-    if _full(data, regular):
-        return True
-    every = regular + _counted(data, entries, student, category["name"], True)
-    if category["drop"] and len(regular) > 1 or not _on_time(data, every) or not regular:
-        return False
-    return 100 * sum(_given(m) for _, m in every) % sum(a["max"] for a, _ in regular) == 0
-
-
-def _steps(data, row, exact):
-    """The lowest and highest number of results below their minimum. A rounded result equal to it may be either, unless exact."""
+def _steps(data, row):
+    """The lowest and highest number of results below their minimum. A rounded result equal to it may be either."""
     low = high = 0
     for c, line in zip(data["categories"], row["categories"]):
         if line["result"] is not None:
             low += line["result"] < 10 * c["minimum"]
-            high += line["result"] < 10 * c["minimum"] or line["result"] == 10 * c["minimum"] and not exact[c["name"]]
+            high += line["result"] < 10 * c["minimum"] or line["result"] == 10 * c["minimum"]
     return low, high
 
 
 def _compare_minimums(data, output, changed, changed_output):
-    entries, ranks, last = _entries(data), _ranks(data), len(data["grades"]) - 1
+    ranks, last = _ranks(data), len(data["grades"]) - 1
     for student, before, after in _pairs(output, changed_output):
         # Kind 3. Total and category results: they don't depend on the minimums.
         if before["total"] != after["total"] or before["categories"] != after["categories"]:
@@ -656,10 +555,9 @@ def _compare_minimums(data, output, changed, changed_output):
             continue
         # Kind 3. Grade: one step for each result below its minimum, never beyond the last grade. So the two grades differ
         # by the difference in steps, unless one is the last.
-        exact = {c["name"]: _is_exact(data, entries, student, c) for c in data["categories"]}
         starts = []
         for side, row in ((data, before), (changed, after)):
-            low, high = _steps(side, row, exact)
+            low, high = _steps(side, row)
             rank = ranks[row["grade"]]
             starts.append((max(0, rank - high), last if rank == last else rank - low))
         if max(low for low, _ in starts) > min(high for _, high in starts):
