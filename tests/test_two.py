@@ -44,6 +44,16 @@ def test_changed_inputs_that_are_not_allowed_are_left_out(folder):
     assert {case.data for case in streams[0]} == {99, 100} and len(streams[0]) == 200
 
 
+def test_a_generator_that_crashes_draws_again(folder):
+    own = folder / "two" / "with" / "targeted_inputs.py"
+    own.write_text("def generate(rng): return [7][rng.randint(0, 1)]", encoding="utf-8")
+    streams, _ = two.setup(folder, "with", "own", (1,))
+    assert {case.data for case in streams[0] if case.parent is None} == {7}
+    own.write_text("def generate(rng): return [][0]", encoding="utf-8")
+    with pytest.raises(IndexError):
+        two.setup(folder, "with", "own", (1,))
+
+
 def test_the_edge_check_names_a_property_that_rejects_a_right_solution(folder):
     assert two.edge_check(folder, "without") == []
     (folder / "edge_inputs.py").write_text("def generate(rng): return 20", encoding="utf-8")

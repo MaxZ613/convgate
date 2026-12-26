@@ -91,3 +91,7 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   (`hardening-2/reviews/`). The cut files are in place. On the edge inputs, seeds 1 to 40, no grader rejects a tuning solution, so no author repaired
   anything. The same holds on their own inputs (seeds 1 to 15). `convgate.two` gives the stored places of the old hardened grader for all 86
   bugs of set B (10 seeds each). Then frozen in `hardening-2/frozen.json`.
+- 2026-12-25, during the scoring, before anyone looked at a score: the own generator of uptime_report, written with set A, crashes on 1 of its
+  40 scoring seeds (1013). All 96 streams were tried; no other crashes. `convgate.two` now draws again after a crash, as it does for an input
+  that isn't allowed. The author's file is unchanged, and so is every stream that didn't crash, so the rows already scored stay. The main result
+  uses the edge inputs and isn't touched. `hardening-2/frozen.json` has the script's new hash; every grader's hash is the same as before.

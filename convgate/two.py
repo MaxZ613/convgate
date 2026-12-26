@@ -34,12 +34,25 @@ def allowed_changes(changes, problem):
     return lambda data, rng: [(name, changed) for name, changed in changes(data, rng) if not problem(changed)]
 
 
+def without_crashes(generate):
+    """The generator, drawing again where an author's code crashes, as for an input that isn't allowed. At most 100 times in a row."""
+    def draw(rng):
+        for _ in range(99):
+            try:
+                return generate(rng)
+            except Exception:
+                pass
+        return generate(rng)
+
+    return draw
+
+
 def setup(folder, arm, kind, seeds):
     """(streams, judge) of one new grader."""
     own = folder / "two" / arm
     source = folder / "edge_inputs.py" if kind == "edge" else own / "targeted_inputs.py"
     problem, properties = load_module(folder / "valid.py").problem, load_module(own / "properties.py")
-    generate = score.allowed_only(load_module(source).generate, problem)
+    generate = score.allowed_only(without_crashes(load_module(source).generate), problem)
     streams = [targeted_stream(generate, allowed_changes(properties.changes, problem), seed) for seed in seeds]
     return streams, by_reference(load_module(folder / "check.py").check) if kind == "reference" else by_properties(properties)
 
