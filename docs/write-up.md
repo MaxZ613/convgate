@@ -15,9 +15,10 @@ until it rejects them. But those bugs are made up. Does a grader hardened this w
 
 We wrote 24 small coding tasks and five graders for each, from three worked examples to a hardened grader. Then we asked an older model,
 Haiku 4.5, to solve each task 10 times, and counted how often its wrong solutions were accepted. 193 of its 240 solutions were wrong.
-The percentages below are for graders that try 20 generated inputs on top of the examples.
+The percentages below are for graders that try 20 generated inputs on top of the examples. All of the graders, and the three sets of wrong
+solutions, are described under "What we did".
 
-1. **Nearly all of the model's wrong solutions were caught, by simple graders too.** The three examples alone rejected 158 of the 193. A
+1. **Nearly all of the model's wrong solutions were caught, even with plain random inputs.** The three examples alone rejected 158 of the 193. A
    solution with a convention mistake was accepted 0.6% of the time by the hardened grader, and 1.1% by one that just tries random
    inputs. *What it means:* the hardened grader does catch this model's wrong solutions, but these don't show that hardening was
    needed.
@@ -25,20 +26,20 @@ The percentages below are for graders that try 20 generated inputs on top of the
    included, and a grader only has to notice one. We made copies with all mistakes but one repaired. The convention mistake that was
    left got past the hardened grader 16.9% of the time. For made-up bugs that this grader had never met, in the same 22 tasks, it was
    15.7%. *What it means:* the model's solutions were probably easy to reject because they had several
-   mistakes, not because each was obvious. We found no difference between real and made-up mistakes one at a time, but one of
-   several points either way is possible.
+   mistakes, not because each was obvious. We found no difference between real and made-up mistakes one at a time, but a real
+   difference of a few points, either way, could still be hidden.
 3. **Seeing made-up bugs first gave no gain that we could detect.** Test inputs aimed at the edges of the spec's rules, written without
    seeing any bug, did about as well as inputs written after studying bugs, and slightly better on the made-up
-   bugs. *What it means:* careful reading of the spec may be enough to choose inputs. The comparison isn't clean, though, because only about 5 of the second grader's 20 inputs are truly new. The
-   rest are changed copies of those.
+   bugs. *What it means:* careful reading of the spec may be enough to choose inputs. The comparison isn't clean, though: of the 20 inputs written after studying bugs, only about
+   5 are new, and the rest are changed copies of those.
 4. **Checking against the right answer catches more than checking general properties.** The hardened grader doesn't know the right answer.
    It checks facts such as "the totals must add up". On the same inputs it let through 16.9% of the single mistakes, against 8.5% for
    a grader that does know the answer. *What it means:* if you have a trusted solution to compare with, use it. Properties are for
    when you don't.
 
 No grader rejected a right solution. The main limits: one older model, tasks chosen to provoke mistakes, and no version of the
-property checks from before hardening, so this study can't say how much hardening itself helped. We tested that afterwards: see the
-follow-up near the end.
+property checks from before hardening, so this study can't say how much hardening itself helped. We tested part of that afterwards,
+namely whether seeing the bugs helps, and detected no benefit: see the follow-up near the end.
 
 ## What we did
 
@@ -249,12 +250,12 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 
 ## What this doesn't show
 
-- **That hardening improved anything.** (Tested since: see the follow-up below.) There is no grader with properties written before seeing set A, so we can't say what seeing
+- **That hardening improved anything.** (Partly tested since: see the follow-up below.) There is no grader with properties written before seeing set A, so we can't say what seeing
   it added to them. Each grader of a task also has a single author, so differences between graders include differences between authors.
 - **One model family wrote everything.** Claude wrote the specs, bugs and graders, and a Claude model wrote set C. Shared blind
   spots would make the graders look better than they are.
-- **One older model, picked because it fails.** The first plan was to stop if the newer models made too few mistakes. After round 1 of the
-  pilot (Haiku 5.5 and Sonnet 5.5, 0 of 60 wrong) that was changed to trying an older model instead. Round 2, with harder
+- **One older model, picked because it fails.** The first plan was to stop if the newer models made too few mistakes. After round 1 of
+  a small pilot run (three tasks; Haiku 5.5 and Sonnet 5.5, 0 of 60 wrong) that was changed to trying an older model instead. Round 2, with harder
   tasks: 1 of 120 wrong, a logic slip. Round 3, Haiku 4.5 on those six tasks: 52 of 60 wrong. Results hold for Haiku 4.5 without
   thinking.
 - **Tasks were chosen to provoke mistakes,** so they don't say how often models err in general.
@@ -284,17 +285,17 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 
 Added on 2026-12-25, after the study above, to answer two of its open points. Both tests were planned before their scores were seen.
 
-**Property checks written with and without the bugs.** For each task, one new author wrote property checks with set A at hand, and another
-had the same material but no bugs. Both kinds ran on inputs from the same generator, plus their own changed copies. At 20 inputs, 18.2% of the model's single mistakes got past the
+**Property checks written with and without the bugs.** These are two new versions of the hardened grader. For each task, one new author wrote
+property checks with set A at hand, and another had the same material but no bugs, so 48 authors in all. Both kinds ran on inputs from the same generator, plus their own changed copies. At 20 inputs, 18.2% of the model's single mistakes got past the
 checks written with bugs, and 14.8% past those written without: 3.4 points more with bugs (95% interval -0.9 to +8.6). On set B it was 15.6% against
 14.8% (+0.8, -3.7 to +5.0). So no benefit from seeing the bugs was detected, and a large one is unlikely in this setup. It doesn't show that seeing them does harm: much of
-the difference comes from one task. Even on set A itself, the bugs that half
+the difference comes from one task. At 5 inputs the checks written with bugs did worse (+5.6, +0.5 to +11.5), but that is one of 24 comparisons. Even on set A itself, the bugs that half
 the authors had seen, no benefit was detected (13.6% against 11.2%). No grader rejected a right solution. Details:
 `docs/hardening-test-part-2.md`.
 
 **Inputs, with equal numbers of new ones.** When all 20 inputs of targeted are new, it lets through 5.0% of the single mistakes, against 6.3% for edge
 (-1.3 points, -4.1 to +0.9): again no difference detected. At 5 inputs targeted did better (12.4% against 19.2%), but its inputs are also
-longer, so that can't be put down to seeing the bugs. Details: `docs/hardening-test-part-1.md`.
+longer, so that can't be put down to seeing the bugs. (The 19.3% for targeted in the earlier table counts changed copies among the 5.) Details: `docs/hardening-test-part-1.md`.
 
 *What it means:* we could not show that studying made-up bugs gave better checks than careful work from the spec and right solutions. The limits above still hold: one model
 wrote everything, with one author per grader, and the mistakes come from one older model.

@@ -43,12 +43,16 @@ def changed_graders():
     return {task: arms for task, arms in found.items() if arms}
 
 
-def places(folder, path, properties_path, seeds=SCORING_SEEDS):
-    """As convgate.two.places on the edge inputs, with the properties in `properties_path`."""
+def streams_and_judge(folder, properties_path, seeds=SCORING_SEEDS):
+    """As convgate.two.setup on the edge inputs, with the properties in `properties_path`."""
     problem, properties = load_module(folder / "valid.py").problem, load_module(properties_path)
     generate = score.allowed_only(without_crashes(load_module(folder / "edge_inputs.py").generate), problem)
     streams = [targeted_stream(generate, allowed_changes(properties.changes, problem), seed) for seed in seeds]
-    return score.first_hits(path, streams, by_properties(properties))
+    return streams, by_properties(properties)
+
+
+def places(folder, path, properties_path, seeds=SCORING_SEEDS):
+    return score.first_hits(path, *streams_and_judge(folder, properties_path, seeds))
 
 
 def set_a():
@@ -77,6 +81,11 @@ def run(name, jobs):
     keys = [(row["task"], row["solution"]) for row in set_a()] if name == "a" else list(wanted(name))
     found = {(row["task"], row["solution"]): row for row in (load(out.stem, OUT) if out.exists() else [])}
     todo = {key: chosen for key in keys if key not in found and (chosen := graders(name, key[0], changed))}
+    score_all(name, out, found, todo, jobs)
+
+
+def score_all(name, out, found, todo, jobs):
+    """Adds a row to `out` for every solution of `todo`, {(task, solution): {grader: its properties}}, beside those in `found`."""
     with ProcessPoolExecutor(jobs) as pool, out.open("a", encoding="utf-8", newline="\n") as file:
         waiting = {pool.submit(_row, name, *key, chosen): key for key, chosen in todo.items()}
         for n, done in enumerate(as_completed(waiting), 1):

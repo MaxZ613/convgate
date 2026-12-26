@@ -1,0 +1,194 @@
+{
+ "01": {
+  "task": "rating_update",
+  "arm": "with"
+ },
+ "02": {
+  "task": "uptime_report",
+  "arm": "with"
+ },
+ "03": {
+  "task": "invoice_run",
+  "arm": "with"
+ },
+ "04": {
+  "task": "sensor_rollup",
+  "arm": "without"
+ },
+ "05": {
+  "task": "bus_timetable",
+  "arm": "without"
+ },
+ "06": {
+  "task": "trailing_stats",
+  "arm": "without"
+ },
+ "07": {
+  "task": "field_parser",
+  "arm": "without"
+ },
+ "08": {
+  "task": "rota_handover",
+  "arm": "without"
+ },
+ "09": {
+  "task": "season_table",
+  "arm": "without"
+ },
+ "10": {
+  "task": "utc_days",
+  "arm": "without"
+ },
+ "11": {
+  "task": "season_table",
+  "arm": "with"
+ },
+ "12": {
+  "task": "sensor_rollup",
+  "arm": "with"
+ },
+ "13": {
+  "task": "window_top",
+  "arm": "without"
+ },
+ "14": {
+  "task": "loan_schedule",
+  "arm": "with"
+ },
+ "15": {
+  "task": "stock_expiry",
+  "arm": "without"
+ },
+ "16": {
+  "task": "bus_timetable",
+  "arm": "with"
+ },
+ "17": {
+  "task": "grade_book",
+  "arm": "without"
+ },
+ "18": {
+  "task": "port_rules",
+  "arm": "with"
+ },
+ "19": {
+  "task": "click_sessions",
+  "arm": "without"
+ },
+ "20": {
+  "task": "trailing_stats",
+  "arm": "with"
+ },
+ "21": {
+  "task": "survey_scale",
+  "arm": "with"
+ },
+ "22": {
+  "task": "click_sessions",
+  "arm": "with"
+ },
+ "23": {
+  "task": "cohort_retention",
+  "arm": "without"
+ },
+ "24": {
+  "task": "stock_expiry",
+  "arm": "with"
+ },
+ "25": {
+  "task": "shift_pay",
+  "arm": "without"
+ },
+ "26": {
+  "task": "shift_pay",
+  "arm": "with"
+ },
+ "27": {
+  "task": "grade_book",
+  "arm": "with"
+ },
+ "28": {
+  "task": "invoice_run",
+  "arm": "without"
+ },
+ "29": {
+  "task": "version_pick",
+  "arm": "with"
+ },
+ "30": {
+  "task": "port_rules",
+  "arm": "without"
+ },
+ "31": {
+  "task": "field_parser",
+  "arm": "with"
+ },
+ "32": {
+  "task": "utc_days",
+  "arm": "with"
+ },
+ "33": {
+  "task": "room_bookings",
+  "arm": "with"
+ },
+ "34": {
+  "task": "uptime_report",
+  "arm": "without"
+ },
+ "35": {
+  "task": "room_bookings",
+  "arm": "without"
+ },
+ "36": {
+  "task": "loan_schedule",
+  "arm": "without"
+ },
+ "37": {
+  "task": "irrigation_plan",
+  "arm": "without"
+ },
+ "38": {
+  "task": "daily_z",
+  "arm": "with"
+ },
+ "39": {
+  "task": "library_loans",
+  "arm": "with"
+ },
+ "40": {
+  "task": "rota_handover",
+  "arm": "with"
+ },
+ "41": {
+  "task": "library_loans",
+  "arm": "without"
+ },
+ "42": {
+  "task": "irrigation_plan",
+  "arm": "with"
+ },
+ "43": {
+  "task": "window_top",
+  "arm": "with"
+ },
+ "44": {
+  "task": "rating_update",
+  "arm": "without"
+ },
+ "45": {
+  "task": "survey_scale",
+  "arm": "without"
+ },
+ "46": {
+  "task": "cohort_retention",
+  "arm": "with"
+ },
+ "47": {
+  "task": "daily_z",
+  "arm": "without"
+ },
+ "48": {
+  "task": "version_pick",
+  "arm": "without"
+ }
+}
