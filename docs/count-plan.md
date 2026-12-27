@@ -36,3 +36,9 @@ We publish whichever way it comes out.
 - A link between fewer mistakes and slipping through is not proof that the one causes the other.
 - Mistakes that the truth inputs can't show aren't counted, for any model.
 - A labeller may guess from its style that a solution is by an older model.
+
+## Changes
+
+- 2026-12-27, with four of the five folders labelled and before any count was matched to a model: the script is written (`convgate/counting.py`). The main result
+  uses the counts after the blind reviewer's corrections (`docs/counting/corrections.json`); the counts before them are printed beside it.
+- 2026-12-27: all four labellers so far said that style lets them guess which solutions share a model. None was told, and none could check a guess.
