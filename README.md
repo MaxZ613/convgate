@@ -21,6 +21,10 @@ You need Python 3.15, and nothing else for the tables. They come from saved scor
     python -m convgate.tables c                      # the model's solutions, and most of the write-up's numbers
     python -m convgate.tables a_hardening_seeds      # made-up bugs the graders were hardened on
     python -m convgate.tables fresh                  # how many of the targeted inputs are truly new
+    python -m convgate.equal_inputs table            # follow-up, part 1: every grader on the same number of inputs
+    python -m convgate.two table                     # follow-up, part 2: did authors who saw bugs write better graders?
+    python -m convgate.again table                   # follow-up, both sets of authors together
+    python -m convgate.before_review table           # the same graders before the blind review
 
 ## Run more of it
 
@@ -48,13 +52,24 @@ them in a locked-down Docker container.
 | `tasks/<task>/examples.json`, `*_inputs.py`, `properties.py`, `check.py` | the five graders |
 | `tasks/<task>/truth/` | the check that decides what is really wrong; no grader sees it |
 | `tasks/<task>/correct/`, `wrong/a/`, `wrong/b/` | right solutions, and the made-up bugs shown and kept aside |
+| `tasks/<task>/two/`, `again/` | the follow-up's graders, by authors who saw bugs (`with`) or didn't (`without`) |
 | `tasks/<task>/attempts/` | the model's solutions, with the raw replies |
 | `labels/` | every mistake found in the model's solutions, with the repair that proves it |
 | `results/` | the saved scores |
 | `convgate/` | the code that runs, scores and tabulates |
+| `tools/` | one-off scripts that prepared folders for the AI authors and collected their work |
+| `docs/README.md` | a guide to all the documents |
 | `docs/rules.md` | the study's rules, approved before any grader was scored on kept-aside bugs, with every later change and deviation |
 | `docs/briefs/` | what each AI author and reviewer was told, and their reports |
 | `docs/related-work.md` | earlier papers, and how closely each was read |
 
 The graders were frozen before they met the kept-aside bugs or the model's solutions. The commit history and
 `docs/hardening/frozen.json` show it.
+
+The history was rewritten once, on 2026-12-26 just before publishing, to take the path of a home folder out of three old briefs.
+Dates, order and every other file are unchanged. Commits have new ids, so the two that this repo refers to, `32341e7` and `dd8a91f`,
+are kept as tags. `python -m convgate.before_review run` needs the first, so clone with tags (the default).
+
+## Licence
+
+[MIT](LICENSE).
