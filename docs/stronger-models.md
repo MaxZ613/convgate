@@ -6,7 +6,7 @@ recomputed the main numbers with its own code and got the same.*
 
 ## In short
 
-1. **On our tasks, yes, but the evidence is fragile.** Our best tests (the hardened grader, 20 inputs) pass 17.2% of Haiku 5.5's wrong solutions, against 0.8% of
+1. **On our tasks, yes, but the evidence is fragile.** Our hardened grader (20 inputs) passes 17.2% of Haiku 5.5's wrong solutions, against 0.8% of
    Haiku 4.5's on the same tasks: +16.5 points (1.6 to 34.9). For Sonnet 5 it is 13.3% against 1.8%: +11.5 points (1.5 to 25.3). By the
    rule fixed beforehand both count as detected.
 2. **Two of the tasks supply 72 to 80% of it.** Without them the difference is about 4 points and no longer detected. A stricter test over tasks

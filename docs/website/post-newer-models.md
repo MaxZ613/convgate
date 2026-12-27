@@ -7,7 +7,7 @@ and this text. A person set the question and made the main decisions.*
 
 In the first study, we asked an older model, Claude Haiku 4.5, to solve 24 small coding tasks, and checked how many of its wrong answers got past our automatic tests.
 Almost none did. But its wrong answers had 3.4 mistakes each on average, and a test only has to notice one. When we repaired all but one of
-them, a broken rule that was left got through our best tests about one time in six.
+them, a broken rule that was left got through our *hardened* tests, which are explained below, about one time in six.
 
 So maybe our tests looked good because the model was making several mistakes at once. A newer model might make just one. Would the same tests then miss more of its wrong
 answers?
@@ -25,6 +25,19 @@ We gave the same 24 tasks to two newer models, Claude Haiku 5.5 and Claude Sonne
 
 *What it means:* tests that catch an older model's wrong answers may not catch a newer one's. Check them again for each new model, and check them on
 answers with a single mistake.
+
+## What the hardened tests are
+
+Whenever this post says that an answer got past "our tests", it means the *hardened* tests. Each task has its own, and they are the same ones as in the first study.
+
+- **How they were made.** An AI author got the task's description and a set of deliberately wrong programs, and strengthened the tests until they caught
+  nearly all of those. That is what "hardened" means.
+- **What they do.** They run the program they are testing on three worked examples and then on 20 generated inputs.
+- **How they judge.** For the generated inputs they don't know the right answer. They check that each result makes sense: a list is in order, say, or a total
+  changes the right way when the input changes.
+- **When an answer fails.** One bad result is enough. A wrong answer *passes*, or gets past the tests, if no result looks bad.
+
+We use these because often nobody has a right answer to compare with. Tests that do know it catch more, as the first study showed.
 
 ## One mistake, not several
 
@@ -46,12 +59,13 @@ Caption: "The differences are -2.41 (95% interval -3.21 to -1.65) and -2.40 (-3.
 The newer model's number is lower in 13 of 14 tasks for Haiku 5.5 and in 14 of 15 for Sonnet 5. It isn't that their mistakes keep apart in some special way. They make far fewer of them, so two seldom
 meet in the same answer.
 
-A mistake only counted if repairing it made failures go away. To check that we counted as in the first study, we mixed in 37 of Haiku 4.5's answers and counted
-them again without saying so. 34 got the same number.
+A mistake only counted if repairing it made failures go away. Haiku 4.5's mistakes had been counted earlier, in the first study, so we checked that both rounds count the same way. We
+slipped 37 of its answers in among the new ones and had them counted again. For 34 of the 37, the second count found exactly as many mistakes as the first, so the numbers can be compared.
 
 ## What gets past the tests
 
-These are the shares of wrong answers that pass our *hardened* tests. After three worked examples, those run a program on 20 generated inputs and check that the results make sense, without knowing the right answer.
+This table shows how many of each model's wrong answers pass the hardened tests, which run each answer on 20 generated inputs. Lower is better: a pass here means that a wrong answer
+slipped through.
 
 | | Haiku 4.5, same tasks | Newer model | Difference in points (95% interval) |
 |---|---|---|---|
@@ -101,6 +115,17 @@ Some details on trust:
 - AI agents found and counted the mistakes, and no person checked these labels. They weren't told which model wrote what, but said that style let them guess which answers belonged together.
 - Only mistakes that show on the inputs we use to decide what is right are counted, for every model. The labellers saw a few others in the code.
 - The rules for both comparisons were written down before we saw the results. The checks of how fragile they are, and the look at repaired answers, came afterwards.
-- We haven't searched for earlier work on this particular question.
+
+## Earlier work
+
+The idea that several bugs are easier to catch than one is old. Research on testing calls it the *coupling effect*: tests that catch simple faults will also catch most combinations of
+them. [Offutt (1992)](https://doi.org/10.1145/125489.125473) found support for it in experiments. [Gopinath et al. (2017)](https://rahul.gopinath.org/publications/2017/03/13/icstw-the-theory/) worked on
+the theory, including the cases where one fault hides another. Our result is the other side of it: tests that catch a combination may miss each fault alone.
+
+One study seems to point the other way. [Stroebl et al.](https://arxiv.org/abs/2411.17501) found that when an answer passes a benchmark's standard tests, it is *more* likely to be wrong if it
+comes from a weaker model. But that is another question. They ask how many of the passing answers are wrong, and weaker models simply give more wrong answers. We ask how many of the wrong answers pass. Both can be true.
+
+We found no study that counts mistakes per wrong answer for older and newer models, or that links that number to what tests miss. It was a short search, and we read these papers only in part or as abstracts, so
+one may exist.
 
 Everything is public, with scripts that rebuild each number: [github.com/MaxZ613/convgate](https://github.com/MaxZ613/convgate). The two full reports are `docs/stronger-models.md` and `docs/mistakes-per-solution.md`.
