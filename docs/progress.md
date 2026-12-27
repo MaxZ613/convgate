@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Hardening test done; website wording waits for the user
-state: reviewing
+step: Hardening test done; the live post is updated
+state: done
 updated: 2026-12-26
 ```
 
