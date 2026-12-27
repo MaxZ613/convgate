@@ -1,0 +1,2 @@
+# The same bytes on every system, so that the fingerprints in docs/sealed.md can be checked
+* text=auto eol=lf

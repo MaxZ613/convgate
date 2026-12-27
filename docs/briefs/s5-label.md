@@ -39,7 +39,7 @@ In `labels/<task>.json`, per wrong attempt a list of mistakes:
 
 Run it from this folder:
 
-    "<project folder>/.venv/Scripts/python.exe" -m convgate.label <task> [attempt ...]
+    <repo>/.venv/Scripts/python.exe -m convgate.label <task> [attempt ...]
 
 For each attempt it says how many truth inputs still fail with all mistakes repaired. For each mistake it gives `alone` (failures
 that go away when only this one is repaired; `breaks` counts new ones) and `only` (inputs that fail when all the others are

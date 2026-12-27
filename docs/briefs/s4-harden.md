@@ -55,8 +55,8 @@ also where the spec leaves a choice open.
 
 Run it from this folder:
 
-    "<project folder>/.venv/Scripts/python.exe" -m convgate.harden <task> --right
-    "<project folder>/.venv/Scripts/python.exe" -m convgate.harden <task>
+    <repo>/.venv/Scripts/python.exe -m convgate.harden <task> --right
+    <repo>/.venv/Scripts/python.exe -m convgate.harden <task>
 
 The first tries only the right solutions, and says if an input is not allowed. Run it as often as you like. The second
 adds set A and is **one round**: it shows on how many of 40 seeds each solution gets past each grader. A task gets 3 rounds, and the
