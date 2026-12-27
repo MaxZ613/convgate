@@ -42,8 +42,14 @@ All 360 replies were complete and usable; they cost $9.08. `python -m convgate.s
 | Sonnet 4.6 | 18 of 120 | 8 | too few |
 | Sonnet 5 | 35 of 120 | 13 | go on |
 
-No grader has been run on them, so nothing here answers the question yet. In a few tasks a model got all 5 wrong; those get read by hand first, to
-make sure the solutions and not our spec are at fault.
+No grader has been run on them, so nothing here answers the question yet. In a few tasks a model got all 5 wrong; those were read against
+the spec before any grader was run (Haiku 5.5's and Sonnet 5's only). In all four tasks the spec states the rule that was broken:
+
+- `shift_pay`, Sonnet 5: pay is added up in rounded decimals, where the spec wants an exact sum, so exact half cents go wrong. One solution also orders its list wrongly.
+- `uptime_report`, Sonnet 5: counts reports instead of different probes. All 5 solutions fail on the same inputs.
+- `irrigation_plan`, Haiku 5.5: ignores heavy rain that falls on an off day. All 5 solutions fail on the same inputs.
+- `room_bookings`, both: several solutions list the dates of a series without an end until the calendar runs out, and crash or time out. The others give
+  wrong entries; what is wrong in those was not worked out one by one.
 
 ## Step 2: only if step 1 finds enough
 
