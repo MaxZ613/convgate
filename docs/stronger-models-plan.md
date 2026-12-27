@@ -1,6 +1,6 @@
 # Plan: do the same tests miss more of a stronger model's wrong answers?
 
-Status: proposed on 2026-12-26, waiting for the user's yes to step 1. Nothing has been sent.
+Status: step 1 approved by the user on 2026-12-26 (360 calls, about $8, capped at $15). The user starts the calls. Step 2 is not approved.
 
 ## The question
 
@@ -46,3 +46,8 @@ building them is a separate decision.
 - Results hold for models with thinking off, which is not how strong models are mostly used.
 - "On the same tasks" favours the tasks that stronger models still fail. These may be the tasks with the subtlest rules, whatever the number of mistakes.
 - Three models of one family. It can't show a general law.
+
+## Changes
+
+- 2026-12-26, before any call: effort is set to `high` for all three models, because Haiku 5.5 would otherwise run at `medium`. The script counts the longest
+  possible reply of every running call against the $15, so it can't go over. The likely cost is nearer $7.
