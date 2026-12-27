@@ -41,4 +41,5 @@ We publish whichever way it comes out.
 
 - 2026-12-27, with four of the five folders labelled and before any count was matched to a model: the script is written (`convgate/counting.py`). The main result
   uses the counts after the blind reviewer's corrections (`docs/counting/corrections.json`); the counts before them are printed beside it.
+- 2026-12-27, after the counts were known: more checks, most of them the reviewer's idea ("Afterthoughts" in the script). They change no rule.
 - 2026-12-27: all four labellers so far said that style lets them guess which solutions share a model. None was told, and none could check a guess.

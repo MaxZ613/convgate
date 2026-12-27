@@ -6,11 +6,14 @@ A solution's count is its number of labelled mistakes that a repair shows (`alon
 Haiku 4.5's counts are those of the first study, labels/. A few of its solutions were counted again, to see whether both rounds count alike.
 """
 import json
+from collections import Counter
+from math import prod
 from statistics import fmean
 
+from convgate.score import RESULTS
 from convgate.stronger import GO_ON
-from convgate.stronger_score import MAIN, OUT, detected, old_rows, rows_of
-from convgate.tables import contrast, escape, interval, load, percent
+from convgate.stronger_score import ATTEMPTS, MAIN, OUT, detected, old_rows, rows_of, sign_flip
+from convgate.tables import by_task, contrast, escape, interval, load, percent
 from convgate.task import TASKS
 
 ROOT = TASKS.parent
@@ -129,12 +132,72 @@ def report(new, again, first, scores):
     return "\n".join(lines)
 
 
+def against_single_mistakes(rows, singles):
+    """Thought of after the counts were known: a newer model's wrong solutions as they are, against Haiku 4.5's repaired down to one mistake."""
+    mine, theirs = by_task(rows, *MAIN), by_task(singles, *MAIN)
+    both = [task for task in mine if task in theirs]
+    return (f"{percent(fmean(mine[task] for task in both))} against {percent(fmean(theirs[task] for task in both))} of copies with one mistake, "
+            f"{contrast(mine, theirs)}")
+
+
+def bugs(folder=FOLDER, first=FIRST):
+    """{model: {task: Counter of how many of its solutions have each bug}}, before the reviewer's corrections; without the solutions counted again."""
+    found = {model: {} for model in (*GO_ON, OLD)}
+    for path in sorted(first.glob("*.json")):
+        if "." not in path.stem:
+            found[OLD][path.stem] = Counter(one["bug"] for mistakes in read(path).values() for one in mistakes)
+    for task, numbers in read(folder / "key.json").items():
+        labels = read(folder / "labels" / f"{task}.json")
+        for number, place in numbers.items():
+            kind, solution = place.split("/", 1)
+            if kind != "c":
+                found[solution.split("/")[0]].setdefault(task, Counter()).update(one["bug"] for one in labels[number])
+    return found
+
+
+def if_independent(counter):
+    """Mistakes to expect per wrong solution of a task if each bug came up on its own at the rate at which it did."""
+    rates = [count / ATTEMPTS for count in counter.values()]
+    return sum(rates) / (1 - prod(1 - rate for rate in rates))
+
+
+def afterthoughts(new, again, first, scores, singles):
+    """Checks thought of after the counts were known, most of them by the reviewer."""
+    lines, found = [], bugs()
+    base, same_round = per_task(first), per_task(again)
+    attempts = ATTEMPTS * len([folder for folder in TASKS.iterdir() if (folder / "attempts" / "stronger").is_dir()])
+    for model, counts in new.items():
+        mine = per_task(counts)
+        both = [task for task in mine if task in base]
+        rest = [[row for row in rows if row["task"] not in LEANED_ON] for rows in (scores[model], singles)]
+        lines += [f"## {model}",
+                  f"- mistakes per attempt, right ones included: {sum(counts.values()) / attempts:.2f} against {sum(first.values()) / attempts:.2f}",
+                  f"- sign flip over tasks: p = {sign_flip([mine[task] - base[task] for task in both]):.4f}",
+                  f"- against only the Haiku 4.5 solutions counted in the same round: {difference(mine, same_round)}",
+                  "- to expect per wrong solution if mistakes came up independently: "
+                  + " against ".join(f"{fmean(if_independent(found[one][task]) for task in both):.2f}" for one in (model, OLD)),
+                  f"- share passing against copies of Haiku 4.5's solutions with one convention mistake left: {against_single_mistakes(scores[model], singles)}",
+                  f"- the same without {' and '.join(LEANED_ON)}: {against_single_mistakes(*rest)}"]
+    share = {(model, row["task"], row["solution"]): escape(row, *MAIN) for model, rows in scores.items() for row in rows}
+    lines.append("## shift_pay")
+    for model, counts in {**new, OLD: first}.items():
+        cells = Counter((count, percent(share[model, *key])) for key, count in counts.items() if key[0] == "shift_pay")
+        lines.append(f"- {model}: " + "; ".join(f"{n} with {count} passing {passes}" for (count, passes), n in sorted(cells.items())))
+    alone = {row["solution"]: escape(row, *MAIN) for row in singles if row["task"] == "shift_pay"}
+    for bug in ("pay_not_added_up_exactly", "night_ignored_on_holidays"):
+        chosen = [passes for name, passes in alone.items() if name.endswith(f"__{bug}")]
+        lines.append(f"- {OLD} repaired down to {bug}: {len(chosen)} copies passing {percent(fmean(chosen))}")
+    return lines
+
+
 def main():
     rows, first = load("wrong", OUT), first_counts()
     scores = {**{model: rows_of(model, rows) for model in GO_ON}, OLD: old_rows()}
-    for corrected in (True, False):
+    for corrected in (False, True):
         new, again = new_counts(corrected=corrected)
         print(f"# {'With' if corrected else 'Before'} the reviewer's corrections\n\n{report(new, again, first, scores)}\n")
+    print("# Afterthoughts, once the counts were known")
+    print(*afterthoughts(new, again, first, scores, load("c_own", RESULTS / "sealed")), sep="\n")
 
 
 if __name__ == "__main__":

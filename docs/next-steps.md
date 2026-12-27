@@ -1,6 +1,6 @@
 # What could come next
 
-Ideas of 2026-12-26. **Done since:** number 1 and the free step of number 2, see [gauge.md](gauge.md); the paid step of number 2 without counting mistakes, see [stronger-models.md](stronger-models.md). The rest is neither started nor approved. Each says what problem it answers, what either result would mean, and what
+Ideas of 2026-12-26. **Done since:** number 1 and the free step of number 2, see [gauge.md](gauge.md); the paid step of number 2, see [stronger-models.md](stronger-models.md) and [mistakes-per-solution.md](mistakes-per-solution.md). The rest is neither started nor approved. Each says what problem it answers, what either result would mean, and what
 could go wrong. Papers were read through a web reader, some only in part, so check any number before using it.
 
 ## 1. Can made-up bugs measure a grader, even if they don't improve it?

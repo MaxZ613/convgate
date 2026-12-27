@@ -67,3 +67,26 @@ def test_share_passing_by_number_of_mistakes():
             for n, passes in ((1, 4), (2, 2), (3, 0), (4, 0))]
     counts = {("t", "1"): 1, ("t", "2"): 1, ("t", "3"): 3, ("t", "4"): 7}
     assert c.by_number(counts, rows) == [("1", 2, 0.75), ("2", 0, None), ("3 or more", 2, 0)]
+
+
+def test_copies_with_one_mistake_are_compared_on_shared_tasks_only():
+    def one(task, passes):
+        return {"task": task, "solution": f"{task}{passes}", "naive_rejects": False, "first": {c.MAIN[0]: [None] * passes + [0] * (4 - passes)}}
+    text = c.against_single_mistakes([one("t", 4), one("new only", 4)], [one("t", 2), one("t", 0), one("old only", 4)])
+    assert text.startswith("100.0% against 25.0%") and "+75.0 points; higher in 1, lower in 0 of 1 tasks" in text
+
+
+def test_expected_mistakes_per_wrong_solution_if_independent():
+    assert c.if_independent({"a": 3}) == pytest.approx(1)  # one bug alone: each wrong solution has it
+    assert c.if_independent({"a": 5, "b": 5}) == pytest.approx(1 / 0.75)
+    assert c.if_independent({"a": 10, "b": 10, "c": 10}) == pytest.approx(3)
+
+
+def test_bugs_are_counted_per_model_without_the_solutions_counted_again(tmp_path):
+    key = {"t": {"01": "stronger/claude-sonnet-5/07", "02": "c/03"}}
+    write(tmp_path, key, {"t": {"01": label("a", "b"), "02": label("a")}}, {"t": {}})
+    first = tmp_path / "first"
+    first.mkdir()
+    (first / "t.json").write_text(json.dumps({"03": label("a"), "04": label("a", "z")}), encoding="utf-8")
+    (first / "t.evidence.json").write_text("{}", encoding="utf-8")
+    assert c.bugs(tmp_path, first) == {"claude-haiku-5-5": {}, "claude-sonnet-5": {"t": {"a": 1, "b": 1}}, c.OLD: {"t": {"a": 2, "z": 1}}}

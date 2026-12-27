@@ -3,7 +3,7 @@
 ```progress
 stage: 5
 step: Counting mistakes in the newer models' wrong solutions
-state: building
+state: done
 updated: 2026-12-27
 ```
 

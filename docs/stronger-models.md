@@ -14,7 +14,7 @@ recomputed the main numbers with its own code and got the same.*
 3. **It doesn't mean more wrong code gets through.** The newer models are wrong less often. The share of *all* their attempts that is wrong and still passes is higher (3.9% and
    5.9%, against 0.9%), but that difference is not detected.
 4. **A hint at why:** in `shift_pay`, Sonnet 5's mistake that slips through is in all 10 of Haiku 4.5's wrong solutions too. There,
-   other mistakes give it away. We did not count mistakes per solution, so this is one example, not a finding.
+   other mistakes give it away. Counted since: the newer models' wrong solutions hold 1.1 mistakes, Haiku 4.5's about 3.5, see [mistakes-per-solution.md](mistakes-per-solution.md).
 
 *What it means:* don't assume that tests which caught an older model's failures will catch a newer one's. Check them again.
 
@@ -77,7 +77,7 @@ In both, all of these solutions fail on the same inputs. Repeated attempts often
 
 ## What it doesn't show
 
-- **Why.** Mistakes per wrong solution were not counted. That would need a round of labelling.
+- **Why.** Fewer mistakes per wrong solution are a likely reason, not a proven one: [mistakes-per-solution.md](mistakes-per-solution.md).
 - **That "stronger" is the cause.** The models also differ in age and training, and only tasks a newer model still fails are compared.
 - **Anything about models that think,** other families of models, or tests written by others.
 - **How large the effect is.** The intervals are wide, and Haiku 4.5's share is so near 0 that a ratio would mean little.

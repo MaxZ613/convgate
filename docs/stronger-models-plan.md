@@ -1,6 +1,6 @@
 # Plan: do the same tests miss more of a stronger model's wrong answers?
 
-Status: step 1 done on 2026-12-26: Haiku 5.5 and Sonnet 5 go on, Sonnet 4.6 doesn't. Step 2's 240 calls and main result done on 2026-12-27, see [stronger-models.md](stronger-models.md). Its second result needs labelling, which is not approved.
+Status: step 1 done on 2026-12-26: Haiku 5.5 and Sonnet 5 go on, Sonnet 4.6 doesn't. Step 2's 240 calls and main result done on 2026-12-27, see [stronger-models.md](stronger-models.md). Its second result, the mistakes per wrong solution, is in [mistakes-per-solution.md](mistakes-per-solution.md).
 
 ## The question
 
