@@ -12,6 +12,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [hardening-test-second-set.md](hardening-test-second-set.md) | the same test with 48 more authors, and both sets together |
 | [gauge.md](gauge.md) | exploratory: can made-up bugs measure a grader, and how much easier are several mistakes to catch than one? |
 | [stronger-models.md](stronger-models.md) | do the same tests miss more of a newer model's wrong solutions? |
+| [how-many-tasks.md](how-many-tasks.md) | how many new tasks would settle that? A planning estimate |
 | [mistakes-per-solution.md](mistakes-per-solution.md) | how many mistakes a newer model's wrong solutions hold, and whether that is why more of them pass |
 | [related-work.md](related-work.md) | earlier papers, and how closely each was read |
 | [next-steps.md](next-steps.md) | questions this study leaves open, and what an answer would show |
