@@ -41,3 +41,11 @@ be caught is the earlier of the two places saved for the single mistakes. So no 
   verdict on the whole solution, seed by seed. Mistakes can hide each other, so some differences are expected. If over 5% of the verdicts differ, the result is only a rough guide.
 
 **What it can't show.** Which mistakes a better model makes. If its mistakes are also harder to notice, or easier, the numbers move.
+
+## Changes
+
+- 2026-12-26, after the first run: the shortcut of part 2 is also checked on solutions with two or more mistakes that get past the examples, and the pairs that
+  the gauge can't tell apart are counted.
+- 2026-12-26, after a fresh review: rates are rounded before ranking, so equal ones tie (this moves two correlations by 0.01). Added: part 1 without made-up bugs
+  and real mistakes that are the same, tasks counted equally, pairs by kind of author, an interval for the two halves, and part 2 with only the mistakes that
+  get past the examples. None of these replaces a main result.

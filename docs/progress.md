@@ -2,7 +2,7 @@
 
 ```progress
 stage: 5
-step: Hardening test done; the live post is updated
+step: Public on GitHub; made-up bugs as a gauge, done
 state: done
 updated: 2026-12-26
 ```

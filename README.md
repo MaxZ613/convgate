@@ -25,6 +25,7 @@ You need Python 3.15, and nothing else for the tables. They come from saved scor
     python -m convgate.two table                     # follow-up, part 2: did authors who saw bugs write better graders?
     python -m convgate.again table                   # follow-up, both sets of authors together
     python -m convgate.before_review table           # the same graders before the blind review
+    python -m convgate.gauge                         # can made-up bugs measure a grader? (docs/gauge.md)
 
 ## Run more of it
 
