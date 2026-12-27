@@ -1,0 +1,536 @@
+{
+"claude-haiku-5-5/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
+"verdict": "wrong",
+"failures": [
+[
+1,
+"output[0].grade is not F"
+],
+[
+15,
+"output[0].grade is not D"
+],
+[
+56,
+"output[0].grade is not F"
+],
+[
+75,
+"output[1].grade is not F"
+],
+[
+84,
+"output[0].grade is not F"
+],
+[
+86,
+"output[3].grade is not F"
+],
+[
+144,
+"output[1].grade is not F"
+],
+[
+170,
+"output[17].grade is not F"
+],
+[
+176,
+"output[2].grade is not F"
+],
+[
+187,
+"output[0].grade is not D"
+],
+[
+203,
+"output[0].grade is not D"
+],
+[
+209,
+"output[0].grade is not F"
+],
+[
+211,
+"output[0].grade is not F"
+],
+[
+226,
+"output[0].grade is not C"
+],
+[
+272,
+"output[0].grade is not E"
+],
+[
+313,
+"output[0].grade is not E"
+],
+[
+333,
+"output[0].grade is not E"
+],
+[
+338,
+"output[0].grade is not F"
+],
+[
+340,
+"output[0].grade is not F"
+],
+[
+343,
+"output[2].grade is not F"
+],
+[
+354,
+"output[0].grade is not E"
+],
+[
+381,
+"output[0].grade is not E"
+],
+[
+405,
+"output[4].grade is not E"
+],
+[
+435,
+"output[0].grade is not E"
+],
+[
+451,
+"output[1].grade is not D"
+],
+[
+490,
+"output[0].grade is not E"
+],
+[
+513,
+"output[5].grade is not E"
+],
+[
+515,
+"output[0].grade is not D"
+],
+[
+524,
+"output[0].grade is not D"
+],
+[
+568,
+"output[1].grade is not E"
+],
+[
+584,
+"output[0].grade is not F"
+],
+[
+595,
+"output[1].grade is not E"
+],
+[
+610,
+"output[0].grade is not C"
+],
+[
+653,
+"output[0].grade is not D"
+],
+[
+661,
+"output[0].grade is not E"
+],
+[
+708,
+"output[0].grade is not F"
+],
+[
+731,
+"output[1].grade is not D"
+],
+[
+744,
+"output[0].grade is not F"
+],
+[
+757,
+"output[0].grade is not F"
+],
+[
+767,
+"output[1].grade is not E"
+],
+[
+768,
+"output[0].grade is not F"
+],
+[
+795,
+"output[0].grade is not F"
+],
+[
+849,
+"output[0].grade is not E"
+],
+[
+853,
+"output[0].grade is not F"
+],
+[
+895,
+"output[0].grade is not E"
+],
+[
+925,
+"output[1].grade is not F"
+],
+[
+931,
+"output[0].grade is not F"
+],
+[
+980,
+"output[0].grade is not F"
+],
+[
+983,
+"output[2].grade is not F"
+],
+[
+996,
+"output[10].grade is not F"
+],
+[
+1036,
+"output[1].grade is not F"
+],
+[
+1083,
+"output[1].grade is not F"
+],
+[
+1091,
+"output[1].grade is not F"
+],
+[
+1093,
+"output[1].grade is not F"
+],
+[
+1118,
+"output[0].grade is not F"
+],
+[
+1141,
+"output[24].grade is not F"
+],
+[
+1152,
+"output[0].grade is not D"
+],
+[
+1195,
+"output[0].grade is not D"
+],
+[
+1250,
+"output[1].grade is not F"
+],
+[
+1251,
+"output[0].grade is not E"
+],
+[
+1254,
+"output[0].grade is not F"
+],
+[
+1341,
+"output[1].grade is not F"
+],
+[
+1356,
+"output[0].grade is not D"
+],
+[
+1397,
+"output[2].grade is not F"
+],
+[
+1433,
+"output[12].grade is not F"
+],
+[
+1480,
+"output[2].grade is not E"
+],
+[
+1496,
+"output[1].grade is not D"
+],
+[
+1505,
+"output[0].grade is not F"
+],
+[
+1615,
+"output[0].grade is not F"
+],
+[
+1676,
+"output[0].grade is not E"
+],
+[
+1710,
+"output[2].grade is not E"
+],
+[
+1713,
+"output[1].grade is not F"
+],
+[
+1723,
+"output[0].grade is not F"
+],
+[
+1753,
+"output[2].grade is not F"
+],
+[
+1808,
+"output[0].grade is not E"
+],
+[
+1842,
+"output[0].grade is not F"
+],
+[
+1886,
+"output[1].grade is not D"
+],
+[
+1949,
+"output[1].grade is not F"
+],
+[
+1998,
+"output[0].grade is not F"
+],
+[
+2006,
+"output[0].grade is not F"
+],
+[
+2012,
+"output[0].grade is not D"
+],
+[
+2026,
+"output[0].grade is not D"
+],
+[
+2122,
+"output[1].grade is not F"
+],
+[
+2174,
+"output[1].grade is not E"
+],
+[
+2218,
+"output[1].grade is not F"
+],
+[
+2222,
+"output[19].grade is not D"
+],
+[
+2225,
+"output[0].grade is not E"
+],
+[
+2270,
+"output[0].grade is not D"
+],
+[
+2319,
+"output[0].grade is not C"
+],
+[
+2415,
+"output[0].grade is not F"
+],
+[
+2481,
+"output[0].grade is not E"
+],
+[
+2491,
+"output[1].grade is not D"
+],
+[
+2527,
+"output[0].grade is not E"
+],
+[
+2547,
+"output[0].grade is not F"
+],
+[
+2713,
+"output[0].grade is not D"
+],
+[
+2740,
+"output[0].grade is not D"
+],
+[
+2821,
+"output[0].grade is not E"
+],
+[
+2855,
+"output[0].grade is not D"
+],
+[
+2925,
+"output[0].grade is not F"
+],
+[
+2926,
+"output[0].grade is not E"
+],
+[
+2952,
+"output[1].grade is not D"
+],
+[
+2955,
+"output[0].grade is not F"
+]
+],
+"not_run": 0
+}
+}

@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:13:04+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Weekly pay from clocked shifts\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\nThe function turns the shifts recorded by a site's time clock into the amount each employee is paid per week.\n\n## Input\n\n    {\"site\": {\"utc_offset\": str, \"holidays\": [\"YYYY-MM-DD\", ...]},\n     \"rules\": {\"break_after\": int, \"break_minutes\": int, \"weekly_limit\": int,\n               \"night_percent\": int, \"overtime_percent\": int, \"holiday_percent\": int},\n     \"employees\": [{\"id\": str, \"rate\": int}, ...],\n     \"shifts\": [{\"employee\": str, \"start\": str, \"end\": str}, ...]}\n\n- `utc_offset` is `+HH:MM` or `-HH:MM`. The site keeps this offset all year.\n- `holidays` are dates at the site, in no particular order and without repeats. The list may be empty.\n- `break_after`, `break_minutes` and `weekly_limit` are in minutes.\n- `rate` is in cents per hour.\n- `start` and `end` are recorded in UTC, to the minute, and written `YYYY-MM-DDTHH:MMZ`. A shift covers every minute from\n  `start` up to, but not including, `end`.\n- `shifts` is in no particular order and may be empty. Each one belongs to an employee in `employees`, whose ids are all\n  different. An employee may have no shifts.\n- Two shifts of the same employee never overlap. One may start at the minute another ends; they are still two shifts.\n- Sizes: at most 20 employees, at most 100 shifts and at most 50 holidays. A shift lasts from 1 minute to 24 hours.\n  `break_after` is from 60 to 1440, `break_minutes` from 0 to 60, `weekly_limit` from 0 to 10080, each percentage from 0\n  to 200, and `rate` from 1 to 20000. The offset is from `-12:00` to `+14:00`. An id has 1 to 20 characters, all of them\n  lower-case letters `a` to `z` or digits. Every date in the input is a real calendar date in the years 2000 to 2099.\n\n## Site time\n\nSite time is UTC plus the site's offset. Days, weeks, holidays and night hours are all in site time.\n\nA day begins at 00:00. A week begins on Sunday at 00:00 and is named by the date of that Sunday. Every minute of work belongs\nto the day and the week in which it is worked, so a shift that runs past midnight can add to two days and to two weeks.\n\n## Breaks\n\nA shift that is longer than `break_after` minutes, measured from `start` to `end`, includes one unpaid break of\n`break_minutes` minutes. The break is the last `break_minutes` minutes of the shift. A shift of `break_after` minutes or\nless has no break.\n\nAll minutes of a shift outside its break are paid minutes. Break minutes are not paid and count towards nothing below.\n\n## Overtime\n\nOvertime is worked out for each employee and each week. The employee's paid minutes of the week are taken in the order in\nwhich they were worked. The first `weekly_limit` of them are regular time and all later ones are overtime.\n\nPaid minutes on a holiday are left out of this count: they use up none of `weekly_limit` and are never overtime.\n\n## Extras\n\nA paid minute earns `rate / 60` cents. On top of that it can earn an extra, which is a percentage of the same amount:\n\n- `night_percent` for a minute of night work. Night runs from 22:00 to 06:00. The minute that begins at 22:00 is night work\n  and the minute that begins at 06:00 is not.\n- `overtime_percent` for a minute of overtime.\n- `holiday_percent` for a minute on a holiday.\n\nWhen more than one of these applies to a minute, the minute earns only the highest of the percentages that apply.\n\n## Rounding\n\nAn employee's pay for a week is added up exactly and then rounded once to whole cents. An amount exactly halfway between two\ncents is rounded up.\n\n## Output\n\nA list of objects, one for each employee and week with at least one paid minute:\n\n    {\"week\": \"YYYY-MM-DD\", \"employee\": str, \"paid_minutes\": int, \"overtime_minutes\": int, \"pay\": int}\n\n- `week` is the Sunday on which the week begins.\n- `paid_minutes` counts all paid minutes of the week, including those on holidays.\n- `overtime_minutes` counts the overtime minutes, whether or not they earned `overtime_percent`.\n- `pay` is in cents.\n\nThe list is ordered by `week`, earliest first. Entries of the same week are ordered by `employee`, compared character by\ncharacter, with digits before letters and a shorter id before a longer one that begins with it.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRpGmhb2XawvR69JV2Sq",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom datetime import datetime, timedelta, timezone, date\n\n\ndef _parse_utc(s):\n    return datetime.strptime(s, \"%Y-%m-%dT%H:%MZ\").replace(tzinfo=timezone.utc)\n\n\ndef _parse_offset(s):\n    sign = -1 if s[0] == \"-\" else 1\n    hh, mm = s[1:].split(\":\")\n    return sign * timedelta(hours=int(hh), minutes=int(mm))\n\n\ndef solve(data):\n    site = data[\"site\"]\n    rules = data[\"rules\"]\n    offset = _parse_offset(site[\"utc_offset\"])\n    holidays = set(date.fromisoformat(h) for h in site[\"holidays\"])\n\n    break_after = rules[\"break_after\"]\n    break_minutes = rules[\"break_minutes\"]\n    weekly_limit = rules[\"weekly_limit\"]\n    night_pct = rules[\"night_percent\"]\n    ot_pct = rules[\"overtime_percent\"]\n    hol_pct = rules[\"holiday_percent\"]\n\n    rates = {e[\"id\"]: e[\"rate\"] for e in data[\"employees\"]}\n\n    # Collect paid minutes per (week, employee) in worked order.\n    # Each paid minute: (utc_minute_datetime_local_naive, ...) -> we store local start.\n    # Group shifts per employee sorted by time so overtime ordering is chronological.\n    per_emp = {}\n    for sh in data[\"shifts\"]:\n        per_emp.setdefault(sh[\"employee\"], []).append(sh)\n\n    # weeks[(week_sunday, emp)] = list of (local_minute_start, is_holiday, night, )\n    weeks = {}\n\n    for emp, shifts in per_emp.items():\n        shifts_sorted = sorted(shifts, key=lambda s: _parse_utc(s[\"start\"]))\n        for sh in shifts_sorted:\n            start = _parse_utc(sh[\"start\"])\n            end = _parse_utc(sh[\"end\"])\n            total = int((end - start).total_seconds() // 60)\n            if total > break_after:\n                paid_len = total - break_minutes\n            else:\n                paid_len = total\n            # Walk paid minutes in local time.\n            for i in range(paid_len):\n                utc_min = start + timedelta(minutes=i)\n                local = utc_min + offset\n                local_naive = local.replace(tzinfo=None)\n                d = local_naive.date()\n                # Week start: Sunday. weekday(): Monday=0..Sunday=6\n                days_since_sun = (d.weekday() + 1) % 7\n                week_start = d - timedelta(days=days_since_sun)\n                is_hol = d in holidays\n                hour = local_naive.hour\n                is_night = hour >= 22 or hour < 6\n                key = (week_start, emp)\n                weeks.setdefault(key, []).append((is_hol, is_night))\n\n    results = []\n    for (week_start, emp) in sorted(weeks.keys(), key=lambda k: (k[0], k[1])):\n        minutes = weeks[(week_start, emp)]\n        rate = rates[emp]\n        paid_minutes = len(minutes)\n        regular_used = 0\n        overtime_minutes = 0\n        # Numerator over 60*100 scaled: pay_units = rate * multiplier(pct) per minute\n        # cents per minute = rate/60 * (100+pct)/100 => rate*(100+pct)/6000\n        # Use integer accumulation: total = sum rate*(100+pct) ; pay = total/6000 rounded half up.\n        total_num = 0\n        for is_hol, is_night in minutes:\n            if is_hol:\n                is_ot = False\n                pct_candidates = [hol_pct]\n            else:\n                if regular_used < weekly_limit:\n                    regular_used += 1\n                    is_ot = False\n                else:\n                    is_ot = True\n                    overtime_minutes += 1\n                pct_candidates = []\n                if is_ot:\n                    pct_candidates.append(ot_pct)\n                if is_night:\n                    pct_candidates.append(night_pct)\n            pct = max([0] + pct_candidates) if pct_candidates else 0\n            # Holiday minutes still get holiday pct; combine via max rule.\n            if is_hol:\n                pct = max(0, hol_pct)\n            total_num += rate * (100 + pct)\n        # pay = total_num / 6000 cents, rounded half up\n        pay = (2 * total_num + 6000) // (2 * 6000)\n        results.append({\n            \"week\": week_start.isoformat(),\n            \"employee\": emp,\n            \"paid_minutes\": paid_minutes,\n            \"overtime_minutes\": overtime_minutes,\n            \"pay\": pay,\n        })\n\n    return results\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1677,
+   "output_tokens": 1583,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

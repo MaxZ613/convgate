@@ -1,0 +1,8833 @@
+{
+"claude-haiku-5-5/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "wrong",
+"failures": [
+[
+4,
+"entry 3: pay is not 25"
+],
+[
+6,
+"entry 0: pay is not 59426"
+],
+[
+8,
+"entry 0: pay is not 190184"
+],
+[
+13,
+"entry 1: pay is not 3933262"
+],
+[
+17,
+"entry 0: pay is not 3327"
+],
+[
+23,
+"entry 1: pay is not 5501705"
+],
+[
+28,
+"entry 1: pay is not 3704831"
+],
+[
+41,
+"entry 2: pay is not 19466"
+],
+[
+45,
+"entry 0: pay is not 2762"
+],
+[
+87,
+"entry 4: pay is not 24094"
+],
+[
+100,
+"entry 1: pay is not 6232314"
+],
+[
+103,
+"entry 1: pay is not 4093979"
+],
+[
+118,
+"entry 0: pay is not 11849"
+],
+[
+129,
+"entry 1: pay is not 4918470"
+],
+[
+144,
+"entry 0: pay is not 245"
+],
+[
+163,
+"entry 0: pay is not 1258077"
+],
+[
+175,
+"entry 2: pay is not 3707742"
+],
+[
+176,
+"entry 1: pay is not 470"
+],
+[
+181,
+"entry 0: pay is not 52422"
+],
+[
+183,
+"entry 1: pay is not 2711"
+],
+[
+189,
+"entry 5: pay is not 733"
+],
+[
+197,
+"entry 1: pay is not 4463937"
+],
+[
+205,
+"entry 0: pay is not 1212867"
+],
+[
+225,
+"entry 3: pay is not 668831"
+],
+[
+226,
+"entry 0: pay is not 7053"
+],
+[
+233,
+"entry 2: pay is not 4835"
+],
+[
+244,
+"entry 0: pay is not 1002"
+],
+[
+245,
+"entry 2: pay is not 26"
+],
+[
+248,
+"entry 0: pay is not 5"
+],
+[
+249,
+"entry 1: pay is not 3795576"
+],
+[
+261,
+"entry 1: pay is not 5341335"
+],
+[
+262,
+"entry 1: pay is not 5018165"
+],
+[
+301,
+"entry 0: pay is not 36082"
+],
+[
+304,
+"entry 1: pay is not 111962"
+],
+[
+330,
+"entry 0: pay is not 77760"
+],
+[
+344,
+"entry 0: pay is not 1659"
+],
+[
+349,
+"entry 0: pay is not 388636"
+],
+[
+365,
+"entry 0: pay is not 370473"
+],
+[
+378,
+"entry 0: pay is not 19869"
+],
+[
+382,
+"entry 0: pay is not 2873"
+],
+[
+387,
+"entry 0: pay is not 27890"
+],
+[
+389,
+"entry 1: pay is not 270309"
+],
+[
+409,
+"entry 0: pay is not 3747"
+],
+[
+426,
+"entry 1: pay is not 22"
+],
+[
+459,
+"entry 1: pay is not 49415"
+],
+[
+480,
+"entry 0: pay is not 3076"
+],
+[
+483,
+"entry 0: pay is not 38055"
+],
+[
+484,
+"entry 4: pay is not 497"
+],
+[
+491,
+"entry 1: pay is not 5631177"
+],
+[
+498,
+"entry 1: pay is not 2161"
+],
+[
+512,
+"entry 0: pay is not 20667"
+],
+[
+515,
+"entry 2: pay is not 71697"
+],
+[
+525,
+"entry 0: pay is not 65375"
+],
+[
+546,
+"entry 0: pay is not 1041"
+],
+[
+555,
+"entry 1: pay is not 5488348"
+],
+[
+558,
+"entry 1: pay is not 3429348"
+],
+[
+566,
+"entry 1: pay is not 5938440"
+],
+[
+570,
+"entry 0: pay is not 31060"
+],
+[
+575,
+"entry 0: pay is not 57376"
+],
+[
+600,
+"entry 0: pay is not 39075"
+],
+[
+613,
+"entry 1: pay is not 5224705"
+],
+[
+663,
+"entry 0: pay is not 3025"
+],
+[
+682,
+"entry 0: pay is not 6317"
+],
+[
+691,
+"entry 0: pay is not 661"
+],
+[
+713,
+"entry 0: pay is not 26"
+],
+[
+718,
+"entry 1: pay is not 3232858"
+],
+[
+727,
+"entry 1: pay is not 4227200"
+],
+[
+782,
+"entry 0: pay is not 72"
+],
+[
+783,
+"entry 0: pay is not 1679"
+],
+[
+788,
+"entry 0: pay is not 1734201"
+],
+[
+794,
+"entry 0: pay is not 953"
+],
+[
+800,
+"entry 1: pay is not 108417"
+],
+[
+805,
+"entry 1: pay is not 7687369"
+],
+[
+812,
+"entry 1: pay is not 688"
+],
+[
+817,
+"entry 0: pay is not 22240"
+],
+[
+820,
+"entry 0: pay is not 276000"
+],
+[
+823,
+"entry 0: pay is not 50"
+],
+[
+838,
+"entry 0: pay is not 834333"
+],
+[
+840,
+"entry 0: pay is not 45837"
+],
+[
+849,
+"entry 2: pay is not 33"
+],
+[
+851,
+"entry 2: pay is not 1041333"
+],
+[
+875,
+"entry 0: pay is not 50615"
+],
+[
+877,
+"entry 0: pay is not 1154"
+],
+[
+879,
+"entry 0: pay is not 570505"
+],
+[
+884,
+"entry 1: pay is not 3377161"
+],
+[
+888,
+"entry 0: pay is not 4297"
+],
+[
+890,
+"entry 0: pay is not 1341"
+],
+[
+898,
+"entry 1: pay is not 34086"
+],
+[
+901,
+"entry 0: pay is not 35585"
+],
+[
+902,
+"entry 0: pay is not 347084"
+],
+[
+906,
+"entry 0: pay is not 545667"
+],
+[
+911,
+"entry 0: pay is not 25577"
+],
+[
+915,
+"entry 0: pay is not 647993"
+],
+[
+928,
+"entry 1: pay is not 2518"
+],
+[
+935,
+"entry 1: pay is not 492750"
+],
+[
+947,
+"entry 1: pay is not 4748880"
+],
+[
+955,
+"entry 0: pay is not 13243"
+],
+[
+960,
+"entry 0: pay is not 1682333"
+],
+[
+993,
+"entry 0: pay is not 636"
+],
+[
+1002,
+"entry 0: pay is not 7730"
+],
+[
+1007,
+"entry 1: pay is not 3832415"
+],
+[
+1031,
+"entry 0: pay is not 51365"
+],
+[
+1044,
+"entry 1: pay is not 13314"
+],
+[
+1047,
+"entry 0: pay is not 2162"
+],
+[
+1074,
+"entry 0: pay is not 22"
+],
+[
+1079,
+"entry 1: pay is not 3304"
+],
+[
+1097,
+"entry 0: pay is not 74995"
+],
+[
+1112,
+"entry 0: pay is not 65"
+],
+[
+1116,
+"entry 3: pay is not 2480"
+],
+[
+1118,
+"entry 0: pay is not 28446"
+],
+[
+1132,
+"entry 1: pay is not 11244"
+],
+[
+1137,
+"entry 2: pay is not 56067"
+],
+[
+1157,
+"entry 0: pay is not 3"
+],
+[
+1194,
+"entry 0: pay is not 147999"
+],
+[
+1209,
+"entry 1: pay is not 21"
+],
+[
+1211,
+"entry 3: pay is not 24"
+],
+[
+1216,
+"entry 0: pay is not 31392"
+],
+[
+1218,
+"entry 1: pay is not 57746"
+],
+[
+1229,
+"entry 0: pay is not 5335"
+],
+[
+1233,
+"entry 0: pay is not 1411"
+],
+[
+1243,
+"entry 3: pay is not 412"
+],
+[
+1246,
+"entry 0: pay is not 116953"
+],
+[
+1248,
+"entry 2: pay is not 773"
+],
+[
+1255,
+"entry 0: pay is not 16000"
+],
+[
+1267,
+"entry 1: pay is not 5183"
+],
+[
+1272,
+"entry 5: pay is not 123962"
+],
+[
+1278,
+"entry 1: pay is not 5701"
+],
+[
+1283,
+"entry 1: pay is not 22733"
+],
+[
+1304,
+"entry 0: pay is not 51906"
+],
+[
+1305,
+"entry 4: pay is not 1988"
+],
+[
+1310,
+"entry 3: pay is not 23815"
+],
+[
+1311,
+"entry 1: pay is not 31665"
+],
+[
+1329,
+"entry 1: pay is not 4593465"
+],
+[
+1331,
+"entry 0: pay is not 864647"
+],
+[
+1334,
+"entry 3: pay is not 56"
+],
+[
+1348,
+"entry 3: pay is not 124437"
+],
+[
+1350,
+"entry 0: pay is not 4095"
+],
+[
+1354,
+"entry 0: pay is not 1896"
+],
+[
+1355,
+"entry 0: pay is not 2415"
+],
+[
+1364,
+"entry 2: pay is not 317497"
+],
+[
+1367,
+"entry 0: pay is not 17512"
+],
+[
+1370,
+"entry 0: pay is not 638"
+],
+[
+1387,
+"entry 0: pay is not 69500"
+],
+[
+1402,
+"entry 0: pay is not 50995"
+],
+[
+1403,
+"entry 2: pay is not 4261784"
+],
+[
+1409,
+"entry 1: pay is not 5374935"
+],
+[
+1414,
+"entry 1: pay is not 29670"
+],
+[
+1425,
+"entry 0: pay is not 6000"
+],
+[
+1426,
+"entry 0: pay is not 3543"
+],
+[
+1427,
+"entry 2: pay is not 1830927"
+],
+[
+1439,
+"entry 0: pay is not 794"
+],
+[
+1440,
+"entry 1: pay is not 120630"
+],
+[
+1452,
+"entry 4: pay is not 1962"
+],
+[
+1457,
+"entry 0: pay is not 1116"
+],
+[
+1463,
+"entry 0: pay is not 12759"
+],
+[
+1464,
+"entry 3: pay is not 1417"
+],
+[
+1465,
+"entry 3: pay is not 70"
+],
+[
+1478,
+"entry 0: pay is not 32021"
+],
+[
+1484,
+"entry 4: pay is not 392"
+],
+[
+1491,
+"entry 0: pay is not 7451"
+],
+[
+1509,
+"entry 2: pay is not 96823"
+],
+[
+1511,
+"entry 0: pay is not 15360"
+],
+[
+1515,
+"entry 0: pay is not 1888"
+],
+[
+1529,
+"entry 0: pay is not 492"
+],
+[
+1532,
+"entry 3: pay is not 521"
+],
+[
+1548,
+"entry 0: pay is not 586"
+],
+[
+1565,
+"entry 1: pay is not 3484857"
+],
+[
+1574,
+"entry 0: pay is not 3621"
+],
+[
+1585,
+"entry 0: pay is not 2799"
+],
+[
+1586,
+"entry 0: pay is not 95476"
+],
+[
+1587,
+"entry 0: pay is not 22815"
+],
+[
+1596,
+"entry 0: pay is not 47415"
+],
+[
+1599,
+"entry 1: pay is not 4759884"
+],
+[
+1600,
+"entry 0: pay is not 47235"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1614,
+"entry 0: pay is not 168522"
+],
+[
+1625,
+"entry 0: pay is not 19297"
+],
+[
+1633,
+"entry 0: pay is not 224090"
+],
+[
+1640,
+"entry 0: pay is not 21138"
+],
+[
+1649,
+"entry 0: pay is not 32685"
+],
+[
+1651,
+"entry 0: pay is not 758"
+],
+[
+1652,
+"entry 1: pay is not 111479"
+],
+[
+1662,
+"entry 2: pay is not 193504"
+],
+[
+1668,
+"entry 0: pay is not 93325"
+],
+[
+1669,
+"entry 0: pay is not 55342"
+],
+[
+1674,
+"entry 0: pay is not 28"
+],
+[
+1721,
+"entry 0: pay is not 283067"
+],
+[
+1759,
+"entry 0: pay is not 19"
+],
+[
+1773,
+"entry 3: pay is not 1534667"
+],
+[
+1790,
+"entry 1: pay is not 513333"
+],
+[
+1799,
+"entry 1: pay is not 44900"
+],
+[
+1815,
+"entry 0: pay is not 37563"
+],
+[
+1817,
+"entry 0: pay is not 269287"
+],
+[
+1824,
+"entry 1: pay is not 49792"
+],
+[
+1843,
+"entry 0: pay is not 538"
+],
+[
+1853,
+"entry 2: pay is not 2339"
+],
+[
+1864,
+"entry 1: pay is not 18682"
+],
+[
+1900,
+"entry 0: pay is not 1199"
+],
+[
+1908,
+"entry 3: pay is not 10656"
+],
+[
+1918,
+"entry 0: pay is not 5325"
+],
+[
+1921,
+"entry 0: pay is not 58"
+],
+[
+1924,
+"entry 0: pay is not 1977"
+],
+[
+1942,
+"entry 4: pay is not 96106"
+],
+[
+1974,
+"entry 0: pay is not 35601"
+],
+[
+1978,
+"entry 2: pay is not 7055"
+],
+[
+1981,
+"entry 1: pay is not 5224263"
+],
+[
+1982,
+"entry 0: pay is not 8477"
+],
+[
+1986,
+"entry 2: pay is not 136777"
+],
+[
+2000,
+"entry 0: pay is not 60574"
+],
+[
+2001,
+"entry 0: pay is not 12"
+],
+[
+2005,
+"entry 1: pay is not 4411173"
+],
+[
+2008,
+"entry 3: pay is not 153700"
+],
+[
+2009,
+"entry 1: pay is not 5418021"
+],
+[
+2016,
+"entry 0: pay is not 1410500"
+],
+[
+2022,
+"entry 1: pay is not 314000"
+],
+[
+2024,
+"entry 0: pay is not 595"
+],
+[
+2031,
+"entry 3: pay is not 158000"
+],
+[
+2033,
+"entry 0: pay is not 2202"
+],
+[
+2037,
+"entry 0: pay is not 12323"
+],
+[
+2043,
+"entry 0: pay is not 2942"
+],
+[
+2048,
+"entry 1: pay is not 11375"
+],
+[
+2053,
+"entry 1: pay is not 630500"
+],
+[
+2079,
+"entry 0: pay is not 42929"
+],
+[
+2081,
+"entry 4: pay is not 71578"
+],
+[
+2087,
+"entry 0: pay is not 598251"
+],
+[
+2092,
+"entry 0: pay is not 42685"
+],
+[
+2097,
+"entry 0: pay is not 1250"
+],
+[
+2101,
+"entry 0: pay is not 375447"
+],
+[
+2121,
+"entry 1: pay is not 109855"
+],
+[
+2123,
+"entry 0: pay is not 173319"
+],
+[
+2125,
+"entry 3: pay is not 9"
+],
+[
+2128,
+"entry 0: pay is not 247949"
+],
+[
+2134,
+"entry 0: pay is not 606"
+],
+[
+2136,
+"entry 0: pay is not 22004"
+],
+[
+2144,
+"entry 0: pay is not 779167"
+],
+[
+2151,
+"entry 0: pay is not 91777"
+],
+[
+2154,
+"entry 0: pay is not 2156"
+],
+[
+2156,
+"entry 0: pay is not 683"
+],
+[
+2171,
+"entry 0: pay is not 48806"
+],
+[
+2188,
+"entry 2: pay is not 42"
+],
+[
+2190,
+"entry 0: pay is not 59198"
+],
+[
+2195,
+"entry 1: pay is not 4162693"
+],
+[
+2199,
+"entry 2: pay is not 6906413"
+],
+[
+2205,
+"entry 0: pay is not 6625"
+],
+[
+2206,
+"entry 1: pay is not 4138148"
+],
+[
+2218,
+"entry 0: pay is not 609"
+],
+[
+2236,
+"entry 1: pay is not 346"
+],
+[
+2259,
+"entry 0: pay is not 48633"
+],
+[
+2260,
+"entry 2: pay is not 5376392"
+],
+[
+2287,
+"entry 0: pay is not 107017"
+],
+[
+2291,
+"entry 0: pay is not 244167"
+],
+[
+2298,
+"entry 0: pay is not 67513"
+],
+[
+2301,
+"entry 1: pay is not 5565"
+],
+[
+2319,
+"entry 1: pay is not 50"
+],
+[
+2326,
+"entry 0: pay is not 3106"
+],
+[
+2330,
+"entry 4: pay is not 79816"
+],
+[
+2341,
+"entry 2: pay is not 14256"
+],
+[
+2362,
+"entry 0: pay is not 526167"
+],
+[
+2368,
+"entry 2: pay is not 1000"
+],
+[
+2376,
+"entry 1: pay is not 3494935"
+],
+[
+2380,
+"entry 0: pay is not 514500"
+],
+[
+2384,
+"entry 1: pay is not 861583"
+],
+[
+2393,
+"entry 3: pay is not 59"
+],
+[
+2396,
+"entry 0: pay is not 3449"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2401,
+"entry 1: pay is not 5114501"
+],
+[
+2411,
+"entry 3: pay is not 801697"
+],
+[
+2414,
+"entry 0: pay is not 48"
+],
+[
+2424,
+"entry 0: pay is not 851"
+],
+[
+2429,
+"entry 0: pay is not 80300"
+],
+[
+2435,
+"entry 0: pay is not 67"
+],
+[
+2438,
+"entry 0: pay is not 296769"
+],
+[
+2447,
+"entry 0: pay is not 44"
+],
+[
+2449,
+"entry 1: pay is not 496"
+],
+[
+2457,
+"entry 0: pay is not 631"
+],
+[
+2485,
+"entry 0: pay is not 5569"
+],
+[
+2488,
+"entry 0: pay is not 659955"
+],
+[
+2500,
+"entry 1: pay is not 63894"
+],
+[
+2502,
+"entry 2: pay is not 166300"
+],
+[
+2505,
+"entry 3: pay is not 477105"
+],
+[
+2512,
+"entry 0: pay is not 50359"
+],
+[
+2517,
+"entry 0: pay is not 1202497"
+],
+[
+2520,
+"entry 1: pay is not 4012903"
+],
+[
+2529,
+"entry 2: pay is not 13464"
+],
+[
+2541,
+"entry 0: pay is not 862"
+],
+[
+2550,
+"entry 2: pay is not 122138"
+],
+[
+2561,
+"entry 0: pay is not 1711"
+],
+[
+2569,
+"entry 2: pay is not 36453"
+],
+[
+2570,
+"entry 0: pay is not 22541"
+],
+[
+2578,
+"entry 1: pay is not 6717"
+],
+[
+2587,
+"entry 3: pay is not 3094"
+],
+[
+2593,
+"entry 1: pay is not 50232"
+],
+[
+2600,
+"entry 1: pay is not 5355787"
+],
+[
+2603,
+"entry 0: pay is not 32263"
+],
+[
+2606,
+"entry 4: pay is not 1115017"
+],
+[
+2617,
+"entry 0: pay is not 513528"
+],
+[
+2621,
+"entry 0: pay is not 58563"
+],
+[
+2622,
+"entry 0: pay is not 1471"
+],
+[
+2624,
+"entry 1: pay is not 44030"
+],
+[
+2627,
+"entry 0: pay is not 6"
+],
+[
+2643,
+"entry 0: pay is not 93504"
+],
+[
+2644,
+"entry 2: pay is not 31"
+],
+[
+2647,
+"entry 0: pay is not 2723"
+],
+[
+2649,
+"entry 2: pay is not 5249161"
+],
+[
+2654,
+"entry 1: pay is not 28571"
+],
+[
+2655,
+"entry 2: pay is not 6027951"
+],
+[
+2681,
+"entry 0: pay is not 59957"
+],
+[
+2686,
+"entry 1: pay is not 7625"
+],
+[
+2695,
+"entry 1: pay is not 6349397"
+],
+[
+2697,
+"entry 0: pay is not 52"
+],
+[
+2698,
+"entry 0: pay is not 802100"
+],
+[
+2703,
+"entry 1: pay is not 312333"
+],
+[
+2713,
+"entry 0: pay is not 116947"
+],
+[
+2714,
+"entry 0: pay is not 25729"
+],
+[
+2738,
+"entry 0: pay is not 484548"
+],
+[
+2742,
+"entry 3: pay is not 3014"
+],
+[
+2745,
+"entry 3: pay is not 3897"
+],
+[
+2753,
+"entry 0: pay is not 438583"
+],
+[
+2754,
+"entry 3: pay is not 880"
+],
+[
+2763,
+"entry 1: pay is not 3424275"
+],
+[
+2764,
+"entry 0: pay is not 15988"
+],
+[
+2767,
+"entry 0: pay is not 29318"
+],
+[
+2784,
+"entry 1: pay is not 55380"
+],
+[
+2785,
+"entry 0: pay is not 788520"
+],
+[
+2787,
+"entry 0: pay is not 23"
+],
+[
+2809,
+"entry 0: pay is not 216"
+],
+[
+2836,
+"entry 0: pay is not 126583"
+],
+[
+2846,
+"entry 1: pay is not 25642"
+],
+[
+2850,
+"entry 0: pay is not 16328"
+],
+[
+2867,
+"entry 1: pay is not 3438676"
+],
+[
+2878,
+"entry 0: pay is not 16"
+],
+[
+2889,
+"entry 3: pay is not 32054"
+],
+[
+2893,
+"entry 0: pay is not 53848"
+],
+[
+2901,
+"entry 0: pay is not 31"
+],
+[
+2904,
+"entry 0: pay is not 1145142"
+],
+[
+2917,
+"entry 0: pay is not 338120"
+],
+[
+2921,
+"entry 2: pay is not 119631"
+],
+[
+2945,
+"entry 0: pay is not 148380"
+],
+[
+2950,
+"entry 2: pay is not 4791"
+],
+[
+2952,
+"entry 0: pay is not 14533"
+],
+[
+2965,
+"entry 1: pay is not 5578956"
+],
+[
+2971,
+"entry 1: pay is not 14887"
+],
+[
+2972,
+"entry 1: pay is not 4522947"
+],
+[
+2975,
+"entry 0: pay is not 105608"
+],
+[
+2989,
+"entry 0: pay is not 582335"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-4-6/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/01": {
+"verdict": "wrong",
+"failures": [
+[
+0,
+"entry 0: employee is not 10"
+],
+[
+2,
+"entry 0: employee is not ada"
+],
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+10,
+"entry 0: employee is not ab"
+],
+[
+12,
+"entry 1: employee is not 10"
+],
+[
+16,
+"entry 0: employee is not 007"
+],
+[
+18,
+"entry 0: employee is not 007"
+],
+[
+21,
+"entry 0: employee is not 007"
+],
+[
+24,
+"entry 2: employee is not 10"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+43,
+"entry 0: employee is not 10"
+],
+[
+44,
+"entry 0: employee is not 007"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+71,
+"entry 3: employee is not ada"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: employee is not mia"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+109,
+"entry 0: employee is not ada"
+],
+[
+111,
+"entry 1: employee is not a1"
+],
+[
+130,
+"entry 1: employee is not a1"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+152,
+"entry 0: employee is not 007"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+154,
+"entry 0: employee is not 10"
+],
+[
+171,
+"entry 0: employee is not 10"
+],
+[
+173,
+"entry 0: employee is not 007"
+],
+[
+189,
+"entry 1: employee is not ab"
+],
+[
+192,
+"entry 0: employee is not a1"
+],
+[
+193,
+"entry 0: employee is not 007"
+],
+[
+198,
+"entry 0: employee is not 10"
+],
+[
+218,
+"entry 0: employee is not 10"
+],
+[
+222,
+"entry 1: employee is not a1"
+],
+[
+225,
+"entry 0: employee is not 007"
+],
+[
+233,
+"entry 1: employee is not 007"
+],
+[
+234,
+"entry 0: employee is not 007"
+],
+[
+235,
+"entry 1: employee is not a1"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+252,
+"entry 0: employee is not 007"
+],
+[
+253,
+"entry 0: employee is not ada"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+277,
+"entry 0: employee is not 10"
+],
+[
+278,
+"entry 0: employee is not ab"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+286,
+"entry 0: employee is not 007"
+],
+[
+288,
+"entry 0: employee is not ab"
+],
+[
+291,
+"entry 2: employee is not mia"
+],
+[
+298,
+"entry 0: employee is not a1"
+],
+[
+304,
+"entry 1: employee is not 10"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+320,
+"entry 0: employee is not 007"
+],
+[
+327,
+"entry 0: employee is not 007"
+],
+[
+330,
+"entry 1: employee is not ada"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+345,
+"entry 0: employee is not 007"
+],
+[
+352,
+"entry 1: employee is not ada"
+],
+[
+362,
+"entry 0: employee is not 10"
+],
+[
+363,
+"entry 0: employee is not 007"
+],
+[
+384,
+"entry 1: employee is not ada"
+],
+[
+385,
+"entry 0: employee is not 007"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+394,
+"entry 1: employee is not ab"
+],
+[
+395,
+"entry 0: employee is not 007"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+407,
+"entry 2: employee is not 007"
+],
+[
+413,
+"entry 0: employee is not 007"
+],
+[
+424,
+"entry 1: employee is not a1"
+],
+[
+427,
+"entry 3: employee is not ada"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 0: employee is not 007"
+],
+[
+445,
+"entry 0: employee is not ab"
+],
+[
+455,
+"entry 1: employee is not ab"
+],
+[
+461,
+"entry 1: employee is not a1"
+],
+[
+463,
+"entry 0: employee is not mia"
+],
+[
+466,
+"entry 0: employee is not ada"
+],
+[
+472,
+"entry 3: employee is not 10"
+],
+[
+484,
+"entry 0: employee is not 007"
+],
+[
+485,
+"entry 0: employee is not 007"
+],
+[
+494,
+"entry 1: employee is not 007"
+],
+[
+500,
+"entry 1: employee is not a1"
+],
+[
+505,
+"entry 0: employee is not 007"
+],
+[
+508,
+"entry 2: employee is not 10"
+],
+[
+511,
+"entry 0: employee is not mia"
+],
+[
+513,
+"entry 0: employee is not 10"
+],
+[
+515,
+"entry 0: employee is not 10"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+559,
+"entry 0: employee is not ada"
+],
+[
+560,
+"entry 0: employee is not ada"
+],
+[
+564,
+"entry 0: employee is not a1"
+],
+[
+570,
+"entry 0: employee is not ab"
+],
+[
+571,
+"entry 2: employee is not 10"
+],
+[
+575,
+"entry 1: employee is not 10"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+598,
+"entry 0: employee is not 007"
+],
+[
+602,
+"entry 0: employee is not 10"
+],
+[
+603,
+"entry 0: employee is not 10"
+],
+[
+606,
+"entry 0: employee is not 007"
+],
+[
+611,
+"entry 0: employee is not 007"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+650,
+"entry 0: employee is not 007"
+],
+[
+670,
+"entry 0: employee is not a1"
+],
+[
+671,
+"entry 1: employee is not ab"
+],
+[
+676,
+"entry 0: employee is not 007"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 0: employee is not 10"
+],
+[
+691,
+"entry 0: employee is not b2"
+],
+[
+693,
+"entry 0: employee is not 007"
+],
+[
+698,
+"entry 0: employee is not 10"
+],
+[
+707,
+"entry 0: employee is not 10"
+],
+[
+712,
+"entry 2: employee is not 007"
+],
+[
+714,
+"entry 0: employee is not 007"
+],
+[
+720,
+"entry 0: employee is not ada"
+],
+[
+730,
+"entry 1: employee is not 007"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+738,
+"entry 0: employee is not 007"
+],
+[
+741,
+"entry 0: employee is not 10"
+],
+[
+744,
+"entry 0: employee is not a1"
+],
+[
+749,
+"entry 0: employee is not 007"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+754,
+"entry 0: employee is not ab"
+],
+[
+759,
+"entry 0: employee is not 10"
+],
+[
+761,
+"entry 0: employee is not 007"
+],
+[
+768,
+"entry 0: employee is not 10"
+],
+[
+769,
+"entry 0: employee is not 007"
+],
+[
+774,
+"entry 0: employee is not 007"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+785,
+"entry 0: employee is not ada"
+],
+[
+786,
+"entry 0: employee is not ada"
+],
+[
+792,
+"entry 0: employee is not ada"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: employee is not 007"
+],
+[
+806,
+"entry 0: employee is not 007"
+],
+[
+815,
+"entry 0: employee is not ab"
+],
+[
+817,
+"entry 0: employee is not 007"
+],
+[
+824,
+"entry 0: employee is not a1"
+],
+[
+827,
+"entry 0: employee is not a1"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+844,
+"entry 0: employee is not a1"
+],
+[
+851,
+"entry 2: employee is not 007"
+],
+[
+861,
+"entry 0: employee is not 10"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+868,
+"entry 0: employee is not 007"
+],
+[
+880,
+"entry 0: employee is not 10"
+],
+[
+900,
+"entry 1: employee is not a1"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+910,
+"entry 0: employee is not 007"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+925,
+"entry 1: employee is not ada"
+],
+[
+928,
+"entry 0: employee is not ab"
+],
+[
+929,
+"entry 0: employee is not 007"
+],
+[
+932,
+"entry 1: employee is not a1"
+],
+[
+944,
+"entry 0: employee is not 007"
+],
+[
+953,
+"entry 2: employee is not 007"
+],
+[
+958,
+"entry 0: employee is not b2"
+],
+[
+959,
+"entry 1: employee is not b2"
+],
+[
+964,
+"entry 0: employee is not 10"
+],
+[
+975,
+"entry 0: employee is not ada"
+],
+[
+978,
+"entry 0: employee is not ada"
+],
+[
+981,
+"entry 0: employee is not mia"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+988,
+"entry 0: employee is not 007"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+997,
+"entry 0: employee is not a1"
+],
+[
+1008,
+"entry 0: employee is not 007"
+],
+[
+1028,
+"entry 0: employee is not ab"
+],
+[
+1034,
+"entry 0: employee is not 007"
+],
+[
+1037,
+"entry 1: employee is not b2"
+],
+[
+1039,
+"entry 0: employee is not 007"
+],
+[
+1042,
+"entry 0: employee is not 007"
+],
+[
+1043,
+"entry 0: employee is not 10"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 0: employee is not 007"
+],
+[
+1058,
+"entry 0: employee is not ada"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1070,
+"entry 2: employee is not 007"
+],
+[
+1075,
+"entry 0: employee is not 10"
+],
+[
+1094,
+"entry 0: employee is not 007"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1116,
+"entry 0: employee is not 007"
+],
+[
+1125,
+"entry 0: employee is not ada"
+],
+[
+1135,
+"entry 0: employee is not 10"
+],
+[
+1136,
+"entry 0: employee is not ada"
+],
+[
+1146,
+"entry 0: employee is not 007"
+],
+[
+1150,
+"entry 0: employee is not 10"
+],
+[
+1159,
+"entry 0: employee is not 10"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1179,
+"entry 3: employee is not ada"
+],
+[
+1193,
+"entry 0: employee is not 007"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1205,
+"entry 0: employee is not ada"
+],
+[
+1211,
+"entry 0: employee is not 10"
+],
+[
+1218,
+"entry 1: employee is not 007"
+],
+[
+1219,
+"entry 1: employee is not ada"
+],
+[
+1245,
+"entry 0: employee is not 007"
+],
+[
+1250,
+"entry 1: employee is not 007"
+],
+[
+1254,
+"entry 0: employee is not 007"
+],
+[
+1257,
+"entry 0: employee is not 007"
+],
+[
+1259,
+"entry 0: employee is not 10"
+],
+[
+1261,
+"entry 0: employee is not 10"
+],
+[
+1265,
+"entry 0: employee is not a1"
+],
+[
+1267,
+"entry 1: employee is not 007"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1271,
+"entry 0: employee is not 007"
+],
+[
+1272,
+"entry 0: employee is not 007"
+],
+[
+1278,
+"entry 1: employee is not 10"
+],
+[
+1279,
+"entry 0: employee is not 007"
+],
+[
+1285,
+"entry 0: employee is not 007"
+],
+[
+1303,
+"entry 0: employee is not 007"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1305,
+"entry 0: employee is not b2"
+],
+[
+1310,
+"entry 0: employee is not 007"
+],
+[
+1322,
+"entry 0: employee is not 007"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1331,
+"entry 0: employee is not 007"
+],
+[
+1332,
+"entry 0: employee is not 007"
+],
+[
+1334,
+"entry 0: employee is not ab"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1346,
+"entry 0: employee is not 10"
+],
+[
+1348,
+"entry 0: employee is not 10"
+],
+[
+1350,
+"entry 0: employee is not 007"
+],
+[
+1352,
+"entry 0: employee is not 007"
+],
+[
+1360,
+"entry 0: employee is not 10"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1368,
+"entry 0: employee is not ab"
+],
+[
+1369,
+"entry 0: employee is not 007"
+],
+[
+1386,
+"entry 0: employee is not 007"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1391,
+"entry 0: employee is not 10"
+],
+[
+1392,
+"entry 0: employee is not 007"
+],
+[
+1394,
+"entry 0: employee is not 007"
+],
+[
+1401,
+"entry 1: employee is not ada"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1439,
+"entry 1: employee is not a1"
+],
+[
+1451,
+"entry 1: employee is not ab"
+],
+[
+1452,
+"entry 0: employee is not 007"
+],
+[
+1459,
+"entry 0: employee is not 007"
+],
+[
+1464,
+"entry 1: employee is not ab"
+],
+[
+1465,
+"entry 0: employee is not 007"
+],
+[
+1469,
+"entry 0: employee is not 007"
+],
+[
+1480,
+"entry 0: employee is not 007"
+],
+[
+1484,
+"entry 0: employee is not 007"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1488,
+"entry 0: employee is not 10"
+],
+[
+1489,
+"entry 0: employee is not a1"
+],
+[
+1497,
+"entry 0: employee is not ada"
+],
+[
+1501,
+"entry 1: employee is not a1"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1518,
+"entry 1: employee is not ada"
+],
+[
+1520,
+"entry 0: employee is not 007"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1523,
+"entry 0: employee is not ada"
+],
+[
+1532,
+"entry 1: employee is not a1"
+],
+[
+1535,
+"entry 0: employee is not ada"
+],
+[
+1546,
+"entry 0: employee is not 007"
+],
+[
+1548,
+"entry 0: employee is not ab"
+],
+[
+1550,
+"entry 0: employee is not 007"
+],
+[
+1567,
+"entry 0: employee is not 007"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1580,
+"entry 0: employee is not a1"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1584,
+"entry 0: employee is not ab"
+],
+[
+1592,
+"entry 0: employee is not 007"
+],
+[
+1593,
+"entry 0: employee is not ada"
+],
+[
+1595,
+"entry 0: employee is not 007"
+],
+[
+1603,
+"entry 2: employee is not 007"
+],
+[
+1605,
+"entry 0: employee is not 10"
+],
+[
+1607,
+"entry 0: employee is not 007"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1621,
+"entry 1: employee is not a1"
+],
+[
+1631,
+"entry 0: employee is not 007"
+],
+[
+1636,
+"entry 0: employee is not 007"
+],
+[
+1637,
+"entry 0: employee is not 007"
+],
+[
+1643,
+"entry 1: employee is not 10"
+],
+[
+1644,
+"entry 3: employee is not ab"
+],
+[
+1649,
+"entry 0: employee is not ada"
+],
+[
+1677,
+"entry 0: employee is not 007"
+],
+[
+1681,
+"entry 0: employee is not ab"
+],
+[
+1682,
+"entry 0: employee is not 007"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1686,
+"entry 3: employee is not ada"
+],
+[
+1688,
+"entry 1: employee is not ab"
+],
+[
+1691,
+"entry 0: employee is not 10"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1710,
+"entry 1: employee is not b2"
+],
+[
+1719,
+"entry 0: employee is not 007"
+],
+[
+1723,
+"entry 1: employee is not b2"
+],
+[
+1729,
+"entry 0: employee is not 10"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1738,
+"entry 0: employee is not 10"
+],
+[
+1742,
+"entry 0: employee is not 007"
+],
+[
+1761,
+"entry 0: employee is not 007"
+],
+[
+1763,
+"entry 0: employee is not 10"
+],
+[
+1765,
+"entry 0: employee is not 10"
+],
+[
+1766,
+"entry 0: employee is not 007"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1776,
+"entry 4: employee is not mia"
+],
+[
+1790,
+"entry 0: employee is not 10"
+],
+[
+1797,
+"entry 1: employee is not ab"
+],
+[
+1798,
+"entry 0: employee is not a1"
+],
+[
+1799,
+"entry 0: employee is not ada"
+],
+[
+1801,
+"entry 0: employee is not a1"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1819,
+"entry 0: employee is not mia"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1831,
+"entry 0: employee is not 10"
+],
+[
+1840,
+"entry 0: employee is not 007"
+],
+[
+1845,
+"entry 2: employee is not 10"
+],
+[
+1849,
+"entry 0: employee is not 10"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1856,
+"entry 0: employee is not 007"
+],
+[
+1857,
+"entry 0: employee is not ab"
+],
+[
+1859,
+"entry 0: employee is not a1"
+],
+[
+1869,
+"entry 0: employee is not 10"
+],
+[
+1870,
+"entry 0: employee is not 10"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1880,
+"entry 3: employee is not 10"
+],
+[
+1894,
+"entry 1: employee is not 10"
+],
+[
+1897,
+"entry 2: employee is not b2"
+],
+[
+1903,
+"entry 0: employee is not 007"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1918,
+"entry 0: employee is not b2"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1928,
+"entry 1: employee is not 10"
+],
+[
+1934,
+"entry 0: employee is not mia"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 0: employee is not 007"
+],
+[
+1942,
+"entry 0: employee is not 10"
+],
+[
+1943,
+"entry 0: employee is not 007"
+],
+[
+1949,
+"entry 0: employee is not 007"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1953,
+"entry 0: employee is not 007"
+],
+[
+1959,
+"entry 3: employee is not ada"
+],
+[
+1960,
+"entry 0: employee is not 10"
+],
+[
+1965,
+"entry 0: employee is not a1"
+],
+[
+1969,
+"entry 0: employee is not ada"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+1982,
+"entry 0: employee is not 007"
+],
+[
+2003,
+"entry 0: employee is not ada"
+],
+[
+2008,
+"entry 0: employee is not 10"
+],
+[
+2014,
+"entry 0: employee is not ab"
+],
+[
+2015,
+"entry 1: employee is not b2"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2027,
+"entry 1: employee is not mia"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2031,
+"entry 0: employee is not 007"
+],
+[
+2038,
+"entry 0: employee is not ada"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2048,
+"entry 0: employee is not 007"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2055,
+"entry 0: employee is not 007"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 3: employee is not ada"
+],
+[
+2062,
+"entry 5: employee is not ada"
+],
+[
+2067,
+"entry 1: employee is not ab"
+],
+[
+2071,
+"entry 0: employee is not 10"
+],
+[
+2081,
+"entry 1: employee is not a1"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2085,
+"entry 0: employee is not 007"
+],
+[
+2091,
+"entry 0: employee is not 007"
+],
+[
+2092,
+"entry 2: employee is not mia"
+],
+[
+2093,
+"entry 0: employee is not 007"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2104,
+"entry 0: employee is not a1"
+],
+[
+2110,
+"entry 0: employee is not 10"
+],
+[
+2112,
+"entry 2: employee is not 007"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2116,
+"entry 0: employee is not 007"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2150,
+"entry 0: employee is not ada"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2161,
+"entry 0: employee is not ada"
+],
+[
+2168,
+"entry 1: employee is not ab"
+],
+[
+2169,
+"entry 1: employee is not 007"
+],
+[
+2172,
+"entry 0: employee is not ada"
+],
+[
+2176,
+"entry 0: employee is not ada"
+],
+[
+2184,
+"entry 1: employee is not ada"
+],
+[
+2196,
+"entry 2: employee is not 007"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2204,
+"entry 1: employee is not 10"
+],
+[
+2210,
+"entry 0: employee is not 007"
+],
+[
+2215,
+"entry 0: employee is not b2"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2234,
+"entry 0: employee is not 10"
+],
+[
+2235,
+"entry 1: employee is not ada"
+],
+[
+2246,
+"entry 0: employee is not 007"
+],
+[
+2248,
+"entry 2: employee is not mia"
+],
+[
+2253,
+"entry 0: employee is not 007"
+],
+[
+2254,
+"entry 1: employee is not 007"
+],
+[
+2257,
+"entry 1: employee is not a1"
+],
+[
+2265,
+"entry 1: employee is not 10"
+],
+[
+2281,
+"entry 1: employee is not 007"
+],
+[
+2284,
+"entry 0: employee is not 007"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2292,
+"entry 0: employee is not ab"
+],
+[
+2293,
+"entry 4: employee is not mia"
+],
+[
+2306,
+"entry 2: employee is not 10"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2321,
+"entry 0: employee is not 007"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2334,
+"entry 0: employee is not 007"
+],
+[
+2340,
+"entry 0: employee is not a1"
+],
+[
+2341,
+"entry 1: employee is not mia"
+],
+[
+2346,
+"entry 0: employee is not a1"
+],
+[
+2347,
+"entry 0: employee is not mia"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2365,
+"entry 1: employee is not a1"
+],
+[
+2367,
+"entry 1: employee is not b2"
+],
+[
+2379,
+"entry 0: employee is not 10"
+],
+[
+2382,
+"entry 2: employee is not 007"
+],
+[
+2385,
+"entry 0: employee is not 10"
+],
+[
+2390,
+"entry 0: employee is not mia"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2399,
+"entry 0: employee is not 10"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2414,
+"entry 0: employee is not 007"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2419,
+"entry 0: employee is not ada"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2430,
+"entry 0: employee is not ada"
+],
+[
+2437,
+"entry 0: employee is not 10"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2440,
+"entry 0: employee is not 007"
+],
+[
+2442,
+"entry 1: employee is not ada"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2467,
+"entry 0: employee is not 007"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2501,
+"entry 0: employee is not 007"
+],
+[
+2505,
+"entry 0: employee is not ab"
+],
+[
+2510,
+"entry 0: employee is not ab"
+],
+[
+2523,
+"entry 0: employee is not 10"
+],
+[
+2526,
+"entry 0: employee is not 007"
+],
+[
+2529,
+"entry 0: employee is not 10"
+],
+[
+2533,
+"entry 2: employee is not 007"
+],
+[
+2543,
+"entry 0: employee is not 007"
+],
+[
+2552,
+"entry 2: employee is not a1"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2569,
+"entry 0: employee is not 007"
+],
+[
+2573,
+"entry 0: employee is not ada"
+],
+[
+2576,
+"entry 1: employee is not ab"
+],
+[
+2583,
+"entry 0: employee is not 007"
+],
+[
+2584,
+"entry 0: employee is not 007"
+],
+[
+2587,
+"entry 0: employee is not 10"
+],
+[
+2590,
+"entry 0: employee is not b2"
+],
+[
+2598,
+"entry 0: employee is not ada"
+],
+[
+2604,
+"entry 0: employee is not 10"
+],
+[
+2613,
+"entry 0: employee is not ada"
+],
+[
+2615,
+"entry 0: employee is not 007"
+],
+[
+2616,
+"entry 1: employee is not 007"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2626,
+"entry 0: employee is not 007"
+],
+[
+2633,
+"entry 0: employee is not 007"
+],
+[
+2645,
+"entry 2: employee is not ada"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2661,
+"entry 0: employee is not 10"
+],
+[
+2662,
+"entry 0: employee is not a1"
+],
+[
+2666,
+"entry 0: employee is not 007"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2671,
+"entry 1: employee is not 10"
+],
+[
+2680,
+"entry 0: employee is not 10"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2708,
+"entry 0: employee is not 007"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2734,
+"entry 4: employee is not a1"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 0: employee is not 007"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2757,
+"entry 0: employee is not a1"
+],
+[
+2765,
+"entry 1: employee is not ada"
+],
+[
+2780,
+"entry 0: employee is not 007"
+],
+[
+2783,
+"entry 0: employee is not 10"
+],
+[
+2786,
+"entry 0: employee is not 007"
+],
+[
+2794,
+"entry 0: employee is not 10"
+],
+[
+2798,
+"entry 0: employee is not ada"
+],
+[
+2801,
+"entry 0: employee is not 10"
+],
+[
+2805,
+"entry 0: employee is not 007"
+],
+[
+2807,
+"entry 0: employee is not 007"
+],
+[
+2815,
+"entry 0: employee is not 10"
+],
+[
+2818,
+"entry 0: employee is not 10"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2829,
+"entry 0: employee is not 007"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2838,
+"entry 0: employee is not a1"
+],
+[
+2839,
+"entry 0: employee is not 007"
+],
+[
+2846,
+"entry 0: employee is not ab"
+],
+[
+2849,
+"entry 2: employee is not 007"
+],
+[
+2854,
+"entry 0: employee is not 007"
+],
+[
+2876,
+"entry 0: employee is not 007"
+],
+[
+2882,
+"entry 0: employee is not 007"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2894,
+"entry 1: employee is not ada"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2916,
+"entry 0: employee is not 007"
+],
+[
+2918,
+"entry 0: employee is not ada"
+],
+[
+2921,
+"entry 1: employee is not ada"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2938,
+"entry 0: employee is not 007"
+],
+[
+2944,
+"entry 0: employee is not 10"
+],
+[
+2945,
+"entry 0: employee is not ada"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2947,
+"entry 0: employee is not ada"
+],
+[
+2954,
+"entry 0: employee is not mia"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2963,
+"entry 1: employee is not ada"
+],
+[
+2967,
+"entry 0: employee is not 10"
+],
+[
+2968,
+"entry 0: employee is not 007"
+],
+[
+2971,
+"entry 0: employee is not ada"
+],
+[
+2976,
+"entry 0: employee is not 007"
+],
+[
+2983,
+"entry 1: employee is not 007"
+],
+[
+2986,
+"entry 0: employee is not 10"
+],
+[
+2997,
+"entry 0: employee is not 007"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/02": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/03": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/04": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/05": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"entry 0: pay is not 5313"
+],
+[
+24,
+"entry 4: pay is not 39"
+],
+[
+25,
+"entry 0: pay is not 31488"
+],
+[
+35,
+"entry 4: pay is not 63"
+],
+[
+46,
+"entry 0: pay is not 39162"
+],
+[
+50,
+"entry 2: pay is not 13"
+],
+[
+61,
+"entry 0: pay is not 908"
+],
+[
+74,
+"entry 0: pay is not 88333"
+],
+[
+82,
+"entry 0: pay is not 3"
+],
+[
+99,
+"entry 0: pay is not 138"
+],
+[
+132,
+"entry 0: pay is not 233"
+],
+[
+146,
+"entry 1: pay is not 728"
+],
+[
+149,
+"entry 0: pay is not 653"
+],
+[
+153,
+"entry 0: pay is not 493"
+],
+[
+192,
+"entry 0: pay is not 13"
+],
+[
+250,
+"entry 0: pay is not 419"
+],
+[
+266,
+"entry 0: pay is not 38"
+],
+[
+281,
+"entry 0: pay is not 10063"
+],
+[
+298,
+"entry 0: pay is not 20938"
+],
+[
+311,
+"entry 0: pay is not 128616"
+],
+[
+331,
+"entry 0: pay is not 12759"
+],
+[
+339,
+"entry 1: pay is not 3"
+],
+[
+387,
+"entry 1: pay is not 19938"
+],
+[
+398,
+"entry 0: pay is not 4688"
+],
+[
+440,
+"entry 1: pay is not 18"
+],
+[
+443,
+"entry 2: pay is not 6"
+],
+[
+550,
+"entry 1: pay is not 68"
+],
+[
+581,
+"entry 0: pay is not 13438"
+],
+[
+625,
+"entry 0: pay is not 393"
+],
+[
+645,
+"entry 0: pay is not 19933"
+],
+[
+678,
+"entry 0: pay is not 138"
+],
+[
+690,
+"entry 1: pay is not 8909"
+],
+[
+737,
+"entry 0: pay is not 12073"
+],
+[
+749,
+"entry 2: pay is not 393"
+],
+[
+753,
+"entry 0: pay is not 18526"
+],
+[
+769,
+"entry 0: pay is not 978"
+],
+[
+774,
+"entry 1: pay is not 30720"
+],
+[
+780,
+"entry 0: pay is not 17"
+],
+[
+801,
+"entry 0: pay is not 1073"
+],
+[
+802,
+"entry 0: pay is not 30771"
+],
+[
+804,
+"entry 2: pay is not 80438"
+],
+[
+824,
+"entry 2: pay is not 6"
+],
+[
+827,
+"entry 3: pay is not 27769"
+],
+[
+836,
+"entry 0: pay is not 3"
+],
+[
+866,
+"entry 4: pay is not 809"
+],
+[
+908,
+"entry 0: pay is not 18563"
+],
+[
+917,
+"entry 0: pay is not 178"
+],
+[
+959,
+"entry 2: pay is not 19388"
+],
+[
+985,
+"entry 3: pay is not 6"
+],
+[
+994,
+"entry 0: pay is not 6"
+],
+[
+1043,
+"entry 4: pay is not 2285"
+],
+[
+1051,
+"entry 2: pay is not 4188"
+],
+[
+1054,
+"entry 0: pay is not 643"
+],
+[
+1057,
+"entry 1: pay is not 9888"
+],
+[
+1065,
+"entry 1: pay is not 55798"
+],
+[
+1109,
+"entry 0: pay is not 263"
+],
+[
+1161,
+"entry 3: pay is not 3"
+],
+[
+1199,
+"entry 0: pay is not 3049"
+],
+[
+1204,
+"entry 1: pay is not 678"
+],
+[
+1270,
+"entry 1: pay is not 3213232"
+],
+[
+1279,
+"entry 0: pay is not 603"
+],
+[
+1304,
+"entry 1: pay is not 29188"
+],
+[
+1324,
+"entry 4: pay is not 53"
+],
+[
+1332,
+"entry 0: pay is not 37398"
+],
+[
+1337,
+"entry 0: pay is not 6"
+],
+[
+1366,
+"entry 3: pay is not 948"
+],
+[
+1389,
+"entry 0: pay is not 1233"
+],
+[
+1394,
+"entry 2: pay is not 3753"
+],
+[
+1429,
+"entry 0: pay is not 3"
+],
+[
+1480,
+"entry 5: pay is not 16891"
+],
+[
+1485,
+"entry 1: pay is not 16563"
+],
+[
+1509,
+"entry 3: pay is not 813"
+],
+[
+1522,
+"entry 0: pay is not 72"
+],
+[
+1568,
+"entry 0: pay is not 89345"
+],
+[
+1570,
+"entry 1: pay is not 54170"
+],
+[
+1576,
+"entry 0: pay is not 53"
+],
+[
+1583,
+"entry 0: pay is not 2423"
+],
+[
+1605,
+"entry 3: pay is not 74438"
+],
+[
+1613,
+"entry 2: pay is not 3932172"
+],
+[
+1677,
+"entry 5: pay is not 438"
+],
+[
+1682,
+"entry 4: pay is not 118"
+],
+[
+1685,
+"entry 0: pay is not 5"
+],
+[
+1705,
+"entry 0: pay is not 913"
+],
+[
+1735,
+"entry 1: pay is not 3"
+],
+[
+1773,
+"entry 5: pay is not 1608"
+],
+[
+1775,
+"entry 0: pay is not 13767"
+],
+[
+1790,
+"entry 0: pay is not 19933"
+],
+[
+1797,
+"entry 4: pay is not 5498"
+],
+[
+1813,
+"entry 0: pay is not 1543"
+],
+[
+1824,
+"entry 0: pay is not 63"
+],
+[
+1825,
+"entry 0: pay is not 32188"
+],
+[
+1855,
+"entry 2: pay is not 493"
+],
+[
+1872,
+"entry 0: pay is not 13"
+],
+[
+1906,
+"entry 0: pay is not 27563"
+],
+[
+1922,
+"entry 3: pay is not 3"
+],
+[
+1926,
+"entry 0: pay is not 563"
+],
+[
+1934,
+"entry 2: pay is not 2926"
+],
+[
+1938,
+"entry 2: pay is not 5"
+],
+[
+1939,
+"entry 2: pay is not 35938"
+],
+[
+1943,
+"entry 0: pay is not 13"
+],
+[
+1950,
+"entry 0: pay is not 51563"
+],
+[
+1977,
+"entry 1: pay is not 55108"
+],
+[
+2014,
+"entry 1: pay is not 7865"
+],
+[
+2015,
+"entry 5: pay is not 628"
+],
+[
+2023,
+"entry 2: pay is not 6"
+],
+[
+2030,
+"entry 0: pay is not 3"
+],
+[
+2042,
+"entry 0: pay is not 26021"
+],
+[
+2054,
+"entry 0: pay is not 78"
+],
+[
+2056,
+"entry 1: pay is not 6"
+],
+[
+2059,
+"entry 0: pay is not 163"
+],
+[
+2060,
+"entry 4: pay is not 41976"
+],
+[
+2083,
+"entry 0: pay is not 2598"
+],
+[
+2100,
+"entry 2: pay is not 22688"
+],
+[
+2113,
+"entry 3: pay is not 2008"
+],
+[
+2120,
+"entry 2: pay is not 4820053"
+],
+[
+2133,
+"entry 0: pay is not 8"
+],
+[
+2152,
+"entry 0: pay is not 63"
+],
+[
+2199,
+"entry 3: pay is not 1593093"
+],
+[
+2224,
+"entry 1: pay is not 8"
+],
+[
+2286,
+"entry 0: pay is not 2643"
+],
+[
+2307,
+"entry 0: pay is not 163"
+],
+[
+2308,
+"entry 2: pay is not 28"
+],
+[
+2332,
+"entry 2: pay is not 8"
+],
+[
+2359,
+"entry 0: pay is not 59798"
+],
+[
+2398,
+"entry 0: pay is not 8256"
+],
+[
+2410,
+"entry 0: pay is not 115609"
+],
+[
+2415,
+"entry 0: pay is not 93"
+],
+[
+2423,
+"entry 2: pay is not 34941"
+],
+[
+2439,
+"entry 0: pay is not 150019"
+],
+[
+2455,
+"entry 1: pay is not 129712"
+],
+[
+2458,
+"entry 2: pay is not 10084"
+],
+[
+2475,
+"entry 2: pay is not 3"
+],
+[
+2491,
+"entry 0: pay is not 188"
+],
+[
+2510,
+"entry 4: pay is not 1388"
+],
+[
+2552,
+"entry 3: pay is not 958"
+],
+[
+2556,
+"entry 1: pay is not 13"
+],
+[
+2561,
+"entry 1: pay is not 78"
+],
+[
+2598,
+"entry 2: pay is not 22747"
+],
+[
+2615,
+"entry 0: pay is not 6"
+],
+[
+2619,
+"entry 1: pay is not 1273"
+],
+[
+2654,
+"entry 4: pay is not 24063"
+],
+[
+2669,
+"entry 1: pay is not 338"
+],
+[
+2689,
+"entry 3: pay is not 28"
+],
+[
+2705,
+"entry 4: pay is not 6"
+],
+[
+2725,
+"entry 0: pay is not 8"
+],
+[
+2733,
+"entry 2: pay is not 17938"
+],
+[
+2735,
+"entry 3: pay is not 61"
+],
+[
+2740,
+"entry 3: pay is not 443"
+],
+[
+2749,
+"entry 0: pay is not 13438"
+],
+[
+2765,
+"entry 2: pay is not 5088"
+],
+[
+2780,
+"entry 4: pay is not 28"
+],
+[
+2783,
+"entry 3: pay is not 29688"
+],
+[
+2825,
+"entry 0: pay is not 363"
+],
+[
+2832,
+"entry 0: pay is not 61"
+],
+[
+2885,
+"entry 0: pay is not 3"
+],
+[
+2899,
+"entry 0: pay is not 2022"
+],
+[
+2918,
+"entry 0: pay is not 13563"
+],
+[
+2931,
+"entry 0: pay is not 7848"
+],
+[
+2946,
+"entry 0: pay is not 17588"
+],
+[
+2955,
+"entry 0: pay is not 32063"
+],
+[
+2960,
+"entry 0: pay is not 30768"
+],
+[
+2986,
+"entry 3: pay is not 3"
+]
+],
+"not_run": 0
+}
+}

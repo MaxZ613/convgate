@@ -1,0 +1,95 @@
+# Do the same tests miss more of a newer model's wrong answers?
+
+*2026-12-27. The question, the main result and the rule for "detected" were fixed in [stronger-models-plan.md](stronger-models-plan.md) before any
+grader was run. The checks under "How fragile it is" were thought of afterwards. 600 new calls to three models, $12.08. A fresh AI reviewer
+recomputed the main numbers with its own code and got the same.*
+
+## In short
+
+1. **On our tasks, yes, but the evidence is fragile.** Our best tests (the hardened grader, 20 inputs) pass 17.2% of Haiku 5.5's wrong solutions, against 0.8% of
+   Haiku 4.5's on the same tasks: +16.5 points (1.6 to 34.9). For Sonnet 5 it is 13.3% against 1.8%: +11.5 points (1.5 to 25.3). By the
+   rule fixed beforehand both count as detected.
+2. **Two of the tasks supply 72 to 80% of it.** Without them the difference is about 4 points and no longer detected. A stricter test over tasks
+   gives p = 0.09 and 0.06.
+3. **It doesn't mean more wrong code gets through.** The newer models are wrong less often. The share of *all* their attempts that is wrong and still passes is higher (3.9% and
+   5.9%, against 0.9%), but that difference is not detected.
+4. **A hint at why:** in `shift_pay`, Sonnet 5's mistake that slips through is in all 10 of Haiku 4.5's wrong solutions too. There,
+   other mistakes give it away. We did not count mistakes per solution, so this is one example, not a finding.
+
+*What it means:* don't assume that tests which caught an older model's failures will catch a newer one's. Check them again.
+
+## The numbers
+
+Haiku 5.5 and Sonnet 5 wrote 10 solutions for each of the 24 tasks, with thinking off. Sonnet 4.6 wrote 5, had too few wrong ones (18) and was left out, as planned.
+
+| | Haiku 5.5 | Sonnet 5 | Haiku 4.5 (first study) |
+|---|---|---|---|
+| Wrong solutions | 49 of 240 | 65 of 240 | 193 of 240 |
+| Tasks with a wrong solution | 14 | 15 | 22 |
+
+Share of wrong solutions that pass, on the tasks that both models of a pair got wrong at least once. Each task counts once.
+
+| Hardened grader | Haiku 5.5 | Haiku 4.5, same 14 tasks | Sonnet 5 | Haiku 4.5, same 15 tasks |
+|---|---|---|---|---|
+| 5 inputs | 26.0% | 1.9% | 27.4% | 4.0% |
+| **20 inputs (main result)** | **17.2%** | **0.8%** | **13.3%** | **1.8%** |
+| 50 inputs | 13.1% | 0.3% | 8.0% | 1.3% |
+| 200 inputs | 11.8% | under 0.1% | 6.8% | 1.0% |
+
+At 50 and 200 inputs the interval of the difference includes 0 for both models. The other graders point the same way; `table` prints them all.
+
+## How fragile it is
+
+| Hardened, 20 inputs, minus Haiku 4.5 | Haiku 5.5 | Sonnet 5 |
+|---|---|---|
+| All shared tasks | +16.5 (1.6 to 34.9) | +11.5 (1.5 to 25.3) |
+| Tasks where it is higher, lower, equal | 5, 2, 7 | 6, 2, 7 |
+| Without `shift_pay` | +10.0 (0.0 to 24.3) | +6.0 (-0.1 to 12.9) |
+| Without `room_bookings` | +11.3 (0.0 to 28.0) | +9.8 (-0.1 to 23.9) |
+| Without both | +3.9 (-1.0 to 10.6) | +3.7 (-1.4 to 9.2) |
+| Sign flip over tasks, two-sided p | 0.09 | 0.06 |
+
+An end shown as 0.0 is just below 0. Leaving out one further task also undoes it: `port_rules` for Haiku 5.5, `cohort_retention` for Sonnet 5.
+Haiku 5.5's `shift_pay` rests on a single wrong solution. The two models are not two independent confirmations: they share 10 tasks
+and the same older model to compare with.
+
+## What slips through in the two tasks
+
+- **`shift_pay`: a known gap in the grader.** Before the first study, a blind review struck the hardened grader's exact checks of pay. So it misses pay that is a cent
+  off because decimals were rounded along the way (8 of Sonnet 5's 9 wrong solutions), and a wrong choice between night and holiday pay (Haiku 5.5's only one).
+- **`room_bookings`: a gap in all our inputs.** Two wrong solutions of each model are never caught by any grader, even with 200 inputs. They crash on a booking
+  series without an end that repeats, for instance, every 12 weeks. The spec allows steps of up to 12. In the graders' 24,000 inputs the
+  longest step of such a series is 4.
+
+Both are real breaches of rules the spec states. The reviewer rebuilt both `shift_pay` mistakes from the spec and found them at fault on the recorded inputs.
+
+Of the wrong solutions that get past the three examples, 16 of 26 (Haiku 5.5) and 17 of 35 (Sonnet 5) are rejected at exactly the same places as a copy of
+a Haiku 4.5 solution with one single mistake left in. That suggests old mistakes on their own, not new kinds. Equal places don't prove an equal mistake.
+
+## Tasks a model failed nearly every time
+
+These were read against the spec before scoring, in case the spec was to blame. It wasn't. Four are in the [plan](stronger-models-plan.md). Two came up in the second round:
+
+- `survey_scale`, Haiku 5.5, 9 of 10 wrong: lists people by the place of their first sheet, where the spec says the sheet that is used.
+- `version_pick`, Sonnet 5, 6 of 10 wrong: for `below`, accepts an unfinished version of the same number, which the spec rules out.
+
+In both, all of these solutions fail on the same inputs. Repeated attempts often share one mistake, so 49 and 65 wrong solutions carry less evidence than they seem to.
+
+## What it doesn't show
+
+- **Why.** Mistakes per wrong solution were not counted. That would need a round of labelling.
+- **That "stronger" is the cause.** The models also differ in age and training, and only tasks a newer model still fails are compared.
+- **Anything about models that think,** other families of models, or tests written by others.
+- **How large the effect is.** The intervals are wide, and Haiku 4.5's share is so near 0 that a ratio would mean little.
+
+Small differences in the calls: the newer models ran at effort `high` with thinking switched off explicitly; Haiku 4.5 had neither setting and didn't think.
+
+One solution (`room_bookings`, `claude-sonnet-5/04`) is so slow that its 40 seeds were scored in 24 parallel parts, with the same functions, and
+joined. Many of its rejections are for exceeding the 5 seconds the spec allows, so their exact place depends on the PC. Left out, or counted as always or never passing, it
+moves Sonnet 5's result by less than 1 point, and the interval still excludes 0 (the reviewer's calculation).
+
+## See the numbers
+
+    python -m convgate.stronger check           # which solutions are wrong (needs Docker)
+    python -m convgate.stronger_score table     # the comparison, all graders
+    python -m convgate.stronger_score doubts    # how fragile it is

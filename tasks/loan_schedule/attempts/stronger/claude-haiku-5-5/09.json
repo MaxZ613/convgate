@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:11:05+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Loan schedule\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\nThe schedule lists the payments that pay back a loan: when each one is taken, and how much of it is interest.\n\n## Input\n\n    {\"principal\": int, \"rate\": int, \"start\": \"YYYY-MM-DD\", \"first_due\": \"YYYY-MM-DD\",\n     \"every\": int, \"count\": int, \"holidays\": [\"YYYY-MM-DD\", ...],\n     \"extras\": [{\"date\": \"YYYY-MM-DD\", \"amount\": int}, ...]}\n\n- `principal` is the amount lent, paid out on `start`. All money is in whole cents.\n- `rate` is the interest rate for a year in basis points: 10000 is 100 %.\n- `first_due` is the due date of the first payment. It is later than `start`.\n- `every` is the number of months between payments, and `count` is the agreed number of payments.\n- `holidays` is in no particular order and may be empty. It has no repeats, and a holiday may fall on a weekend.\n- `extras` are extra payments made by the borrower. The list is in no particular order and may be empty, and several may\n  have the same date. Every extra payment is dated later than `start`.\n- Sizes: `principal` from 10000 to 1000000000, `rate` from 0 to 3000, `every` from 1 to 12, `count` from 1 to 60, at most 10\n  holidays and at most 20 extra payments, each with an `amount` from 1 to 1000000000. All dates are real calendar dates in\n  the years 2000 to 2099, and so are all due dates that follow from the input.\n\n## Dates\n\n### Due dates\n\nPayment number `n` is due `(n - 1) * every` months after `first_due`, on the same day of the month as `first_due`. If that\nmonth is too short to have this day, the payment is due on the last day of that month.\n\n### Payment dates\n\nSaturdays, Sundays and the dates in `holidays` are not working days. A payment is taken on its payment date, which is its\ndue date if that is a working day, and otherwise the next working day after it. If the next working day is in another\ncalendar month than the due date, the payment date is the last working day before the due date instead.\n\n## Interest\n\n### Interest days\n\nThe interest of a payment covers the period from the due date before it to its own due date. The period of the first\npayment runs from `start` to `first_due`.\n\nThe number of interest days counts every month as 30 days. For a period from date 1 (year `y1`, month `m1`, day `d1`) to\ndate 2 (`y2`, `m2`, `d2`):\n\n1. If date 1 is the last day of its month, February included, set `d1` to 30.\n2. If `d2` is 31 and `d1` is now 30, set `d2` to 30. In all other cases `d2` stays as it is.\n3. The number of days is `360 * (y2 - y1) + 30 * (m2 - m1) + (d2 - d1)`.\n\n### Amount\n\n    interest = balance * rate / 10000 * days / 360\n\nIt is worked out exactly and rounded once, to the nearest cent. An exact half goes to the even cent. `balance` is what is\nstill owed when the interest is worked out, as described under \"Order of events\". Interest is never added to the balance.\n\n## Principal\n\nThe regular principal part is `principal / count`, rounded down to a whole cent. It is the same for the whole loan.\nEach payment repays the regular principal part, or the whole remaining balance if that is smaller.\n\nPayment number `count` repays the whole remaining balance, whatever its size.\n\n## Order of events\n\nThe balance starts at `principal`. For each payment in turn:\n\n1. Extra payments dated after the previous payment date and before this payment date are taken off the balance. For the\n   first payment, these are all extra payments dated before its payment date.\n2. The interest is worked out on the balance that is left, for the whole period.\n3. Extra payments dated on this payment date are taken off the balance.\n4. The principal part is taken off the balance.\n\nAn extra payment never takes the balance below 0: only as much of it is used as is still owed, and the rest is ignored. Extra\npayments dated after the last payment date are ignored.\n\nThe schedule ends with the first payment after which the balance is 0. Payments that would come later are not made and not\nlisted.\n\n## Output\n\nA list with one object per payment, in order:\n\n    {\"date\": \"YYYY-MM-DD\", \"extra\": int, \"interest\": int, \"principal\": int, \"balance\": int}\n\n- `date` is the payment date.\n- `extra` is the sum of the extra payments used in steps 1 and 3 for this payment.\n- `interest` is the interest of this payment.\n- `principal` is the principal part of this payment. It is 0 if extra payments had already brought the balance to 0; the\n  payment is listed all the same.\n- `balance` is what is still owed after step 4.\n\nAll amounts are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRp85qkQY3Q9Jmy9PqNx",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nimport datetime as _dt\nfrom decimal import Decimal, ROUND_HALF_EVEN\n\n\ndef _parse(s):\n    y, m, d = s.split(\"-\")\n    return _dt.date(int(y), int(m), int(d))\n\n\ndef _fmt(d):\n    return \"%04d-%02d-%02d\" % (d.year, d.month, d.day)\n\n\ndef _add_months(d, months, day_anchor):\n    total = d.year * 12 + (d.month - 1) + months\n    y = total // 12\n    m = total % 12 + 1\n    # last day of month\n    if m == 12:\n        last = _dt.date(y, 12, 31)\n    else:\n        last = _dt.date(y, m + 1, 1) - _dt.timedelta(days=1)\n    day = min(day_anchor, last.day)\n    return _dt.date(y, m, day)\n\n\ndef _is_working(d, holidays):\n    return d.weekday() < 5 and d not in holidays\n\n\ndef _payment_date(due, holidays):\n    d = due\n    while not _is_working(d, holidays):\n        d = d + _dt.timedelta(days=1)\n    if d.month != due.month or d.year != due.year:\n        d = due\n        while not _is_working(d, holidays):\n            d = d - _dt.timedelta(days=1)\n    return d\n\n\ndef _days360(start, end):\n    d1 = start.day\n    d2 = end.day\n    last1 = (start + _dt.timedelta(days=1)).month != start.month\n    if last1:\n        d1 = 30\n    if d2 == 31 and d1 == 30:\n        d2 = 30\n    return 360 * (end.year - start.year) + 30 * (end.month - start.month) + (d2 - d1)\n\n\ndef solve(data):\n    principal = int(data[\"principal\"])\n    rate = int(data[\"rate\"])\n    start = _parse(data[\"start\"])\n    first_due = _parse(data[\"first_due\"])\n    every = int(data[\"every\"])\n    count = int(data[\"count\"])\n    holidays = set(_parse(h) for h in data.get(\"holidays\", []))\n    extras = [(_parse(e[\"date\"]), int(e[\"amount\"])) for e in data.get(\"extras\", [])]\n    extras.sort(key=lambda x: x[0])\n\n    anchor = first_due.day\n    regular = principal // count\n\n    balance = principal\n    result = []\n    prev_pay_date = start\n    prev_due = start\n    ei = 0\n    n_extras = len(extras)\n\n    def take_extras_before(bound_excl, low_excl, balance_now):\n        nonlocal ei\n        used = 0\n        # extras with low_excl < date < bound_excl (low_excl None means no lower bound)\n        while ei < n_extras and extras[ei][0] < bound_excl:\n            dt, amt = extras[ei]\n            if low_excl is None or dt > low_excl:\n                take = min(amt, balance_now)\n                balance_now -= take\n                used += take\n            ei += 1\n        return balance_now, used\n\n    # Simple approach: process extras by index with explicit date filters.\n    balance = principal\n    for n in range(1, count + 1):\n        due = _add_months(first_due, (n - 1) * every, anchor)\n        pay_date = _payment_date(due, holidays)\n\n        extra_sum = 0\n        if n == 1:\n            # extras dated before this payment date\n            for dt, amt in extras:\n                if dt < pay_date and dt > start:\n                    take = min(amt, balance)\n                    balance -= take\n                    extra_sum += take\n        else:\n            for dt, amt in extras:\n                if prev_pay_date < dt < pay_date:\n                    take = min(amt, balance)\n                    balance -= take\n                    extra_sum += take\n\n        days = _days360(prev_due, due)\n        exact = Decimal(balance) * Decimal(rate) / Decimal(10000) * Decimal(days) / Decimal(360)\n        interest = int(exact.quantize(Decimal(1), rounding=ROUND_HALF_EVEN))\n\n        for dt, amt in extras:\n            if dt == pay_date:\n                take = min(amt, balance)\n                balance -= take\n                extra_sum += take\n\n        if n == count:\n            princ = balance\n        else:\n            princ = min(regular, balance)\n        balance -= princ\n\n        result.append({\n            \"date\": _fmt(pay_date),\n            \"extra\": int(extra_sum),\n            \"interest\": int(interest),\n            \"principal\": int(princ),\n            \"balance\": int(balance),\n        })\n\n        prev_pay_date = pay_date\n        prev_due = due\n        if balance == 0:\n            break\n\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1703,
+   "output_tokens": 1522,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

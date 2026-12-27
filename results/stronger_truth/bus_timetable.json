@@ -1,0 +1,3262 @@
+{
+"claude-haiku-5-5/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/04": {
+"verdict": "wrong",
+"failures": [
+[
+2,
+"not a list of 5 departures"
+],
+[
+32,
+"not a list of 2 departures"
+],
+[
+44,
+"not a list of 6 departures"
+],
+[
+50,
+"not a list of 3 departures"
+],
+[
+61,
+"not a list of 1 departures"
+],
+[
+67,
+"not a list of 7 departures"
+],
+[
+87,
+"not a list of 4 departures"
+],
+[
+110,
+"not a list of 2 departures"
+],
+[
+121,
+"not a list of 8 departures"
+],
+[
+129,
+"not a list of 6 departures"
+],
+[
+132,
+"not a list of 2 departures"
+],
+[
+151,
+"not a list of 3 departures"
+],
+[
+156,
+"not a list of 2 departures"
+],
+[
+172,
+"not a list of 6 departures"
+],
+[
+179,
+"not a list of 4 departures"
+],
+[
+202,
+"not a list of 2 departures"
+],
+[
+214,
+"not a list of 6 departures"
+],
+[
+234,
+"not a list of 6 departures"
+],
+[
+243,
+"not a list of 4 departures"
+],
+[
+249,
+"not a list of 4 departures"
+],
+[
+261,
+"not a list of 4 departures"
+],
+[
+264,
+"not a list of 2 departures"
+],
+[
+267,
+"not a list of 6 departures"
+],
+[
+293,
+"not a list of 1 departures"
+],
+[
+298,
+"not a list of 4 departures"
+],
+[
+302,
+"not a list of 2 departures"
+],
+[
+310,
+"not a list of 4 departures"
+],
+[
+312,
+"not a list of 4 departures"
+],
+[
+317,
+"not a list of 2 departures"
+],
+[
+331,
+"not a list of 2 departures"
+],
+[
+334,
+"not a list of 6 departures"
+],
+[
+340,
+"not a list of 6 departures"
+],
+[
+341,
+"not a list of 4 departures"
+],
+[
+342,
+"not a list of 4 departures"
+],
+[
+351,
+"not a list of 4 departures"
+],
+[
+352,
+"not a list of 102 departures"
+],
+[
+365,
+"not a list of 1 departures"
+],
+[
+385,
+"not a list of 1 departures"
+],
+[
+387,
+"not a list of 4 departures"
+],
+[
+398,
+"not a list of 1 departures"
+],
+[
+400,
+"not a list of 27 departures"
+],
+[
+405,
+"not a list of 3 departures"
+],
+[
+416,
+"not a list of 21 departures"
+],
+[
+419,
+"not a list of 3 departures"
+],
+[
+428,
+"not a list of 4 departures"
+],
+[
+431,
+"not a list of 8 departures"
+],
+[
+448,
+"not a list of 7 departures"
+],
+[
+453,
+"not a list of 4 departures"
+],
+[
+456,
+"not a list of 5 departures"
+],
+[
+461,
+"not a list of 8 departures"
+],
+[
+466,
+"departure 0: trip is not zy"
+],
+[
+472,
+"not a list of 7 departures"
+],
+[
+473,
+"not a list of 5 departures"
+],
+[
+476,
+"not a list of 3 departures"
+],
+[
+478,
+"not a list of 4 departures"
+],
+[
+487,
+"not a list of 1 departures"
+],
+[
+494,
+"not a list of 62 departures"
+],
+[
+498,
+"not a list of 8 departures"
+],
+[
+509,
+"not a list of 1 departures"
+],
+[
+511,
+"not a list of 4 departures"
+],
+[
+512,
+"not a list of 1 departures"
+],
+[
+524,
+"not a list of 14 departures"
+],
+[
+527,
+"not a list of 6 departures"
+],
+[
+534,
+"not a list of 9 departures"
+],
+[
+560,
+"not a list of 3 departures"
+],
+[
+565,
+"not a list of 5 departures"
+],
+[
+570,
+"not a list of 8 departures"
+],
+[
+572,
+"not a list of 42 departures"
+],
+[
+574,
+"not a list of 1 departures"
+],
+[
+581,
+"not a list of 52 departures"
+],
+[
+586,
+"not a list of 1 departures"
+],
+[
+609,
+"not a list of 10 departures"
+],
+[
+614,
+"not a list of 5 departures"
+],
+[
+618,
+"not a list of 9 departures"
+],
+[
+620,
+"not a list of 4 departures"
+],
+[
+633,
+"not a list of 7 departures"
+],
+[
+640,
+"not a list of 3 departures"
+],
+[
+641,
+"not a list of 14 departures"
+],
+[
+655,
+"not a list of 6 departures"
+],
+[
+657,
+"not a list of 4 departures"
+],
+[
+658,
+"not a list of 1 departures"
+],
+[
+674,
+"not a list of 1 departures"
+],
+[
+687,
+"not a list of 6 departures"
+],
+[
+690,
+"not a list of 6 departures"
+],
+[
+692,
+"not a list of 6 departures"
+],
+[
+698,
+"not a list of 2 departures"
+],
+[
+713,
+"not a list of 4 departures"
+],
+[
+740,
+"not a list of 3 departures"
+],
+[
+756,
+"not a list of 9 departures"
+],
+[
+764,
+"not a list of 3 departures"
+],
+[
+767,
+"not a list of 4 departures"
+],
+[
+775,
+"not a list of 6 departures"
+],
+[
+776,
+"not a list of 3 departures"
+],
+[
+780,
+"not a list of 1 departures"
+],
+[
+783,
+"not a list of 3 departures"
+],
+[
+799,
+"not a list of 1 departures"
+],
+[
+804,
+"not a list of 1 departures"
+],
+[
+814,
+"not a list of 1 departures"
+],
+[
+823,
+"not a list of 82 departures"
+],
+[
+829,
+"not a list of 6 departures"
+],
+[
+835,
+"not a list of 5 departures"
+],
+[
+839,
+"not a list of 1 departures"
+],
+[
+844,
+"not a list of 9 departures"
+],
+[
+849,
+"not a list of 32 departures"
+],
+[
+859,
+"not a list of 3 departures"
+],
+[
+870,
+"not a list of 2 departures"
+],
+[
+871,
+"not a list of 4 departures"
+],
+[
+877,
+"not a list of 4 departures"
+],
+[
+898,
+"not a list of 6 departures"
+],
+[
+909,
+"not a list of 2 departures"
+],
+[
+911,
+"not a list of 8 departures"
+],
+[
+918,
+"not a list of 7 departures"
+],
+[
+930,
+"not a list of 2 departures"
+],
+[
+950,
+"not a list of 6 departures"
+],
+[
+951,
+"not a list of 3 departures"
+],
+[
+955,
+"not a list of 19 departures"
+],
+[
+956,
+"not a list of 4 departures"
+],
+[
+961,
+"not a list of 2 departures"
+],
+[
+971,
+"not a list of 4 departures"
+],
+[
+983,
+"not a list of 1 departures"
+],
+[
+993,
+"not a list of 34 departures"
+],
+[
+997,
+"not a list of 11 departures"
+],
+[
+1000,
+"not a list of 2 departures"
+],
+[
+1004,
+"not a list of 1 departures"
+],
+[
+1019,
+"not a list of 7 departures"
+],
+[
+1028,
+"not a list of 2 departures"
+],
+[
+1043,
+"not a list of 1 departures"
+],
+[
+1059,
+"not a list of 7 departures"
+],
+[
+1067,
+"not a list of 2 departures"
+],
+[
+1081,
+"not a list of 1 departures"
+],
+[
+1085,
+"not a list of 1 departures"
+],
+[
+1099,
+"not a list of 6 departures"
+],
+[
+1117,
+"not a list of 4 departures"
+],
+[
+1130,
+"not a list of 2 departures"
+],
+[
+1133,
+"not a list of 6 departures"
+],
+[
+1155,
+"not a list of 9 departures"
+],
+[
+1159,
+"not a list of 8 departures"
+],
+[
+1166,
+"not a list of 2 departures"
+],
+[
+1175,
+"not a list of 33 departures"
+],
+[
+1177,
+"not a list of 1 departures"
+],
+[
+1183,
+"not a list of 3 departures"
+],
+[
+1189,
+"not a list of 4 departures"
+],
+[
+1190,
+"not a list of 2 departures"
+],
+[
+1215,
+"not a list of 2 departures"
+],
+[
+1223,
+"not a list of 2 departures"
+],
+[
+1236,
+"not a list of 3 departures"
+],
+[
+1242,
+"not a list of 3 departures"
+],
+[
+1246,
+"not a list of 7 departures"
+],
+[
+1257,
+"not a list of 27 departures"
+],
+[
+1259,
+"not a list of 6 departures"
+],
+[
+1269,
+"not a list of 2 departures"
+],
+[
+1270,
+"not a list of 3 departures"
+],
+[
+1286,
+"not a list of 5 departures"
+],
+[
+1314,
+"not a list of 8 departures"
+],
+[
+1315,
+"not a list of 19 departures"
+],
+[
+1316,
+"not a list of 3 departures"
+],
+[
+1326,
+"not a list of 3 departures"
+],
+[
+1353,
+"not a list of 2 departures"
+],
+[
+1365,
+"not a list of 8 departures"
+],
+[
+1379,
+"not a list of 5 departures"
+],
+[
+1394,
+"not a list of 4 departures"
+],
+[
+1397,
+"not a list of 4 departures"
+],
+[
+1400,
+"not a list of 2 departures"
+],
+[
+1405,
+"not a list of 6 departures"
+],
+[
+1411,
+"not a list of 4 departures"
+],
+[
+1422,
+"not a list of 4 departures"
+],
+[
+1440,
+"not a list of 7 departures"
+],
+[
+1465,
+"not a list of 1 departures"
+],
+[
+1476,
+"not a list of 3 departures"
+],
+[
+1478,
+"not a list of 6 departures"
+],
+[
+1497,
+"not a list of 3 departures"
+],
+[
+1500,
+"not a list of 3 departures"
+],
+[
+1501,
+"not a list of 3 departures"
+],
+[
+1506,
+"not a list of 3 departures"
+],
+[
+1509,
+"not a list of 4 departures"
+],
+[
+1510,
+"not a list of 8 departures"
+],
+[
+1516,
+"not a list of 3 departures"
+],
+[
+1517,
+"not a list of 4 departures"
+],
+[
+1518,
+"not a list of 8 departures"
+],
+[
+1520,
+"not a list of 2 departures"
+],
+[
+1527,
+"not a list of 4 departures"
+],
+[
+1528,
+"not a list of 1 departures"
+],
+[
+1566,
+"not a list of 6 departures"
+],
+[
+1570,
+"not a list of 4 departures"
+],
+[
+1575,
+"not a list of 2 departures"
+],
+[
+1582,
+"not a list of 1 departures"
+],
+[
+1598,
+"not a list of 4 departures"
+],
+[
+1599,
+"departure 2: trip is not bx"
+],
+[
+1605,
+"not a list of 3 departures"
+],
+[
+1622,
+"not a list of 4 departures"
+],
+[
+1628,
+"not a list of 3 departures"
+],
+[
+1630,
+"not a list of 1 departures"
+],
+[
+1633,
+"not a list of 6 departures"
+],
+[
+1644,
+"not a list of 1 departures"
+],
+[
+1645,
+"not a list of 6 departures"
+],
+[
+1656,
+"not a list of 6 departures"
+],
+[
+1662,
+"not a list of 2 departures"
+],
+[
+1668,
+"not a list of 1 departures"
+],
+[
+1669,
+"not a list of 1 departures"
+],
+[
+1671,
+"not a list of 2 departures"
+],
+[
+1688,
+"not a list of 2 departures"
+],
+[
+1692,
+"not a list of 6 departures"
+],
+[
+1695,
+"not a list of 10 departures"
+],
+[
+1696,
+"not a list of 2 departures"
+],
+[
+1703,
+"not a list of 5 departures"
+],
+[
+1704,
+"not a list of 7 departures"
+],
+[
+1711,
+"not a list of 1 departures"
+],
+[
+1712,
+"not a list of 1 departures"
+],
+[
+1717,
+"not a list of 3 departures"
+],
+[
+1718,
+"not a list of 2 departures"
+],
+[
+1722,
+"not a list of 22 departures"
+],
+[
+1730,
+"not a list of 4 departures"
+],
+[
+1733,
+"not a list of 5 departures"
+],
+[
+1736,
+"not a list of 39 departures"
+],
+[
+1744,
+"not a list of 11 departures"
+],
+[
+1745,
+"not a list of 6 departures"
+],
+[
+1746,
+"not a list of 3 departures"
+],
+[
+1770,
+"not a list of 3 departures"
+],
+[
+1782,
+"not a list of 1 departures"
+],
+[
+1787,
+"not a list of 1 departures"
+],
+[
+1794,
+"not a list of 6 departures"
+],
+[
+1798,
+"not a list of 16 departures"
+],
+[
+1818,
+"not a list of 9 departures"
+],
+[
+1826,
+"not a list of 5 departures"
+],
+[
+1839,
+"not a list of 96 departures"
+],
+[
+1863,
+"not a list of 7 departures"
+],
+[
+1883,
+"not a list of 7 departures"
+],
+[
+1891,
+"not a list of 2 departures"
+],
+[
+1895,
+"not a list of 2 departures"
+],
+[
+1924,
+"not a list of 2 departures"
+],
+[
+1926,
+"not a list of 1 departures"
+],
+[
+1927,
+"not a list of 39 departures"
+],
+[
+1942,
+"not a list of 4 departures"
+],
+[
+1943,
+"not a list of 4 departures"
+],
+[
+1956,
+"not a list of 5 departures"
+],
+[
+1972,
+"not a list of 2 departures"
+],
+[
+1981,
+"departure 0: day is not 2023-12-31"
+],
+[
+1982,
+"not a list of 3 departures"
+],
+[
+1991,
+"departure 0: trip is not x"
+],
+[
+1996,
+"not a list of 3 departures"
+],
+[
+2000,
+"not a list of 2 departures"
+],
+[
+2005,
+"not a list of 21 departures"
+],
+[
+2012,
+"not a list of 7 departures"
+],
+[
+2058,
+"not a list of 4 departures"
+],
+[
+2063,
+"not a list of 2 departures"
+],
+[
+2072,
+"not a list of 6 departures"
+],
+[
+2076,
+"not a list of 2 departures"
+],
+[
+2079,
+"not a list of 1 departures"
+],
+[
+2088,
+"not a list of 22 departures"
+],
+[
+2090,
+"not a list of 7 departures"
+],
+[
+2096,
+"not a list of 2 departures"
+],
+[
+2098,
+"not a list of 3 departures"
+],
+[
+2108,
+"not a list of 10 departures"
+],
+[
+2113,
+"not a list of 35 departures"
+],
+[
+2119,
+"not a list of 7 departures"
+],
+[
+2126,
+"not a list of 3 departures"
+],
+[
+2128,
+"not a list of 5 departures"
+],
+[
+2132,
+"not a list of 1 departures"
+],
+[
+2133,
+"not a list of 6 departures"
+],
+[
+2138,
+"not a list of 4 departures"
+],
+[
+2142,
+"not a list of 5 departures"
+],
+[
+2143,
+"not a list of 2 departures"
+],
+[
+2149,
+"not a list of 2 departures"
+],
+[
+2154,
+"not a list of 6 departures"
+],
+[
+2156,
+"not a list of 3 departures"
+],
+[
+2162,
+"not a list of 8 departures"
+],
+[
+2168,
+"not a list of 6 departures"
+],
+[
+2171,
+"not a list of 4 departures"
+],
+[
+2178,
+"not a list of 3 departures"
+],
+[
+2188,
+"not a list of 2 departures"
+],
+[
+2190,
+"not a list of 3 departures"
+],
+[
+2191,
+"departure 0: day is not 2098-01-01"
+],
+[
+2198,
+"not a list of 4 departures"
+],
+[
+2215,
+"not a list of 2 departures"
+],
+[
+2226,
+"not a list of 2 departures"
+],
+[
+2228,
+"not a list of 2 departures"
+],
+[
+2237,
+"not a list of 4 departures"
+],
+[
+2238,
+"not a list of 3 departures"
+],
+[
+2250,
+"not a list of 1 departures"
+],
+[
+2255,
+"not a list of 1 departures"
+],
+[
+2262,
+"not a list of 1 departures"
+],
+[
+2266,
+"not a list of 16 departures"
+],
+[
+2272,
+"not a list of 2 departures"
+],
+[
+2280,
+"not a list of 1 departures"
+],
+[
+2297,
+"not a list of 5 departures"
+],
+[
+2299,
+"not a list of 3 departures"
+],
+[
+2301,
+"not a list of 87 departures"
+],
+[
+2305,
+"not a list of 3 departures"
+],
+[
+2311,
+"not a list of 10 departures"
+],
+[
+2318,
+"not a list of 7 departures"
+],
+[
+2320,
+"not a list of 7 departures"
+],
+[
+2324,
+"not a list of 6 departures"
+],
+[
+2328,
+"not a list of 2 departures"
+],
+[
+2329,
+"not a list of 4 departures"
+],
+[
+2334,
+"not a list of 57 departures"
+],
+[
+2349,
+"not a list of 5 departures"
+],
+[
+2358,
+"not a list of 5 departures"
+],
+[
+2359,
+"not a list of 2 departures"
+],
+[
+2368,
+"not a list of 8 departures"
+],
+[
+2390,
+"not a list of 48 departures"
+],
+[
+2398,
+"not a list of 21 departures"
+],
+[
+2406,
+"not a list of 7 departures"
+],
+[
+2424,
+"not a list of 1 departures"
+],
+[
+2425,
+"not a list of 2 departures"
+],
+[
+2429,
+"not a list of 17 departures"
+],
+[
+2431,
+"not a list of 4 departures"
+],
+[
+2433,
+"not a list of 1 departures"
+],
+[
+2434,
+"not a list of 2 departures"
+],
+[
+2437,
+"not a list of 2 departures"
+],
+[
+2452,
+"not a list of 1 departures"
+],
+[
+2453,
+"not a list of 2 departures"
+],
+[
+2455,
+"not a list of 5 departures"
+],
+[
+2466,
+"not a list of 3 departures"
+],
+[
+2469,
+"not a list of 1 departures"
+],
+[
+2472,
+"not a list of 16 departures"
+],
+[
+2484,
+"not a list of 2 departures"
+],
+[
+2486,
+"not a list of 4 departures"
+],
+[
+2521,
+"not a list of 3 departures"
+],
+[
+2525,
+"not a list of 4 departures"
+],
+[
+2528,
+"not a list of 2 departures"
+],
+[
+2530,
+"not a list of 3 departures"
+],
+[
+2536,
+"not a list of 1 departures"
+],
+[
+2542,
+"departure 0: line is not 994"
+],
+[
+2544,
+"not a list of 3 departures"
+],
+[
+2548,
+"not a list of 3 departures"
+],
+[
+2551,
+"not a list of 7 departures"
+],
+[
+2557,
+"not a list of 2 departures"
+],
+[
+2559,
+"not a list of 1 departures"
+],
+[
+2563,
+"not a list of 3 departures"
+],
+[
+2570,
+"not a list of 2 departures"
+],
+[
+2572,
+"not a list of 1 departures"
+],
+[
+2576,
+"not a list of 3 departures"
+],
+[
+2581,
+"not a list of 1 departures"
+],
+[
+2587,
+"not a list of 4 departures"
+],
+[
+2595,
+"not a list of 17 departures"
+],
+[
+2596,
+"not a list of 10 departures"
+],
+[
+2597,
+"not a list of 3 departures"
+],
+[
+2614,
+"not a list of 3 departures"
+],
+[
+2633,
+"not a list of 2 departures"
+],
+[
+2635,
+"not a list of 2 departures"
+],
+[
+2648,
+"not a list of 7 departures"
+],
+[
+2682,
+"not a list of 2 departures"
+],
+[
+2689,
+"not a list of 1 departures"
+],
+[
+2692,
+"not a list of 32 departures"
+],
+[
+2693,
+"not a list of 1 departures"
+],
+[
+2694,
+"not a list of 1 departures"
+],
+[
+2697,
+"not a list of 1 departures"
+],
+[
+2701,
+"not a list of 5 departures"
+],
+[
+2731,
+"not a list of 7 departures"
+],
+[
+2737,
+"not a list of 2 departures"
+],
+[
+2765,
+"not a list of 1 departures"
+],
+[
+2772,
+"not a list of 1 departures"
+],
+[
+2790,
+"not a list of 5 departures"
+],
+[
+2793,
+"not a list of 3 departures"
+],
+[
+2802,
+"not a list of 5 departures"
+],
+[
+2806,
+"not a list of 35 departures"
+],
+[
+2807,
+"not a list of 13 departures"
+],
+[
+2813,
+"not a list of 6 departures"
+],
+[
+2841,
+"not a list of 5 departures"
+],
+[
+2842,
+"not a list of 1 departures"
+],
+[
+2844,
+"not a list of 46 departures"
+],
+[
+2848,
+"not a list of 4 departures"
+],
+[
+2850,
+"not a list of 4 departures"
+],
+[
+2851,
+"not a list of 4 departures"
+],
+[
+2863,
+"not a list of 22 departures"
+],
+[
+2866,
+"not a list of 7 departures"
+],
+[
+2868,
+"not a list of 4 departures"
+],
+[
+2870,
+"not a list of 4 departures"
+],
+[
+2871,
+"not a list of 19 departures"
+],
+[
+2877,
+"not a list of 7 departures"
+],
+[
+2885,
+"not a list of 52 departures"
+],
+[
+2900,
+"not a list of 7 departures"
+],
+[
+2904,
+"not a list of 18 departures"
+],
+[
+2912,
+"not a list of 1 departures"
+],
+[
+2914,
+"not a list of 4 departures"
+],
+[
+2919,
+"not a list of 6 departures"
+],
+[
+2922,
+"not a list of 6 departures"
+],
+[
+2927,
+"not a list of 30 departures"
+],
+[
+2933,
+"not a list of 2 departures"
+],
+[
+2947,
+"not a list of 6 departures"
+],
+[
+2963,
+"not a list of 1 departures"
+],
+[
+2970,
+"not a list of 2 departures"
+],
+[
+2975,
+"not a list of 4 departures"
+],
+[
+2980,
+"not a list of 3 departures"
+],
+[
+2984,
+"not a list of 4 departures"
+],
+[
+2990,
+"not a list of 2 departures"
+],
+[
+2996,
+"not a list of 4 departures"
+]
+],
+"not_run": 0
+},
+"claude-haiku-5-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "wrong",
+"failures": [
+[
+23,
+"not a list of 6 departures"
+],
+[
+50,
+"not a list of 3 departures"
+],
+[
+62,
+"not a list of 2 departures"
+],
+[
+71,
+"not a list of 6 departures"
+],
+[
+74,
+"not a list of 3 departures"
+],
+[
+75,
+"not a list of 5 departures"
+],
+[
+77,
+"not a list of 2 departures"
+],
+[
+79,
+"not a list of 4 departures"
+],
+[
+88,
+"not a list of 1 departures"
+],
+[
+89,
+"not a list of 2 departures"
+],
+[
+90,
+"not a list of 4 departures"
+],
+[
+109,
+"not a list of 1 departures"
+],
+[
+124,
+"not a list of 1 departures"
+],
+[
+140,
+"not a list of 10 departures"
+],
+[
+144,
+"not a list of 3 departures"
+],
+[
+174,
+"not a list of 6 departures"
+],
+[
+237,
+"not a list of 3 departures"
+],
+[
+263,
+"not a list of 2 departures"
+],
+[
+274,
+"not a list of 2 departures"
+],
+[
+290,
+"not a list of 2 departures"
+],
+[
+340,
+"not a list of 6 departures"
+],
+[
+345,
+"not a list of 5 departures"
+],
+[
+354,
+"not a list of 4 departures"
+],
+[
+367,
+"not a list of 1 departures"
+],
+[
+423,
+"not a list of 3 departures"
+],
+[
+427,
+"not a list of 2 departures"
+],
+[
+472,
+"not a list of 7 departures"
+],
+[
+479,
+"not a list of 4 departures"
+],
+[
+481,
+"not a list of 3 departures"
+],
+[
+505,
+"not a list of 1 departures"
+],
+[
+511,
+"not a list of 4 departures"
+],
+[
+552,
+"not a list of 2 departures"
+],
+[
+564,
+"not a list of 8 departures"
+],
+[
+582,
+"not a list of 2 departures"
+],
+[
+585,
+"not a list of 9 departures"
+],
+[
+588,
+"not a list of 1 departures"
+],
+[
+593,
+"not a list of 4 departures"
+],
+[
+600,
+"not a list of 2 departures"
+],
+[
+621,
+"not a list of 2 departures"
+],
+[
+630,
+"not a list of 5 departures"
+],
+[
+644,
+"not a list of 4 departures"
+],
+[
+669,
+"not a list of 6 departures"
+],
+[
+679,
+"not a list of 4 departures"
+],
+[
+684,
+"not a list of 2 departures"
+],
+[
+691,
+"not a list of 1 departures"
+],
+[
+695,
+"not a list of 2 departures"
+],
+[
+700,
+"not a list of 2 departures"
+],
+[
+767,
+"not a list of 4 departures"
+],
+[
+789,
+"not a list of 4 departures"
+],
+[
+791,
+"not a list of 3 departures"
+],
+[
+857,
+"not a list of 4 departures"
+],
+[
+861,
+"not a list of 4 departures"
+],
+[
+871,
+"not a list of 4 departures"
+],
+[
+877,
+"not a list of 4 departures"
+],
+[
+886,
+"not a list of 2 departures"
+],
+[
+887,
+"not a list of 2 departures"
+],
+[
+891,
+"not a list of 4 departures"
+],
+[
+911,
+"not a list of 8 departures"
+],
+[
+956,
+"not a list of 4 departures"
+],
+[
+976,
+"not a list of 1 departures"
+],
+[
+997,
+"not a list of 11 departures"
+],
+[
+1044,
+"not a list of 1 departures"
+],
+[
+1072,
+"not a list of 2 departures"
+],
+[
+1096,
+"not a list of 3 departures"
+],
+[
+1121,
+"not a list of 5 departures"
+],
+[
+1123,
+"not a list of 2 departures"
+],
+[
+1197,
+"not a list of 1 departures"
+],
+[
+1199,
+"not a list of 6 departures"
+],
+[
+1201,
+"not a list of 2 departures"
+],
+[
+1208,
+"not a list of 4 departures"
+],
+[
+1217,
+"not a list of 4 departures"
+],
+[
+1227,
+"not a list of 2 departures"
+],
+[
+1246,
+"not a list of 7 departures"
+],
+[
+1259,
+"not a list of 6 departures"
+],
+[
+1295,
+"not a list of 2 departures"
+],
+[
+1314,
+"not a list of 8 departures"
+],
+[
+1326,
+"not a list of 3 departures"
+],
+[
+1331,
+"not a list of 2 departures"
+],
+[
+1343,
+"not a list of 10 departures"
+],
+[
+1365,
+"not a list of 8 departures"
+],
+[
+1369,
+"not a list of 2 departures"
+],
+[
+1371,
+"not a list of 2 departures"
+],
+[
+1421,
+"not a list of 6 departures"
+],
+[
+1424,
+"not a list of 1 departures"
+],
+[
+1440,
+"not a list of 7 departures"
+],
+[
+1456,
+"not a list of 4 departures"
+],
+[
+1502,
+"not a list of 5 departures"
+],
+[
+1512,
+"not a list of 2 departures"
+],
+[
+1532,
+"not a list of 2 departures"
+],
+[
+1545,
+"not a list of 1 departures"
+],
+[
+1581,
+"not a list of 2 departures"
+],
+[
+1593,
+"not a list of 2 departures"
+],
+[
+1645,
+"not a list of 6 departures"
+],
+[
+1660,
+"not a list of 4 departures"
+],
+[
+1691,
+"not a list of 2 departures"
+],
+[
+1692,
+"not a list of 6 departures"
+],
+[
+1733,
+"not a list of 5 departures"
+],
+[
+1749,
+"not a list of 4 departures"
+],
+[
+1766,
+"not a list of 2 departures"
+],
+[
+1806,
+"not a list of 5 departures"
+],
+[
+1850,
+"not a list of 3 departures"
+],
+[
+1883,
+"not a list of 7 departures"
+],
+[
+1901,
+"not a list of 5 departures"
+],
+[
+1984,
+"not a list of 2 departures"
+],
+[
+1986,
+"not a list of 2 departures"
+],
+[
+2012,
+"not a list of 7 departures"
+],
+[
+2019,
+"not a list of 8 departures"
+],
+[
+2047,
+"not a list of 4 departures"
+],
+[
+2119,
+"not a list of 7 departures"
+],
+[
+2178,
+"not a list of 3 departures"
+],
+[
+2198,
+"not a list of 4 departures"
+],
+[
+2212,
+"not a list of 1 departures"
+],
+[
+2242,
+"not a list of 8 departures"
+],
+[
+2260,
+"not a list of 3 departures"
+],
+[
+2287,
+"not a list of 2 departures"
+],
+[
+2299,
+"not a list of 3 departures"
+],
+[
+2367,
+"not a list of 4 departures"
+],
+[
+2383,
+"not a list of 3 departures"
+],
+[
+2442,
+"not a list of 2 departures"
+],
+[
+2455,
+"not a list of 5 departures"
+],
+[
+2460,
+"not a list of 1 departures"
+],
+[
+2478,
+"not a list of 5 departures"
+],
+[
+2505,
+"not a list of 5 departures"
+],
+[
+2538,
+"not a list of 2 departures"
+],
+[
+2551,
+"not a list of 7 departures"
+],
+[
+2564,
+"not a list of 2 departures"
+],
+[
+2569,
+"not a list of 4 departures"
+],
+[
+2584,
+"not a list of 4 departures"
+],
+[
+2608,
+"not a list of 2 departures"
+],
+[
+2648,
+"not a list of 7 departures"
+],
+[
+2722,
+"not a list of 4 departures"
+],
+[
+2753,
+"not a list of 4 departures"
+],
+[
+2777,
+"not a list of 1 departures"
+],
+[
+2830,
+"not a list of 3 departures"
+],
+[
+2840,
+"not a list of 4 departures"
+],
+[
+2870,
+"not a list of 4 departures"
+],
+[
+2877,
+"not a list of 7 departures"
+],
+[
+2893,
+"not a list of 2 departures"
+],
+[
+2896,
+"not a list of 2 departures"
+],
+[
+2922,
+"not a list of 6 departures"
+],
+[
+2939,
+"not a list of 8 departures"
+],
+[
+2982,
+"not a list of 2 departures"
+],
+[
+2984,
+"not a list of 4 departures"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-4-6/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/01": {
+"verdict": "wrong",
+"failures": [
+[
+1,
+"departure 1: line is not 306"
+],
+[
+3,
+"departure 5: trip is not zb"
+],
+[
+21,
+"not a list of 1 departures"
+],
+[
+28,
+"departure 0: trip is not ay"
+],
+[
+29,
+"departure 2: day is not 2000-12-31"
+],
+[
+45,
+"departure 2: expected is not 04:56"
+],
+[
+48,
+"departure 1: trip is not ax"
+],
+[
+81,
+"departure 3: line is not 1"
+],
+[
+100,
+"departure 3: planned is not 05:10"
+],
+[
+121,
+"departure 6: expected is not 05:59"
+],
+[
+131,
+"departure 3: trip is not zb"
+],
+[
+137,
+"departure 0: expected is not 05:59"
+],
+[
+151,
+"departure 0: expected is not 23:10"
+],
+[
+182,
+"departure 2: trip is not bb"
+],
+[
+185,
+"departure 0: day is not 2000-12-31"
+],
+[
+196,
+"departure 0: trip is not aa"
+],
+[
+210,
+"departure 1: line is not 1"
+],
+[
+216,
+"departure 5: day is not 2023-12-30"
+],
+[
+223,
+"departure 2: line is not 1"
+],
+[
+246,
+"not a list of 2 departures"
+],
+[
+254,
+"departure 0: trip is not a"
+],
+[
+260,
+"departure 0: line is not 2"
+],
+[
+271,
+"not a list of 9 departures"
+],
+[
+275,
+"departure 3: expected is not 04:12"
+],
+[
+278,
+"departure 0: trip is not b"
+],
+[
+281,
+"departure 0: line is not 1"
+],
+[
+293,
+"departure 0: planned is not 16:00"
+],
+[
+295,
+"departure 1: line is not 1"
+],
+[
+324,
+"departure 1: trip is not zx"
+],
+[
+352,
+"departure 1: line is not 513"
+],
+[
+378,
+"departure 0: expected is not 22:18"
+],
+[
+382,
+"not a list of 8 departures"
+],
+[
+403,
+"departure 1: line is not 1"
+],
+[
+417,
+"departure 0: planned is not 23:45"
+],
+[
+419,
+"departure 1: expected is not 05:54"
+],
+[
+420,
+"departure 5: expected is not 23:19"
+],
+[
+465,
+"not a list of 2 departures"
+],
+[
+474,
+"departure 2: line is not 2"
+],
+[
+490,
+"departure 0: planned is not 00:01"
+],
+[
+494,
+"not a list of 62 departures"
+],
+[
+526,
+"not a list of 2 departures"
+],
+[
+572,
+"departure 12: expected is not 00:00"
+],
+[
+576,
+"departure 1: trip is not bc"
+],
+[
+581,
+"departure 22: expected is not 00:00"
+],
+[
+590,
+"departure 3: trip is not ac"
+],
+[
+614,
+"departure 3: line is not 630"
+],
+[
+625,
+"not a list of 0 departures"
+],
+[
+631,
+"departure 1: planned is not 00:00"
+],
+[
+654,
+"departure 1: planned is not 01:05"
+],
+[
+667,
+"departure 1: trip is not bx"
+],
+[
+677,
+"departure 3: line is not 1"
+],
+[
+681,
+"departure 1: line is not 1"
+],
+[
+710,
+"departure 2: trip is not aa"
+],
+[
+711,
+"departure 0: expected is not 13:27"
+],
+[
+720,
+"departure 4: trip is not ay"
+],
+[
+727,
+"departure 35: expected is not 05:59"
+],
+[
+750,
+"departure 0: planned is not 23:45"
+],
+[
+764,
+"departure 0: planned is not 00:00"
+],
+[
+772,
+"departure 1: planned is not 00:00"
+],
+[
+773,
+"not a list of 3 departures"
+],
+[
+781,
+"departure 1: expected is not 00:15"
+],
+[
+782,
+"departure 1: expected is not 00:36"
+],
+[
+784,
+"departure 0: expected is not 05:54"
+],
+[
+794,
+"departure 5: line is not 2"
+],
+[
+822,
+"departure 2: planned is not 21:40"
+],
+[
+823,
+"departure 0: day is not 2001-01-31"
+],
+[
+843,
+"departure 0: expected is not 00:08"
+],
+[
+847,
+"departure 0: trip is not aa"
+],
+[
+864,
+"not a list of 3 departures"
+],
+[
+912,
+"departure 0: planned is not 12:05"
+],
+[
+953,
+"departure 1: line is not 1"
+],
+[
+957,
+"not a list of 1 departures"
+],
+[
+974,
+"departure 0: trip is not ax"
+],
+[
+981,
+"departure 2: trip is not bx"
+],
+[
+993,
+"departure 1: line is not 597"
+],
+[
+1003,
+"departure 1: line is not 1"
+],
+[
+1004,
+"departure 0: planned is not 16:41"
+],
+[
+1005,
+"departure 1: day is not 2023-05-11"
+],
+[
+1029,
+"departure 2: line is not 2"
+],
+[
+1037,
+"departure 1: line is not 1"
+],
+[
+1038,
+"not a list of 4 departures"
+],
+[
+1045,
+"departure 2: planned is not 16:25"
+],
+[
+1061,
+"departure 0: expected is not 01:49"
+],
+[
+1063,
+"departure 0: trip is not y"
+],
+[
+1071,
+"departure 0: planned is not 05:10"
+],
+[
+1084,
+"not a list of 3 departures"
+],
+[
+1101,
+"departure 0: expected is not 23:06"
+],
+[
+1118,
+"departure 0: line is not 1"
+],
+[
+1133,
+"not a list of 6 departures"
+],
+[
+1135,
+"departure 4: expected is not 01:26"
+],
+[
+1150,
+"departure 1: expected is not 17:32"
+],
+[
+1160,
+"departure 6: trip is not a"
+],
+[
+1170,
+"departure 0: expected is not 20:39"
+],
+[
+1172,
+"departure 0: line is not 359"
+],
+[
+1175,
+"departure 24: expected is not 05:59"
+],
+[
+1179,
+"departure 0: trip is not az"
+],
+[
+1180,
+"departure 0: expected is not 05:19"
+],
+[
+1187,
+"departure 4: expected is not 01:18"
+],
+[
+1206,
+"departure 0: planned is not 04:01"
+],
+[
+1210,
+"departure 1: expected is not 10:40"
+],
+[
+1212,
+"departure 1: trip is not b"
+],
+[
+1215,
+"departure 0: expected is not 00:12"
+],
+[
+1218,
+"departure 1: expected is not 12:42"
+],
+[
+1219,
+"departure 0: expected is not 05:54"
+],
+[
+1257,
+"departure 16: expected is not 05:54"
+],
+[
+1272,
+"departure 0: planned is not 05:00"
+],
+[
+1284,
+"departure 0: planned is not 23:05"
+],
+[
+1291,
+"departure 0: trip is not aa"
+],
+[
+1297,
+"not a list of 3 departures"
+],
+[
+1347,
+"departure 0: trip is not bc"
+],
+[
+1355,
+"not a list of 1 departures"
+],
+[
+1370,
+"departure 1: day is not 2001-03-17"
+],
+[
+1372,
+"departure 1: expected is not 09:01"
+],
+[
+1387,
+"departure 0: trip is not bz"
+],
+[
+1398,
+"departure 0: line is not 1"
+],
+[
+1400,
+"departure 0: line is not 789"
+],
+[
+1415,
+"departure 2: trip is not a"
+],
+[
+1446,
+"departure 1: line is not 1"
+],
+[
+1454,
+"departure 0: expected is not 06:22"
+],
+[
+1503,
+"not a list of 10 departures"
+],
+[
+1513,
+"departure 1: day is not 2023-02-28"
+],
+[
+1529,
+"departure 1: line is not 2"
+],
+[
+1533,
+"departure 2: trip is not y"
+],
+[
+1557,
+"not a list of 1 departures"
+],
+[
+1558,
+"not a list of 3 departures"
+],
+[
+1596,
+"not a list of 4 departures"
+],
+[
+1609,
+"departure 1: planned is not 23:50"
+],
+[
+1620,
+"departure 0: trip is not aa"
+],
+[
+1621,
+"departure 0: planned is not 01:00"
+],
+[
+1639,
+"departure 0: line is not 1"
+],
+[
+1644,
+"departure 0: expected is not 00:15"
+],
+[
+1647,
+"departure 1: trip is not zz"
+],
+[
+1649,
+"not a list of 1 departures"
+],
+[
+1652,
+"departure 1: planned is not 00:15"
+],
+[
+1653,
+"departure 0: expected is not 01:58"
+],
+[
+1654,
+"departure 6: trip is not ac"
+],
+[
+1686,
+"departure 2: expected is not 06:19"
+],
+[
+1712,
+"departure 0: planned is not 00:00"
+],
+[
+1717,
+"departure 1: expected is not 05:59"
+],
+[
+1736,
+"not a list of 39 departures"
+],
+[
+1741,
+"departure 3: line is not 1"
+],
+[
+1757,
+"departure 0: expected is not 00:13"
+],
+[
+1768,
+"departure 3: line is not 2"
+],
+[
+1777,
+"not a list of 2 departures"
+],
+[
+1784,
+"departure 0: trip is not aa"
+],
+[
+1812,
+"departure 0: trip is not b"
+],
+[
+1820,
+"departure 0: expected is not 05:59"
+],
+[
+1826,
+"departure 3: line is not 268"
+],
+[
+1830,
+"departure 2: trip is not ab"
+],
+[
+1834,
+"departure 0: day is not 2022-12-31"
+],
+[
+1841,
+"not a list of 4 departures"
+],
+[
+1847,
+"departure 0: expected is not 12:20"
+],
+[
+1852,
+"departure 2: trip is not za"
+],
+[
+1855,
+"not a list of 1 departures"
+],
+[
+1861,
+"departure 0: trip is not b"
+],
+[
+1875,
+"departure 0: trip is not a"
+],
+[
+1894,
+"departure 5: trip is not ba"
+],
+[
+1900,
+"departure 0: expected is not 10:57"
+],
+[
+1912,
+"not a list of 3 departures"
+],
+[
+1924,
+"departure 0: day is not 2001-12-30"
+],
+[
+1927,
+"departure 29: expected is not 10:00"
+],
+[
+1939,
+"not a list of 3 departures"
+],
+[
+1949,
+"departure 0: expected is not 00:26"
+],
+[
+1990,
+"departure 2: line is not 2"
+],
+[
+1995,
+"departure 0: planned is not 13:40"
+],
+[
+2002,
+"departure 1: expected is not 06:07"
+],
+[
+2026,
+"departure 0: planned is not 23:45"
+],
+[
+2042,
+"departure 0: planned is not 04:07"
+],
+[
+2043,
+"departure 0: line is not 1"
+],
+[
+2054,
+"not a list of 35 departures"
+],
+[
+2059,
+"departure 6: line is not 2"
+],
+[
+2064,
+"departure 3: line is not 1"
+],
+[
+2083,
+"departure 3: day is not 2098-02-27"
+],
+[
+2084,
+"departure 3: expected is not 22:22"
+],
+[
+2094,
+"departure 2: trip is not x"
+],
+[
+2113,
+"departure 20: expected is not 05:59"
+],
+[
+2155,
+"departure 1: planned is not 23:45"
+],
+[
+2164,
+"departure 1: trip is not aa"
+],
+[
+2170,
+"departure 3: trip is not aa"
+],
+[
+2194,
+"departure 3: line is not 1"
+],
+[
+2197,
+"not a list of 2 departures"
+],
+[
+2201,
+"not a list of 1 departures"
+],
+[
+2206,
+"not a list of 1 departures"
+],
+[
+2214,
+"departure 1: trip is not x"
+],
+[
+2220,
+"departure 1: line is not 1"
+],
+[
+2225,
+"departure 0: expected is not 04:41"
+],
+[
+2235,
+"departure 3: line is not 1"
+],
+[
+2266,
+"departure 15: expected is not 10:00"
+],
+[
+2276,
+"not a list of 7 departures"
+],
+[
+2289,
+"not a list of 7 departures"
+],
+[
+2301,
+"departure 34: expected is not 00:00"
+],
+[
+2305,
+"departure 0: planned is not 00:34"
+],
+[
+2307,
+"departure 0: line is not 3"
+],
+[
+2315,
+"not a list of 2 departures"
+],
+[
+2324,
+"departure 2: line is not 242"
+],
+[
+2327,
+"departure 5: trip is not zy"
+],
+[
+2334,
+"not a list of 57 departures"
+],
+[
+2364,
+"departure 0: planned is not 05:10"
+],
+[
+2374,
+"departure 0: expected is not 10:12"
+],
+[
+2381,
+"departure 0: expected is not 00:10"
+],
+[
+2385,
+"not a list of 6 departures"
+],
+[
+2389,
+"not a list of 8 departures"
+],
+[
+2409,
+"departure 1: planned is not 17:00"
+],
+[
+2428,
+"not a list of 3 departures"
+],
+[
+2438,
+"departure 8: expected is not 05:59"
+],
+[
+2443,
+"not a list of 2 departures"
+],
+[
+2461,
+"departure 0: trip is not ba"
+],
+[
+2476,
+"not a list of 1 departures"
+],
+[
+2495,
+"departure 0: expected is not 20:55"
+],
+[
+2529,
+"departure 3: trip is not ac"
+],
+[
+2550,
+"departure 0: expected is not 13:40"
+],
+[
+2565,
+"departure 0: trip is not a"
+],
+[
+2571,
+"not a list of 1 departures"
+],
+[
+2585,
+"not a list of 3 departures"
+],
+[
+2598,
+"departure 3: trip is not c"
+],
+[
+2616,
+"departure 1: trip is not bc"
+],
+[
+2628,
+"departure 2: trip is not a"
+],
+[
+2662,
+"not a list of 5 departures"
+],
+[
+2679,
+"departure 1: trip is not aa"
+],
+[
+2687,
+"departure 1: expected is not 13:52"
+],
+[
+2694,
+"departure 0: planned is not 16:41"
+],
+[
+2695,
+"departure 1: trip is not by"
+],
+[
+2698,
+"departure 2: line is not 1"
+],
+[
+2700,
+"departure 5: trip is not za"
+],
+[
+2703,
+"not a list of 5 departures"
+],
+[
+2710,
+"not a list of 5 departures"
+],
+[
+2714,
+"departure 0: trip is not ab"
+],
+[
+2719,
+"departure 1: day is not 2001-02-27"
+],
+[
+2728,
+"departure 5: trip is not bz"
+],
+[
+2764,
+"departure 1: trip is not y"
+],
+[
+2779,
+"not a list of 8 departures"
+],
+[
+2792,
+"departure 0: trip is not ax"
+],
+[
+2797,
+"not a list of 4 departures"
+],
+[
+2806,
+"departure 19: expected is not 05:54"
+],
+[
+2811,
+"not a list of 6 departures"
+],
+[
+2817,
+"departure 1: expected is not 12:40"
+],
+[
+2821,
+"departure 0: expected is not 21:16"
+],
+[
+2826,
+"departure 1: planned is not 16:41"
+],
+[
+2827,
+"departure 4: line is not 2"
+],
+[
+2831,
+"departure 0: expected is not 23:41"
+],
+[
+2832,
+"departure 1: expected is not 04:07"
+],
+[
+2863,
+"departure 6: expected is not 00:00"
+],
+[
+2866,
+"not a list of 7 departures"
+],
+[
+2889,
+"departure 0: trip is not by"
+],
+[
+2899,
+"departure 1: planned is not 23:04"
+],
+[
+2912,
+"departure 0: planned is not 17:00"
+],
+[
+2924,
+"not a list of 29 departures"
+],
+[
+2927,
+"not a list of 30 departures"
+],
+[
+2936,
+"departure 2: line is not 1"
+],
+[
+2956,
+"departure 1: trip is not c"
+],
+[
+2958,
+"departure 1: planned is not 01:00"
+],
+[
+2959,
+"not a list of 0 departures"
+],
+[
+2973,
+"departure 0: line is not 1"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+}
+}

@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-27T04:19:03+00:00",
+ "request": {
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Daily scores against the days before\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\", \"lookback\": int}\n\n- `at` is a local time followed by its offset from UTC: `YYYY-MM-DDTHH:MM:SS`, then `Z`, `+HH:MM` or `-HH:MM`. The UTC\n  time is the local time minus the offset. `Z` is an offset of 0.\n- `events` is in no particular order and may be empty. Several events may have the same `at`, and each one counts.\n- `value` may be 0 or negative.\n- `first_day` is not after `last_day`.\n- Sizes: at most 100 events, at most 100 days from `first_day` to `last_day` (both counted), `lookback` from 2 to 60, and\n  every `value` from -100 to 100. Every date in the input is a real calendar date in the years 2000 to 2099, times run\n  from `00:00:00` to `23:59:59`, and offsets are whole minutes, none below `-12:00` or above `+14:00`.\n\n## Output\n\nA list with one entry per calendar day from `first_day` to `last_day`, both included, in date order. Each entry is a\nnumber or `null`.\n\nDays are calendar days in UTC. An event belongs to the day that holds its UTC time. A day's total is the sum of `value`\nover its events. A day has a total only if it has at least one event; that total may be 0.\n\nThe baseline of day `d` is the list of totals of the `lookback` calendar days just before `d`. `d` itself is not one of\nthem. Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.\nEvents before `first_day` count towards baselines like any others.\n\nThe entry for day `d` is\n\n    (total of d - mean of the baseline) / standard deviation of the baseline\n\nwhere the standard deviation is the sample standard deviation, with `n - 1` in the denominator for a baseline of `n`\ntotals.\n\nThe entry is `null` if `d` has no events, if its baseline has fewer than 2 totals, or if all totals in its baseline are\nequal, which makes the standard deviation 0.\n\nEntries need not be rounded in any particular way. An entry is accepted if it differs from the exact value by at most\n`1e-6 * max(1, |exact value|)`. `2` and `2.0` are the same number.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRayqx5xvfFbor65QZ21",
+  "container": null,
+  "content": [
+   {
+    "text": "Looking at this problem, I need to:\n\n1. Parse events and assign them to UTC calendar days\n2. For each day from first_day to last_day, compute a score based on the day's total vs a baseline\n\nLet me break it down:\n\n1. Convert each event's `at` to UTC time, extract the UTC date\n2. Sum values per UTC date to get daily totals (only for days with at least one event)\n3. For each day `d` in [first_day, last_day]:\n   - Find the `lookback` calendar days just before `d`\n   - Collect totals of those days that have events\n   - If fewer than 2 totals, entry is null\n   - If day `d` has no events, entry is null\n   - If std dev of baseline is 0, entry is null\n   - Otherwise compute (total_d - mean_baseline) / std_baseline\n\nLet me code this:\n\n```python\ndef solve(data):\n    from datetime import datetime, timezone, timedelta, date\n    import math\n    \n    events = data[\"events\"]\n    first_day = date.fromisoformat(data[\"first_day\"])\n    last_day = date.fromisoformat(data[\"last_day\"])\n    lookback = data[\"lookback\"]\n    \n    # Parse events and assign to UTC dates\n    daily_totals = {}  # date -> sum of values\n    \n    for event in events:\n        at = event[\"at\"]\n        value = event[\"value\"]\n        \n        # Parse the datetime with offset\n        # Format: YYYY-MM-DDTHH:MM:SS then Z or +HH:MM or -HH:MM\n        if at.endswith('Z'):\n            dt_str = at[:-1]\n            offset_seconds = 0\n        else:\n            # Find the offset part - last +/- sign after the T\n            t_pos = at.index('T')\n            # Look for + or - after position 10 (after the date)\n            rest = at[t_pos+1:]\n            # Find offset in rest\n            plus_pos = rest.rfind('+')\n            minus_pos = rest.rfind('-')\n            sign_pos = max(plus_pos, minus_pos)\n            if sign_pos == -1:\n                offset_seconds = 0\n                dt_str = at\n            else:\n                sign = rest[sign_pos]\n                offset_str = rest[sign_pos+1:]\n                dt_str = at[:t_pos+1] + rest[:sign_pos]\n                oh, om = offset_str.split(':')\n                offset_seconds = (int(oh) * 60 + int(om)) * 60\n                if sign == '-':\n                    offset_seconds = -offset_seconds\n        \n        # Parse local datetime\n        local_dt = datetime.fromisoformat(dt_str)\n        # UTC = local - offset\n        utc_dt = local_dt - timedelta(seconds=offset_seconds)\n        utc_date = utc_dt.date()\n        \n        if utc_date not in daily_totals:\n            daily_totals[utc_date] = 0\n        daily_totals[utc_date] += value\n    \n    # Generate days from first_day to last_day\n    result = []\n    num_days = (last_day - first_day).days + 1\n    \n    for i in range(num_days):\n        d = first_day + timedelta(days=i)\n        \n        # Check if d has events\n        if d not in daily_totals:\n            result.append(None)\n            continue\n        \n        total_d = daily_totals[d]\n        \n        # Collect baseline: lookback calendar days just before d\n        baseline = []\n        for j in range(1, lookback + 1):\n            prev_day = d - timedelta(days=j)\n            if prev_day in daily_totals:\n                baseline.append(daily_totals[prev_day])\n        \n        if len(baseline) < 2:\n            result.append(None)\n            continue\n        \n        n = len(baseline)\n        mean_b = sum(baseline) / n\n        variance = sum((x - mean_b) ** 2 for x in baseline) / (n - 1)\n        std_b = math.sqrt(variance)\n        \n        if std_b == 0:\n            result.append(None)\n            continue\n        \n        score = (total_d - mean_b) / std_b\n        result.append(score)\n    \n    return result\n```\n\nLet me verify the offset parsing. The format is `YYYY-MM-DDTHH:MM:SS` followed by `Z`, `+HH:MM`, or `-HH:MM`. The tricky part is distinguishing the `-` in the offset from potential other characters. Using `rfind` on the time portion should work since the time part is `HH:MM:SS` and the offset follows.\n\nThe solution looks correct. Let me finalize it:\n\n```python\ndef solve(data):\n    from datetime import datetime, timedelta, date\n    import math\n    \n    events = data[\"events\"]\n    first_day = date.fromisoformat(data[\"first_day\"])\n    last_day = date.fromisoformat(data[\"last_day\"])\n    lookback = data[\"lookback\"]\n    \n    daily_totals = {}\n    \n    for event in events:\n        at = event[\"at\"]\n        value = event[\"value\"]\n        \n        if at.endswith('Z'):\n            dt_str = at[:-1]\n            offset_seconds = 0\n        else:\n            t_pos = at.index('T')\n            rest = at[t_pos+1:]\n            plus_pos = rest.rfind('+')\n            minus_pos = rest.rfind('-')\n            sign_pos = max(plus_pos, minus_pos)\n            sign = rest[sign_pos]\n            offset_str = rest[sign_pos+1:]\n            dt_str = at[:t_pos+1] + rest[:sign_pos]\n            oh, om = offset_str.split(':')\n            offset_seconds = (int(oh) * 60 + int(om)) * 60\n            if sign == '-':\n                offset_seconds = -offset_seconds\n        \n        local_dt = datetime.fromisoformat(dt_str)\n        utc_dt = local_dt - timedelta(seconds=offset_seconds)\n        utc_date = utc_dt.date()\n        \n        daily_totals[utc_date] = daily_totals.get(utc_date, 0) + value\n    \n    result = []\n    num_days = (last_day - first_day).days + 1\n    \n    for i in range(num_days):\n        d = first_day + timedelta(days=i)\n        \n        if d not in daily_totals:\n            result.append(None)\n            continue\n        \n        total_d = daily_totals[d]\n        \n        baseline = []\n        for j in range(1, lookback + 1):\n            prev_day = d - timedelta(days=j)\n            if prev_day in daily_totals:\n                baseline.append(daily_totals[prev_day])\n        \n        if len(baseline) < 2:\n            result.append(None)\n            continue\n        \n        n = len(baseline)\n        mean_b = sum(baseline) / n\n        variance = sum((x - mean_b) ** 2 for x in baseline) / (n - 1)\n        std_b = math.sqrt(variance)\n        \n        if std_b == 0:\n            result.append(None)\n            continue\n        \n        result.append((total_d - mean_b) / std_b)\n    \n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-4-6",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 777,
+   "output_tokens": 1908,
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

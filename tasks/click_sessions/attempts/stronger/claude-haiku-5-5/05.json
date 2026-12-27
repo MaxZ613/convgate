@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T04:34:44+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Click sessions\n\nA website records what its visitors do as single events. This function groups the events of each user into sessions\nand reports the sessions, together with their average length.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write files.\n\n## Input\n\n    {\"events\": [{\"time\": int, \"device\": str, \"user\": str or null, \"type\": \"click\", \"ping\" or \"leave\",\n                 \"page\": str or null, \"source\": str or null}, ...],\n     \"idle\": int, \"max_length\": int, \"repeat\": int}\n\n| Field | Meaning |\n|---|---|\n| `time` | when the event happened, in whole seconds |\n| `device` | the device it came from |\n| `user` | the user signed in on the device, `null` if nobody was |\n| `type` | `click` for a click, `ping` for the sign of life an open page sends, `leave` when the user closes the site |\n| `page` | the page clicked on; `null` for a `ping` or `leave`, never for a `click` |\n| `source` | the campaign or link that brought the user to the page, `null` if there is none; always `null` for a `ping` or `leave` |\n| `idle` | the time without events that ends a session, in seconds |\n| `max_length` | the longest time a session can last, in seconds |\n| `repeat` | the time within which clicks count as repeated, in seconds |\n\n`events` is in no particular order and may be empty. Wherever this page speaks of events before or after each other,\nit means the order by `time`; events with the same `time` are taken in the order in which they are listed.\n\nSizes: at most 300 events. Times run from 0 to 2,000,000,000. `idle` and `max_length` run from 1 to 1,000,000,\n`repeat` from 0 to 1,000,000. `device`, `user`, `page` and `source` consist of 1 to 20 characters from `a` to `z`, `0`\nto `9`, `-` and `/`.\n\n## Users\n\nAn event without a user belongs to the user of the next event after it on the same device that has one, however much\nlater that is. If there is no such event, it is left out of everything below.\n\nAll events of a user are taken together, whatever device they came from.\n\n## Repeated clicks\n\nRepeated clicks are removed before the sessions are formed. The clicks of a user are gone through in order. A click is\nremoved if the last click of that user that was kept is on the same page and at most `repeat` seconds earlier. Pings\nand leaves between the two don't matter. Removed clicks play no part in the sessions.\n\n## Sessions\n\nThe remaining events of a user are gone through in order. A session begins with a click and is open from then on. Each\nfurther event belongs to the open session unless that session has ended. The session has ended before an event if\n\n- the event comes `idle` seconds or more after the latest event of the session,\n- the event comes more than `max_length` seconds after the first click of the session, or\n- the session contains a `leave`.\n\nA click also ends the open session if it has a source, the session has one too, and the two differ. The source of a\nsession is the first source that any of its clicks has. As long as none of them has one, the session has no source.\n\nA click that doesn't belong to the open session, or comes when none is open, begins a new one. A ping or leave in the\nsame situation is ignored.\n\nA session starts at its first click. It ends at its last click, or at its `leave` if it has one. Pings keep a session\nfrom going idle, but they don't move its end.\n\n## Average length\n\nThe length of a session is the time from its start to its end. The average is taken over the sessions with at least\ntwo clicks and rounded to the nearest whole second. A half is rounded up.\n\n## Output\n\n    {\"sessions\": [{\"user\": str, \"start\": int, \"end\": int, \"clicks\": int, \"source\": str or null}, ...],\n     \"average\": int or null,\n     \"left_out\": int}\n\n- `sessions` is sorted by `start`. Sessions with the same `start` are sorted by `user`, compared character by\n  character by character code, and those of the same user stay in the order in which they began.\n- `clicks` is the number of clicks in the session. Removed clicks don't count.\n- `source` is `null` if the session has no source.\n- `average` is `null` if no session has at least two clicks.\n- `left_out` is the number of events left out because they belong to no user.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRcCd9dac7h3DpBKF2MH",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\ndef solve(data):\n    events = data.get(\"events\", []) or []\n    idle = data[\"idle\"]\n    max_length = data[\"max_length\"]\n    repeat = data[\"repeat\"]\n\n    indexed = list(enumerate(events))\n    indexed.sort(key=lambda p: (p[1][\"time\"], p[0]))\n    ordered = [e for _, e in indexed]\n\n    # Assign users to events without a user: the next event on the same device with a user.\n    assigned = [None] * len(ordered)\n    # Process from the end, tracking the next known user per device.\n    next_user = {}\n    for i in range(len(ordered) - 1, -1, -1):\n        e = ordered[i]\n        dev = e[\"device\"]\n        if e[\"user\"] is not None:\n            assigned[i] = e[\"user\"]\n            next_user[dev] = e[\"user\"]\n        else:\n            assigned[i] = next_user.get(dev)\n\n    left_out = sum(1 for u in assigned if u is None)\n\n    # Group events by user, preserving sorted order.\n    by_user = {}\n    for i, e in enumerate(ordered):\n        u = assigned[i]\n        if u is None:\n            continue\n        by_user.setdefault(u, []).append(e)\n\n    sessions = []\n\n    for user, evs in by_user.items():\n        # Remove repeated clicks.\n        kept = []\n        last_kept_click = None  # (page, time)\n        for e in evs:\n            if e[\"type\"] == \"click\":\n                if last_kept_click is not None:\n                    lp, lt = last_kept_click\n                    if lp == e[\"page\"] and e[\"time\"] - lt <= repeat:\n                        continue\n                last_kept_click = (e[\"page\"], e[\"time\"])\n                kept.append(e)\n            else:\n                kept.append(e)\n\n        # Form sessions.\n        cur = None  # dict with start, end, clicks, source, first_click, last_event_time, ended\n        user_sessions = []\n\n        def close(s):\n            user_sessions.append(s)\n\n        for e in kept:\n            t = e[\"time\"]\n            typ = e[\"type\"]\n            if cur is not None:\n                ended = False\n                if t - cur[\"last_event\"] >= idle:\n                    ended = True\n                elif t - cur[\"first_click\"] > max_length:\n                    ended = True\n                elif cur[\"leave\"]:\n                    ended = True\n                elif typ == \"click\" and e.get(\"source\") is not None \\\n                        and cur[\"source\"] is not None and e[\"source\"] != cur[\"source\"]:\n                    ended = True\n                if ended:\n                    close(cur)\n                    cur = None\n\n            if cur is None:\n                if typ == \"click\":\n                    cur = {\n                        \"user\": user,\n                        \"start\": t,\n                        \"end\": t,\n                        \"clicks\": 1,\n                        \"source\": e.get(\"source\"),\n                        \"first_click\": t,\n                        \"last_event\": t,\n                        \"last_click\": t,\n                        \"leave\": False,\n                    }\n                # ping/leave without open session is ignored\n                continue\n\n            # Add event to open session.\n            cur[\"last_event\"] = t\n            if typ == \"click\":\n                cur[\"clicks\"] += 1\n                cur[\"end\"] = t\n                cur[\"last_click\"] = t\n                if cur[\"source\"] is None and e.get(\"source\") is not None:\n                    cur[\"source\"] = e[\"source\"]\n            elif typ == \"leave\":\n                cur[\"leave\"] = True\n                cur[\"end\"] = t\n\n        if cur is not None:\n            close(cur)\n\n        for s in user_sessions:\n            sessions.append({\n                \"user\": s[\"user\"],\n                \"start\": s[\"start\"],\n                \"end\": s[\"end\"],\n                \"clicks\": s[\"clicks\"],\n                \"source\": s[\"source\"],\n            })\n\n    sessions.sort(key=lambda s: (s[\"start\"], s[\"user\"]))\n\n    # Stable sort already keeps per-user begin order for equal start/user.\n    lengths = [s[\"end\"] - s[\"start\"] for s in sessions if s[\"clicks\"] >= 2]\n    if lengths:\n        total = sum(lengths)\n        n = len(lengths)\n        average = (2 * total + n) // (2 * n)\n    else:\n        average = None\n\n    return {\"sessions\": sessions, \"average\": average, \"left_out\": left_out}\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1498,
+   "output_tokens": 1373,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

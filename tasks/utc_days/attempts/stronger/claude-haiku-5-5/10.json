@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:13:22+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Totals per UTC day\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\"}\n\n- `at` is `YYYY-MM-DDTHH:MM:SS` followed by `Z` or by an offset, `+HH:MM` or `-HH:MM`. The time runs from `00:00:00` to\n  `23:59:59`.\n- The date and time in `at` are local time, which is UTC plus the offset. `Z`, `+00:00` and `-00:00` all mean an offset\n  of zero.\n- `+HH:MM` is an offset of HH hours and MM minutes, and `-HH:MM` is minus that. An offset is at most 14 hours in either\n  direction, and its minutes run from 00 to 59.\n- `events` is in no particular order and may be empty.\n- `first_day` is never after `last_day`.\n- `value` may be negative.\n- Dates are in the Gregorian calendar, and every date in the input is from 1900-01-01 to 2100-12-31.\n- Sizes: at most 100 events, at most 400 days in the output, and every value and every sum is below 2^53 in size.\n\n## Output\n\nA list of pairs `[day, total]`, one for every calendar day from `first_day` to `last_day`, both included, in date order.\n`day` is written `YYYY-MM-DD`. `total` is the sum of `value` over all events on that day.\n\n- An event belongs to its calendar day in UTC, and `first_day` and `last_day` are days in UTC.\n- A day with no events is listed with total 0.\n- Events on other days are ignored.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRpJNqECFc1VMY8z7uUp",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom datetime import datetime, timedelta, timezone, date\n\n\ndef _parse_offset(s: str) -> timedelta:\n    if s == \"Z\":\n        return timedelta(0)\n    sign = 1 if s[0] == \"+\" else -1\n    hh = int(s[1:3])\n    mm = int(s[4:6])\n    return sign * timedelta(hours=hh, minutes=mm)\n\n\ndef _parse_at_utc_date(at: str) -> date:\n    # Split off the offset: it is either 'Z' or the last 6 chars (+HH:MM / -HH:MM)\n    if at.endswith(\"Z\"):\n        local_part = at[:-1]\n        offset = timedelta(0)\n    else:\n        local_part = at[:-6]\n        offset = _parse_offset(at[-6:])\n    local_dt = datetime.strptime(local_part, \"%Y-%m-%dT%H:%M:%S\")\n    utc_dt = local_dt - offset\n    return utc_dt.date()\n\n\ndef solve(data):\n    first_day = date.fromisoformat(data[\"first_day\"])\n    last_day = date.fromisoformat(data[\"last_day\"])\n\n    totals = {}\n    d = first_day\n    while d <= last_day:\n        totals[d] = 0\n        d += timedelta(days=1)\n\n    for ev in data.get(\"events\", []):\n        utc_day = _parse_at_utc_date(ev[\"at\"])\n        if utc_day in totals:\n            totals[utc_day] += int(ev[\"value\"])\n\n    result = []\n    d = first_day\n    while d <= last_day:\n        result.append([d.isoformat(), totals[d]])\n        d += timedelta(days=1)\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 714,
+   "output_tokens": 558,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

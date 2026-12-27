@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T04:24:16+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Sensor rollup\n\nA rollup turns the raw readings of one sensor into a series of equal intervals, with one value per interval, an alarm\nstate and one summary figure for the whole series.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"readings\": [{\"time\": int, \"received\": int, \"value\": int, \"suspect\": bool}, ...],\n     \"start\": int, \"width\": int, \"count\": int,\n     \"max_fill\": int, \"percentile\": int,\n     \"alarm_on\": int, \"alarm_off\": int}\n\n| Field | Meaning |\n|---|---|\n| `time` | when the sensor took the reading, in whole seconds |\n| `received` | when the server got it, in whole seconds, never before `time` |\n| `value` | the measured value; it may be negative |\n| `suspect` | `true` if the sensor marked the reading as unreliable |\n| `start` | where the first interval begins, in whole seconds |\n| `width` | length of an interval in seconds |\n| `count` | number of intervals |\n| `max_fill` | the limit on filling intervals |\n| `percentile` | which percentile the summary reports |\n| `alarm_on`, `alarm_off` | the two alarm limits; `alarm_off` is not above `alarm_on` |\n\n`readings` is in no particular order and may be empty.\n\nSizes: at most 200 readings, `width` from 1 to 86400, `count` from 1 to 100, `max_fill` from 0 to 100, `percentile`\nfrom 1 to 100. Times, `received` and `start` run from 0 to 2,000,000,000. Values and alarm limits run from -1,000,000 to\n1,000,000.\n\n## Intervals\n\nThe intervals follow each other without gaps from `start` on, each `width` seconds long. An interval includes the\nsecond at which it ends and excludes the second at which it begins. Its label is the time at which it ends.\n\nReadings that fall in none of the `count` intervals are ignored.\n\n## Resent readings\n\nSensors resend readings after a lost connection, sometimes with a corrected value or mark. Of all readings with the same\n`time`, only the one with the highest `received` is used. If several of them share that `received`, the one that comes\nfirst in `readings` is used.\n\nSuspect readings are removed after this selection.\n\n## Interval values\n\nThe value of an interval is the median of the values of its remaining readings. With an even number of readings, the\nmedian is the lower of the two middle values.\n\nAn interval without remaining readings is filled: it takes the value of the interval just before it. At most `max_fill`\nintervals in a row are filled. Any further intervals up to the next one with readings have no value, and neither do\nintervals before the first one with readings.\n\n## Alarm\n\nThe alarm is off before the first interval. It turns on in an interval whose value is at or above `alarm_on`. Once on, it\nstays on until an interval whose value is below `alarm_off`, and it is off from that interval on, until it turns on again.\nAn interval without a value leaves the alarm as it was.\n\n## Summary\n\nThe summary figure is a percentile of the interval values. Filled intervals and intervals without a value are left out of\nit. With the `n` values that are left sorted from lowest to highest, it is the value at position\n`percentile * n / 100`, rounded up to a whole number, where the lowest value has position 1.\n\n## Output\n\n    {\"intervals\": [{\"label\": int, \"readings\": int, \"value\": int or null, \"alarm\": bool}, ...],\n     \"summary\": int or null}\n\n- `intervals` has one entry per interval, `count` in all, earliest first.\n- `readings` is the number of remaining readings in the interval, so 0 for a filled one.\n- `value` is `null` if the interval has no value.\n- `alarm` is `true` if the alarm is on in that interval.\n- `summary` is `null` if no interval has readings.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRbQKN2NkCfAKPKWbqWv",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\ndef solve(data):\n    readings = data.get(\"readings\", [])\n    start = data[\"start\"]\n    width = data[\"width\"]\n    count = data[\"count\"]\n    max_fill = data[\"max_fill\"]\n    percentile = data[\"percentile\"]\n    alarm_on = data[\"alarm_on\"]\n    alarm_off = data[\"alarm_off\"]\n\n    # Resend handling: per time, keep the reading with highest `received`;\n    # ties on `received` go to the one appearing first in `readings`.\n    best = {}\n    for idx, r in enumerate(readings):\n        t = r[\"time\"]\n        key = (r[\"received\"], -idx)\n        if t not in best or key > best[t][0]:\n            best[t] = (key, r)\n\n    # Remove suspect readings after selection.\n    kept = [entry[1] for entry in best.values() if not entry[1][\"suspect\"]]\n\n    # Assign readings to intervals. Interval i covers (start + i*width, start + (i+1)*width].\n    buckets = [[] for _ in range(count)]\n    for r in kept:\n        t = r[\"time\"]\n        offset = t - start\n        if offset <= 0:\n            continue\n        # smallest i with start + (i+1)*width >= t  => i = ceil(offset/width) - 1\n        i = (offset + width - 1) // width - 1\n        if 0 <= i < count:\n            buckets[i].append(r[\"value\"])\n\n    # Median (lower middle for even counts).\n    values = [None] * count\n    nreads = [0] * count\n    for i in range(count):\n        vals = buckets[i]\n        nreads[i] = len(vals)\n        if vals:\n            s = sorted(vals)\n            values[i] = s[(len(s) - 1) // 2]\n\n    # Fill empty intervals from the previous interval, at most max_fill in a row.\n    filled = [False] * count\n    last_value = None\n    run = 0\n    for i in range(count):\n        if nreads[i] > 0:\n            last_value = values[i]\n            run = 0\n        else:\n            if last_value is not None and run < max_fill:\n                values[i] = last_value\n                filled[i] = True\n                run += 1\n            else:\n                values[i] = None\n                # run stays; once a gap exceeds max_fill, nothing further fills\n                # until a real reading is seen\n                run += 1 if last_value is not None else 0\n\n    # Alarm state machine.\n    alarm = False\n    alarms = [False] * count\n    for i in range(count):\n        v = values[i]\n        if v is not None:\n            if not alarm and v >= alarm_on:\n                alarm = True\n            elif alarm and v < alarm_off:\n                alarm = False\n        alarms[i] = alarm\n\n    # Summary over intervals with a value that are not filled.\n    summ_vals = sorted(\n        values[i] for i in range(count)\n        if values[i] is not None and nreads[i] > 0\n    )\n    summary = None\n    n = len(summ_vals)\n    if n > 0:\n        pos = -(-percentile * n // 100)  # ceil\n        if pos < 1:\n            pos = 1\n        if pos > n:\n            pos = n\n        summary = summ_vals[pos - 1]\n\n    intervals = []\n    for i in range(count):\n        intervals.append({\n            \"label\": start + (i + 1) * width,\n            \"readings\": nreads[i],\n            \"value\": values[i],\n            \"alarm\": alarms[i],\n        })\n\n    return {\"intervals\": intervals, \"summary\": summary}\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1396,
+   "output_tokens": 1140,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

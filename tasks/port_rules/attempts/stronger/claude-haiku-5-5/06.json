@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:06:40+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Port rules\n\nA gateway decides by a list of rules which ports are open. This function works out the result: for TCP and for UDP, a\nshort list of the ranges of open ports, with the connection limit of each range and the rule behind it.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write files.\n\n## Input\n\n    {\"rules\": [{\"enabled\": bool, \"protocol\": \"tcp\", \"udp\", \"any\" or null, \"from\": int, \"to\": int or null,\n                \"action\": \"open\", \"close\" or \"reset\", \"limit\": int or null, \"final\": bool}, ...],\n     \"default\": \"open\" or \"close\",\n     \"max_gap\": int}\n\n| Field | Meaning |\n|---|---|\n| `enabled` | `false` if the rule is switched off |\n| `protocol` | the protocol the rule is for; `any` stands for both TCP and UDP |\n| `from`, `to` | the ports the rule is for |\n| `action` | what the rule does |\n| `limit` | the highest number of connections per port, `null` for no limit; always `null` unless `action` is `open` |\n| `final` | `true` if no further rules are read after this one |\n| `default` | what happens to a port that no rule decides |\n| `max_gap` | the largest gap that the list of open ranges leaves out |\n\n`rules` may be empty. Rules are numbered 1, 2, 3 and so on in the order in which they are listed. Rules that are\nswitched off have a number too.\n\nSizes: at most 100 rules. Ports run from 1 to 65535. Limits run from 1 to 1,000,000, `max_gap` from 0 to 65535. `to`\nis never below `from`.\n\n## What a rule applies to\n\nA rule applies to all ports from `from` to `to`, both included. If `to` is `null`, it applies to the port `from` only.\n\nIf `protocol` is `null`, the rule is for the same protocol as the rule listed just before it, whether or not that rule\nis switched on. If that one is `null` too, the same holds for it in turn. If there is no rule before it, `null` means\n`any`.\n\nRules that are switched off do nothing else.\n\n## Which rule decides\n\nFor each protocol and port, the rules that apply are read in the order in which they are listed. Each `open` or\n`close` rule replaces the decision of the rules read before it, so the last one read decides. After a rule with\n`final` set to `true` that applies to the port, no further rules are read for that port.\n\nA `reset` rule cancels everything the rules read before it have done for the port, limits included. The port is then\nas if none of them had applied.\n\nA port that no rule decides is open or closed as `default` says.\n\n## Limits\n\nThe limit of an open port is the lowest limit of all `open` rules read for that port, not only of the rule that\ndecides. A `close` rule read in between doesn't change this. Rules without a limit are left out, and if no rule read\nhas a limit, the port has none.\n\n## Ranges\n\nNeighbouring open ports of the same protocol with the same limit form one range, whichever rules decide them. Having\nno limit counts as a limit of its own here. Open ports with different limits are never in the same range.\n\nShort gaps are left out of the list. If two ranges with the same limit follow each other, and there are at most\n`max_gap` ports between them, all of them closed by `default` and none by a rule, the two are listed as one range that\nincludes the ports between them. Each gap is judged on its own, so a range can be joined on both sides.\n\nThe rule given for a range is the one that decides the most open ports in it. If several rules decide equally many, it\nis the one with the highest number. Open ports that no rule decides count for the default, which has the number 0.\n\n## Output\n\n    {\"tcp\": {\"open\": int, \"ranges\": [{\"from\": int, \"to\": int, \"limit\": int or null, \"rule\": int}, ...]},\n     \"udp\": {\"open\": int, \"ranges\": [...]}}\n\n- `tcp` and `udp` have the same form.\n- `open` is the number of open ports of the protocol. Closed ports inside a listed range don't count.\n- `ranges` lists the ranges of open ports from the lowest port to the highest. `from` and `to` are the first and the\n  last port of the range. The list is empty if no port is open.\n- `limit` is `null` if the ports in the range have no limit.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRonaZqNtbSZVMf2n3dR",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\ndef solve(data):\n    rules_in = data.get(\"rules\", []) or []\n    default_open = (data.get(\"default\") == \"open\")\n    max_gap = int(data.get(\"max_gap\", 0))\n\n    # Resolve protocols (null inherits from previous rule, starting with \"any\")\n    resolved = []\n    prev_proto = \"any\"\n    for r in rules_in:\n        p = r.get(\"protocol\")\n        if p is None:\n            p = prev_proto\n        prev_proto = p\n        resolved.append((r, p))\n\n    def protos_for(p):\n        if p == \"any\":\n            return [\"tcp\", \"udp\"]\n        return [p]\n\n    result = {}\n    for proto in (\"tcp\", \"udp\"):\n        N = 65536\n        # per-port state\n        state = [None] * N  # None = undecided; \"open\"/\"close\"/\"reset\" handled via state\n        decided_by = [0] * N  # rule number deciding (0 = default)\n        is_open = [default_open] * N\n        limit_min = [None] * N  # min limit among open rules read\n        final_stop = [False] * N\n        # Track which rules touch each port's decision for the \"most decides\" rule\n        for idx, (r, rp) in enumerate(resolved, start=1):\n            if not r.get(\"enabled\", True):\n                continue\n            if proto not in protos_for(rp):\n                continue\n            lo = r[\"from\"]\n            hi = r[\"to\"] if r.get(\"to\") is not None else lo\n            action = r[\"action\"]\n            limit = r.get(\"limit\")\n            final = bool(r.get(\"final\", False))\n            for port in range(lo, hi + 1):\n                if final_stop[port]:\n                    continue\n                if action == \"reset\":\n                    is_open[port] = default_open\n                    decided_by[port] = 0\n                    limit_min[port] = None\n                else:\n                    is_open[port] = (action == \"open\")\n                    decided_by[port] = idx\n                    if action == \"open\" and limit is not None:\n                        if limit_min[port] is None or limit < limit_min[port]:\n                            limit_min[port] = limit\n                if final:\n                    final_stop[port] = True\n\n        # Effective limit for open ports\n        def lim(port):\n            return limit_min[port] if is_open[port] else None\n\n        # Build raw ranges of open ports with same limit (None is its own limit)\n        # First, group into maximal runs of consecutive open ports with equal limit\n        runs = []  # [start, end, limit]\n        port = 1\n        while port < N:\n            if is_open[port]:\n                L = lim(port)\n                start = port\n                while port + 1 < N and is_open[port + 1] and lim(port + 1) == L:\n                    port += 1\n                runs.append([start, port, L])\n            port += 1\n\n        # Merge runs across short gaps: gap ports all closed by default, none decided by rule,\n        # same limit on both sides, gap length <= max_gap\n        merged = []\n        for run in runs:\n            if merged:\n                prev = merged[-1]\n                gap_start = prev[1] + 1\n                gap_end = run[0] - 1\n                gap_len = gap_end - gap_start + 1\n                if (prev[2] == run[2] and gap_len <= max_gap and gap_len >= 0\n                        and all((not is_open[p]) and decided_by[p] == 0 for p in range(gap_start, gap_end + 1))\n                        and not default_open):\n                    prev[1] = run[1]\n                    continue\n            merged.append(list(run))\n\n        ranges = []\n        for start, end, L in merged:\n            # Count deciders over open ports in [start, end]\n            counts = {}\n            for p in range(start, end + 1):\n                if is_open[p]:\n                    d = decided_by[p]\n                    counts[d] = counts.get(d, 0) + 1\n            best = None\n            best_cnt = -1\n            for d, c in counts.items():\n                if c > best_cnt or (c == best_cnt and d > best):\n                    best_cnt = c\n                    best = d\n            ranges.append({\"from\": start, \"to\": end, \"limit\": L, \"rule\": best})\n\n        open_count = sum(1 for p in range(1, N) if is_open[p])\n        result[proto] = {\"open\": open_count, \"ranges\": ranges}\n\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1526,
+   "output_tokens": 1395,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}
