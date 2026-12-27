@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Public on GitHub; made-up bugs as a gauge, done
-state: done
+step: Stronger models, step 1 done; step 2 waits for the user's yes
+state: planning
 updated: 2026-12-26
 ```
 

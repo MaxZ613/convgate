@@ -1,0 +1,9918 @@
+{
+"claude-haiku-5-5/01": {
+"verdict": "wrong",
+"failures": [
+[
+3,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+13,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+32,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+53,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+54,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+76,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+82,
+"output.udp.ranges: 3 entries expected"
+],
+[
+119,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+135,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+142,
+"output.udp.ranges: 4 entries expected"
+],
+[
+164,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+171,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+183,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+206,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+207,
+"output.tcp.ranges[2].rule: not 2"
+],
+[
+230,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+246,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+251,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+253,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+258,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+306,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+346,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+357,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+390,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+429,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+432,
+"output.udp.ranges: 3 entries expected"
+],
+[
+444,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+494,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+503,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+508,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+515,
+"output.udp.ranges: 1 entries expected"
+],
+[
+545,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+554,
+"output.tcp.ranges[2].rule: not 3"
+],
+[
+570,
+"output.tcp.ranges[1].rule: not 5"
+],
+[
+579,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+628,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+630,
+"output.udp.ranges: 3 entries expected"
+],
+[
+635,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+646,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+649,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+687,
+"output.udp.ranges[1].rule: not 1"
+],
+[
+691,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+695,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+708,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+710,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+723,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+725,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+728,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+765,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+787,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+796,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+838,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+844,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+874,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+898,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+908,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+914,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+921,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+930,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+937,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+945,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1004,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1028,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1119,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1127,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1130,
+"output.tcp.ranges[2].rule: not 1"
+],
+[
+1137,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1179,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1188,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1189,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1227,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1242,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1251,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1257,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1271,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1287,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1310,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1323,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1344,
+"output.udp.ranges[0].rule: not 6"
+],
+[
+1362,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1364,
+"output.udp.ranges[1].rule: not 6"
+],
+[
+1382,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1385,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1403,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1405,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1408,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1421,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1445,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1455,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1456,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1459,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1467,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1508,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1514,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1515,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1575,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1577,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1607,
+"output.udp.ranges: 1 entries expected"
+],
+[
+1638,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1650,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1655,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1660,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1678,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1693,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1696,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1710,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1723,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1737,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1751,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+1788,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1808,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1859,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1877,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1925,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1931,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1933,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1939,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1977,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1995,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2006,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2014,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2017,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2025,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2053,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2071,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2078,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2087,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2115,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2122,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2124,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2128,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2135,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2150,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2167,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2190,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2197,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2209,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2223,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2231,
+"output.tcp.ranges[0].rule: not 6"
+],
+[
+2237,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2254,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2325,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2370,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2407,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2418,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2426,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2442,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2486,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2495,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2522,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2548,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2551,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2565,
+"output.udp.ranges: 1 entries expected"
+],
+[
+2576,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2591,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2621,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2647,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2656,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2658,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2666,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2676,
+"output.udp.ranges: 7 entries expected"
+],
+[
+2725,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2730,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2826,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+2844,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2858,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2860,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2872,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2874,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2879,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2888,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2932,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+2958,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2980,
+"output.tcp.ranges: 6 entries expected"
+]
+],
+"not_run": 0
+},
+"claude-haiku-5-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/04": {
+"verdict": "wrong",
+"failures": [
+[
+3,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+13,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+54,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+76,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+142,
+"output.udp.ranges[0].rule: not 8"
+],
+[
+171,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+183,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+207,
+"output.tcp.ranges[2].rule: not 2"
+],
+[
+230,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+246,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+253,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+258,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+306,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+357,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+390,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+494,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+503,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+545,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+554,
+"output.tcp.ranges[2].rule: not 3"
+],
+[
+570,
+"output.tcp.ranges[1].rule: not 5"
+],
+[
+579,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+628,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+635,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+646,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+649,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+687,
+"output.udp.ranges[1].rule: not 1"
+],
+[
+695,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+710,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+723,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+728,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+796,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+874,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+908,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+914,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+921,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+930,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1028,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1127,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1130,
+"output.tcp.ranges[2].rule: not 1"
+],
+[
+1189,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1227,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1242,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1257,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1271,
+"output.udp.ranges[0].rule: not 1"
+],
+[
+1310,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1344,
+"output.udp.ranges[0].rule: not 6"
+],
+[
+1362,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1364,
+"output.udp.ranges[1].rule: not 6"
+],
+[
+1385,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1403,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1421,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1445,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1575,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1638,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1655,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1678,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1723,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1737,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1751,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+1808,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1859,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1877,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1977,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1995,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2014,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2025,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2071,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2078,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2115,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2122,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2128,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2150,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2167,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2190,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2223,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2231,
+"output.tcp.ranges[0].rule: not 6"
+],
+[
+2370,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2407,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2418,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2495,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2548,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2551,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2565,
+"output.udp.ranges[0].rule: not 26"
+],
+[
+2591,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2621,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2647,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2656,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2658,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2666,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2676,
+"output.udp.ranges[4].rule: not 8"
+],
+[
+2730,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2826,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+2844,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2860,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2874,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2888,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2932,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+2958,
+"output.tcp.ranges[0].rule: not 3"
+]
+],
+"not_run": 0
+},
+"claude-haiku-5-5/05": {
+"verdict": "wrong",
+"failures": [
+[
+3,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+13,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+54,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+76,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+142,
+"output.udp.ranges[0].rule: not 8"
+],
+[
+171,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+183,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+207,
+"output.tcp.ranges[2].rule: not 2"
+],
+[
+230,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+246,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+253,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+258,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+306,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+357,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+390,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+494,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+503,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+545,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+554,
+"output.tcp.ranges[2].rule: not 3"
+],
+[
+570,
+"output.tcp.ranges[1].rule: not 5"
+],
+[
+579,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+628,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+635,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+646,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+649,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+687,
+"output.udp.ranges[1].rule: not 1"
+],
+[
+695,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+710,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+723,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+728,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+796,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+874,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+908,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+914,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+921,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+930,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1028,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1127,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1130,
+"output.tcp.ranges[2].rule: not 1"
+],
+[
+1189,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1227,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1242,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1257,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1271,
+"output.udp.ranges[0].rule: not 1"
+],
+[
+1310,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1344,
+"output.udp.ranges[0].rule: not 6"
+],
+[
+1362,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1364,
+"output.udp.ranges[1].rule: not 6"
+],
+[
+1385,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1403,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1421,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1445,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1575,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1638,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1655,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1678,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1723,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1737,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1751,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+1808,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1859,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1877,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1977,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1995,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2014,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2025,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2071,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2078,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2115,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2122,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2128,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2150,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2167,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2190,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2223,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2231,
+"output.tcp.ranges[0].rule: not 6"
+],
+[
+2370,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2407,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2418,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2495,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2548,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2551,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2565,
+"output.udp.ranges[0].rule: not 26"
+],
+[
+2591,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2621,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2647,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2656,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2658,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2666,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2676,
+"output.udp.ranges[4].rule: not 8"
+],
+[
+2730,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2826,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+2844,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2860,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2874,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2888,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2932,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+2958,
+"output.tcp.ranges[0].rule: not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-4-6/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/03": {
+"verdict": "wrong",
+"failures": [
+[
+3,
+"output.tcp.open: not 10"
+],
+[
+9,
+"output.tcp.open: not 12"
+],
+[
+10,
+"output.tcp.open: not 9"
+],
+[
+13,
+"output.tcp.open: not 7"
+],
+[
+18,
+"output.tcp.open: not 4"
+],
+[
+23,
+"output.tcp.open: not 6"
+],
+[
+28,
+"output.tcp.open: not 7"
+],
+[
+32,
+"output.tcp.open: not 12"
+],
+[
+34,
+"output.tcp.open: not 13"
+],
+[
+36,
+"output.tcp.open: not 10"
+],
+[
+46,
+"output.tcp.open: not 11"
+],
+[
+49,
+"output.tcp.open: not 11"
+],
+[
+52,
+"output.tcp.open: not 4"
+],
+[
+53,
+"output.tcp.open: not 4"
+],
+[
+54,
+"output.tcp.open: not 12"
+],
+[
+63,
+"output.tcp.open: not 11"
+],
+[
+64,
+"output.tcp.open: not 4"
+],
+[
+75,
+"output.tcp.open: not 10"
+],
+[
+76,
+"output.tcp.open: not 6"
+],
+[
+82,
+"output.udp.open: not 9"
+],
+[
+87,
+"output.tcp.open: not 8"
+],
+[
+115,
+"output.tcp.open: not 6"
+],
+[
+119,
+"output.tcp.open: not 14"
+],
+[
+125,
+"output.tcp.open: not 8"
+],
+[
+135,
+"output.tcp.open: not 7"
+],
+[
+136,
+"output.tcp.open: not 8"
+],
+[
+142,
+"output.udp.open: not 32426"
+],
+[
+145,
+"output.tcp.open: not 15"
+],
+[
+148,
+"output.tcp.open: not 16"
+],
+[
+158,
+"output.tcp.open: not 5"
+],
+[
+164,
+"output.tcp.open: not 13"
+],
+[
+165,
+"output.tcp.open: not 9"
+],
+[
+171,
+"output.tcp.open: not 11"
+],
+[
+183,
+"output.tcp.open: not 11"
+],
+[
+188,
+"output.tcp.open: not 8"
+],
+[
+191,
+"output.tcp.open: not 16"
+],
+[
+193,
+"output.tcp.open: not 7"
+],
+[
+194,
+"output.tcp.open: not 12"
+],
+[
+200,
+"output.tcp.open: not 9"
+],
+[
+206,
+"output.tcp.open: not 13"
+],
+[
+207,
+"output.tcp.open: not 7"
+],
+[
+217,
+"output.tcp.open: not 5"
+],
+[
+222,
+"output.tcp.open: not 6"
+],
+[
+223,
+"output.tcp.open: not 3"
+],
+[
+230,
+"output.tcp.open: not 4"
+],
+[
+235,
+"output.tcp.open: not 7"
+],
+[
+246,
+"output.tcp.open: not 17"
+],
+[
+251,
+"output.tcp.open: not 9"
+],
+[
+253,
+"output.tcp.open: not 8"
+],
+[
+254,
+"output.tcp.open: not 13"
+],
+[
+258,
+"output.tcp.open: not 2"
+],
+[
+269,
+"output.tcp.open: not 13"
+],
+[
+272,
+"output.tcp.open: not 12"
+],
+[
+285,
+"output.tcp.open: not 5"
+],
+[
+296,
+"output.tcp.open: not 15"
+],
+[
+301,
+"output.tcp.open: not 9"
+],
+[
+306,
+"output.tcp.open: not 6"
+],
+[
+315,
+"output.tcp.open: not 5"
+],
+[
+316,
+"output.tcp.open: not 10"
+],
+[
+318,
+"output.tcp.open: not 13"
+],
+[
+320,
+"output.tcp.open: not 5"
+],
+[
+330,
+"output.tcp.open: not 6"
+],
+[
+334,
+"output.tcp.open: not 12"
+],
+[
+344,
+"output.tcp.open: not 9"
+],
+[
+346,
+"output.tcp.open: not 7"
+],
+[
+355,
+"output.tcp.open: not 8"
+],
+[
+357,
+"output.tcp.open: not 10"
+],
+[
+384,
+"output.tcp.open: not 8"
+],
+[
+387,
+"output.tcp.open: not 10"
+],
+[
+390,
+"output.tcp.open: not 4"
+],
+[
+398,
+"output.tcp.open: not 12"
+],
+[
+407,
+"output.tcp.open: not 3"
+],
+[
+422,
+"output.tcp.open: not 13"
+],
+[
+427,
+"output.tcp.open: not 13"
+],
+[
+429,
+"output.tcp.open: not 14"
+],
+[
+430,
+"output.tcp.open: not 9"
+],
+[
+432,
+"output.udp.open: not 64142"
+],
+[
+440,
+"output.tcp.open: not 7"
+],
+[
+444,
+"output.tcp.open: not 4"
+],
+[
+461,
+"output.udp.open: not 9"
+],
+[
+463,
+"output.tcp.open: not 6"
+],
+[
+464,
+"output.tcp.open: not 8"
+],
+[
+488,
+"output.tcp.open: not 13"
+],
+[
+489,
+"output.tcp.open: not 6"
+],
+[
+494,
+"output.tcp.open: not 9"
+],
+[
+500,
+"output.tcp.open: not 11"
+],
+[
+503,
+"output.tcp.open: not 10"
+],
+[
+506,
+"output.tcp.open: not 11"
+],
+[
+508,
+"output.tcp.open: not 64781"
+],
+[
+514,
+"output.tcp.open: not 6"
+],
+[
+515,
+"output.udp.open: not 65124"
+],
+[
+543,
+"output.tcp.open: not 16"
+],
+[
+545,
+"output.tcp.open: not 10"
+],
+[
+547,
+"output.tcp.open: not 8"
+],
+[
+554,
+"output.tcp.open: not 7"
+],
+[
+561,
+"output.tcp.open: not 14"
+],
+[
+570,
+"output.tcp.open: not 11"
+],
+[
+571,
+"output.udp.open: not 5"
+],
+[
+576,
+"output.tcp.open: not 12"
+],
+[
+579,
+"output.tcp.open: not 5"
+],
+[
+580,
+"output.tcp.open: not 6"
+],
+[
+609,
+"output.tcp.open: not 9"
+],
+[
+627,
+"output.tcp.open: not 7"
+],
+[
+628,
+"output.tcp.open: not 2"
+],
+[
+630,
+"output.udp.open: not 46600"
+],
+[
+635,
+"output.tcp.open: not 6"
+],
+[
+642,
+"output.tcp.open: not 13"
+],
+[
+646,
+"output.tcp.open: not 5"
+],
+[
+649,
+"output.tcp.open: not 16"
+],
+[
+653,
+"output.tcp.open: not 17"
+],
+[
+657,
+"output.tcp.open: not 5"
+],
+[
+659,
+"output.tcp.open: not 6"
+],
+[
+662,
+"output.tcp.open: not 11"
+],
+[
+678,
+"output.tcp.open: not 7"
+],
+[
+687,
+"output.udp.open: not 8"
+],
+[
+691,
+"output.tcp.open: not 11"
+],
+[
+695,
+"output.tcp.open: not 13"
+],
+[
+700,
+"output.tcp.open: not 3"
+],
+[
+706,
+"output.tcp.open: not 8"
+],
+[
+708,
+"output.tcp.open: not 9"
+],
+[
+710,
+"output.tcp.open: not 11"
+],
+[
+723,
+"output.tcp.open: not 10"
+],
+[
+725,
+"output.tcp.open: not 7"
+],
+[
+728,
+"output.tcp.open: not 13"
+],
+[
+761,
+"output.tcp.open: not 10"
+],
+[
+764,
+"output.tcp.open: not 2"
+],
+[
+765,
+"output.tcp.open: not 3"
+],
+[
+766,
+"output.tcp.open: not 8"
+],
+[
+775,
+"output.tcp.open: not 9"
+],
+[
+781,
+"output.tcp.open: not 4"
+],
+[
+783,
+"output.tcp.open: not 15"
+],
+[
+784,
+"output.tcp.open: not 8"
+],
+[
+787,
+"output.tcp.open: not 4"
+],
+[
+791,
+"output.tcp.open: not 8"
+],
+[
+796,
+"output.tcp.open: not 11"
+],
+[
+798,
+"output.tcp.open: not 20"
+],
+[
+822,
+"output.tcp.open: not 5"
+],
+[
+825,
+"output.tcp.open: not 11"
+],
+[
+838,
+"output.tcp.open: not 6"
+],
+[
+844,
+"output.tcp.open: not 13"
+],
+[
+867,
+"output.tcp.open: not 5"
+],
+[
+869,
+"output.tcp.open: not 15"
+],
+[
+871,
+"output.tcp.open: not 9"
+],
+[
+874,
+"output.tcp.open: not 9"
+],
+[
+887,
+"output.tcp.open: not 11"
+],
+[
+893,
+"output.tcp.open: not 7"
+],
+[
+898,
+"output.tcp.open: not 9"
+],
+[
+908,
+"output.tcp.open: not 15"
+],
+[
+914,
+"output.tcp.open: not 11"
+],
+[
+921,
+"output.tcp.open: not 5"
+],
+[
+924,
+"output.tcp.open: not 23"
+],
+[
+927,
+"output.tcp.open: not 17"
+],
+[
+930,
+"output.tcp.open: not 3"
+],
+[
+936,
+"output.tcp.open: not 10"
+],
+[
+937,
+"output.tcp.open: not 8"
+],
+[
+939,
+"output.tcp.open: not 13"
+],
+[
+941,
+"output.tcp.open: not 16"
+],
+[
+945,
+"output.tcp.open: not 12"
+],
+[
+947,
+"output.tcp.open: not 6"
+],
+[
+958,
+"output.tcp.open: not 10"
+],
+[
+972,
+"output.tcp.open: not 6"
+],
+[
+979,
+"output.tcp.open: not 6"
+],
+[
+982,
+"output.tcp.open: not 11"
+],
+[
+985,
+"output.tcp.open: not 8"
+],
+[
+1004,
+"output.tcp.open: not 8"
+],
+[
+1007,
+"output.tcp.open: not 6"
+],
+[
+1011,
+"output.tcp.open: not 5"
+],
+[
+1027,
+"output.tcp.open: not 9"
+],
+[
+1028,
+"output.tcp.open: not 17"
+],
+[
+1032,
+"output.tcp.open: not 16"
+],
+[
+1033,
+"output.tcp.open: not 7"
+],
+[
+1035,
+"output.tcp.open: not 10"
+],
+[
+1037,
+"output.tcp.open: not 10"
+],
+[
+1039,
+"output.tcp.open: not 9"
+],
+[
+1073,
+"output.tcp.open: not 11"
+],
+[
+1076,
+"output.tcp.open: not 13"
+],
+[
+1099,
+"output.tcp.open: not 14"
+],
+[
+1106,
+"output.tcp.open: not 6"
+],
+[
+1108,
+"output.tcp.open: not 10"
+],
+[
+1117,
+"output.tcp.open: not 18"
+],
+[
+1119,
+"output.tcp.open: not 6"
+],
+[
+1125,
+"output.tcp.open: not 12"
+],
+[
+1127,
+"output.tcp.open: not 12"
+],
+[
+1130,
+"output.tcp.open: not 7"
+],
+[
+1137,
+"output.tcp.open: not 11"
+],
+[
+1153,
+"output.tcp.open: not 10"
+],
+[
+1156,
+"output.tcp.open: not 18"
+],
+[
+1159,
+"output.tcp.open: not 7"
+],
+[
+1163,
+"output.tcp.open: not 12"
+],
+[
+1165,
+"output.tcp.open: not 11"
+],
+[
+1175,
+"output.tcp.open: not 13"
+],
+[
+1178,
+"output.tcp.open: not 9"
+],
+[
+1179,
+"output.tcp.open: not 10"
+],
+[
+1180,
+"output.tcp.open: not 5"
+],
+[
+1186,
+"output.tcp.open: not 6"
+],
+[
+1188,
+"output.tcp.open: not 64483"
+],
+[
+1189,
+"output.tcp.open: not 12"
+],
+[
+1201,
+"output.tcp.open: not 4"
+],
+[
+1210,
+"output.tcp.open: not 6"
+],
+[
+1221,
+"output.tcp.open: not 3"
+],
+[
+1227,
+"output.tcp.open: not 11"
+],
+[
+1242,
+"output.tcp.open: not 8"
+],
+[
+1245,
+"output.tcp.open: not 12"
+],
+[
+1246,
+"output.tcp.open: not 9"
+],
+[
+1251,
+"output.tcp.open: not 62379"
+],
+[
+1257,
+"output.tcp.open: not 4"
+],
+[
+1266,
+"output.tcp.open: not 7"
+],
+[
+1268,
+"output.udp.open: not 5"
+],
+[
+1270,
+"output.tcp.open: not 9"
+],
+[
+1271,
+"output.udp.open: not 8555"
+],
+[
+1278,
+"output.tcp.open: not 9"
+],
+[
+1280,
+"output.tcp.open: not 6"
+],
+[
+1287,
+"output.tcp.open: not 10"
+],
+[
+1298,
+"output.tcp.open: not 10"
+],
+[
+1310,
+"output.tcp.open: not 6"
+],
+[
+1314,
+"output.tcp.open: not 14"
+],
+[
+1321,
+"output.tcp.open: not 6"
+],
+[
+1323,
+"output.udp.open: not 11"
+],
+[
+1344,
+"output.udp.open: not 5"
+],
+[
+1351,
+"output.tcp.open: not 13"
+],
+[
+1362,
+"output.tcp.open: not 7"
+],
+[
+1364,
+"output.udp.open: not 6"
+],
+[
+1367,
+"output.tcp.open: not 14"
+],
+[
+1373,
+"output.tcp.open: not 12"
+],
+[
+1375,
+"output.udp.open: not 7"
+],
+[
+1382,
+"output.tcp.open: not 14"
+],
+[
+1385,
+"output.tcp.open: not 15"
+],
+[
+1390,
+"output.tcp.open: not 11"
+],
+[
+1391,
+"output.udp.open: not 6"
+],
+[
+1392,
+"output.tcp.open: not 14"
+],
+[
+1403,
+"output.tcp.open: not 9"
+],
+[
+1404,
+"output.tcp.open: not 20"
+],
+[
+1405,
+"output.tcp.open: not 11"
+],
+[
+1408,
+"output.tcp.open: not 35251"
+],
+[
+1413,
+"output.tcp.open: not 13"
+],
+[
+1418,
+"output.tcp.open: not 11"
+],
+[
+1421,
+"output.tcp.open: not 9"
+],
+[
+1426,
+"output.tcp.open: not 6"
+],
+[
+1434,
+"output.tcp.open: not 4"
+],
+[
+1438,
+"output.tcp.open: not 9"
+],
+[
+1440,
+"output.tcp.open: not 9"
+],
+[
+1445,
+"output.tcp.open: not 8"
+],
+[
+1455,
+"output.tcp.open: not 19"
+],
+[
+1456,
+"output.tcp.open: not 11"
+],
+[
+1459,
+"output.tcp.open: not 10"
+],
+[
+1463,
+"output.tcp.open: not 8"
+],
+[
+1464,
+"output.tcp.open: not 7"
+],
+[
+1467,
+"output.tcp.open: not 5"
+],
+[
+1472,
+"output.tcp.open: not 3"
+],
+[
+1482,
+"output.tcp.open: not 6"
+],
+[
+1484,
+"output.tcp.open: not 8"
+],
+[
+1492,
+"output.tcp.open: not 14"
+],
+[
+1502,
+"output.tcp.open: not 17"
+],
+[
+1508,
+"output.tcp.open: not 12"
+],
+[
+1514,
+"output.tcp.open: not 8"
+],
+[
+1515,
+"output.tcp.open: not 10"
+],
+[
+1517,
+"output.tcp.open: not 12"
+],
+[
+1541,
+"output.tcp.open: not 12"
+],
+[
+1546,
+"output.tcp.open: not 6"
+],
+[
+1553,
+"output.tcp.open: not 12"
+],
+[
+1562,
+"output.tcp.open: not 10"
+],
+[
+1565,
+"output.tcp.open: not 11"
+],
+[
+1575,
+"output.tcp.open: not 13"
+],
+[
+1577,
+"output.tcp.open: not 9"
+],
+[
+1594,
+"output.tcp.open: not 8"
+],
+[
+1599,
+"output.tcp.open: not 5"
+],
+[
+1605,
+"output.tcp.open: not 7"
+],
+[
+1607,
+"output.udp.open: not 9"
+],
+[
+1638,
+"output.tcp.open: not 10"
+],
+[
+1650,
+"output.tcp.open: not 6"
+],
+[
+1655,
+"output.tcp.open: not 2"
+],
+[
+1656,
+"output.tcp.open: not 12"
+],
+[
+1657,
+"output.tcp.open: not 5"
+],
+[
+1660,
+"output.tcp.open: not 14"
+],
+[
+1663,
+"output.tcp.open: not 5"
+],
+[
+1676,
+"output.tcp.open: not 8"
+],
+[
+1678,
+"output.tcp.open: not 5"
+],
+[
+1691,
+"output.tcp.open: not 10"
+],
+[
+1693,
+"output.tcp.open: not 13"
+],
+[
+1695,
+"output.tcp.open: not 7"
+],
+[
+1696,
+"output.tcp.open: not 8"
+],
+[
+1710,
+"output.tcp.open: not 4"
+],
+[
+1716,
+"output.tcp.open: not 5"
+],
+[
+1723,
+"output.tcp.open: not 6"
+],
+[
+1727,
+"output.tcp.open: not 13"
+],
+[
+1737,
+"output.tcp.open: not 3"
+],
+[
+1740,
+"output.tcp.open: not 4"
+],
+[
+1751,
+"output.tcp.open: not 7"
+],
+[
+1755,
+"output.tcp.open: not 8"
+],
+[
+1772,
+"output.tcp.open: not 17"
+],
+[
+1773,
+"output.tcp.open: not 4"
+],
+[
+1777,
+"output.tcp.open: not 6"
+],
+[
+1788,
+"output.tcp.open: not 8"
+],
+[
+1808,
+"output.tcp.open: not 16"
+],
+[
+1811,
+"output.tcp.open: not 3"
+],
+[
+1821,
+"output.tcp.open: not 6"
+],
+[
+1824,
+"output.tcp.open: not 10"
+],
+[
+1825,
+"output.tcp.open: not 8"
+],
+[
+1833,
+"output.tcp.open: not 14"
+],
+[
+1859,
+"output.tcp.open: not 11"
+],
+[
+1864,
+"output.tcp.open: not 4"
+],
+[
+1867,
+"output.tcp.open: not 14"
+],
+[
+1869,
+"output.tcp.open: not 15"
+],
+[
+1871,
+"output.tcp.open: not 8"
+],
+[
+1875,
+"output.tcp.open: not 5"
+],
+[
+1877,
+"output.tcp.open: not 8"
+],
+[
+1878,
+"output.tcp.open: not 5"
+],
+[
+1890,
+"output.tcp.open: not 10"
+],
+[
+1896,
+"output.tcp.open: not 10"
+],
+[
+1911,
+"output.tcp.open: not 3"
+],
+[
+1914,
+"output.tcp.open: not 4"
+],
+[
+1924,
+"output.tcp.open: not 10"
+],
+[
+1925,
+"output.tcp.open: not 5"
+],
+[
+1926,
+"output.tcp.open: not 9"
+],
+[
+1931,
+"output.tcp.open: not 9"
+],
+[
+1932,
+"output.tcp.open: not 10"
+],
+[
+1933,
+"output.tcp.open: not 13"
+],
+[
+1939,
+"output.tcp.open: not 40903"
+],
+[
+1950,
+"output.tcp.open: not 11"
+],
+[
+1956,
+"output.tcp.open: not 5"
+],
+[
+1965,
+"output.tcp.open: not 5"
+],
+[
+1977,
+"output.tcp.open: not 3"
+],
+[
+1981,
+"output.tcp.open: not 10"
+],
+[
+1992,
+"output.tcp.open: not 8"
+],
+[
+1995,
+"output.tcp.open: not 9"
+],
+[
+2000,
+"output.tcp.open: not 7"
+],
+[
+2001,
+"output.tcp.open: not 11"
+],
+[
+2006,
+"output.tcp.open: not 10"
+],
+[
+2014,
+"output.tcp.open: not 4"
+],
+[
+2017,
+"output.udp.open: not 11"
+],
+[
+2018,
+"output.tcp.open: not 5"
+],
+[
+2021,
+"output.tcp.open: not 8"
+],
+[
+2022,
+"output.tcp.open: not 8"
+],
+[
+2023,
+"output.tcp.open: not 10"
+],
+[
+2025,
+"output.tcp.open: not 14"
+],
+[
+2039,
+"output.tcp.open: not 18"
+],
+[
+2046,
+"output.tcp.open: not 7"
+],
+[
+2053,
+"output.tcp.open: not 49720"
+],
+[
+2057,
+"output.tcp.open: not 4"
+],
+[
+2060,
+"output.udp.open: not 9"
+],
+[
+2062,
+"output.tcp.open: not 12"
+],
+[
+2071,
+"output.tcp.open: not 16"
+],
+[
+2074,
+"output.udp.open: not 7"
+],
+[
+2075,
+"output.tcp.open: not 9"
+],
+[
+2077,
+"output.tcp.open: not 9"
+],
+[
+2078,
+"output.tcp.open: not 8"
+],
+[
+2087,
+"output.tcp.open: not 9"
+],
+[
+2089,
+"output.tcp.open: not 12"
+],
+[
+2094,
+"output.tcp.open: not 11"
+],
+[
+2098,
+"output.tcp.open: not 10"
+],
+[
+2108,
+"output.udp.open: not 3"
+],
+[
+2115,
+"output.tcp.open: not 9"
+],
+[
+2117,
+"output.tcp.open: not 8"
+],
+[
+2122,
+"output.tcp.open: not 5"
+],
+[
+2124,
+"output.tcp.open: not 9"
+],
+[
+2126,
+"output.tcp.open: not 16"
+],
+[
+2128,
+"output.tcp.open: not 4"
+],
+[
+2135,
+"output.tcp.open: not 6"
+],
+[
+2148,
+"output.tcp.open: not 9"
+],
+[
+2150,
+"output.tcp.open: not 8"
+],
+[
+2153,
+"output.tcp.open: not 16"
+],
+[
+2167,
+"output.tcp.open: not 14"
+],
+[
+2174,
+"output.tcp.open: not 8"
+],
+[
+2175,
+"output.tcp.open: not 6"
+],
+[
+2190,
+"output.tcp.open: not 12"
+],
+[
+2192,
+"output.tcp.open: not 5"
+],
+[
+2197,
+"output.tcp.open: not 3"
+],
+[
+2200,
+"output.tcp.open: not 3"
+],
+[
+2201,
+"output.tcp.open: not 6"
+],
+[
+2209,
+"output.tcp.open: not 12"
+],
+[
+2223,
+"output.tcp.open: not 9"
+],
+[
+2227,
+"output.tcp.open: not 5"
+],
+[
+2231,
+"output.tcp.open: not 2"
+],
+[
+2233,
+"output.tcp.open: not 7"
+],
+[
+2237,
+"output.tcp.open: not 13"
+],
+[
+2251,
+"output.tcp.open: not 11"
+],
+[
+2254,
+"output.tcp.open: not 5"
+],
+[
+2265,
+"output.tcp.open: not 12"
+],
+[
+2267,
+"output.tcp.open: not 12"
+],
+[
+2295,
+"output.tcp.open: not 9"
+],
+[
+2301,
+"output.tcp.open: not 13"
+],
+[
+2304,
+"output.tcp.open: not 4"
+],
+[
+2307,
+"output.tcp.open: not 7"
+],
+[
+2314,
+"output.tcp.open: not 11"
+],
+[
+2319,
+"output.tcp.open: not 12"
+],
+[
+2325,
+"output.tcp.open: not 12"
+],
+[
+2333,
+"output.tcp.open: not 16"
+],
+[
+2341,
+"output.tcp.open: not 5"
+],
+[
+2344,
+"output.tcp.open: not 4"
+],
+[
+2346,
+"output.tcp.open: not 10"
+],
+[
+2365,
+"output.tcp.open: not 4"
+],
+[
+2370,
+"output.tcp.open: not 6"
+],
+[
+2372,
+"output.tcp.open: not 12"
+],
+[
+2375,
+"output.tcp.open: not 9"
+],
+[
+2383,
+"output.tcp.open: not 6"
+],
+[
+2399,
+"output.tcp.open: not 6"
+],
+[
+2407,
+"output.tcp.open: not 13"
+],
+[
+2418,
+"output.tcp.open: not 8"
+],
+[
+2426,
+"output.tcp.open: not 15"
+],
+[
+2428,
+"output.tcp.open: not 9"
+],
+[
+2442,
+"output.tcp.open: not 5"
+],
+[
+2450,
+"output.tcp.open: not 14"
+],
+[
+2452,
+"output.tcp.open: not 11"
+],
+[
+2468,
+"output.tcp.open: not 7"
+],
+[
+2474,
+"output.tcp.open: not 11"
+],
+[
+2478,
+"output.tcp.open: not 11"
+],
+[
+2480,
+"output.tcp.open: not 7"
+],
+[
+2486,
+"output.tcp.open: not 15"
+],
+[
+2494,
+"output.tcp.open: not 8"
+],
+[
+2495,
+"output.tcp.open: not 10"
+],
+[
+2504,
+"output.tcp.open: not 13"
+],
+[
+2516,
+"output.tcp.open: not 10"
+],
+[
+2522,
+"output.tcp.open: not 10"
+],
+[
+2533,
+"output.tcp.open: not 16"
+],
+[
+2537,
+"output.tcp.open: not 9"
+],
+[
+2547,
+"output.tcp.open: not 7"
+],
+[
+2548,
+"output.tcp.open: not 6"
+],
+[
+2551,
+"output.tcp.open: not 13"
+],
+[
+2558,
+"output.tcp.open: not 6"
+],
+[
+2565,
+"output.udp.open: not 3753"
+],
+[
+2576,
+"output.tcp.open: not 6"
+],
+[
+2585,
+"output.tcp.open: not 11"
+],
+[
+2591,
+"output.tcp.open: not 14"
+],
+[
+2595,
+"output.tcp.open: not 8"
+],
+[
+2603,
+"output.tcp.open: not 11"
+],
+[
+2619,
+"output.tcp.open: not 14"
+],
+[
+2621,
+"output.tcp.open: not 9"
+],
+[
+2630,
+"output.tcp.open: not 9"
+],
+[
+2642,
+"output.tcp.open: not 6"
+],
+[
+2647,
+"output.tcp.open: not 12"
+],
+[
+2656,
+"output.tcp.open: not 11"
+],
+[
+2657,
+"output.tcp.open: not 8"
+],
+[
+2658,
+"output.tcp.open: not 3"
+],
+[
+2666,
+"output.tcp.open: not 7"
+],
+[
+2676,
+"output.udp.open: not 4314"
+],
+[
+2702,
+"output.tcp.open: not 13"
+],
+[
+2705,
+"output.tcp.open: not 10"
+],
+[
+2710,
+"output.tcp.open: not 13"
+],
+[
+2717,
+"output.tcp.open: not 11"
+],
+[
+2722,
+"output.tcp.open: not 5"
+],
+[
+2725,
+"output.tcp.open: not 5"
+],
+[
+2726,
+"output.tcp.open: not 15"
+],
+[
+2730,
+"output.tcp.open: not 2"
+],
+[
+2739,
+"output.udp.open: not 2"
+],
+[
+2740,
+"output.tcp.open: not 8"
+],
+[
+2755,
+"output.tcp.open: not 11"
+],
+[
+2767,
+"output.tcp.open: not 12"
+],
+[
+2772,
+"output.tcp.open: not 11"
+],
+[
+2781,
+"output.tcp.open: not 9"
+],
+[
+2790,
+"output.tcp.open: not 7"
+],
+[
+2794,
+"output.udp.open: not 6"
+],
+[
+2804,
+"output.tcp.open: not 6"
+],
+[
+2812,
+"output.tcp.open: not 8"
+],
+[
+2813,
+"output.tcp.open: not 7"
+],
+[
+2818,
+"output.tcp.open: not 11"
+],
+[
+2826,
+"output.tcp.open: not 17"
+],
+[
+2827,
+"output.tcp.open: not 9"
+],
+[
+2833,
+"output.tcp.open: not 5"
+],
+[
+2839,
+"output.tcp.open: not 10"
+],
+[
+2844,
+"output.tcp.open: not 9"
+],
+[
+2846,
+"output.tcp.open: not 12"
+],
+[
+2848,
+"output.tcp.open: not 12"
+],
+[
+2858,
+"output.tcp.open: not 14"
+],
+[
+2860,
+"output.tcp.open: not 10"
+],
+[
+2863,
+"output.tcp.open: not 9"
+],
+[
+2864,
+"output.tcp.open: not 11"
+],
+[
+2872,
+"output.tcp.open: not 8"
+],
+[
+2874,
+"output.tcp.open: not 6"
+],
+[
+2879,
+"output.tcp.open: not 16"
+],
+[
+2887,
+"output.tcp.open: not 6"
+],
+[
+2888,
+"output.tcp.open: not 9"
+],
+[
+2908,
+"output.tcp.open: not 11"
+],
+[
+2932,
+"output.tcp.open: not 3"
+],
+[
+2939,
+"output.tcp.open: not 8"
+],
+[
+2956,
+"output.tcp.open: not 11"
+],
+[
+2958,
+"output.tcp.open: not 3"
+],
+[
+2968,
+"output.tcp.open: not 10"
+],
+[
+2977,
+"output.tcp.open: not 8"
+],
+[
+2978,
+"output.udp.open: not 10"
+],
+[
+2980,
+"output.tcp.open: not 63254"
+],
+[
+2988,
+"output.tcp.open: not 14"
+],
+[
+2995,
+"output.tcp.open: not 15"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/04": {
+"verdict": "wrong",
+"failures": [
+[
+0,
+"output.tcp.open: not 5"
+],
+[
+1,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+4,
+"output.tcp.open: not 1"
+],
+[
+7,
+"output.tcp.open: not 8"
+],
+[
+8,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+9,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+10,
+"output.tcp.open: not 9"
+],
+[
+11,
+"output.tcp.open: not 17"
+],
+[
+12,
+"output.tcp.open: not 5"
+],
+[
+13,
+"output.tcp.open: not 7"
+],
+[
+15,
+"output.udp.ranges[1].rule: not 3"
+],
+[
+16,
+"output.tcp.open: not 3"
+],
+[
+17,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+19,
+"output.tcp.open: not 65531"
+],
+[
+20,
+"output.tcp.open: not 65525"
+],
+[
+23,
+"output.tcp.open: not 6"
+],
+[
+24,
+"output.tcp.open: not 6"
+],
+[
+26,
+"output.tcp.open: not 7"
+],
+[
+27,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+29,
+"output.tcp.open: not 4"
+],
+[
+30,
+"output.tcp.open: not 7"
+],
+[
+31,
+"output.tcp.open: not 11"
+],
+[
+35,
+"output.tcp.open: not 7"
+],
+[
+40,
+"output.tcp.open: not 65529"
+],
+[
+41,
+"output.tcp.open: not 5"
+],
+[
+43,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+45,
+"output.udp.open: not 65534"
+],
+[
+46,
+"output.tcp.open: not 11"
+],
+[
+47,
+"output.tcp.open: not 65530"
+],
+[
+48,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+49,
+"output.tcp.open: not 11"
+],
+[
+50,
+"output.tcp.ranges[1].to: not 90"
+],
+[
+51,
+"output.tcp.open: not 4"
+],
+[
+52,
+"output.tcp.open: not 4"
+],
+[
+54,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+57,
+"output.udp.ranges[0].to: not 84"
+],
+[
+58,
+"output.tcp.open: not 5"
+],
+[
+60,
+"output.tcp.open: not 3"
+],
+[
+62,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+64,
+"output.tcp.open: not 4"
+],
+[
+65,
+"output.tcp.open: not 0"
+],
+[
+66,
+"output.tcp.open: not 5"
+],
+[
+67,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+73,
+"output.udp.open: not 2"
+],
+[
+76,
+"output.tcp.open: not 6"
+],
+[
+77,
+"output.tcp.open: not 5"
+],
+[
+79,
+"output.tcp.open: not 1"
+],
+[
+81,
+"output.tcp.open: not 65535"
+],
+[
+82,
+"output.tcp.open: not 8"
+],
+[
+84,
+"output.tcp.open: not 1"
+],
+[
+87,
+"output.tcp.open: not 8"
+],
+[
+88,
+"output.tcp.open: not 4"
+],
+[
+89,
+"output.tcp.open: not 7"
+],
+[
+90,
+"output.tcp.open: not 7"
+],
+[
+91,
+"output.tcp.open: not 35499"
+],
+[
+94,
+"output.tcp.open: not 5"
+],
+[
+95,
+"output.tcp.open: not 7"
+],
+[
+97,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+100,
+"output.tcp.open: not 10"
+],
+[
+103,
+"output.tcp.open: not 2"
+],
+[
+105,
+"output.tcp.open: not 10"
+],
+[
+106,
+"output.tcp.open: not 5"
+],
+[
+108,
+"output.tcp.open: not 4"
+],
+[
+109,
+"output.tcp.open: not 3"
+],
+[
+111,
+"output.tcp.open: not 3"
+],
+[
+113,
+"output.tcp.open: not 5"
+],
+[
+117,
+"output.udp.ranges: 3 entries expected"
+],
+[
+118,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+120,
+"output.tcp.open: not 3"
+],
+[
+121,
+"output.tcp.open: not 4"
+],
+[
+126,
+"output.tcp.open: not 65530"
+],
+[
+128,
+"output.tcp.open: not 6"
+],
+[
+129,
+"output.udp.open: not 63104"
+],
+[
+130,
+"output.tcp.open: not 0"
+],
+[
+132,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+133,
+"output.tcp.open: not 4"
+],
+[
+135,
+"output.tcp.open: not 7"
+],
+[
+136,
+"output.tcp.open: not 8"
+],
+[
+137,
+"output.tcp.open: not 65534"
+],
+[
+140,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+141,
+"output.tcp.open: not 2"
+],
+[
+142,
+"output.tcp.open: not 225"
+],
+[
+143,
+"output.tcp.open: not 2"
+],
+[
+145,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+146,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+148,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+149,
+"output.tcp.open: not 5"
+],
+[
+151,
+"output.tcp.open: not 2"
+],
+[
+152,
+"output.tcp.open: not 7"
+],
+[
+154,
+"output.tcp.open: not 6"
+],
+[
+157,
+"output.udp.open: not 209"
+],
+[
+158,
+"output.tcp.open: not 5"
+],
+[
+159,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+160,
+"output.tcp.open: not 21"
+],
+[
+161,
+"output.tcp.ranges[0].to: not 5523"
+],
+[
+162,
+"output.tcp.open: not 7"
+],
+[
+163,
+"output.tcp.open: not 65529"
+],
+[
+164,
+"output.tcp.open: not 13"
+],
+[
+165,
+"output.tcp.open: not 9"
+],
+[
+166,
+"output.tcp.open: not 4"
+],
+[
+174,
+"output.tcp.open: not 9"
+],
+[
+175,
+"output.tcp.open: not 65533"
+],
+[
+176,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+177,
+"output.tcp.open: not 9"
+],
+[
+179,
+"output.tcp.open: not 34244"
+],
+[
+180,
+"output.tcp.open: not 15"
+],
+[
+181,
+"output.udp.open: not 64812"
+],
+[
+182,
+"output.tcp.open: not 2"
+],
+[
+184,
+"output.tcp.open: not 65533"
+],
+[
+187,
+"output.tcp.ranges[2].limit: int expected"
+],
+[
+188,
+"output.tcp.open: not 8"
+],
+[
+189,
+"output.tcp.open: not 7"
+],
+[
+190,
+"output.tcp.open: not 7"
+],
+[
+191,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+192,
+"output.tcp.open: not 4"
+],
+[
+194,
+"output.tcp.open: not 12"
+],
+[
+195,
+"output.tcp.open: not 9"
+],
+[
+198,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+201,
+"output.tcp.open: not 5"
+],
+[
+202,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+208,
+"output.tcp.open: not 65535"
+],
+[
+209,
+"output.tcp.open: not 4"
+],
+[
+210,
+"output.tcp.open: not 29573"
+],
+[
+213,
+"output.tcp.open: not 6"
+],
+[
+214,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+215,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+220,
+"output.tcp.open: not 2"
+],
+[
+221,
+"output.tcp.open: not 4"
+],
+[
+223,
+"output.tcp.open: not 3"
+],
+[
+224,
+"output.tcp.open: not 1"
+],
+[
+227,
+"output.udp.ranges[0].to: not 1"
+],
+[
+229,
+"output.tcp.open: not 5"
+],
+[
+230,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+233,
+"output.tcp.ranges[0].to: not 65523"
+],
+[
+236,
+"output.tcp.ranges[1].to: not 65527"
+],
+[
+237,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+238,
+"output.tcp.open: not 1"
+],
+[
+241,
+"output.tcp.open: not 2"
+],
+[
+244,
+"output.tcp.ranges[1].rule: not 5"
+],
+[
+245,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+248,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+250,
+"output.tcp.open: not 4"
+],
+[
+252,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+254,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+256,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+260,
+"output.tcp.open: not 4"
+],
+[
+262,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+267,
+"output.tcp.open: not 7"
+],
+[
+268,
+"output.tcp.open: not 65535"
+],
+[
+272,
+"output.tcp.open: not 12"
+],
+[
+274,
+"output.tcp.open: not 8"
+],
+[
+275,
+"output.tcp.open: not 11"
+],
+[
+277,
+"output.tcp.open: not 7"
+],
+[
+278,
+"output.tcp.open: not 5"
+],
+[
+281,
+"output.tcp.open: not 65527"
+],
+[
+282,
+"output.tcp.open: not 3"
+],
+[
+283,
+"output.tcp.open: not 5"
+],
+[
+286,
+"output.tcp.open: not 65532"
+],
+[
+288,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+289,
+"output.tcp.open: not 5"
+],
+[
+292,
+"output.tcp.open: not 1"
+],
+[
+293,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+294,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+296,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+298,
+"output.tcp.open: not 65534"
+],
+[
+301,
+"output.tcp.open: not 9"
+],
+[
+303,
+"output.tcp.open: not 6"
+],
+[
+304,
+"output.tcp.open: not 4"
+],
+[
+305,
+"output.tcp.open: not 4"
+],
+[
+307,
+"output.tcp.open: not 65534"
+],
+[
+310,
+"output.tcp.open: not 8"
+],
+[
+311,
+"output.tcp.open: not 7"
+],
+[
+313,
+"output.tcp.open: not 3"
+],
+[
+314,
+"output.tcp.open: not 5"
+],
+[
+316,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+317,
+"output.tcp.open: not 65533"
+],
+[
+319,
+"output.tcp.open: not 3"
+],
+[
+320,
+"output.tcp.open: not 5"
+],
+[
+323,
+"output.tcp.open: not 6"
+],
+[
+324,
+"output.tcp.open: not 1"
+],
+[
+326,
+"output.tcp.open: not 65533"
+],
+[
+329,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+331,
+"output.tcp.open: not 5"
+],
+[
+334,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+335,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+336,
+"output.udp.open: not 64894"
+],
+[
+337,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+339,
+"output.tcp.open: not 4"
+],
+[
+341,
+"output.tcp.open: not 65535"
+],
+[
+342,
+"output.tcp.open: not 65532"
+],
+[
+344,
+"output.tcp.open: not 9"
+],
+[
+345,
+"output.tcp.open: not 6"
+],
+[
+347,
+"output.tcp.open: not 65528"
+],
+[
+350,
+"output.tcp.open: not 2"
+],
+[
+354,
+"output.tcp.open: not 1"
+],
+[
+355,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+356,
+"output.tcp.open: not 60278"
+],
+[
+358,
+"output.tcp.open: not 65532"
+],
+[
+359,
+"output.tcp.open: not 6"
+],
+[
+360,
+"output.udp.open: not 63434"
+],
+[
+361,
+"output.tcp.open: not 7"
+],
+[
+362,
+"output.tcp.open: not 7"
+],
+[
+365,
+"output.tcp.ranges: 8 entries expected"
+],
+[
+366,
+"output.tcp.open: not 10"
+],
+[
+367,
+"output.tcp.open: not 4"
+],
+[
+369,
+"output.tcp.open: not 6"
+],
+[
+372,
+"output.tcp.open: not 1"
+],
+[
+373,
+"output.tcp.open: not 6"
+],
+[
+374,
+"output.udp.open: not 0"
+],
+[
+377,
+"output.tcp.open: not 65535"
+],
+[
+379,
+"output.tcp.open: not 5"
+],
+[
+381,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+383,
+"output.tcp.open: not 11"
+],
+[
+385,
+"output.tcp.open: not 5"
+],
+[
+386,
+"output.tcp.open: not 7"
+],
+[
+391,
+"output.tcp.open: not 65529"
+],
+[
+392,
+"output.tcp.open: not 65530"
+],
+[
+393,
+"output.tcp.open: not 3"
+],
+[
+394,
+"output.tcp.open: not 65535"
+],
+[
+398,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+402,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+403,
+"output.tcp.open: not 9"
+],
+[
+407,
+"output.tcp.open: not 3"
+],
+[
+409,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+410,
+"output.tcp.open: not 65530"
+],
+[
+413,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+414,
+"output.tcp.open: not 6"
+],
+[
+415,
+"output.tcp.open: not 65535"
+],
+[
+416,
+"output.udp.open: not 1"
+],
+[
+417,
+"output.tcp.open: not 2"
+],
+[
+418,
+"output.tcp.open: not 65533"
+],
+[
+420,
+"output.tcp.open: not 65534"
+],
+[
+421,
+"output.tcp.open: not 6"
+],
+[
+422,
+"output.tcp.open: not 13"
+],
+[
+425,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+426,
+"output.tcp.open: not 6"
+],
+[
+427,
+"output.tcp.open: not 13"
+],
+[
+428,
+"output.tcp.open: not 8"
+],
+[
+432,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+433,
+"output.tcp.open: not 12"
+],
+[
+435,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+442,
+"output.tcp.open: not 65534"
+],
+[
+445,
+"output.tcp.open: not 1"
+],
+[
+447,
+"output.tcp.open: not 65533"
+],
+[
+449,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+453,
+"output.tcp.open: not 65533"
+],
+[
+454,
+"output.tcp.open: not 3"
+],
+[
+456,
+"output.tcp.open: not 14"
+],
+[
+457,
+"output.tcp.open: not 6"
+],
+[
+459,
+"output.tcp.open: not 2"
+],
+[
+460,
+"output.tcp.open: not 6"
+],
+[
+462,
+"output.tcp.open: not 65535"
+],
+[
+463,
+"output.tcp.open: not 6"
+],
+[
+464,
+"output.tcp.open: not 8"
+],
+[
+465,
+"output.tcp.open: not 65533"
+],
+[
+467,
+"output.tcp.open: not 3"
+],
+[
+468,
+"output.tcp.open: not 6"
+],
+[
+471,
+"output.udp.open: not 3331"
+],
+[
+473,
+"output.tcp.open: not 3"
+],
+[
+474,
+"output.tcp.open: not 5"
+],
+[
+475,
+"output.tcp.open: not 9"
+],
+[
+477,
+"output.tcp.open: not 5"
+],
+[
+478,
+"output.tcp.open: not 65533"
+],
+[
+479,
+"output.tcp.open: not 3"
+],
+[
+480,
+"output.tcp.open: not 9"
+],
+[
+481,
+"output.tcp.open: not 4"
+],
+[
+482,
+"output.tcp.open: not 7"
+],
+[
+483,
+"output.tcp.open: not 65534"
+],
+[
+488,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+489,
+"output.tcp.open: not 6"
+],
+[
+491,
+"output.tcp.open: not 9"
+],
+[
+495,
+"output.tcp.open: not 4"
+],
+[
+497,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+501,
+"output.tcp.open: not 65532"
+],
+[
+502,
+"output.tcp.open: not 15"
+],
+[
+504,
+"output.tcp.open: not 65530"
+],
+[
+506,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+507,
+"output.tcp.open: not 65535"
+],
+[
+508,
+"output.tcp.open: not 64781"
+],
+[
+509,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+510,
+"output.tcp.open: not 2"
+],
+[
+512,
+"output.udp.open: not 2483"
+],
+[
+513,
+"output.tcp.open: not 2"
+],
+[
+515,
+"output.tcp.open: not 65535"
+],
+[
+519,
+"output.tcp.open: not 65528"
+],
+[
+520,
+"output.tcp.open: not 6"
+],
+[
+521,
+"output.tcp.open: not 3"
+],
+[
+524,
+"output.tcp.open: not 3"
+],
+[
+526,
+"output.tcp.open: not 15"
+],
+[
+534,
+"output.tcp.open: not 14"
+],
+[
+535,
+"output.tcp.open: not 65530"
+],
+[
+537,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+539,
+"output.tcp.open: not 4"
+],
+[
+541,
+"output.tcp.open: not 6"
+],
+[
+544,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+547,
+"output.tcp.open: not 8"
+],
+[
+548,
+"output.tcp.open: not 6"
+],
+[
+549,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+550,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+551,
+"output.tcp.open: not 5"
+],
+[
+552,
+"output.tcp.open: not 7"
+],
+[
+553,
+"output.tcp.open: not 2"
+],
+[
+554,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+557,
+"output.tcp.open: not 17"
+],
+[
+559,
+"output.tcp.open: not 7"
+],
+[
+564,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+566,
+"output.tcp.open: not 5"
+],
+[
+569,
+"output.tcp.open: not 65535"
+],
+[
+570,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+571,
+"output.tcp.open: not 10"
+],
+[
+572,
+"output.tcp.open: not 4"
+],
+[
+573,
+"output.tcp.open: not 20968"
+],
+[
+576,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+577,
+"output.tcp.open: not 65534"
+],
+[
+581,
+"output.tcp.open: not 2"
+],
+[
+582,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+585,
+"output.tcp.open: not 5"
+],
+[
+586,
+"output.tcp.open: not 12"
+],
+[
+588,
+"output.tcp.open: not 65535"
+],
+[
+589,
+"output.tcp.open: not 8"
+],
+[
+592,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+593,
+"output.tcp.open: not 9"
+],
+[
+598,
+"output.tcp.open: not 7"
+],
+[
+599,
+"output.tcp.open: not 8"
+],
+[
+600,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+602,
+"output.tcp.open: not 2"
+],
+[
+603,
+"output.tcp.open: not 9"
+],
+[
+605,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+607,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+610,
+"output.tcp.open: not 65530"
+],
+[
+611,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+612,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+616,
+"output.tcp.open: not 3"
+],
+[
+618,
+"output.tcp.open: not 5"
+],
+[
+620,
+"output.tcp.open: not 2"
+],
+[
+621,
+"output.tcp.open: not 4"
+],
+[
+626,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+627,
+"output.tcp.open: not 7"
+],
+[
+629,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+630,
+"output.tcp.open: not 65534"
+],
+[
+631,
+"output.tcp.open: not 6"
+],
+[
+640,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+644,
+"output.tcp.open: not 3"
+],
+[
+645,
+"output.tcp.open: not 1"
+],
+[
+646,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+647,
+"output.tcp.open: not 4"
+],
+[
+651,
+"output.tcp.open: not 11864"
+],
+[
+652,
+"output.tcp.open: not 1"
+],
+[
+655,
+"output.tcp.open: not 43615"
+],
+[
+657,
+"output.tcp.open: not 5"
+],
+[
+658,
+"output.tcp.open: not 3"
+],
+[
+659,
+"output.tcp.open: not 6"
+],
+[
+660,
+"output.tcp.open: not 65533"
+],
+[
+661,
+"output.tcp.open: not 2419"
+],
+[
+663,
+"output.tcp.open: not 62999"
+],
+[
+664,
+"output.tcp.open: not 49628"
+],
+[
+666,
+"output.udp.ranges: 4 entries expected"
+],
+[
+668,
+"output.tcp.open: not 5"
+],
+[
+669,
+"output.tcp.open: not 3"
+],
+[
+671,
+"output.tcp.open: not 4"
+],
+[
+672,
+"output.tcp.open: not 2"
+],
+[
+674,
+"output.tcp.open: not 7"
+],
+[
+675,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+677,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+678,
+"output.tcp.open: not 7"
+],
+[
+679,
+"output.tcp.open: not 65535"
+],
+[
+680,
+"output.tcp.open: not 12"
+],
+[
+681,
+"output.tcp.open: not 12"
+],
+[
+687,
+"output.tcp.open: not 8"
+],
+[
+688,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+689,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+690,
+"output.tcp.open: not 5"
+],
+[
+692,
+"output.tcp.open: not 3"
+],
+[
+695,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+696,
+"output.tcp.open: not 1"
+],
+[
+700,
+"output.tcp.open: not 3"
+],
+[
+701,
+"output.tcp.open: not 6"
+],
+[
+703,
+"output.udp.open: not 0"
+],
+[
+704,
+"output.tcp.open: not 65532"
+],
+[
+705,
+"output.tcp.open: not 65530"
+],
+[
+711,
+"output.tcp.open: not 1"
+],
+[
+712,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+713,
+"output.tcp.open: not 5"
+],
+[
+714,
+"output.tcp.open: not 10"
+],
+[
+717,
+"output.tcp.open: not 10"
+],
+[
+727,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+729,
+"output.udp.open: not 1"
+],
+[
+731,
+"output.tcp.open: not 3"
+],
+[
+733,
+"output.tcp.open: not 2"
+],
+[
+734,
+"output.udp.open: not 1"
+],
+[
+735,
+"output.udp.ranges: 4 entries expected"
+],
+[
+737,
+"output.tcp.open: not 1"
+],
+[
+739,
+"output.tcp.open: not 4"
+],
+[
+740,
+"output.tcp.open: not 5"
+],
+[
+741,
+"output.tcp.open: not 6"
+],
+[
+742,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+744,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+745,
+"output.tcp.open: not 2"
+],
+[
+746,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+749,
+"output.tcp.open: not 10"
+],
+[
+750,
+"output.tcp.open: not 5"
+],
+[
+752,
+"output.tcp.open: not 0"
+],
+[
+754,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+757,
+"output.tcp.open: not 16"
+],
+[
+759,
+"output.tcp.open: not 3"
+],
+[
+760,
+"output.tcp.open: not 4"
+],
+[
+761,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+762,
+"output.tcp.open: not 6"
+],
+[
+763,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+764,
+"output.tcp.open: not 2"
+],
+[
+767,
+"output.tcp.open: not 8"
+],
+[
+769,
+"output.tcp.open: not 3"
+],
+[
+771,
+"output.tcp.open: not 1"
+],
+[
+773,
+"output.tcp.ranges: 7 entries expected"
+],
+[
+774,
+"output.tcp.ranges[1].to: not 13"
+],
+[
+776,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+778,
+"output.tcp.open: not 65530"
+],
+[
+780,
+"output.tcp.open: not 2"
+],
+[
+782,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+783,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+784,
+"output.tcp.open: not 8"
+],
+[
+785,
+"output.tcp.open: not 8"
+],
+[
+786,
+"output.tcp.open: not 65534"
+],
+[
+788,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+789,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+790,
+"output.tcp.open: not 65532"
+],
+[
+792,
+"output.udp.open: not 1"
+],
+[
+793,
+"output.tcp.open: not 3"
+],
+[
+795,
+"output.tcp.open: not 49105"
+],
+[
+798,
+"output.tcp.open: not 20"
+],
+[
+799,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+800,
+"output.tcp.open: not 65530"
+],
+[
+805,
+"output.tcp.open: not 65531"
+],
+[
+806,
+"output.tcp.open: not 5"
+],
+[
+807,
+"output.tcp.open: not 7"
+],
+[
+810,
+"output.tcp.open: not 9"
+],
+[
+812,
+"output.tcp.open: not 2"
+],
+[
+813,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+814,
+"output.tcp.open: not 4"
+],
+[
+822,
+"output.tcp.open: not 5"
+],
+[
+823,
+"output.tcp.open: not 9"
+],
+[
+826,
+"output.tcp.open: not 1"
+],
+[
+827,
+"output.tcp.open: not 2"
+],
+[
+830,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+831,
+"output.tcp.open: not 8"
+],
+[
+833,
+"output.tcp.open: not 1"
+],
+[
+835,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+842,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+843,
+"output.tcp.open: not 65529"
+],
+[
+846,
+"output.udp.open: not 0"
+],
+[
+848,
+"output.tcp.open: not 5"
+],
+[
+849,
+"output.tcp.open: not 2"
+],
+[
+853,
+"output.tcp.open: not 9"
+],
+[
+854,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+855,
+"output.tcp.open: not 3"
+],
+[
+856,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+857,
+"output.tcp.open: not 4"
+],
+[
+859,
+"output.tcp.open: not 6"
+],
+[
+860,
+"output.tcp.open: not 65528"
+],
+[
+863,
+"output.tcp.open: not 6"
+],
+[
+870,
+"output.tcp.open: not 2078"
+],
+[
+872,
+"output.tcp.open: not 4"
+],
+[
+873,
+"output.tcp.ranges[1].to: not 88"
+],
+[
+875,
+"output.tcp.open: not 9"
+],
+[
+877,
+"output.tcp.open: not 3"
+],
+[
+878,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+881,
+"output.tcp.open: not 6"
+],
+[
+882,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+883,
+"output.tcp.open: not 63293"
+],
+[
+884,
+"output.tcp.open: not 7"
+],
+[
+888,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+889,
+"output.tcp.open: not 6"
+],
+[
+890,
+"output.tcp.open: not 12"
+],
+[
+894,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+895,
+"output.tcp.open: not 65533"
+],
+[
+897,
+"output.tcp.open: not 7"
+],
+[
+898,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+899,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+901,
+"output.tcp.open: not 6"
+],
+[
+902,
+"output.tcp.open: not 7"
+],
+[
+905,
+"output.tcp.open: not 65529"
+],
+[
+906,
+"output.tcp.open: not 5"
+],
+[
+907,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+908,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+909,
+"output.tcp.open: not 1"
+],
+[
+911,
+"output.tcp.open: not 3"
+],
+[
+915,
+"output.tcp.open: not 65532"
+],
+[
+918,
+"output.tcp.ranges[0].to: not 5523"
+],
+[
+923,
+"output.tcp.open: not 5"
+],
+[
+924,
+"output.tcp.open: not 23"
+],
+[
+925,
+"output.tcp.open: not 1"
+],
+[
+926,
+"output.tcp.open: not 8"
+],
+[
+927,
+"output.tcp.open: not 17"
+],
+[
+928,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+930,
+"output.tcp.open: not 3"
+],
+[
+932,
+"output.tcp.open: not 5"
+],
+[
+935,
+"output.tcp.open: not 2479"
+],
+[
+936,
+"output.tcp.open: not 10"
+],
+[
+938,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+940,
+"output.tcp.open: not 5"
+],
+[
+941,
+"output.tcp.open: not 16"
+],
+[
+942,
+"output.tcp.open: not 1"
+],
+[
+943,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+945,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+946,
+"output.tcp.open: not 7"
+],
+[
+948,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+950,
+"output.tcp.open: not 3"
+],
+[
+954,
+"output.tcp.open: not 2"
+],
+[
+955,
+"output.tcp.open: not 8"
+],
+[
+959,
+"output.tcp.open: not 10"
+],
+[
+963,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+966,
+"output.tcp.open: not 6"
+],
+[
+967,
+"output.tcp.open: not 8"
+],
+[
+968,
+"output.tcp.open: not 10"
+],
+[
+974,
+"output.tcp.open: not 65535"
+],
+[
+975,
+"output.tcp.open: not 1968"
+],
+[
+977,
+"output.tcp.open: not 7"
+],
+[
+978,
+"output.tcp.open: not 2"
+],
+[
+979,
+"output.tcp.open: not 6"
+],
+[
+980,
+"output.udp.open: not 15964"
+],
+[
+982,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+983,
+"output.udp.open: not 0"
+],
+[
+984,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+986,
+"output.udp.open: not 2"
+],
+[
+989,
+"output.tcp.open: not 8"
+],
+[
+990,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+992,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+993,
+"output.tcp.open: not 65535"
+],
+[
+996,
+"output.tcp.open: not 7"
+],
+[
+997,
+"output.tcp.open: not 7"
+],
+[
+998,
+"output.tcp.open: not 9"
+],
+[
+999,
+"output.udp.open: not 2"
+],
+[
+1000,
+"output.tcp.open: not 2"
+],
+[
+1001,
+"output.tcp.open: not 13"
+],
+[
+1004,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1005,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1006,
+"output.tcp.open: not 65439"
+],
+[
+1008,
+"output.tcp.open: not 65534"
+],
+[
+1009,
+"output.tcp.open: not 7"
+],
+[
+1011,
+"output.tcp.open: not 5"
+],
+[
+1012,
+"output.tcp.open: not 9"
+],
+[
+1016,
+"output.tcp.open: not 6"
+],
+[
+1019,
+"output.tcp.open: not 65533"
+],
+[
+1020,
+"output.tcp.open: not 3"
+],
+[
+1022,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1024,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1025,
+"output.tcp.open: not 2"
+],
+[
+1026,
+"output.tcp.open: not 5"
+],
+[
+1027,
+"output.tcp.open: not 9"
+],
+[
+1031,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1032,
+"output.tcp.open: not 16"
+],
+[
+1034,
+"output.tcp.open: not 7"
+],
+[
+1039,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1041,
+"output.tcp.open: not 8"
+],
+[
+1042,
+"output.tcp.open: not 3"
+],
+[
+1043,
+"output.tcp.open: not 65533"
+],
+[
+1045,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1047,
+"output.tcp.open: not 8"
+],
+[
+1048,
+"output.tcp.open: not 3"
+],
+[
+1049,
+"output.tcp.open: not 12"
+],
+[
+1055,
+"output.tcp.open: not 8"
+],
+[
+1057,
+"output.tcp.open: not 11"
+],
+[
+1058,
+"output.tcp.open: not 4"
+],
+[
+1059,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1060,
+"output.tcp.open: not 8"
+],
+[
+1062,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1064,
+"output.tcp.open: not 7"
+],
+[
+1065,
+"output.tcp.open: not 8"
+],
+[
+1066,
+"output.tcp.open: not 6"
+],
+[
+1067,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1068,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1069,
+"output.tcp.open: not 64448"
+],
+[
+1071,
+"output.tcp.open: not 8"
+],
+[
+1072,
+"output.tcp.open: not 4"
+],
+[
+1075,
+"output.tcp.open: not 1"
+],
+[
+1076,
+"output.tcp.open: not 13"
+],
+[
+1077,
+"output.tcp.open: not 5"
+],
+[
+1078,
+"output.tcp.open: not 5"
+],
+[
+1079,
+"output.tcp.open: not 5"
+],
+[
+1080,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1082,
+"output.tcp.open: not 65531"
+],
+[
+1083,
+"output.tcp.open: not 14"
+],
+[
+1085,
+"output.tcp.open: not 65534"
+],
+[
+1090,
+"output.tcp.open: not 5"
+],
+[
+1092,
+"output.tcp.open: not 3"
+],
+[
+1096,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1098,
+"output.tcp.open: not 10"
+],
+[
+1099,
+"output.tcp.open: not 14"
+],
+[
+1100,
+"output.tcp.open: not 12"
+],
+[
+1101,
+"output.tcp.open: not 65533"
+],
+[
+1104,
+"output.tcp.open: not 10"
+],
+[
+1105,
+"output.tcp.open: not 3"
+],
+[
+1109,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1110,
+"output.tcp.open: not 1"
+],
+[
+1113,
+"output.tcp.open: not 65529"
+],
+[
+1116,
+"output.tcp.open: not 5"
+],
+[
+1119,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1120,
+"output.tcp.open: not 12"
+],
+[
+1121,
+"output.udp.open: not 1"
+],
+[
+1122,
+"output.tcp.open: not 65529"
+],
+[
+1125,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1126,
+"output.tcp.open: not 1214"
+],
+[
+1129,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1130,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1137,
+"output.tcp.open: not 11"
+],
+[
+1138,
+"output.tcp.open: not 7"
+],
+[
+1139,
+"output.tcp.open: not 7"
+],
+[
+1141,
+"output.tcp.open: not 65534"
+],
+[
+1143,
+"output.tcp.open: not 8"
+],
+[
+1144,
+"output.tcp.open: not 65532"
+],
+[
+1145,
+"output.tcp.open: not 65532"
+],
+[
+1146,
+"output.tcp.open: not 65531"
+],
+[
+1147,
+"output.tcp.open: not 6"
+],
+[
+1149,
+"output.tcp.open: not 7"
+],
+[
+1151,
+"output.tcp.open: not 4"
+],
+[
+1152,
+"output.tcp.open: not 4"
+],
+[
+1153,
+"output.tcp.open: not 10"
+],
+[
+1155,
+"output.tcp.open: not 10"
+],
+[
+1156,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1157,
+"output.tcp.open: not 10"
+],
+[
+1160,
+"output.tcp.open: not 65533"
+],
+[
+1161,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1162,
+"output.tcp.open: not 65532"
+],
+[
+1163,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1164,
+"output.tcp.open: not 8"
+],
+[
+1165,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1167,
+"output.tcp.open: not 65528"
+],
+[
+1168,
+"output.udp.open: not 64137"
+],
+[
+1170,
+"output.tcp.open: not 8"
+],
+[
+1171,
+"output.tcp.open: not 5"
+],
+[
+1174,
+"output.tcp.open: not 3"
+],
+[
+1176,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1177,
+"output.udp.ranges[0].rule: not 88"
+],
+[
+1180,
+"output.tcp.open: not 5"
+],
+[
+1184,
+"output.udp.ranges[0].to: not 396"
+],
+[
+1185,
+"output.tcp.open: not 10"
+],
+[
+1188,
+"output.tcp.open: not 64483"
+],
+[
+1191,
+"output.udp.ranges[1].rule: not 4"
+],
+[
+1192,
+"output.tcp.open: not 1"
+],
+[
+1193,
+"output.tcp.open: not 4"
+],
+[
+1194,
+"output.tcp.open: not 8"
+],
+[
+1196,
+"output.tcp.open: not 7"
+],
+[
+1197,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1200,
+"output.tcp.open: not 64359"
+],
+[
+1201,
+"output.tcp.open: not 4"
+],
+[
+1202,
+"output.tcp.open: not 5"
+],
+[
+1203,
+"output.tcp.open: not 2"
+],
+[
+1204,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1207,
+"output.tcp.open: not 8"
+],
+[
+1208,
+"output.tcp.open: not 7"
+],
+[
+1209,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1210,
+"output.tcp.open: not 6"
+],
+[
+1211,
+"output.tcp.open: not 9"
+],
+[
+1213,
+"output.tcp.open: not 6"
+],
+[
+1215,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1217,
+"output.tcp.open: not 10"
+],
+[
+1218,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1224,
+"output.tcp.ranges[0].rule: not 8"
+],
+[
+1225,
+"output.tcp.open: not 4"
+],
+[
+1228,
+"output.tcp.ranges[0].limit: int expected"
+],
+[
+1229,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1231,
+"output.tcp.open: not 2"
+],
+[
+1232,
+"output.tcp.open: not 2"
+],
+[
+1239,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1240,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1241,
+"output.tcp.open: not 3"
+],
+[
+1243,
+"output.tcp.open: not 5"
+],
+[
+1246,
+"output.tcp.open: not 9"
+],
+[
+1247,
+"output.tcp.open: not 1"
+],
+[
+1249,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1250,
+"output.tcp.open: not 51192"
+],
+[
+1251,
+"output.tcp.open: not 62379"
+],
+[
+1256,
+"output.tcp.open: not 65530"
+],
+[
+1258,
+"output.tcp.open: not 1"
+],
+[
+1262,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1263,
+"output.tcp.open: not 8"
+],
+[
+1264,
+"output.tcp.open: not 4"
+],
+[
+1265,
+"output.tcp.open: not 8"
+],
+[
+1267,
+"output.tcp.open: not 2"
+],
+[
+1268,
+"output.tcp.open: not 4"
+],
+[
+1269,
+"output.tcp.open: not 5"
+],
+[
+1270,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1271,
+"output.tcp.open: not 3897"
+],
+[
+1272,
+"output.tcp.open: not 1"
+],
+[
+1273,
+"output.tcp.open: not 2"
+],
+[
+1274,
+"output.tcp.open: not 65533"
+],
+[
+1276,
+"output.tcp.open: not 5"
+],
+[
+1277,
+"output.tcp.open: not 2"
+],
+[
+1278,
+"output.tcp.open: not 9"
+],
+[
+1282,
+"output.tcp.open: not 4"
+],
+[
+1286,
+"output.tcp.open: not 1"
+],
+[
+1288,
+"output.tcp.open: not 1"
+],
+[
+1291,
+"output.tcp.open: not 12"
+],
+[
+1296,
+"output.tcp.open: not 3"
+],
+[
+1297,
+"output.tcp.open: not 63280"
+],
+[
+1299,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1300,
+"output.tcp.open: not 65533"
+],
+[
+1302,
+"output.tcp.open: not 2"
+],
+[
+1304,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1305,
+"output.tcp.open: not 9"
+],
+[
+1306,
+"output.tcp.open: not 2"
+],
+[
+1307,
+"output.tcp.open: not 5"
+],
+[
+1308,
+"output.tcp.open: not 2"
+],
+[
+1309,
+"output.tcp.open: not 8"
+],
+[
+1310,
+"output.tcp.open: not 6"
+],
+[
+1311,
+"output.tcp.open: not 1"
+],
+[
+1314,
+"output.tcp.open: not 14"
+],
+[
+1317,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1318,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1319,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1320,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1321,
+"output.tcp.open: not 6"
+],
+[
+1322,
+"output.tcp.open: not 5"
+],
+[
+1326,
+"output.tcp.open: not 8"
+],
+[
+1328,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1329,
+"output.tcp.open: not 1"
+],
+[
+1331,
+"output.tcp.open: not 6"
+],
+[
+1332,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1334,
+"output.tcp.open: not 9"
+],
+[
+1335,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1336,
+"output.udp.open: not 65370"
+],
+[
+1337,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1342,
+"output.tcp.open: not 8"
+],
+[
+1343,
+"output.tcp.open: not 3"
+],
+[
+1344,
+"output.tcp.open: not 4"
+],
+[
+1345,
+"output.tcp.open: not 5"
+],
+[
+1347,
+"output.tcp.open: not 12"
+],
+[
+1353,
+"output.tcp.ranges[2].limit: int expected"
+],
+[
+1354,
+"output.tcp.open: not 6"
+],
+[
+1357,
+"output.tcp.open: not 2"
+],
+[
+1361,
+"output.tcp.open: not 4"
+],
+[
+1363,
+"output.tcp.open: not 2"
+],
+[
+1364,
+"output.tcp.ranges[0].rule: not 9"
+],
+[
+1366,
+"output.tcp.open: not 18925"
+],
+[
+1367,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1368,
+"output.tcp.open: not 12"
+],
+[
+1369,
+"output.tcp.open: not 10"
+],
+[
+1371,
+"output.tcp.open: not 4"
+],
+[
+1372,
+"output.tcp.open: not 5"
+],
+[
+1375,
+"output.tcp.open: not 8"
+],
+[
+1376,
+"output.tcp.open: not 4"
+],
+[
+1377,
+"output.tcp.open: not 2"
+],
+[
+1378,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1386,
+"output.tcp.open: not 33593"
+],
+[
+1387,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1389,
+"output.tcp.open: not 4"
+],
+[
+1390,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1391,
+"output.tcp.open: not 3"
+],
+[
+1393,
+"output.tcp.open: not 4"
+],
+[
+1394,
+"output.tcp.open: not 1"
+],
+[
+1395,
+"output.tcp.open: not 2"
+],
+[
+1401,
+"output.udp.ranges[0].rule: not 4"
+],
+[
+1404,
+"output.tcp.open: not 20"
+],
+[
+1406,
+"output.tcp.open: not 65533"
+],
+[
+1407,
+"output.udp.open: not 2"
+],
+[
+1408,
+"output.tcp.open: not 35251"
+],
+[
+1409,
+"output.udp.open: not 3"
+],
+[
+1410,
+"output.tcp.ranges[0].limit: not 1"
+],
+[
+1411,
+"output.tcp.open: not 8"
+],
+[
+1414,
+"output.tcp.open: not 2"
+],
+[
+1415,
+"output.tcp.open: not 18"
+],
+[
+1416,
+"output.tcp.open: not 65532"
+],
+[
+1417,
+"output.tcp.open: not 7"
+],
+[
+1418,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1422,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1423,
+"output.tcp.open: not 3"
+],
+[
+1425,
+"output.tcp.open: not 1"
+],
+[
+1426,
+"output.tcp.open: not 6"
+],
+[
+1427,
+"output.tcp.open: not 5"
+],
+[
+1428,
+"output.udp.open: not 65535"
+],
+[
+1433,
+"output.tcp.open: not 8"
+],
+[
+1434,
+"output.tcp.open: not 4"
+],
+[
+1439,
+"output.tcp.open: not 3"
+],
+[
+1442,
+"output.tcp.open: not 4"
+],
+[
+1443,
+"output.tcp.open: not 8"
+],
+[
+1444,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1446,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1447,
+"output.tcp.open: not 4"
+],
+[
+1448,
+"output.tcp.open: not 6"
+],
+[
+1450,
+"output.tcp.open: not 1"
+],
+[
+1451,
+"output.tcp.open: not 28262"
+],
+[
+1452,
+"output.tcp.open: not 5"
+],
+[
+1453,
+"output.tcp.ranges[0].to: not 980"
+],
+[
+1454,
+"output.tcp.open: not 7"
+],
+[
+1455,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1458,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1461,
+"output.tcp.open: not 13"
+],
+[
+1463,
+"output.tcp.open: not 8"
+],
+[
+1465,
+"output.tcp.open: not 3"
+],
+[
+1467,
+"output.tcp.open: not 5"
+],
+[
+1468,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1469,
+"output.udp.open: not 1"
+],
+[
+1470,
+"output.tcp.open: not 65529"
+],
+[
+1471,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1474,
+"output.udp.open: not 9"
+],
+[
+1476,
+"output.tcp.open: not 65535"
+],
+[
+1478,
+"output.tcp.open: not 65530"
+],
+[
+1479,
+"output.tcp.open: not 3"
+],
+[
+1480,
+"output.tcp.open: not 3"
+],
+[
+1485,
+"output.tcp.open: not 6"
+],
+[
+1488,
+"output.tcp.open: not 7"
+],
+[
+1489,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1491,
+"output.tcp.open: not 65534"
+],
+[
+1494,
+"output.tcp.open: not 6"
+],
+[
+1495,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1499,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1501,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1502,
+"output.tcp.open: not 17"
+],
+[
+1504,
+"output.tcp.open: not 3"
+],
+[
+1505,
+"output.tcp.open: not 65530"
+],
+[
+1506,
+"output.tcp.open: not 8"
+],
+[
+1507,
+"output.tcp.open: not 3362"
+],
+[
+1515,
+"output.tcp.open: not 10"
+],
+[
+1516,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1517,
+"output.tcp.open: not 12"
+],
+[
+1518,
+"output.tcp.open: not 1"
+],
+[
+1520,
+"output.tcp.open: not 65532"
+],
+[
+1522,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1523,
+"output.tcp.open: not 3"
+],
+[
+1526,
+"output.tcp.open: not 7"
+],
+[
+1527,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1528,
+"output.tcp.open: not 1"
+],
+[
+1529,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1530,
+"output.tcp.open: not 8"
+],
+[
+1531,
+"output.tcp.open: not 1"
+],
+[
+1532,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1535,
+"output.tcp.open: not 6"
+],
+[
+1536,
+"output.tcp.open: not 2"
+],
+[
+1538,
+"output.tcp.open: not 7"
+],
+[
+1539,
+"output.tcp.open: not 0"
+],
+[
+1541,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1548,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1550,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1551,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1555,
+"output.tcp.open: not 10"
+],
+[
+1557,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1558,
+"output.tcp.open: not 65530"
+],
+[
+1559,
+"output.udp.open: not 5"
+],
+[
+1560,
+"output.tcp.open: not 4"
+],
+[
+1562,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1566,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1568,
+"output.tcp.open: not 3"
+],
+[
+1569,
+"output.tcp.open: not 3"
+],
+[
+1572,
+"output.tcp.open: not 3"
+],
+[
+1573,
+"output.tcp.open: not 1"
+],
+[
+1576,
+"output.tcp.open: not 3"
+],
+[
+1579,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1580,
+"output.tcp.open: not 65532"
+],
+[
+1581,
+"output.tcp.open: not 8"
+],
+[
+1583,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1590,
+"output.tcp.open: not 65529"
+],
+[
+1592,
+"output.tcp.open: not 65533"
+],
+[
+1593,
+"output.tcp.open: not 3"
+],
+[
+1594,
+"output.tcp.open: not 8"
+],
+[
+1595,
+"output.tcp.open: not 5"
+],
+[
+1598,
+"output.tcp.open: not 9"
+],
+[
+1599,
+"output.tcp.open: not 5"
+],
+[
+1600,
+"output.tcp.open: not 65532"
+],
+[
+1601,
+"output.tcp.open: not 7"
+],
+[
+1604,
+"output.udp.open: not 2"
+],
+[
+1607,
+"output.tcp.open: not 8"
+],
+[
+1608,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1610,
+"output.tcp.open: not 2"
+],
+[
+1612,
+"output.tcp.open: not 6"
+],
+[
+1613,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1615,
+"output.tcp.open: not 8"
+],
+[
+1618,
+"output.tcp.open: not 9"
+],
+[
+1619,
+"output.tcp.open: not 3"
+],
+[
+1621,
+"output.tcp.open: not 5"
+],
+[
+1625,
+"output.tcp.open: not 0"
+],
+[
+1626,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1627,
+"output.tcp.open: not 65535"
+],
+[
+1630,
+"output.tcp.open: not 7"
+],
+[
+1631,
+"output.tcp.open: not 65529"
+],
+[
+1632,
+"output.tcp.open: not 4"
+],
+[
+1633,
+"output.tcp.open: not 3"
+],
+[
+1634,
+"output.tcp.open: not 65532"
+],
+[
+1635,
+"output.tcp.open: not 0"
+],
+[
+1640,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1641,
+"output.tcp.open: not 2"
+],
+[
+1642,
+"output.tcp.open: not 8"
+],
+[
+1643,
+"output.tcp.open: not 8"
+],
+[
+1644,
+"output.tcp.open: not 2"
+],
+[
+1648,
+"output.tcp.ranges[0].limit: int expected"
+],
+[
+1649,
+"output.tcp.open: not 9"
+],
+[
+1651,
+"output.tcp.open: not 1"
+],
+[
+1653,
+"output.tcp.open: not 6"
+],
+[
+1654,
+"output.tcp.open: not 65529"
+],
+[
+1655,
+"output.tcp.open: not 2"
+],
+[
+1656,
+"output.tcp.open: not 12"
+],
+[
+1658,
+"output.tcp.open: not 65529"
+],
+[
+1660,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1662,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1665,
+"output.tcp.open: not 7"
+],
+[
+1666,
+"output.tcp.open: not 65529"
+],
+[
+1669,
+"output.tcp.open: not 4"
+],
+[
+1671,
+"output.tcp.open: not 2"
+],
+[
+1672,
+"output.tcp.open: not 4"
+],
+[
+1673,
+"output.tcp.open: not 65531"
+],
+[
+1675,
+"output.tcp.open: not 2"
+],
+[
+1676,
+"output.tcp.open: not 8"
+],
+[
+1677,
+"output.tcp.open: not 3"
+],
+[
+1680,
+"output.tcp.open: not 5"
+],
+[
+1681,
+"output.tcp.ranges[0].to: not 9"
+],
+[
+1683,
+"output.tcp.open: not 16"
+],
+[
+1684,
+"output.tcp.ranges: 9 entries expected"
+],
+[
+1686,
+"output.tcp.open: not 0"
+],
+[
+1687,
+"output.tcp.open: not 1"
+],
+[
+1688,
+"output.tcp.open: not 0"
+],
+[
+1689,
+"output.tcp.open: not 65534"
+],
+[
+1691,
+"output.tcp.open: not 10"
+],
+[
+1692,
+"output.tcp.open: not 6"
+],
+[
+1694,
+"output.tcp.open: not 4"
+],
+[
+1695,
+"output.tcp.open: not 7"
+],
+[
+1697,
+"output.udp.open: not 5"
+],
+[
+1699,
+"output.tcp.open: not 7"
+],
+[
+1702,
+"output.tcp.open: not 5"
+],
+[
+1705,
+"output.tcp.open: not 2"
+],
+[
+1706,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1707,
+"output.tcp.open: not 9"
+],
+[
+1709,
+"output.tcp.open: not 5"
+],
+[
+1711,
+"output.tcp.open: not 6"
+],
+[
+1713,
+"output.tcp.open: not 65532"
+],
+[
+1714,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1715,
+"output.tcp.open: not 6"
+],
+[
+1717,
+"output.tcp.open: not 5"
+],
+[
+1718,
+"output.tcp.open: not 9"
+],
+[
+1719,
+"output.udp.open: not 7"
+],
+[
+1721,
+"output.tcp.open: not 7"
+],
+[
+1725,
+"output.tcp.open: not 3"
+],
+[
+1726,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1727,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1728,
+"output.tcp.open: not 1"
+],
+[
+1729,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1731,
+"output.tcp.open: not 23910"
+],
+[
+1733,
+"output.tcp.open: not 18"
+],
+[
+1734,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1735,
+"output.tcp.open: not 8794"
+],
+[
+1738,
+"output.tcp.open: not 64266"
+],
+[
+1739,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1742,
+"output.tcp.open: not 10"
+],
+[
+1743,
+"output.udp.open: not 65532"
+],
+[
+1744,
+"output.tcp.open: not 3"
+],
+[
+1745,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1748,
+"output.tcp.open: not 4"
+],
+[
+1750,
+"output.tcp.open: not 6"
+],
+[
+1751,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1754,
+"output.tcp.open: not 7"
+],
+[
+1757,
+"output.tcp.open: not 2"
+],
+[
+1763,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1764,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1766,
+"output.udp.open: not 65526"
+],
+[
+1769,
+"output.tcp.open: not 65533"
+],
+[
+1770,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1771,
+"output.tcp.open: not 8"
+],
+[
+1772,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1773,
+"output.tcp.open: not 4"
+],
+[
+1774,
+"output.tcp.open: not 9"
+],
+[
+1777,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1778,
+"output.tcp.open: not 15"
+],
+[
+1779,
+"output.tcp.open: not 65533"
+],
+[
+1780,
+"output.tcp.open: not 7"
+],
+[
+1781,
+"output.tcp.open: not 4"
+],
+[
+1785,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1787,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1793,
+"output.tcp.open: not 10"
+],
+[
+1794,
+"output.tcp.open: not 65534"
+],
+[
+1795,
+"output.tcp.open: not 65527"
+],
+[
+1800,
+"output.tcp.open: not 7"
+],
+[
+1802,
+"output.tcp.open: not 65532"
+],
+[
+1804,
+"output.tcp.open: not 4"
+],
+[
+1806,
+"output.tcp.open: not 4"
+],
+[
+1807,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1811,
+"output.tcp.open: not 3"
+],
+[
+1819,
+"output.udp.ranges[1].limit: not 5"
+],
+[
+1820,
+"output.tcp.open: not 65533"
+],
+[
+1822,
+"output.tcp.open: not 4"
+],
+[
+1823,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1824,
+"output.tcp.open: not 10"
+],
+[
+1830,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1831,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1832,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1833,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1834,
+"output.tcp.open: not 65530"
+],
+[
+1835,
+"output.tcp.open: not 4"
+],
+[
+1836,
+"output.tcp.open: not 63742"
+],
+[
+1837,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1838,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1839,
+"output.tcp.open: not 3"
+],
+[
+1840,
+"output.tcp.open: not 7"
+],
+[
+1844,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1845,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1846,
+"output.tcp.ranges: 7 entries expected"
+],
+[
+1847,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1849,
+"output.tcp.open: not 11"
+],
+[
+1850,
+"output.tcp.open: not 2577"
+],
+[
+1852,
+"output.tcp.open: not 12"
+],
+[
+1854,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1856,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1857,
+"output.tcp.open: not 8"
+],
+[
+1858,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1862,
+"output.udp.ranges[0].to: not 1002"
+],
+[
+1864,
+"output.tcp.open: not 4"
+],
+[
+1865,
+"output.tcp.open: not 4"
+],
+[
+1867,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1868,
+"output.tcp.open: not 2"
+],
+[
+1869,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1874,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1875,
+"output.tcp.open: not 5"
+],
+[
+1876,
+"output.tcp.open: not 7"
+],
+[
+1879,
+"output.tcp.open: not 7"
+],
+[
+1881,
+"output.tcp.open: not 65533"
+],
+[
+1882,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1883,
+"output.tcp.open: not 6"
+],
+[
+1884,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1885,
+"output.tcp.open: not 8"
+],
+[
+1886,
+"output.tcp.open: not 65532"
+],
+[
+1887,
+"output.tcp.open: not 65535"
+],
+[
+1888,
+"output.tcp.open: not 8"
+],
+[
+1889,
+"output.tcp.open: not 2"
+],
+[
+1891,
+"output.tcp.open: not 65527"
+],
+[
+1892,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1893,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1894,
+"output.tcp.open: not 5"
+],
+[
+1897,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1898,
+"output.tcp.open: not 9"
+],
+[
+1899,
+"output.tcp.open: not 21"
+],
+[
+1900,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1901,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1905,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1907,
+"output.tcp.open: not 7"
+],
+[
+1909,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1910,
+"output.tcp.open: not 7"
+],
+[
+1912,
+"output.tcp.open: not 65534"
+],
+[
+1914,
+"output.tcp.open: not 4"
+],
+[
+1915,
+"output.tcp.open: not 10"
+],
+[
+1918,
+"output.tcp.ranges[3].rule: not 7"
+],
+[
+1919,
+"output.tcp.open: not 3"
+],
+[
+1921,
+"output.tcp.open: not 4"
+],
+[
+1922,
+"output.tcp.open: not 65531"
+],
+[
+1923,
+"output.tcp.open: not 65533"
+],
+[
+1925,
+"output.tcp.open: not 5"
+],
+[
+1927,
+"output.tcp.open: not 17"
+],
+[
+1929,
+"output.tcp.open: not 65532"
+],
+[
+1933,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1934,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1936,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1938,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+1939,
+"output.tcp.open: not 40903"
+],
+[
+1942,
+"output.tcp.open: not 6"
+],
+[
+1944,
+"output.tcp.open: not 65532"
+],
+[
+1945,
+"output.tcp.open: not 11"
+],
+[
+1946,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1947,
+"output.tcp.open: not 6"
+],
+[
+1948,
+"output.tcp.open: not 7"
+],
+[
+1953,
+"output.tcp.open: not 4"
+],
+[
+1957,
+"output.udp.open: not 3"
+],
+[
+1959,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1960,
+"output.tcp.open: not 65535"
+],
+[
+1963,
+"output.tcp.open: not 8"
+],
+[
+1966,
+"output.tcp.open: not 4"
+],
+[
+1970,
+"output.tcp.open: not 5"
+],
+[
+1976,
+"output.tcp.open: not 3"
+],
+[
+1979,
+"output.tcp.open: not 442"
+],
+[
+1981,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1984,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1989,
+"output.tcp.ranges: 8 entries expected"
+],
+[
+1991,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1994,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2002,
+"output.tcp.open: not 65529"
+],
+[
+2004,
+"output.tcp.open: not 6"
+],
+[
+2006,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2010,
+"output.tcp.open: not 9"
+],
+[
+2011,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2013,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2015,
+"output.tcp.open: not 1"
+],
+[
+2016,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2019,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2020,
+"output.tcp.open: not 4"
+],
+[
+2022,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2027,
+"output.udp.open: not 1"
+],
+[
+2031,
+"output.tcp.open: not 65528"
+],
+[
+2032,
+"output.tcp.open: not 4"
+],
+[
+2034,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2036,
+"output.tcp.ranges: 7 entries expected"
+],
+[
+2038,
+"output.tcp.open: not 10"
+],
+[
+2039,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2042,
+"output.tcp.open: not 6"
+],
+[
+2048,
+"output.tcp.open: not 5"
+],
+[
+2050,
+"output.tcp.open: not 4"
+],
+[
+2051,
+"output.tcp.open: not 3"
+],
+[
+2052,
+"output.tcp.open: not 3"
+],
+[
+2053,
+"output.tcp.open: not 49720"
+],
+[
+2055,
+"output.tcp.open: not 65534"
+],
+[
+2056,
+"output.tcp.open: not 5"
+],
+[
+2057,
+"output.tcp.open: not 4"
+],
+[
+2059,
+"output.tcp.open: not 7"
+],
+[
+2060,
+"output.tcp.open: not 5"
+],
+[
+2061,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2063,
+"output.tcp.open: not 8"
+],
+[
+2064,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2067,
+"output.tcp.open: not 2"
+],
+[
+2068,
+"output.tcp.open: not 2"
+],
+[
+2070,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2073,
+"output.tcp.open: not 12"
+],
+[
+2074,
+"output.tcp.open: not 6"
+],
+[
+2076,
+"output.tcp.open: not 4"
+],
+[
+2078,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2079,
+"output.tcp.open: not 5"
+],
+[
+2080,
+"output.tcp.open: not 4"
+],
+[
+2081,
+"output.tcp.open: not 60910"
+],
+[
+2082,
+"output.tcp.open: not 5"
+],
+[
+2083,
+"output.tcp.open: not 8"
+],
+[
+2085,
+"output.tcp.open: not 6"
+],
+[
+2087,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2088,
+"output.tcp.open: not 6"
+],
+[
+2089,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2090,
+"output.tcp.open: not 3"
+],
+[
+2092,
+"output.tcp.open: not 3"
+],
+[
+2099,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2103,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2104,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2105,
+"output.tcp.open: not 2"
+],
+[
+2106,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2108,
+"output.tcp.open: not 3"
+],
+[
+2109,
+"output.tcp.open: not 65530"
+],
+[
+2112,
+"output.tcp.open: not 8"
+],
+[
+2114,
+"output.udp.open: not 65532"
+],
+[
+2116,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2118,
+"output.tcp.open: not 7"
+],
+[
+2123,
+"output.tcp.open: not 6"
+],
+[
+2124,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2125,
+"output.tcp.open: not 64155"
+],
+[
+2126,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2127,
+"output.tcp.open: not 7"
+],
+[
+2129,
+"output.tcp.open: not 11"
+],
+[
+2131,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2132,
+"output.tcp.open: not 1"
+],
+[
+2133,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2135,
+"output.tcp.open: not 6"
+],
+[
+2138,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2139,
+"output.tcp.open: not 65530"
+],
+[
+2140,
+"output.tcp.open: not 6"
+],
+[
+2143,
+"output.tcp.open: not 1"
+],
+[
+2144,
+"output.tcp.open: not 5"
+],
+[
+2146,
+"output.tcp.open: not 65533"
+],
+[
+2147,
+"output.tcp.open: not 65529"
+],
+[
+2151,
+"output.tcp.open: not 7"
+],
+[
+2152,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2155,
+"output.tcp.open: not 65533"
+],
+[
+2156,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2157,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2158,
+"output.tcp.open: not 6"
+],
+[
+2159,
+"output.udp.open: not 2864"
+],
+[
+2160,
+"output.tcp.ranges[1].limit: not 2"
+],
+[
+2162,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2163,
+"output.tcp.open: not 7"
+],
+[
+2165,
+"output.tcp.open: not 1"
+],
+[
+2166,
+"output.udp.open: not 65531"
+],
+[
+2168,
+"output.tcp.open: not 5"
+],
+[
+2169,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2173,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2176,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2177,
+"output.tcp.open: not 65531"
+],
+[
+2181,
+"output.udp.open: not 0"
+],
+[
+2183,
+"output.tcp.open: not 2"
+],
+[
+2184,
+"output.tcp.open: not 16"
+],
+[
+2185,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2188,
+"output.tcp.open: not 65534"
+],
+[
+2192,
+"output.tcp.open: not 5"
+],
+[
+2193,
+"output.tcp.open: not 65532"
+],
+[
+2194,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+2195,
+"output.tcp.open: not 7"
+],
+[
+2200,
+"output.tcp.open: not 3"
+],
+[
+2201,
+"output.tcp.open: not 6"
+],
+[
+2202,
+"output.tcp.open: not 7"
+],
+[
+2205,
+"output.tcp.open: not 2"
+],
+[
+2206,
+"output.udp.open: not 12292"
+],
+[
+2208,
+"output.tcp.open: not 9"
+],
+[
+2211,
+"output.tcp.open: not 65529"
+],
+[
+2212,
+"output.tcp.open: not 1"
+],
+[
+2214,
+"output.tcp.open: not 65529"
+],
+[
+2215,
+"output.tcp.open: not 3"
+],
+[
+2216,
+"output.tcp.open: not 6"
+],
+[
+2217,
+"output.udp.ranges[1].rule: not 3"
+],
+[
+2218,
+"output.tcp.open: not 4"
+],
+[
+2219,
+"output.tcp.open: not 12"
+],
+[
+2225,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2227,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2229,
+"output.tcp.open: not 10"
+],
+[
+2231,
+"output.tcp.open: not 2"
+],
+[
+2232,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2234,
+"output.tcp.open: not 6"
+],
+[
+2235,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2237,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2238,
+"output.tcp.open: not 65535"
+],
+[
+2243,
+"output.tcp.open: not 65531"
+],
+[
+2244,
+"output.tcp.open: not 2"
+],
+[
+2245,
+"output.tcp.open: not 4"
+],
+[
+2246,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2247,
+"output.tcp.open: not 2"
+],
+[
+2251,
+"output.tcp.open: not 11"
+],
+[
+2256,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2257,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2260,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2262,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2265,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2266,
+"output.tcp.open: not 65532"
+],
+[
+2268,
+"output.tcp.open: not 4"
+],
+[
+2271,
+"output.tcp.open: not 1"
+],
+[
+2272,
+"output.tcp.open: not 7"
+],
+[
+2273,
+"output.tcp.open: not 4"
+],
+[
+2275,
+"output.tcp.open: not 65534"
+],
+[
+2277,
+"output.tcp.open: not 5"
+],
+[
+2280,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2284,
+"output.tcp.open: not 9"
+],
+[
+2286,
+"output.tcp.open: not 0"
+],
+[
+2287,
+"output.tcp.open: not 3"
+],
+[
+2288,
+"output.tcp.open: not 4"
+],
+[
+2289,
+"output.tcp.open: not 4"
+],
+[
+2291,
+"output.udp.open: not 4"
+],
+[
+2294,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2297,
+"output.tcp.open: not 10"
+],
+[
+2298,
+"output.tcp.open: not 6"
+],
+[
+2299,
+"output.tcp.open: not 11"
+],
+[
+2300,
+"output.tcp.open: not 65528"
+],
+[
+2301,
+"output.tcp.open: not 13"
+],
+[
+2303,
+"output.tcp.open: not 65530"
+],
+[
+2306,
+"output.tcp.open: not 1284"
+],
+[
+2309,
+"output.tcp.open: not 1"
+],
+[
+2311,
+"output.tcp.open: not 5"
+],
+[
+2313,
+"output.tcp.open: not 4"
+],
+[
+2315,
+"output.tcp.open: not 21"
+],
+[
+2316,
+"output.tcp.open: not 9"
+],
+[
+2317,
+"output.tcp.open: not 3"
+],
+[
+2320,
+"output.tcp.open: not 5"
+],
+[
+2322,
+"output.tcp.open: not 2"
+],
+[
+2323,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2326,
+"output.tcp.open: not 10"
+],
+[
+2327,
+"output.tcp.open: not 3"
+],
+[
+2328,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2329,
+"output.tcp.open: not 12"
+],
+[
+2330,
+"output.tcp.open: not 6"
+],
+[
+2332,
+"output.tcp.open: not 14"
+],
+[
+2333,
+"output.tcp.open: not 16"
+],
+[
+2337,
+"output.tcp.open: not 15"
+],
+[
+2338,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2342,
+"output.tcp.open: not 8"
+],
+[
+2343,
+"output.tcp.open: not 6"
+],
+[
+2344,
+"output.tcp.open: not 4"
+],
+[
+2345,
+"output.tcp.ranges[1].limit: not 10"
+],
+[
+2346,
+"output.tcp.open: not 10"
+],
+[
+2348,
+"output.tcp.open: not 65533"
+],
+[
+2349,
+"output.tcp.open: not 6"
+],
+[
+2350,
+"output.tcp.open: not 16"
+],
+[
+2351,
+"output.tcp.open: not 6"
+],
+[
+2354,
+"output.udp.open: not 65534"
+],
+[
+2355,
+"output.tcp.open: not 6"
+],
+[
+2356,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2357,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2358,
+"output.tcp.open: not 1"
+],
+[
+2359,
+"output.tcp.open: not 63792"
+],
+[
+2362,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2364,
+"output.tcp.open: not 65529"
+],
+[
+2365,
+"output.tcp.open: not 4"
+],
+[
+2371,
+"output.tcp.open: not 62935"
+],
+[
+2373,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2375,
+"output.tcp.open: not 9"
+],
+[
+2376,
+"output.tcp.open: not 4"
+],
+[
+2378,
+"output.tcp.open: not 1"
+],
+[
+2379,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2381,
+"output.tcp.open: not 6"
+],
+[
+2382,
+"output.tcp.open: not 64017"
+],
+[
+2384,
+"output.tcp.ranges[0].limit: int expected"
+],
+[
+2385,
+"output.tcp.open: not 60029"
+],
+[
+2387,
+"output.tcp.open: not 6"
+],
+[
+2389,
+"output.tcp.open: not 5"
+],
+[
+2390,
+"output.tcp.open: not 65534"
+],
+[
+2391,
+"output.udp.open: not 5"
+],
+[
+2393,
+"output.tcp.open: not 7"
+],
+[
+2395,
+"output.tcp.open: not 3"
+],
+[
+2396,
+"output.tcp.open: not 3"
+],
+[
+2400,
+"output.tcp.open: not 2611"
+],
+[
+2401,
+"output.tcp.open: not 9"
+],
+[
+2402,
+"output.tcp.open: not 10"
+],
+[
+2406,
+"output.tcp.open: not 4"
+],
+[
+2408,
+"output.tcp.open: not 3"
+],
+[
+2413,
+"output.tcp.open: not 65533"
+],
+[
+2417,
+"output.tcp.open: not 2"
+],
+[
+2420,
+"output.tcp.open: not 4"
+],
+[
+2421,
+"output.tcp.open: not 65534"
+],
+[
+2422,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2423,
+"output.tcp.open: not 2"
+],
+[
+2424,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2425,
+"output.tcp.open: not 8"
+],
+[
+2427,
+"output.tcp.open: not 1"
+],
+[
+2429,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2431,
+"output.tcp.open: not 65531"
+],
+[
+2432,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2433,
+"output.tcp.open: not 4"
+],
+[
+2435,
+"output.tcp.open: not 1"
+],
+[
+2437,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2439,
+"output.tcp.open: not 9"
+],
+[
+2440,
+"output.tcp.open: not 8"
+],
+[
+2441,
+"output.tcp.open: not 7"
+],
+[
+2443,
+"output.tcp.open: not 65531"
+],
+[
+2444,
+"output.tcp.open: not 5"
+],
+[
+2445,
+"output.tcp.open: not 4"
+],
+[
+2453,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2454,
+"output.tcp.open: not 65529"
+],
+[
+2456,
+"output.tcp.open: not 65533"
+],
+[
+2463,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2466,
+"output.tcp.open: not 61137"
+],
+[
+2467,
+"output.tcp.open: not 15"
+],
+[
+2472,
+"output.tcp.open: not 9"
+],
+[
+2474,
+"output.tcp.open: not 11"
+],
+[
+2477,
+"output.tcp.open: not 4"
+],
+[
+2478,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2479,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2481,
+"output.tcp.open: not 0"
+],
+[
+2482,
+"output.tcp.open: not 65535"
+],
+[
+2484,
+"output.tcp.open: not 1"
+],
+[
+2487,
+"output.tcp.open: not 10"
+],
+[
+2488,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2490,
+"output.tcp.open: not 65535"
+],
+[
+2491,
+"output.udp.open: not 39555"
+],
+[
+2495,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2496,
+"output.tcp.open: not 0"
+],
+[
+2498,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2500,
+"output.tcp.open: not 8"
+],
+[
+2501,
+"output.udp.open: not 65535"
+],
+[
+2504,
+"output.tcp.open: not 13"
+],
+[
+2505,
+"output.tcp.open: not 2"
+],
+[
+2506,
+"output.tcp.open: not 65534"
+],
+[
+2508,
+"output.tcp.open: not 4"
+],
+[
+2510,
+"output.tcp.open: not 7"
+],
+[
+2515,
+"output.tcp.open: not 3"
+],
+[
+2516,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2518,
+"output.tcp.open: not 65530"
+],
+[
+2520,
+"output.tcp.open: not 65530"
+],
+[
+2522,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2523,
+"output.tcp.open: not 8"
+],
+[
+2524,
+"output.tcp.open: not 8"
+],
+[
+2526,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2528,
+"output.tcp.open: not 17"
+],
+[
+2529,
+"output.tcp.open: not 5"
+],
+[
+2530,
+"output.tcp.open: not 3"
+],
+[
+2532,
+"output.tcp.open: not 7"
+],
+[
+2533,
+"output.tcp.open: not 16"
+],
+[
+2534,
+"output.tcp.open: not 1"
+],
+[
+2537,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2538,
+"output.tcp.open: not 6"
+],
+[
+2541,
+"output.tcp.open: not 65525"
+],
+[
+2542,
+"output.tcp.open: not 6"
+],
+[
+2543,
+"output.tcp.open: not 8"
+],
+[
+2546,
+"output.tcp.open: not 5"
+],
+[
+2547,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2549,
+"output.udp.open: not 1"
+],
+[
+2553,
+"output.tcp.open: not 63256"
+],
+[
+2555,
+"output.tcp.open: not 8"
+],
+[
+2556,
+"output.tcp.open: not 65534"
+],
+[
+2557,
+"output.tcp.open: not 7"
+],
+[
+2558,
+"output.tcp.open: not 6"
+],
+[
+2559,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2561,
+"output.tcp.open: not 6"
+],
+[
+2562,
+"output.tcp.open: not 1"
+],
+[
+2564,
+"output.tcp.open: not 65529"
+],
+[
+2565,
+"output.udp.open: not 3753"
+],
+[
+2571,
+"output.tcp.open: not 5"
+],
+[
+2574,
+"output.tcp.open: not 65502"
+],
+[
+2577,
+"output.tcp.open: not 4"
+],
+[
+2578,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2579,
+"output.tcp.open: not 7"
+],
+[
+2581,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2582,
+"output.tcp.open: not 9"
+],
+[
+2583,
+"output.tcp.open: not 3"
+],
+[
+2584,
+"output.udp.open: not 6675"
+],
+[
+2586,
+"output.tcp.open: not 65534"
+],
+[
+2588,
+"output.tcp.open: not 6"
+],
+[
+2589,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2590,
+"output.tcp.ranges[0].from: not 65522"
+],
+[
+2592,
+"output.tcp.open: not 2"
+],
+[
+2593,
+"output.tcp.open: not 1"
+],
+[
+2596,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+2597,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2598,
+"output.tcp.open: not 6"
+],
+[
+2601,
+"output.tcp.open: not 9"
+],
+[
+2602,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2604,
+"output.tcp.open: not 13"
+],
+[
+2610,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2611,
+"output.tcp.open: not 7"
+],
+[
+2612,
+"output.tcp.open: not 2"
+],
+[
+2613,
+"output.tcp.open: not 9"
+],
+[
+2618,
+"output.tcp.open: not 6"
+],
+[
+2623,
+"output.tcp.open: not 9"
+],
+[
+2624,
+"output.tcp.open: not 2"
+],
+[
+2625,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2626,
+"output.tcp.open: not 11"
+],
+[
+2629,
+"output.tcp.open: not 2"
+],
+[
+2630,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2631,
+"output.tcp.open: not 65526"
+],
+[
+2633,
+"output.tcp.open: not 12"
+],
+[
+2634,
+"output.tcp.open: not 9"
+],
+[
+2636,
+"output.tcp.open: not 2"
+],
+[
+2637,
+"output.tcp.open: not 14"
+],
+[
+2639,
+"output.tcp.open: not 65534"
+],
+[
+2640,
+"output.tcp.open: not 8"
+],
+[
+2641,
+"output.tcp.open: not 3"
+],
+[
+2644,
+"output.udp.open: not 61286"
+],
+[
+2646,
+"output.tcp.open: not 64363"
+],
+[
+2647,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2648,
+"output.tcp.open: not 65535"
+],
+[
+2650,
+"output.tcp.open: not 4"
+],
+[
+2651,
+"output.tcp.open: not 2"
+],
+[
+2653,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2655,
+"output.tcp.open: not 1"
+],
+[
+2656,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2658,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2660,
+"output.tcp.open: not 9"
+],
+[
+2663,
+"output.tcp.open: not 3"
+],
+[
+2664,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2665,
+"output.tcp.open: not 2"
+],
+[
+2667,
+"output.tcp.open: not 65531"
+],
+[
+2668,
+"output.tcp.open: not 65535"
+],
+[
+2669,
+"output.tcp.open: not 4"
+],
+[
+2670,
+"output.tcp.open: not 65534"
+],
+[
+2671,
+"output.tcp.open: not 7"
+],
+[
+2672,
+"output.tcp.open: not 10"
+],
+[
+2674,
+"output.tcp.open: not 8"
+],
+[
+2676,
+"output.tcp.open: not 1"
+],
+[
+2677,
+"output.tcp.open: not 6"
+],
+[
+2679,
+"output.tcp.open: not 7"
+],
+[
+2680,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2682,
+"output.tcp.open: not 10"
+],
+[
+2684,
+"output.tcp.open: not 4"
+],
+[
+2686,
+"output.tcp.open: not 3"
+],
+[
+2688,
+"output.tcp.open: not 6"
+],
+[
+2689,
+"output.tcp.open: not 6"
+],
+[
+2692,
+"output.tcp.open: not 4"
+],
+[
+2697,
+"output.tcp.open: not 3"
+],
+[
+2698,
+"output.tcp.open: not 7"
+],
+[
+2699,
+"output.tcp.open: not 2"
+],
+[
+2700,
+"output.udp.open: not 20245"
+],
+[
+2701,
+"output.tcp.open: not 6"
+],
+[
+2702,
+"output.tcp.open: not 13"
+],
+[
+2704,
+"output.tcp.open: not 2"
+],
+[
+2705,
+"output.tcp.open: not 10"
+],
+[
+2706,
+"output.tcp.open: not 2"
+],
+[
+2709,
+"output.tcp.open: not 11"
+],
+[
+2710,
+"output.tcp.open: not 13"
+],
+[
+2712,
+"output.tcp.open: not 6"
+],
+[
+2713,
+"output.tcp.open: not 2"
+],
+[
+2718,
+"output.tcp.open: not 9"
+],
+[
+2719,
+"output.tcp.open: not 7"
+],
+[
+2721,
+"output.tcp.open: not 7"
+],
+[
+2724,
+"output.tcp.open: not 3669"
+],
+[
+2725,
+"output.tcp.open: not 5"
+],
+[
+2726,
+"output.tcp.open: not 15"
+],
+[
+2728,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2729,
+"output.tcp.open: not 13"
+],
+[
+2731,
+"output.tcp.open: not 6"
+],
+[
+2733,
+"output.tcp.open: not 7"
+],
+[
+2734,
+"output.tcp.open: not 1"
+],
+[
+2735,
+"output.tcp.open: not 1"
+],
+[
+2736,
+"output.tcp.open: not 4"
+],
+[
+2737,
+"output.udp.open: not 2"
+],
+[
+2738,
+"output.tcp.open: not 8"
+],
+[
+2741,
+"output.tcp.open: not 7"
+],
+[
+2742,
+"output.tcp.open: not 0"
+],
+[
+2745,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2746,
+"output.tcp.open: not 2"
+],
+[
+2748,
+"output.tcp.open: not 7"
+],
+[
+2751,
+"output.udp.open: not 6"
+],
+[
+2753,
+"output.tcp.open: not 7"
+],
+[
+2754,
+"output.tcp.open: not 11"
+],
+[
+2756,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2757,
+"output.tcp.open: not 1"
+],
+[
+2758,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2759,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2763,
+"output.tcp.open: not 8"
+],
+[
+2764,
+"output.tcp.open: not 4"
+],
+[
+2766,
+"output.tcp.open: not 1"
+],
+[
+2768,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2771,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2774,
+"output.tcp.open: not 65535"
+],
+[
+2777,
+"output.tcp.open: not 7"
+],
+[
+2781,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2782,
+"output.tcp.open: not 11"
+],
+[
+2783,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2784,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2785,
+"output.tcp.open: not 2"
+],
+[
+2788,
+"output.tcp.open: not 65534"
+],
+[
+2792,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2793,
+"output.tcp.open: not 12"
+],
+[
+2794,
+"output.tcp.open: not 6"
+],
+[
+2798,
+"output.tcp.open: not 10"
+],
+[
+2799,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2800,
+"output.tcp.open: not 65535"
+],
+[
+2801,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2803,
+"output.tcp.open: not 10"
+],
+[
+2805,
+"output.tcp.open: not 2"
+],
+[
+2807,
+"output.tcp.open: not 65533"
+],
+[
+2808,
+"output.tcp.open: not 65533"
+],
+[
+2809,
+"output.tcp.open: not 6"
+],
+[
+2810,
+"output.udp.ranges[1].rule: not 30"
+],
+[
+2811,
+"output.tcp.open: not 9"
+],
+[
+2812,
+"output.tcp.open: not 8"
+],
+[
+2813,
+"output.tcp.open: not 7"
+],
+[
+2814,
+"output.tcp.open: not 2470"
+],
+[
+2816,
+"output.tcp.open: not 5339"
+],
+[
+2817,
+"output.tcp.open: not 17"
+],
+[
+2818,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2824,
+"output.tcp.open: not 8"
+],
+[
+2826,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2827,
+"output.tcp.open: not 9"
+],
+[
+2828,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2829,
+"output.tcp.open: not 65535"
+],
+[
+2831,
+"output.tcp.open: not 4"
+],
+[
+2832,
+"output.tcp.open: not 3"
+],
+[
+2834,
+"output.tcp.open: not 9"
+],
+[
+2836,
+"output.tcp.open: not 65529"
+],
+[
+2838,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2842,
+"output.tcp.open: not 24324"
+],
+[
+2843,
+"output.tcp.open: not 6"
+],
+[
+2845,
+"output.tcp.open: not 7"
+],
+[
+2848,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2849,
+"output.tcp.open: not 2"
+],
+[
+2850,
+"output.tcp.open: not 10"
+],
+[
+2851,
+"output.tcp.open: not 65534"
+],
+[
+2852,
+"output.tcp.open: not 7"
+],
+[
+2856,
+"output.tcp.open: not 8"
+],
+[
+2861,
+"output.tcp.open: not 8"
+],
+[
+2863,
+"output.tcp.open: not 9"
+],
+[
+2867,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2868,
+"output.tcp.ranges[0].limit: NoneType expected"
+],
+[
+2869,
+"output.tcp.open: not 5"
+],
+[
+2870,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2872,
+"output.tcp.open: not 8"
+],
+[
+2875,
+"output.tcp.open: not 4"
+],
+[
+2880,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2886,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2889,
+"output.udp.open: not 0"
+],
+[
+2890,
+"output.tcp.open: not 3"
+],
+[
+2891,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2894,
+"output.tcp.open: not 10"
+],
+[
+2897,
+"output.tcp.open: not 65531"
+],
+[
+2898,
+"output.udp.open: not 62223"
+],
+[
+2899,
+"output.tcp.open: not 14"
+],
+[
+2902,
+"output.tcp.open: not 2"
+],
+[
+2903,
+"output.tcp.open: not 1"
+],
+[
+2905,
+"output.tcp.open: not 65535"
+],
+[
+2906,
+"output.tcp.open: not 65532"
+],
+[
+2907,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2910,
+"output.tcp.open: not 1"
+],
+[
+2911,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2913,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2915,
+"output.tcp.open: not 3"
+],
+[
+2917,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2919,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2920,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2921,
+"output.udp.open: not 1"
+],
+[
+2923,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2924,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2925,
+"output.tcp.open: not 2"
+],
+[
+2928,
+"output.tcp.open: not 65531"
+],
+[
+2929,
+"output.tcp.open: not 4"
+],
+[
+2931,
+"output.tcp.open: not 8"
+],
+[
+2933,
+"output.tcp.open: not 65531"
+],
+[
+2934,
+"output.tcp.open: not 6"
+],
+[
+2935,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2937,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2940,
+"output.tcp.open: not 16"
+],
+[
+2942,
+"output.tcp.open: not 65534"
+],
+[
+2943,
+"output.tcp.open: not 65532"
+],
+[
+2945,
+"output.tcp.open: not 3"
+],
+[
+2946,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2947,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2949,
+"output.udp.open: not 2"
+],
+[
+2950,
+"output.tcp.open: not 6"
+],
+[
+2951,
+"output.udp.open: not 1"
+],
+[
+2952,
+"output.tcp.open: not 5"
+],
+[
+2954,
+"output.tcp.open: not 8"
+],
+[
+2958,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2959,
+"output.tcp.ranges[2].rule: not 6"
+],
+[
+2960,
+"output.tcp.open: not 5"
+],
+[
+2961,
+"output.tcp.open: not 6"
+],
+[
+2962,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2964,
+"output.tcp.open: not 65530"
+],
+[
+2966,
+"output.tcp.open: not 1"
+],
+[
+2967,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2969,
+"output.tcp.open: not 8"
+],
+[
+2974,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2975,
+"output.tcp.open: not 37097"
+],
+[
+2976,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2978,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2980,
+"output.tcp.open: not 63254"
+],
+[
+2981,
+"output.udp.open: not 65534"
+],
+[
+2982,
+"output.tcp.open: not 65532"
+],
+[
+2985,
+"output.tcp.open: not 4"
+],
+[
+2986,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2987,
+"output.tcp.open: not 4"
+],
+[
+2990,
+"output.tcp.open: not 4"
+],
+[
+2992,
+"output.tcp.open: not 1"
+],
+[
+2994,
+"output.udp.ranges: 1 entries expected"
+],
+[
+2995,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2997,
+"output.tcp.open: not 6"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+}
+}

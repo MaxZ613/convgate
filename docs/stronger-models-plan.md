@@ -1,6 +1,6 @@
 # Plan: do the same tests miss more of a stronger model's wrong answers?
 
-Status: step 1 approved by the user on 2026-12-26 (360 calls, about $8, capped at $15). The user starts the calls. Step 2 is not approved.
+Status: step 1 done on 2026-12-26: Haiku 5.5 and Sonnet 5 go on, Sonnet 4.6 doesn't. Step 2 is not approved yet.
 
 ## The question
 
@@ -31,6 +31,19 @@ thinking are no longer mixed up.
 
 **Go on** with a model that has at least 20 wrong solutions in at least 6 tasks. **If no model has,** stop and report that. Harder tasks would then be the only way, and
 building them is a separate decision.
+
+## Step 1's result (2026-12-26)
+
+All 360 replies were complete and usable; they cost $9.08. `python -m convgate.stronger check` gives:
+
+| Model, thinking off | Wrong solutions | In how many of 24 tasks | Rule |
+|---|---|---|---|
+| Haiku 5.5 | 29 of 120 | 12 | go on |
+| Sonnet 4.6 | 18 of 120 | 8 | too few |
+| Sonnet 5 | 35 of 120 | 13 | go on |
+
+No grader has been run on them, so nothing here answers the question yet. In a few tasks a model got all 5 wrong; those get read by hand first, to
+make sure the solutions and not our spec are at fault.
 
 ## Step 2: only if step 1 finds enough
 

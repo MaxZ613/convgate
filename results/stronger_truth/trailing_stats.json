@@ -1,0 +1,11272 @@
+{
+"claude-haiku-5-5/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/04": {
+"verdict": "wrong",
+"failures": [
+[
+3,
+"entry 0: samples is not 5"
+],
+[
+5,
+"entry 3: missing is not 2"
+],
+[
+13,
+"entry 0: samples is not 4"
+],
+[
+14,
+"entry 2: samples is not 3"
+],
+[
+15,
+"entry 0: samples is not 1"
+],
+[
+17,
+"entry 0: samples is not 2"
+],
+[
+24,
+"entry 2: samples is not 4"
+],
+[
+25,
+"entry 0: samples is not 2"
+],
+[
+28,
+"entry 0: samples is not 3"
+],
+[
+31,
+"entry 0: samples is not 2"
+],
+[
+32,
+"entry 2: samples is not 1"
+],
+[
+33,
+"entry 7: samples is not 2"
+],
+[
+36,
+"entry 0: samples is not 1"
+],
+[
+38,
+"entry 6: samples is not 1"
+],
+[
+40,
+"entry 1: samples is not 5"
+],
+[
+45,
+"entry 2: samples is not 2"
+],
+[
+50,
+"entry 0: samples is not 1"
+],
+[
+51,
+"entry 0: samples is not 1"
+],
+[
+52,
+"entry 0: samples is not 1"
+],
+[
+55,
+"entry 0: samples is not 1"
+],
+[
+62,
+"entry 0: samples is not 9"
+],
+[
+63,
+"entry 0: samples is not 3"
+],
+[
+71,
+"entry 0: samples is not 2"
+],
+[
+73,
+"entry 0: samples is not 6"
+],
+[
+77,
+"entry 2: samples is not 4"
+],
+[
+81,
+"entry 0: samples is not 5"
+],
+[
+89,
+"entry 1: samples is not 1"
+],
+[
+97,
+"entry 0: samples is not 1"
+],
+[
+101,
+"entry 0: samples is not 3"
+],
+[
+103,
+"entry 0: samples is not 1"
+],
+[
+106,
+"entry 0: samples is not 1"
+],
+[
+111,
+"entry 0: samples is not 2"
+],
+[
+114,
+"entry 2: samples is not 8"
+],
+[
+116,
+"entry 0: samples is not 3"
+],
+[
+117,
+"entry 1: samples is not 1"
+],
+[
+123,
+"entry 14: samples is not 8"
+],
+[
+129,
+"entry 1: missing is not 3"
+],
+[
+132,
+"entry 0: samples is not 2"
+],
+[
+145,
+"entry 0: samples is not 2"
+],
+[
+149,
+"entry 0: samples is not 1"
+],
+[
+156,
+"entry 0: samples is not 6"
+],
+[
+158,
+"entry 0: samples is not 1"
+],
+[
+160,
+"entry 1: samples is not 1"
+],
+[
+164,
+"entry 3: samples is not 1"
+],
+[
+175,
+"entry 2: samples is not 1"
+],
+[
+177,
+"entry 0: samples is not 1"
+],
+[
+179,
+"entry 0: samples is not 2"
+],
+[
+182,
+"entry 0: samples is not 1"
+],
+[
+189,
+"entry 2: samples is not 3"
+],
+[
+191,
+"entry 0: samples is not 2"
+],
+[
+193,
+"entry 0: samples is not 6"
+],
+[
+195,
+"entry 2: samples is not 2"
+],
+[
+213,
+"entry 0: samples is not 2"
+],
+[
+216,
+"entry 0: samples is not 1"
+],
+[
+217,
+"entry 0: samples is not 3"
+],
+[
+224,
+"entry 2: samples is not 8"
+],
+[
+230,
+"entry 0: samples is not 2"
+],
+[
+232,
+"entry 0: samples is not 4"
+],
+[
+235,
+"entry 0: samples is not 5"
+],
+[
+237,
+"entry 0: samples is not 1"
+],
+[
+239,
+"entry 0: samples is not 1"
+],
+[
+240,
+"entry 0: samples is not 5"
+],
+[
+241,
+"entry 0: samples is not 3"
+],
+[
+247,
+"entry 2: samples is not 4"
+],
+[
+248,
+"entry 0: samples is not 4"
+],
+[
+250,
+"entry 4: samples is not 4"
+],
+[
+257,
+"entry 0: samples is not 3"
+],
+[
+260,
+"entry 0: samples is not 5"
+],
+[
+262,
+"entry 0: samples is not 3"
+],
+[
+276,
+"entry 0: samples is not 74"
+],
+[
+282,
+"entry 4: samples is not 6"
+],
+[
+283,
+"entry 2: samples is not 4"
+],
+[
+290,
+"entry 0: samples is not 4"
+],
+[
+292,
+"entry 0: samples is not 2"
+],
+[
+297,
+"entry 0: samples is not 4"
+],
+[
+307,
+"entry 0: samples is not 5"
+],
+[
+310,
+"entry 0: samples is not 3"
+],
+[
+316,
+"entry 0: samples is not 3"
+],
+[
+318,
+"entry 6: samples is not 9"
+],
+[
+320,
+"entry 0: samples is not 3"
+],
+[
+322,
+"entry 0: samples is not 5"
+],
+[
+324,
+"entry 1: samples is not 4"
+],
+[
+328,
+"entry 0: samples is not 8"
+],
+[
+331,
+"entry 0: samples is not 3"
+],
+[
+332,
+"entry 0: samples is not 7"
+],
+[
+343,
+"entry 4: samples is not 1"
+],
+[
+345,
+"entry 0: samples is not 4"
+],
+[
+347,
+"entry 3: samples is not 1"
+],
+[
+349,
+"entry 0: samples is not 1"
+],
+[
+352,
+"entry 0: samples is not 4"
+],
+[
+357,
+"entry 0: samples is not 1"
+],
+[
+365,
+"entry 4: samples is not 3"
+],
+[
+367,
+"entry 7: samples is not 2"
+],
+[
+370,
+"entry 4: samples is not 10"
+],
+[
+374,
+"entry 0: samples is not 5"
+],
+[
+377,
+"entry 0: samples is not 5"
+],
+[
+379,
+"entry 0: samples is not 5"
+],
+[
+380,
+"entry 0: samples is not 1"
+],
+[
+391,
+"entry 0: samples is not 26"
+],
+[
+400,
+"entry 0: samples is not 1"
+],
+[
+403,
+"entry 0: samples is not 2"
+],
+[
+407,
+"entry 0: samples is not 2"
+],
+[
+409,
+"entry 0: samples is not 4"
+],
+[
+413,
+"entry 0: samples is not 6"
+],
+[
+420,
+"entry 0: samples is not 1"
+],
+[
+422,
+"entry 3: samples is not 5"
+],
+[
+427,
+"entry 2: samples is not 2"
+],
+[
+429,
+"entry 0: samples is not 4"
+],
+[
+431,
+"entry 1: samples is not 2"
+],
+[
+435,
+"entry 0: samples is not 4"
+],
+[
+447,
+"entry 2: samples is not 1"
+],
+[
+449,
+"entry 0: samples is not 1"
+],
+[
+455,
+"entry 35: samples is not 3"
+],
+[
+457,
+"entry 3: samples is not 6"
+],
+[
+458,
+"entry 5: samples is not 1"
+],
+[
+464,
+"entry 22: samples is not 4"
+],
+[
+467,
+"entry 0: samples is not 8"
+],
+[
+473,
+"entry 0: samples is not 3"
+],
+[
+474,
+"entry 0: samples is not 2"
+],
+[
+476,
+"entry 7: samples is not 1"
+],
+[
+479,
+"entry 2: samples is not 3"
+],
+[
+482,
+"entry 0: samples is not 5"
+],
+[
+483,
+"entry 0: samples is not 6"
+],
+[
+488,
+"entry 0: samples is not 1"
+],
+[
+490,
+"entry 1: samples is not 3"
+],
+[
+491,
+"entry 1: samples is not 7"
+],
+[
+493,
+"entry 0: samples is not 3"
+],
+[
+494,
+"entry 0: samples is not 3"
+],
+[
+495,
+"entry 0: samples is not 1"
+],
+[
+497,
+"entry 0: samples is not 2"
+],
+[
+499,
+"entry 0: samples is not 2"
+],
+[
+500,
+"entry 0: samples is not 4"
+],
+[
+507,
+"entry 0: samples is not 3"
+],
+[
+521,
+"entry 0: samples is not 2"
+],
+[
+523,
+"entry 0: samples is not 5"
+],
+[
+524,
+"entry 0: samples is not 7"
+],
+[
+546,
+"entry 0: samples is not 2"
+],
+[
+560,
+"entry 0: samples is not 2"
+],
+[
+561,
+"entry 0: samples is not 2"
+],
+[
+569,
+"entry 2: samples is not 5"
+],
+[
+570,
+"entry 0: samples is not 1"
+],
+[
+576,
+"entry 19: samples is not 1"
+],
+[
+578,
+"entry 0: samples is not 11"
+],
+[
+583,
+"entry 2: samples is not 6"
+],
+[
+585,
+"entry 0: samples is not 3"
+],
+[
+601,
+"entry 0: samples is not 1"
+],
+[
+606,
+"entry 0: samples is not 1"
+],
+[
+610,
+"entry 0: samples is not 2"
+],
+[
+621,
+"entry 0: samples is not 2"
+],
+[
+623,
+"entry 0: samples is not 4"
+],
+[
+626,
+"entry 0: samples is not 1"
+],
+[
+630,
+"entry 0: samples is not 4"
+],
+[
+637,
+"entry 0: samples is not 1"
+],
+[
+645,
+"entry 8: samples is not 2"
+],
+[
+647,
+"entry 2: missing is not 0"
+],
+[
+651,
+"entry 0: samples is not 4"
+],
+[
+652,
+"entry 1: samples is not 1"
+],
+[
+655,
+"entry 80: samples is not 20"
+],
+[
+656,
+"entry 0: samples is not 1"
+],
+[
+658,
+"entry 0: samples is not 3"
+],
+[
+664,
+"entry 3: samples is not 4"
+],
+[
+670,
+"entry 0: samples is not 2"
+],
+[
+673,
+"entry 2: samples is not 2"
+],
+[
+675,
+"entry 0: samples is not 3"
+],
+[
+680,
+"entry 3: samples is not 1"
+],
+[
+688,
+"entry 3: samples is not 2"
+],
+[
+692,
+"entry 0: samples is not 2"
+],
+[
+695,
+"entry 0: samples is not 9"
+],
+[
+701,
+"entry 0: samples is not 1"
+],
+[
+702,
+"entry 0: samples is not 3"
+],
+[
+704,
+"entry 0: samples is not 3"
+],
+[
+705,
+"entry 1: samples is not 3"
+],
+[
+711,
+"entry 0: samples is not 2"
+],
+[
+713,
+"entry 0: samples is not 2"
+],
+[
+714,
+"entry 1: samples is not 1"
+],
+[
+719,
+"entry 0: samples is not 2"
+],
+[
+722,
+"entry 0: samples is not 2"
+],
+[
+727,
+"entry 1: samples is not 4"
+],
+[
+728,
+"entry 0: samples is not 3"
+],
+[
+729,
+"entry 2: samples is not 4"
+],
+[
+730,
+"entry 0: samples is not 9"
+],
+[
+731,
+"entry 0: samples is not 6"
+],
+[
+732,
+"entry 0: samples is not 2"
+],
+[
+733,
+"entry 0: samples is not 1"
+],
+[
+743,
+"entry 0: samples is not 6"
+],
+[
+748,
+"entry 0: samples is not 2"
+],
+[
+749,
+"entry 1: samples is not 3"
+],
+[
+752,
+"entry 0: samples is not 2"
+],
+[
+753,
+"entry 0: samples is not 3"
+],
+[
+757,
+"entry 0: samples is not 4"
+],
+[
+759,
+"entry 0: samples is not 5"
+],
+[
+767,
+"entry 0: samples is not 2"
+],
+[
+768,
+"entry 0: samples is not 3"
+],
+[
+772,
+"entry 6: samples is not 9"
+],
+[
+774,
+"entry 9: samples is not 4"
+],
+[
+784,
+"entry 0: samples is not 2"
+],
+[
+785,
+"entry 1: samples is not 3"
+],
+[
+787,
+"entry 0: samples is not 4"
+],
+[
+793,
+"entry 0: samples is not 2"
+],
+[
+794,
+"entry 0: samples is not 5"
+],
+[
+796,
+"entry 0: samples is not 7"
+],
+[
+797,
+"entry 0: samples is not 2"
+],
+[
+799,
+"entry 0: samples is not 2"
+],
+[
+800,
+"entry 0: samples is not 1"
+],
+[
+803,
+"entry 0: samples is not 3"
+],
+[
+805,
+"entry 0: samples is not 3"
+],
+[
+811,
+"entry 9: samples is not 4"
+],
+[
+812,
+"entry 3: samples is not 2"
+],
+[
+813,
+"entry 53: samples is not 1"
+],
+[
+816,
+"entry 3: missing is not 1"
+],
+[
+817,
+"entry 0: samples is not 3"
+],
+[
+839,
+"entry 0: samples is not 12"
+],
+[
+849,
+"entry 8: samples is not 2"
+],
+[
+851,
+"entry 0: samples is not 4"
+],
+[
+852,
+"entry 0: samples is not 5"
+],
+[
+854,
+"entry 0: samples is not 7"
+],
+[
+855,
+"entry 0: samples is not 1"
+],
+[
+858,
+"entry 0: samples is not 1"
+],
+[
+861,
+"entry 3: samples is not 1"
+],
+[
+865,
+"entry 4: samples is not 1"
+],
+[
+866,
+"entry 0: samples is not 7"
+],
+[
+868,
+"entry 0: samples is not 2"
+],
+[
+874,
+"entry 0: samples is not 3"
+],
+[
+880,
+"entry 3: samples is not 4"
+],
+[
+881,
+"entry 0: samples is not 3"
+],
+[
+883,
+"entry 0: samples is not 4"
+],
+[
+886,
+"entry 0: samples is not 7"
+],
+[
+888,
+"entry 0: samples is not 2"
+],
+[
+889,
+"entry 1: samples is not 2"
+],
+[
+890,
+"entry 0: samples is not 1"
+],
+[
+893,
+"entry 0: samples is not 3"
+],
+[
+895,
+"entry 5: samples is not 1"
+],
+[
+897,
+"entry 0: missing is not 1"
+],
+[
+915,
+"entry 0: samples is not 2"
+],
+[
+920,
+"entry 1: samples is not 1"
+],
+[
+927,
+"entry 5: samples is not 5"
+],
+[
+935,
+"entry 0: samples is not 2"
+],
+[
+938,
+"entry 4: samples is not 2"
+],
+[
+941,
+"entry 2: samples is not 1"
+],
+[
+949,
+"entry 0: samples is not 5"
+],
+[
+955,
+"entry 0: samples is not 2"
+],
+[
+958,
+"entry 0: samples is not 1"
+],
+[
+962,
+"entry 8: samples is not 3"
+],
+[
+972,
+"entry 1: samples is not 3"
+],
+[
+973,
+"entry 0: samples is not 1"
+],
+[
+974,
+"entry 1: samples is not 1"
+],
+[
+975,
+"entry 0: samples is not 11"
+],
+[
+977,
+"entry 0: samples is not 3"
+],
+[
+979,
+"entry 3: samples is not 1"
+],
+[
+994,
+"entry 0: samples is not 2"
+],
+[
+995,
+"entry 0: samples is not 3"
+],
+[
+996,
+"entry 0: samples is not 1"
+],
+[
+998,
+"entry 0: samples is not 7"
+],
+[
+1008,
+"entry 0: samples is not 6"
+],
+[
+1011,
+"entry 2: samples is not 3"
+],
+[
+1018,
+"entry 0: samples is not 15"
+],
+[
+1021,
+"entry 0: samples is not 3"
+],
+[
+1024,
+"entry 91: samples is not 1"
+],
+[
+1025,
+"entry 0: samples is not 1"
+],
+[
+1029,
+"entry 0: samples is not 7"
+],
+[
+1033,
+"entry 0: missing is not 3"
+],
+[
+1034,
+"entry 0: samples is not 4"
+],
+[
+1037,
+"entry 0: samples is not 2"
+],
+[
+1050,
+"entry 0: samples is not 3"
+],
+[
+1057,
+"entry 3: samples is not 2"
+],
+[
+1058,
+"entry 0: samples is not 3"
+],
+[
+1060,
+"entry 2: samples is not 1"
+],
+[
+1064,
+"entry 0: missing is not 1"
+],
+[
+1065,
+"entry 0: samples is not 1"
+],
+[
+1076,
+"entry 2: samples is not 5"
+],
+[
+1084,
+"entry 0: samples is not 5"
+],
+[
+1085,
+"entry 0: samples is not 6"
+],
+[
+1089,
+"entry 0: samples is not 3"
+],
+[
+1090,
+"entry 0: samples is not 2"
+],
+[
+1092,
+"entry 0: samples is not 1"
+],
+[
+1096,
+"entry 0: samples is not 3"
+],
+[
+1097,
+"entry 0: samples is not 1"
+],
+[
+1099,
+"entry 0: samples is not 3"
+],
+[
+1101,
+"entry 0: samples is not 3"
+],
+[
+1105,
+"entry 4: samples is not 4"
+],
+[
+1111,
+"entry 0: samples is not 27"
+],
+[
+1118,
+"entry 0: samples is not 3"
+],
+[
+1120,
+"entry 0: samples is not 2"
+],
+[
+1124,
+"entry 0: samples is not 1"
+],
+[
+1131,
+"entry 0: samples is not 6"
+],
+[
+1134,
+"entry 0: samples is not 2"
+],
+[
+1137,
+"entry 9: samples is not 3"
+],
+[
+1141,
+"entry 0: samples is not 4"
+],
+[
+1148,
+"entry 15: samples is not 9"
+],
+[
+1151,
+"entry 0: samples is not 3"
+],
+[
+1158,
+"entry 29: samples is not 2"
+],
+[
+1159,
+"entry 0: samples is not 4"
+],
+[
+1160,
+"entry 0: samples is not 5"
+],
+[
+1162,
+"entry 0: samples is not 1"
+],
+[
+1165,
+"entry 0: samples is not 4"
+],
+[
+1180,
+"entry 0: samples is not 6"
+],
+[
+1181,
+"entry 4: samples is not 1"
+],
+[
+1191,
+"entry 6: samples is not 5"
+],
+[
+1193,
+"entry 4: samples is not 3"
+],
+[
+1195,
+"entry 0: samples is not 4"
+],
+[
+1198,
+"entry 2: samples is not 4"
+],
+[
+1201,
+"entry 0: samples is not 1"
+],
+[
+1205,
+"entry 0: samples is not 3"
+],
+[
+1212,
+"entry 3: samples is not 4"
+],
+[
+1214,
+"entry 1: samples is not 2"
+],
+[
+1226,
+"entry 8: samples is not 3"
+],
+[
+1230,
+"entry 0: samples is not 1"
+],
+[
+1234,
+"entry 0: samples is not 5"
+],
+[
+1235,
+"entry 0: samples is not 1"
+],
+[
+1238,
+"entry 0: samples is not 2"
+],
+[
+1246,
+"entry 0: samples is not 3"
+],
+[
+1247,
+"entry 0: samples is not 2"
+],
+[
+1250,
+"entry 1: samples is not 2"
+],
+[
+1254,
+"entry 1: samples is not 4"
+],
+[
+1255,
+"entry 0: samples is not 7"
+],
+[
+1261,
+"entry 0: samples is not 3"
+],
+[
+1264,
+"entry 0: samples is not 1"
+],
+[
+1267,
+"entry 0: samples is not 3"
+],
+[
+1276,
+"entry 0: samples is not 1"
+],
+[
+1284,
+"entry 0: samples is not 7"
+],
+[
+1285,
+"entry 0: samples is not 6"
+],
+[
+1288,
+"entry 1: samples is not 3"
+],
+[
+1290,
+"entry 2: samples is not 2"
+],
+[
+1293,
+"entry 0: samples is not 2"
+],
+[
+1295,
+"entry 0: samples is not 4"
+],
+[
+1298,
+"entry 0: missing is not 1"
+],
+[
+1302,
+"entry 1: samples is not 5"
+],
+[
+1308,
+"entry 0: samples is not 1"
+],
+[
+1310,
+"entry 0: samples is not 5"
+],
+[
+1313,
+"entry 8: samples is not 3"
+],
+[
+1320,
+"entry 9: samples is not 2"
+],
+[
+1322,
+"entry 0: samples is not 5"
+],
+[
+1323,
+"entry 6: samples is not 2"
+],
+[
+1330,
+"entry 0: samples is not 4"
+],
+[
+1335,
+"entry 0: samples is not 1"
+],
+[
+1337,
+"entry 0: missing is not 0"
+],
+[
+1341,
+"entry 3: samples is not 3"
+],
+[
+1345,
+"entry 0: samples is not 2"
+],
+[
+1347,
+"entry 0: missing is not 3"
+],
+[
+1349,
+"entry 0: samples is not 3"
+],
+[
+1353,
+"entry 3: samples is not 5"
+],
+[
+1356,
+"entry 7: samples is not 2"
+],
+[
+1357,
+"entry 0: samples is not 2"
+],
+[
+1359,
+"entry 0: samples is not 1"
+],
+[
+1360,
+"entry 0: samples is not 5"
+],
+[
+1361,
+"entry 0: samples is not 1"
+],
+[
+1362,
+"entry 2: missing is not 2"
+],
+[
+1366,
+"entry 1: samples is not 5"
+],
+[
+1369,
+"entry 0: samples is not 2"
+],
+[
+1370,
+"entry 1: samples is not 4"
+],
+[
+1371,
+"entry 0: samples is not 3"
+],
+[
+1372,
+"entry 0: samples is not 4"
+],
+[
+1373,
+"entry 0: samples is not 5"
+],
+[
+1375,
+"entry 0: samples is not 2"
+],
+[
+1383,
+"entry 3: samples is not 4"
+],
+[
+1385,
+"entry 0: samples is not 3"
+],
+[
+1386,
+"entry 0: samples is not 3"
+],
+[
+1387,
+"entry 70: samples is not 13"
+],
+[
+1391,
+"entry 3: samples is not 4"
+],
+[
+1400,
+"entry 3: samples is not 2"
+],
+[
+1401,
+"entry 7: samples is not 1"
+],
+[
+1409,
+"entry 1: samples is not 9"
+],
+[
+1414,
+"entry 0: samples is not 3"
+],
+[
+1417,
+"entry 1: samples is not 3"
+],
+[
+1419,
+"entry 0: samples is not 2"
+],
+[
+1423,
+"entry 1: samples is not 3"
+],
+[
+1424,
+"entry 0: samples is not 6"
+],
+[
+1425,
+"entry 0: samples is not 5"
+],
+[
+1427,
+"entry 0: samples is not 7"
+],
+[
+1429,
+"entry 0: samples is not 2"
+],
+[
+1445,
+"entry 0: samples is not 8"
+],
+[
+1446,
+"entry 1: samples is not 6"
+],
+[
+1453,
+"entry 0: samples is not 4"
+],
+[
+1455,
+"entry 4: samples is not 2"
+],
+[
+1457,
+"entry 0: samples is not 2"
+],
+[
+1461,
+"entry 0: samples is not 3"
+],
+[
+1473,
+"entry 0: samples is not 2"
+],
+[
+1476,
+"entry 0: samples is not 6"
+],
+[
+1477,
+"entry 1: samples is not 3"
+],
+[
+1480,
+"entry 0: samples is not 1"
+],
+[
+1484,
+"entry 8: samples is not 3"
+],
+[
+1488,
+"entry 0: missing is not 1"
+],
+[
+1491,
+"entry 0: samples is not 4"
+],
+[
+1492,
+"entry 0: samples is not 2"
+],
+[
+1494,
+"entry 1: samples is not 3"
+],
+[
+1500,
+"entry 0: samples is not 2"
+],
+[
+1504,
+"entry 0: missing is not 1"
+],
+[
+1505,
+"entry 0: samples is not 5"
+],
+[
+1506,
+"entry 0: samples is not 1"
+],
+[
+1509,
+"entry 0: samples is not 4"
+],
+[
+1516,
+"entry 0: samples is not 9"
+],
+[
+1517,
+"entry 0: samples is not 3"
+],
+[
+1520,
+"entry 0: samples is not 1"
+],
+[
+1532,
+"entry 4: samples is not 2"
+],
+[
+1538,
+"entry 0: samples is not 4"
+],
+[
+1544,
+"entry 0: samples is not 1"
+],
+[
+1554,
+"entry 0: samples is not 3"
+],
+[
+1555,
+"entry 0: samples is not 3"
+],
+[
+1559,
+"entry 0: samples is not 1"
+],
+[
+1564,
+"entry 9: samples is not 4"
+],
+[
+1568,
+"entry 1: samples is not 4"
+],
+[
+1569,
+"entry 0: samples is not 9"
+],
+[
+1570,
+"entry 0: samples is not 1"
+],
+[
+1573,
+"entry 0: samples is not 3"
+],
+[
+1576,
+"entry 0: samples is not 125"
+],
+[
+1577,
+"entry 3: samples is not 3"
+],
+[
+1579,
+"entry 4: samples is not 2"
+],
+[
+1580,
+"entry 2: samples is not 1"
+],
+[
+1582,
+"entry 0: samples is not 1"
+],
+[
+1583,
+"entry 0: missing is not 2"
+],
+[
+1595,
+"entry 0: samples is not 7"
+],
+[
+1599,
+"entry 0: samples is not 7"
+],
+[
+1604,
+"entry 0: samples is not 2"
+],
+[
+1609,
+"entry 0: samples is not 3"
+],
+[
+1610,
+"entry 6: samples is not 3"
+],
+[
+1611,
+"entry 13: samples is not 3"
+],
+[
+1614,
+"entry 0: samples is not 4"
+],
+[
+1615,
+"entry 1: samples is not 2"
+],
+[
+1635,
+"entry 3: samples is not 9"
+],
+[
+1641,
+"entry 1: samples is not 4"
+],
+[
+1642,
+"entry 0: samples is not 4"
+],
+[
+1645,
+"entry 0: samples is not 6"
+],
+[
+1651,
+"entry 0: samples is not 3"
+],
+[
+1658,
+"entry 0: samples is not 5"
+],
+[
+1659,
+"entry 1: samples is not 4"
+],
+[
+1661,
+"entry 0: samples is not 1"
+],
+[
+1670,
+"entry 0: samples is not 2"
+],
+[
+1674,
+"entry 3: samples is not 3"
+],
+[
+1677,
+"entry 2: samples is not 3"
+],
+[
+1683,
+"entry 171: samples is not 3"
+],
+[
+1685,
+"entry 0: samples is not 2"
+],
+[
+1690,
+"entry 4: samples is not 5"
+],
+[
+1691,
+"entry 0: samples is not 1"
+],
+[
+1701,
+"entry 0: samples is not 7"
+],
+[
+1703,
+"entry 1: samples is not 7"
+],
+[
+1707,
+"entry 0: samples is not 4"
+],
+[
+1713,
+"entry 0: samples is not 3"
+],
+[
+1715,
+"entry 0: samples is not 4"
+],
+[
+1717,
+"entry 0: samples is not 1"
+],
+[
+1727,
+"entry 0: samples is not 3"
+],
+[
+1730,
+"entry 8: samples is not 1"
+],
+[
+1731,
+"entry 0: samples is not 1"
+],
+[
+1732,
+"entry 0: samples is not 2"
+],
+[
+1736,
+"entry 0: samples is not 2"
+],
+[
+1737,
+"entry 0: samples is not 3"
+],
+[
+1740,
+"entry 4: samples is not 1"
+],
+[
+1742,
+"entry 0: samples is not 1"
+],
+[
+1749,
+"entry 2: samples is not 5"
+],
+[
+1751,
+"entry 0: samples is not 2"
+],
+[
+1753,
+"entry 0: samples is not 3"
+],
+[
+1757,
+"entry 0: samples is not 2"
+],
+[
+1765,
+"entry 0: samples is not 1"
+],
+[
+1784,
+"entry 124: samples is not 9"
+],
+[
+1789,
+"entry 0: samples is not 1"
+],
+[
+1792,
+"entry 0: samples is not 3"
+],
+[
+1795,
+"entry 2: samples is not 1"
+],
+[
+1798,
+"entry 0: samples is not 1"
+],
+[
+1801,
+"entry 0: samples is not 1"
+],
+[
+1806,
+"entry 0: samples is not 1"
+],
+[
+1808,
+"entry 3: samples is not 5"
+],
+[
+1811,
+"entry 0: samples is not 1"
+],
+[
+1818,
+"entry 0: samples is not 3"
+],
+[
+1819,
+"entry 0: samples is not 1"
+],
+[
+1822,
+"entry 0: samples is not 2"
+],
+[
+1824,
+"entry 0: samples is not 4"
+],
+[
+1827,
+"entry 7: samples is not 2"
+],
+[
+1829,
+"entry 174: samples is not 20"
+],
+[
+1831,
+"entry 2: samples is not 2"
+],
+[
+1841,
+"entry 0: samples is not 6"
+],
+[
+1844,
+"entry 0: samples is not 2"
+],
+[
+1845,
+"entry 3: samples is not 2"
+],
+[
+1848,
+"entry 0: samples is not 7"
+],
+[
+1854,
+"entry 4: samples is not 5"
+],
+[
+1856,
+"entry 0: samples is not 8"
+],
+[
+1862,
+"entry 0: samples is not 3"
+],
+[
+1864,
+"entry 2: samples is not 4"
+],
+[
+1866,
+"entry 0: samples is not 6"
+],
+[
+1868,
+"entry 1: samples is not 2"
+],
+[
+1869,
+"entry 3: missing is not 1"
+],
+[
+1870,
+"entry 1: missing is not 1"
+],
+[
+1871,
+"entry 0: samples is not 4"
+],
+[
+1872,
+"entry 0: missing is not 1"
+],
+[
+1874,
+"entry 0: samples is not 6"
+],
+[
+1878,
+"entry 4: samples is not 2"
+],
+[
+1888,
+"entry 2: samples is not 2"
+],
+[
+1894,
+"entry 4: samples is not 5"
+],
+[
+1899,
+"entry 0: samples is not 2"
+],
+[
+1918,
+"entry 0: missing is not 3"
+],
+[
+1933,
+"entry 0: samples is not 1"
+],
+[
+1942,
+"entry 0: samples is not 1"
+],
+[
+1946,
+"entry 0: samples is not 1"
+],
+[
+1948,
+"entry 0: samples is not 4"
+],
+[
+1957,
+"entry 0: samples is not 4"
+],
+[
+1966,
+"entry 0: samples is not 5"
+],
+[
+1972,
+"entry 1: samples is not 2"
+],
+[
+1973,
+"entry 0: samples is not 2"
+],
+[
+1981,
+"entry 0: samples is not 4"
+],
+[
+1982,
+"entry 0: samples is not 1"
+],
+[
+1984,
+"entry 0: samples is not 3"
+],
+[
+1988,
+"entry 0: samples is not 4"
+],
+[
+1997,
+"entry 1: samples is not 2"
+],
+[
+1999,
+"entry 2: samples is not 4"
+],
+[
+2001,
+"entry 0: samples is not 3"
+],
+[
+2004,
+"entry 1: samples is not 3"
+],
+[
+2008,
+"entry 18: samples is not 1"
+],
+[
+2010,
+"entry 0: samples is not 2"
+],
+[
+2014,
+"entry 0: samples is not 3"
+],
+[
+2018,
+"entry 2: samples is not 2"
+],
+[
+2025,
+"entry 7: samples is not 6"
+],
+[
+2028,
+"entry 0: samples is not 3"
+],
+[
+2032,
+"entry 0: samples is not 1"
+],
+[
+2035,
+"entry 4: samples is not 4"
+],
+[
+2036,
+"entry 1: samples is not 5"
+],
+[
+2041,
+"entry 0: samples is not 4"
+],
+[
+2043,
+"entry 3: samples is not 4"
+],
+[
+2044,
+"entry 2: samples is not 2"
+],
+[
+2047,
+"entry 0: samples is not 4"
+],
+[
+2048,
+"entry 0: samples is not 4"
+],
+[
+2053,
+"entry 0: samples is not 7"
+],
+[
+2057,
+"entry 0: samples is not 3"
+],
+[
+2059,
+"entry 0: samples is not 4"
+],
+[
+2066,
+"entry 0: samples is not 4"
+],
+[
+2067,
+"entry 3: samples is not 5"
+],
+[
+2074,
+"entry 2: samples is not 4"
+],
+[
+2077,
+"entry 0: samples is not 2"
+],
+[
+2083,
+"entry 4: samples is not 2"
+],
+[
+2086,
+"entry 2: samples is not 1"
+],
+[
+2088,
+"entry 0: samples is not 1"
+],
+[
+2093,
+"entry 0: samples is not 2"
+],
+[
+2095,
+"entry 0: samples is not 7"
+],
+[
+2105,
+"entry 0: samples is not 3"
+],
+[
+2114,
+"entry 57: samples is not 5"
+],
+[
+2118,
+"entry 3: samples is not 1"
+],
+[
+2119,
+"entry 0: samples is not 2"
+],
+[
+2122,
+"entry 0: samples is not 3"
+],
+[
+2125,
+"entry 1: samples is not 2"
+],
+[
+2127,
+"entry 0: samples is not 3"
+],
+[
+2131,
+"entry 7: samples is not 3"
+],
+[
+2133,
+"entry 4: samples is not 3"
+],
+[
+2136,
+"entry 0: samples is not 6"
+],
+[
+2139,
+"entry 0: samples is not 7"
+],
+[
+2141,
+"entry 0: samples is not 2"
+],
+[
+2144,
+"entry 0: samples is not 6"
+],
+[
+2166,
+"entry 0: samples is not 2"
+],
+[
+2167,
+"entry 0: samples is not 3"
+],
+[
+2168,
+"entry 1: samples is not 4"
+],
+[
+2169,
+"entry 0: samples is not 2"
+],
+[
+2172,
+"entry 0: samples is not 4"
+],
+[
+2175,
+"entry 2: samples is not 2"
+],
+[
+2178,
+"entry 0: samples is not 5"
+],
+[
+2179,
+"entry 0: missing is not 0"
+],
+[
+2181,
+"entry 2: samples is not 6"
+],
+[
+2183,
+"entry 5: samples is not 1"
+],
+[
+2189,
+"entry 0: samples is not 4"
+],
+[
+2194,
+"entry 0: samples is not 3"
+],
+[
+2197,
+"entry 0: samples is not 1"
+],
+[
+2203,
+"entry 0: samples is not 2"
+],
+[
+2209,
+"entry 0: samples is not 3"
+],
+[
+2210,
+"entry 1: samples is not 1"
+],
+[
+2220,
+"entry 25: samples is not 2"
+],
+[
+2224,
+"entry 31: samples is not 1"
+],
+[
+2225,
+"entry 3: samples is not 2"
+],
+[
+2227,
+"entry 0: samples is not 2"
+],
+[
+2232,
+"entry 2: samples is not 3"
+],
+[
+2245,
+"entry 0: samples is not 1"
+],
+[
+2246,
+"entry 0: samples is not 3"
+],
+[
+2247,
+"entry 3: samples is not 2"
+],
+[
+2248,
+"entry 0: samples is not 1"
+],
+[
+2250,
+"entry 0: missing is not 1"
+],
+[
+2262,
+"entry 0: samples is not 2"
+],
+[
+2267,
+"entry 10: samples is not 4"
+],
+[
+2268,
+"entry 0: samples is not 2"
+],
+[
+2272,
+"entry 0: samples is not 4"
+],
+[
+2273,
+"entry 6: samples is not 2"
+],
+[
+2275,
+"entry 0: samples is not 1"
+],
+[
+2276,
+"entry 2: samples is not 3"
+],
+[
+2278,
+"entry 0: samples is not 6"
+],
+[
+2280,
+"entry 0: samples is not 1"
+],
+[
+2282,
+"entry 2: samples is not 5"
+],
+[
+2285,
+"entry 0: samples is not 4"
+],
+[
+2286,
+"entry 0: samples is not 3"
+],
+[
+2291,
+"entry 0: samples is not 4"
+],
+[
+2293,
+"entry 0: samples is not 3"
+],
+[
+2295,
+"entry 49: samples is not 8"
+],
+[
+2296,
+"entry 0: samples is not 4"
+],
+[
+2298,
+"entry 0: samples is not 2"
+],
+[
+2301,
+"entry 0: samples is not 2"
+],
+[
+2303,
+"entry 0: missing is not 0"
+],
+[
+2306,
+"entry 0: samples is not 2"
+],
+[
+2308,
+"entry 0: samples is not 6"
+],
+[
+2310,
+"entry 0: samples is not 4"
+],
+[
+2312,
+"entry 0: samples is not 5"
+],
+[
+2322,
+"entry 1: samples is not 5"
+],
+[
+2323,
+"entry 0: samples is not 3"
+],
+[
+2324,
+"entry 0: samples is not 2"
+],
+[
+2325,
+"entry 5: samples is not 1"
+],
+[
+2327,
+"entry 0: samples is not 2"
+],
+[
+2335,
+"entry 0: samples is not 10"
+],
+[
+2348,
+"entry 0: samples is not 6"
+],
+[
+2349,
+"entry 0: samples is not 2"
+],
+[
+2350,
+"entry 0: samples is not 8"
+],
+[
+2365,
+"entry 0: samples is not 4"
+],
+[
+2369,
+"entry 0: samples is not 2"
+],
+[
+2370,
+"entry 0: samples is not 5"
+],
+[
+2374,
+"entry 0: samples is not 1"
+],
+[
+2384,
+"entry 2: samples is not 3"
+],
+[
+2389,
+"entry 0: samples is not 5"
+],
+[
+2395,
+"entry 2: samples is not 1"
+],
+[
+2396,
+"entry 0: samples is not 3"
+],
+[
+2398,
+"entry 0: samples is not 4"
+],
+[
+2400,
+"entry 0: samples is not 2"
+],
+[
+2418,
+"entry 0: samples is not 6"
+],
+[
+2421,
+"entry 0: samples is not 1"
+],
+[
+2423,
+"entry 0: samples is not 5"
+],
+[
+2433,
+"entry 0: samples is not 1"
+],
+[
+2438,
+"entry 0: samples is not 2"
+],
+[
+2442,
+"entry 3: samples is not 3"
+],
+[
+2449,
+"entry 1: samples is not 2"
+],
+[
+2455,
+"entry 0: samples is not 6"
+],
+[
+2456,
+"entry 0: samples is not 2"
+],
+[
+2458,
+"entry 0: samples is not 2"
+],
+[
+2462,
+"entry 6: samples is not 1"
+],
+[
+2467,
+"entry 0: samples is not 4"
+],
+[
+2468,
+"entry 0: samples is not 4"
+],
+[
+2469,
+"entry 6: samples is not 2"
+],
+[
+2471,
+"entry 0: missing is not 1"
+],
+[
+2474,
+"entry 2: samples is not 2"
+],
+[
+2479,
+"entry 0: samples is not 3"
+],
+[
+2483,
+"entry 0: samples is not 3"
+],
+[
+2490,
+"entry 0: samples is not 4"
+],
+[
+2492,
+"entry 0: samples is not 4"
+],
+[
+2495,
+"entry 0: samples is not 1"
+],
+[
+2496,
+"entry 2: samples is not 1"
+],
+[
+2500,
+"entry 8: samples is not 1"
+],
+[
+2505,
+"entry 0: samples is not 1"
+],
+[
+2508,
+"entry 0: samples is not 2"
+],
+[
+2510,
+"entry 0: samples is not 3"
+],
+[
+2512,
+"entry 0: samples is not 1"
+],
+[
+2515,
+"entry 0: samples is not 3"
+],
+[
+2516,
+"entry 0: samples is not 3"
+],
+[
+2527,
+"entry 4: samples is not 1"
+],
+[
+2533,
+"entry 1: samples is not 2"
+],
+[
+2541,
+"entry 0: samples is not 2"
+],
+[
+2542,
+"entry 49: samples is not 19"
+],
+[
+2544,
+"entry 5: samples is not 6"
+],
+[
+2550,
+"entry 2: samples is not 3"
+],
+[
+2552,
+"entry 0: samples is not 1"
+],
+[
+2556,
+"entry 0: samples is not 3"
+],
+[
+2561,
+"entry 0: samples is not 5"
+],
+[
+2564,
+"entry 0: samples is not 3"
+],
+[
+2567,
+"entry 0: samples is not 5"
+],
+[
+2570,
+"entry 1: samples is not 2"
+],
+[
+2573,
+"entry 1: samples is not 3"
+],
+[
+2577,
+"entry 1: samples is not 5"
+],
+[
+2588,
+"entry 1: samples is not 8"
+],
+[
+2593,
+"entry 0: samples is not 4"
+],
+[
+2598,
+"entry 1: samples is not 3"
+],
+[
+2601,
+"entry 4: samples is not 4"
+],
+[
+2603,
+"entry 3: samples is not 2"
+],
+[
+2605,
+"entry 0: samples is not 8"
+],
+[
+2607,
+"entry 5: samples is not 2"
+],
+[
+2612,
+"entry 0: samples is not 8"
+],
+[
+2620,
+"entry 0: samples is not 3"
+],
+[
+2622,
+"entry 2: samples is not 7"
+],
+[
+2623,
+"entry 0: samples is not 3"
+],
+[
+2624,
+"entry 0: samples is not 2"
+],
+[
+2625,
+"entry 0: samples is not 2"
+],
+[
+2628,
+"entry 14: samples is not 5"
+],
+[
+2629,
+"entry 3: samples is not 2"
+],
+[
+2636,
+"entry 3: samples is not 2"
+],
+[
+2637,
+"entry 0: samples is not 1"
+],
+[
+2639,
+"entry 0: samples is not 1"
+],
+[
+2643,
+"entry 0: samples is not 2"
+],
+[
+2649,
+"entry 0: samples is not 3"
+],
+[
+2654,
+"entry 1: samples is not 1"
+],
+[
+2657,
+"entry 0: samples is not 2"
+],
+[
+2659,
+"entry 0: samples is not 4"
+],
+[
+2660,
+"entry 0: samples is not 3"
+],
+[
+2676,
+"entry 1: samples is not 3"
+],
+[
+2680,
+"entry 0: samples is not 3"
+],
+[
+2688,
+"entry 0: samples is not 10"
+],
+[
+2689,
+"entry 1: samples is not 6"
+],
+[
+2699,
+"entry 0: samples is not 4"
+],
+[
+2705,
+"entry 2: samples is not 6"
+],
+[
+2709,
+"entry 0: samples is not 2"
+],
+[
+2712,
+"entry 1: samples is not 3"
+],
+[
+2713,
+"entry 0: samples is not 5"
+],
+[
+2714,
+"entry 0: samples is not 4"
+],
+[
+2716,
+"entry 0: samples is not 1"
+],
+[
+2720,
+"entry 0: samples is not 6"
+],
+[
+2727,
+"entry 0: samples is not 3"
+],
+[
+2728,
+"entry 0: samples is not 1"
+],
+[
+2731,
+"entry 0: samples is not 4"
+],
+[
+2734,
+"entry 1: samples is not 1"
+],
+[
+2735,
+"entry 0: samples is not 1"
+],
+[
+2739,
+"entry 0: samples is not 7"
+],
+[
+2748,
+"entry 1: samples is not 3"
+],
+[
+2750,
+"entry 0: samples is not 3"
+],
+[
+2754,
+"entry 0: samples is not 1"
+],
+[
+2758,
+"entry 0: samples is not 5"
+],
+[
+2759,
+"entry 0: samples is not 1"
+],
+[
+2762,
+"entry 0: samples is not 3"
+],
+[
+2764,
+"entry 4: samples is not 2"
+],
+[
+2768,
+"entry 1: samples is not 3"
+],
+[
+2770,
+"entry 3: missing is not 3"
+],
+[
+2771,
+"entry 1: samples is not 6"
+],
+[
+2787,
+"entry 0: samples is not 1"
+],
+[
+2789,
+"entry 0: samples is not 2"
+],
+[
+2798,
+"entry 0: samples is not 1"
+],
+[
+2804,
+"entry 0: samples is not 3"
+],
+[
+2813,
+"entry 0: samples is not 2"
+],
+[
+2814,
+"entry 3: samples is not 1"
+],
+[
+2819,
+"entry 1: samples is not 1"
+],
+[
+2823,
+"entry 2: samples is not 6"
+],
+[
+2824,
+"entry 0: samples is not 1"
+],
+[
+2830,
+"entry 0: samples is not 2"
+],
+[
+2831,
+"entry 1: samples is not 6"
+],
+[
+2840,
+"entry 0: samples is not 3"
+],
+[
+2852,
+"entry 0: samples is not 7"
+],
+[
+2856,
+"entry 3: samples is not 1"
+],
+[
+2859,
+"entry 0: samples is not 4"
+],
+[
+2863,
+"entry 0: samples is not 4"
+],
+[
+2868,
+"entry 0: samples is not 4"
+],
+[
+2869,
+"entry 0: samples is not 5"
+],
+[
+2870,
+"entry 0: samples is not 1"
+],
+[
+2871,
+"entry 0: samples is not 5"
+],
+[
+2876,
+"entry 0: samples is not 2"
+],
+[
+2882,
+"entry 5: samples is not 2"
+],
+[
+2884,
+"entry 9: samples is not 5"
+],
+[
+2887,
+"entry 0: samples is not 3"
+],
+[
+2888,
+"entry 0: samples is not 2"
+],
+[
+2890,
+"entry 128: samples is not 2"
+],
+[
+2900,
+"entry 0: samples is not 1"
+],
+[
+2904,
+"entry 3: samples is not 2"
+],
+[
+2906,
+"entry 1: samples is not 4"
+],
+[
+2907,
+"entry 0: samples is not 3"
+],
+[
+2912,
+"entry 0: samples is not 1"
+],
+[
+2914,
+"entry 0: samples is not 3"
+],
+[
+2918,
+"entry 0: samples is not 4"
+],
+[
+2924,
+"entry 0: samples is not 3"
+],
+[
+2927,
+"entry 12: samples is not 1"
+],
+[
+2937,
+"entry 1: samples is not 1"
+],
+[
+2940,
+"entry 1: samples is not 1"
+],
+[
+2941,
+"entry 3: samples is not 3"
+],
+[
+2944,
+"entry 1: samples is not 9"
+],
+[
+2945,
+"entry 46: samples is not 15"
+],
+[
+2948,
+"entry 11: samples is not 7"
+],
+[
+2951,
+"entry 2: samples is not 10"
+],
+[
+2957,
+"entry 0: samples is not 3"
+],
+[
+2959,
+"entry 0: samples is not 1"
+],
+[
+2960,
+"entry 0: samples is not 4"
+],
+[
+2964,
+"entry 3: missing is not 0"
+],
+[
+2965,
+"entry 0: samples is not 2"
+],
+[
+2968,
+"entry 0: samples is not 2"
+],
+[
+2969,
+"entry 2: samples is not 1"
+],
+[
+2970,
+"entry 1: samples is not 2"
+],
+[
+2978,
+"entry 0: samples is not 2"
+],
+[
+2983,
+"entry 0: samples is not 3"
+],
+[
+2985,
+"entry 0: samples is not 5"
+],
+[
+2989,
+"entry 0: samples is not 2"
+],
+[
+2990,
+"entry 3: samples is not 3"
+],
+[
+2991,
+"entry 0: samples is not 2"
+],
+[
+2993,
+"entry 2: samples is not 2"
+],
+[
+2994,
+"entry 3: samples is not 3"
+],
+[
+2996,
+"entry 0: samples is not 6"
+],
+[
+2997,
+"entry 4: samples is not 2"
+]
+],
+"not_run": 0
+},
+"claude-haiku-5-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/03": {
+"verdict": "wrong",
+"failures": [
+[
+1,
+"entry 4: mean is not -2"
+],
+[
+3,
+"entry 1: mean is not -1"
+],
+[
+4,
+"entry 0: mean is not 3"
+],
+[
+5,
+"entry 1: mean is not -5"
+],
+[
+9,
+"entry 2: mean is not -1"
+],
+[
+12,
+"entry 3: mean is not 0"
+],
+[
+13,
+"entry 5: mean is not -2"
+],
+[
+16,
+"entry 5: mean is not -2"
+],
+[
+21,
+"entry 8: mean is not -802677"
+],
+[
+24,
+"entry 2: mean is not 0"
+],
+[
+29,
+"entry 0: missing is not 1"
+],
+[
+31,
+"entry 0: mean is not 0"
+],
+[
+33,
+"entry 7: mean is not 0"
+],
+[
+34,
+"entry 15: mean is not -14"
+],
+[
+36,
+"entry 7: mean is not -1"
+],
+[
+40,
+"entry 5: mean is not 1"
+],
+[
+44,
+"entry 1: mean is not 0"
+],
+[
+46,
+"entry 37: mean is not 964467"
+],
+[
+50,
+"entry 1: mean is not -2"
+],
+[
+55,
+"entry 4: mean is not -5"
+],
+[
+57,
+"entry 4: mean is not -13"
+],
+[
+60,
+"entry 8: mean is not 3"
+],
+[
+63,
+"entry 1: mean is not 0"
+],
+[
+69,
+"entry 2: mean is not 3"
+],
+[
+71,
+"entry 2: mean is not 0"
+],
+[
+73,
+"entry 2: mean is not 1"
+],
+[
+75,
+"entry 3: mean is not 0"
+],
+[
+77,
+"entry 3: mean is not 2"
+],
+[
+78,
+"entry 0: mean is not 0"
+],
+[
+83,
+"entry 4: missing is not 1"
+],
+[
+84,
+"entry 4: mean is not -1"
+],
+[
+85,
+"entry 3: mean is not 3"
+],
+[
+86,
+"entry 4: mean is not -4"
+],
+[
+88,
+"entry 0: mean is not 14"
+],
+[
+89,
+"entry 4: mean is not 0"
+],
+[
+93,
+"entry 114: mean is not 369158"
+],
+[
+99,
+"entry 0: mean is not 20"
+],
+[
+104,
+"entry 1: mean is not -4"
+],
+[
+105,
+"entry 0: mean is not 0"
+],
+[
+108,
+"entry 7: mean is not -16"
+],
+[
+109,
+"entry 6: missing is not 2"
+],
+[
+114,
+"entry 9: mean is not 0"
+],
+[
+115,
+"entry 0: mean is not 1"
+],
+[
+116,
+"entry 2: missing is not 0"
+],
+[
+119,
+"entry 3: mean is not -5"
+],
+[
+121,
+"entry 4: mean is not 15"
+],
+[
+127,
+"entry 9: mean is not -2"
+],
+[
+128,
+"entry 4: mean is not 0"
+],
+[
+132,
+"entry 0: mean is not 1"
+],
+[
+135,
+"entry 1: mean is not 0"
+],
+[
+146,
+"entry 1: mean is not -3"
+],
+[
+149,
+"entry 4: mean is not 2"
+],
+[
+154,
+"entry 0: mean is not -4"
+],
+[
+155,
+"entry 7: mean is not 4"
+],
+[
+157,
+"entry 3: mean is not 1"
+],
+[
+158,
+"entry 1: mean is not -3"
+],
+[
+161,
+"entry 1: mean is not -18"
+],
+[
+162,
+"entry 2: mean is not 0"
+],
+[
+167,
+"entry 5: mean is not -3"
+],
+[
+169,
+"entry 5: mean is not 20"
+],
+[
+173,
+"entry 10: mean is not 11"
+],
+[
+177,
+"entry 0: missing is not 1"
+],
+[
+183,
+"entry 6: missing is not 3"
+],
+[
+186,
+"entry 1: mean is not 8"
+],
+[
+187,
+"entry 0: missing is not 2"
+],
+[
+191,
+"entry 2: missing is not 2"
+],
+[
+193,
+"entry 3: mean is not 0"
+],
+[
+194,
+"entry 2: mean is not 1"
+],
+[
+195,
+"entry 2: mean is not 1"
+],
+[
+196,
+"entry 0: mean is not 1"
+],
+[
+200,
+"entry 143: mean is not 516962"
+],
+[
+201,
+"entry 1: mean is not -5"
+],
+[
+204,
+"entry 14: mean is not -12"
+],
+[
+205,
+"entry 1: mean is not 5"
+],
+[
+216,
+"entry 1: mean is not 1"
+],
+[
+217,
+"entry 3: mean is not 2"
+],
+[
+222,
+"entry 1: mean is not -7"
+],
+[
+226,
+"entry 2: mean is not 10"
+],
+[
+228,
+"entry 0: mean is not -3"
+],
+[
+233,
+"entry 6: mean is not 3"
+],
+[
+242,
+"entry 2: mean is not -1"
+],
+[
+248,
+"entry 0: missing is not 2"
+],
+[
+258,
+"entry 1: mean is not 2"
+],
+[
+260,
+"entry 7: mean is not 0"
+],
+[
+263,
+"entry 5: mean is not -6"
+],
+[
+265,
+"entry 4: mean is not -7"
+],
+[
+272,
+"entry 0: mean is not 1"
+],
+[
+278,
+"entry 1: mean is not 5"
+],
+[
+281,
+"entry 3: mean is not -14"
+],
+[
+287,
+"entry 1: mean is not -13"
+],
+[
+290,
+"entry 0: mean is not 0"
+],
+[
+291,
+"entry 0: missing is not 3"
+],
+[
+293,
+"entry 6: mean is not -2"
+],
+[
+296,
+"entry 9: mean is not -7"
+],
+[
+301,
+"entry 0: mean is not 0"
+],
+[
+303,
+"entry 6: mean is not 2"
+],
+[
+310,
+"entry 6: mean is not 1"
+],
+[
+321,
+"entry 13: mean is not -4"
+],
+[
+325,
+"entry 12: mean is not 19"
+],
+[
+326,
+"entry 2: mean is not 0"
+],
+[
+328,
+"entry 4: missing is not 1"
+],
+[
+330,
+"entry 0: missing is not 0"
+],
+[
+331,
+"entry 4: mean is not -1"
+],
+[
+334,
+"entry 8: mean is not -8"
+],
+[
+338,
+"entry 0: mean is not 13"
+],
+[
+339,
+"entry 2: mean is not -16"
+],
+[
+343,
+"entry 5: mean is not -3"
+],
+[
+344,
+"entry 9: mean is not -9"
+],
+[
+347,
+"entry 8: mean is not -2"
+],
+[
+348,
+"entry 7: mean is not 4"
+],
+[
+350,
+"entry 0: rank is not 7"
+],
+[
+351,
+"entry 3: mean is not -3"
+],
+[
+355,
+"entry 3: mean is not 10"
+],
+[
+357,
+"entry 4: missing is not 0"
+],
+[
+358,
+"entry 0: mean is not 0"
+],
+[
+359,
+"entry 0: mean is not -7"
+],
+[
+364,
+"entry 2: mean is not -3"
+],
+[
+379,
+"entry 4: missing is not 0"
+],
+[
+381,
+"entry 2: mean is not 0"
+],
+[
+382,
+"entry 3: mean is not -4"
+],
+[
+386,
+"entry 4: mean is not -14"
+],
+[
+388,
+"entry 0: mean is not 7"
+],
+[
+389,
+"entry 0: missing is not 6"
+],
+[
+396,
+"entry 2: mean is not -21"
+],
+[
+397,
+"entry 4: mean is not 5"
+],
+[
+398,
+"entry 2: mean is not -1"
+],
+[
+399,
+"entry 4: mean is not 1"
+],
+[
+403,
+"entry 5: missing is not 1"
+],
+[
+405,
+"entry 8: mean is not 1"
+],
+[
+406,
+"entry 1: mean is not 6"
+],
+[
+407,
+"entry 3: mean is not -2"
+],
+[
+409,
+"entry 1: mean is not 2"
+],
+[
+410,
+"entry 4: mean is not -3"
+],
+[
+412,
+"entry 1: mean is not 1"
+],
+[
+415,
+"entry 3: mean is not -10"
+],
+[
+420,
+"entry 4: mean is not -1"
+],
+[
+422,
+"entry 0: mean is not -1"
+],
+[
+424,
+"entry 0: mean is not 2"
+],
+[
+427,
+"entry 2: mean is not 3"
+],
+[
+428,
+"entry 11: mean is not 1"
+],
+[
+429,
+"entry 5: mean is not -2"
+],
+[
+430,
+"entry 0: mean is not 3"
+],
+[
+433,
+"entry 13: mean is not -3"
+],
+[
+434,
+"entry 2: mean is not 17"
+],
+[
+437,
+"entry 7: mean is not -5"
+],
+[
+439,
+"entry 2: mean is not -8"
+],
+[
+444,
+"entry 0: missing is not 2"
+],
+[
+449,
+"entry 5: mean is not 0"
+],
+[
+450,
+"entry 3: mean is not 1"
+],
+[
+451,
+"entry 1: mean is not 14"
+],
+[
+453,
+"entry 0: mean is not -11"
+],
+[
+454,
+"entry 3: mean is not 12"
+],
+[
+457,
+"entry 9: mean is not -3"
+],
+[
+459,
+"entry 0: mean is not 6"
+],
+[
+463,
+"entry 8: mean is not -1"
+],
+[
+465,
+"entry 1: mean is not 8"
+],
+[
+466,
+"entry 5: mean is not 3"
+],
+[
+467,
+"entry 6: mean is not 2"
+],
+[
+469,
+"entry 4: mean is not -1"
+],
+[
+470,
+"entry 3: mean is not 22"
+],
+[
+473,
+"entry 1: mean is not 1"
+],
+[
+478,
+"entry 0: missing is not 0"
+],
+[
+481,
+"entry 13: mean is not -3"
+],
+[
+486,
+"entry 0: missing is not 0"
+],
+[
+488,
+"entry 1: mean is not 0"
+],
+[
+489,
+"entry 3: mean is not 15"
+],
+[
+491,
+"entry 1: mean is not 1"
+],
+[
+492,
+"entry 9: mean is not -1"
+],
+[
+493,
+"entry 1: mean is not 0"
+],
+[
+496,
+"entry 1: mean is not 4"
+],
+[
+497,
+"entry 0: mean is not 0"
+],
+[
+499,
+"entry 0: mean is not 1"
+],
+[
+500,
+"entry 7: mean is not 0"
+],
+[
+505,
+"entry 1: mean is not 2"
+],
+[
+507,
+"entry 1: mean is not 0"
+],
+[
+520,
+"entry 4: mean is not 8"
+],
+[
+521,
+"entry 0: mean is not 1"
+],
+[
+522,
+"entry 3: mean is not 3"
+],
+[
+524,
+"entry 6: mean is not -2"
+],
+[
+526,
+"entry 1: mean is not 13"
+],
+[
+528,
+"entry 1: mean is not 2"
+],
+[
+531,
+"entry 2: mean is not 11"
+],
+[
+536,
+"entry 10: mean is not -16"
+],
+[
+545,
+"entry 1: mean is not 6"
+],
+[
+548,
+"entry 1: mean is not -2"
+],
+[
+549,
+"entry 0: missing is not 1"
+],
+[
+551,
+"entry 6: mean is not 14"
+],
+[
+554,
+"entry 3: mean is not -7"
+],
+[
+555,
+"entry 1: mean is not 1"
+],
+[
+556,
+"entry 14: mean is not 4"
+],
+[
+557,
+"entry 0: missing is not 2"
+],
+[
+560,
+"entry 0: mean is not 3"
+],
+[
+562,
+"entry 3: missing is not 0"
+],
+[
+569,
+"entry 0: mean is not -3"
+],
+[
+574,
+"entry 5: mean is not -12"
+],
+[
+577,
+"entry 0: mean is not 4"
+],
+[
+579,
+"entry 1: mean is not -12"
+],
+[
+583,
+"entry 6: mean is not 3"
+],
+[
+584,
+"entry 3: mean is not -11"
+],
+[
+588,
+"entry 0: mean is not -1"
+],
+[
+603,
+"entry 1: mean is not -27"
+],
+[
+605,
+"entry 0: mean is not -13"
+],
+[
+607,
+"entry 5: missing is not 3"
+],
+[
+619,
+"entry 3: mean is not 10"
+],
+[
+628,
+"entry 0: mean is not 0"
+],
+[
+631,
+"entry 0: missing is not 3"
+],
+[
+633,
+"entry 6: mean is not 0"
+],
+[
+635,
+"entry 2: mean is not -2"
+],
+[
+638,
+"entry 0: mean is not -1"
+],
+[
+640,
+"entry 0: mean is not 0"
+],
+[
+644,
+"entry 0: missing is not 2"
+],
+[
+645,
+"entry 11: mean is not 1"
+],
+[
+646,
+"entry 4: mean is not 14"
+],
+[
+647,
+"entry 2: mean is not 2"
+],
+[
+650,
+"entry 7: mean is not 10"
+],
+[
+651,
+"entry 5: mean is not -2"
+],
+[
+652,
+"entry 2: mean is not -2"
+],
+[
+654,
+"entry 2: missing is not 1"
+],
+[
+665,
+"entry 7: mean is not 3"
+],
+[
+672,
+"entry 1: mean is not -1"
+],
+[
+678,
+"entry 0: missing is not 1"
+],
+[
+679,
+"entry 14: mean is not 17"
+],
+[
+682,
+"entry 0: mean is not 3"
+],
+[
+688,
+"entry 3: mean is not 1"
+],
+[
+689,
+"entry 6: mean is not 0"
+],
+[
+693,
+"entry 0: mean is not -2"
+],
+[
+694,
+"entry 1: mean is not 2"
+],
+[
+695,
+"entry 0: missing is not 4"
+],
+[
+702,
+"entry 1: mean is not 0"
+],
+[
+704,
+"entry 4: mean is not -2"
+],
+[
+711,
+"entry 0: mean is not -3"
+],
+[
+713,
+"entry 0: mean is not -2"
+],
+[
+716,
+"entry 3: mean is not -21"
+],
+[
+717,
+"entry 5: mean is not 0"
+],
+[
+722,
+"entry 0: mean is not -1"
+],
+[
+724,
+"entry 3: mean is not -1"
+],
+[
+727,
+"entry 2: mean is not -2"
+],
+[
+728,
+"entry 4: mean is not 0"
+],
+[
+731,
+"entry 9: mean is not 1"
+],
+[
+735,
+"entry 6: mean is not -17"
+],
+[
+739,
+"entry 11: mean is not 11"
+],
+[
+741,
+"entry 0: mean is not 1"
+],
+[
+744,
+"entry 0: mean is not 0"
+],
+[
+748,
+"entry 0: mean is not 0"
+],
+[
+752,
+"entry 0: missing is not 0"
+],
+[
+754,
+"entry 3: mean is not -19"
+],
+[
+759,
+"entry 3: missing is not 1"
+],
+[
+769,
+"entry 11: mean is not 10"
+],
+[
+770,
+"entry 2: mean is not -1"
+],
+[
+774,
+"entry 4: mean is not -4"
+],
+[
+778,
+"entry 2: mean is not -6"
+],
+[
+787,
+"entry 0: mean is not 2"
+],
+[
+791,
+"entry 5: mean is not -1"
+],
+[
+796,
+"entry 0: missing is not 2"
+],
+[
+797,
+"entry 9: mean is not -4"
+],
+[
+800,
+"entry 2: mean is not -3"
+],
+[
+803,
+"entry 1: mean is not 1"
+],
+[
+805,
+"entry 3: mean is not 5"
+],
+[
+806,
+"entry 10: mean is not 0"
+],
+[
+808,
+"entry 1: mean is not -5"
+],
+[
+810,
+"entry 0: missing is not 1"
+],
+[
+811,
+"entry 5: mean is not 0"
+],
+[
+812,
+"entry 3: mean is not 0"
+],
+[
+814,
+"entry 1: mean is not 0"
+],
+[
+816,
+"entry 0: mean is not -2"
+],
+[
+817,
+"entry 4: mean is not -2"
+],
+[
+818,
+"entry 0: mean is not -2"
+],
+[
+819,
+"entry 5: mean is not -5"
+],
+[
+823,
+"entry 0: mean is not 1"
+],
+[
+827,
+"entry 2: mean is not -13"
+],
+[
+834,
+"entry 8: mean is not 11"
+],
+[
+837,
+"entry 0: missing is not 3"
+],
+[
+839,
+"entry 0: missing is not 2"
+],
+[
+846,
+"entry 0: mean is not 0"
+],
+[
+847,
+"entry 1: missing is not 1"
+],
+[
+848,
+"entry 1: missing is not 3"
+],
+[
+849,
+"entry 8: mean is not 0"
+],
+[
+852,
+"entry 8: mean is not 1"
+],
+[
+853,
+"entry 0: mean is not 14"
+],
+[
+854,
+"entry 1: mean is not -1"
+],
+[
+857,
+"entry 4: mean is not 18"
+],
+[
+859,
+"entry 1: mean is not 659353"
+],
+[
+861,
+"entry 3: missing is not 0"
+],
+[
+862,
+"entry 1: mean is not -3"
+],
+[
+866,
+"entry 0: mean is not 1"
+],
+[
+868,
+"entry 0: mean is not -1"
+],
+[
+874,
+"entry 4: mean is not 3"
+],
+[
+875,
+"entry 4: mean is not -6"
+],
+[
+883,
+"entry 7: mean is not 0"
+],
+[
+884,
+"entry 2: mean is not -12"
+],
+[
+885,
+"entry 3: mean is not 0"
+],
+[
+889,
+"entry 1: mean is not -1"
+],
+[
+891,
+"entry 0: mean is not -13"
+],
+[
+894,
+"entry 0: mean is not -1"
+],
+[
+896,
+"entry 0: mean is not -1"
+],
+[
+897,
+"entry 10: mean is not 2"
+],
+[
+902,
+"entry 0: mean is not 5"
+],
+[
+908,
+"entry 5: mean is not 0"
+],
+[
+910,
+"entry 4: mean is not -16"
+],
+[
+911,
+"entry 8: mean is not -3"
+],
+[
+912,
+"entry 1: mean is not 3"
+],
+[
+916,
+"entry 13: mean is not 1"
+],
+[
+917,
+"entry 3: mean is not 4"
+],
+[
+922,
+"entry 11: mean is not 2"
+],
+[
+927,
+"entry 7: mean is not -2"
+],
+[
+929,
+"entry 2: mean is not 2"
+],
+[
+933,
+"entry 0: mean is not 1"
+],
+[
+935,
+"entry 0: missing is not 1"
+],
+[
+943,
+"entry 4: mean is not 0"
+],
+[
+949,
+"entry 1: mean is not -1"
+],
+[
+950,
+"entry 4: mean is not 8"
+],
+[
+951,
+"entry 2: mean is not -1"
+],
+[
+954,
+"entry 3: mean is not -19"
+],
+[
+958,
+"entry 3: mean is not 0"
+],
+[
+967,
+"entry 6: mean is not 5"
+],
+[
+973,
+"entry 2: mean is not -2"
+],
+[
+975,
+"entry 0: missing is not 3"
+],
+[
+976,
+"entry 0: mean is not 2"
+],
+[
+983,
+"entry 1: mean is not 12"
+],
+[
+986,
+"entry 8: mean is not 0"
+],
+[
+988,
+"entry 3: mean is not -15"
+],
+[
+989,
+"entry 8: mean is not 2"
+],
+[
+991,
+"entry 1: mean is not 10"
+],
+[
+992,
+"entry 2: mean is not 13"
+],
+[
+994,
+"entry 0: mean is not 2"
+],
+[
+995,
+"entry 9: missing is not 0"
+],
+[
+996,
+"entry 2: missing is not 1"
+],
+[
+1005,
+"entry 13: mean is not -4"
+],
+[
+1006,
+"entry 1: mean is not -16"
+],
+[
+1007,
+"entry 3: mean is not -14"
+],
+[
+1009,
+"entry 4: mean is not 5"
+],
+[
+1011,
+"entry 5: mean is not 0"
+],
+[
+1012,
+"entry 0: mean is not -2"
+],
+[
+1013,
+"entry 0: mean is not -5"
+],
+[
+1014,
+"entry 0: missing is not 1"
+],
+[
+1015,
+"entry 2: mean is not -26"
+],
+[
+1025,
+"entry 2: mean is not -1"
+],
+[
+1027,
+"entry 6: mean is not 13"
+],
+[
+1031,
+"entry 0: mean is not -2"
+],
+[
+1032,
+"entry 0: mean is not 2"
+],
+[
+1033,
+"entry 1: mean is not 0"
+],
+[
+1034,
+"entry 4: mean is not 0"
+],
+[
+1035,
+"entry 3: mean is not 4"
+],
+[
+1044,
+"entry 3: mean is not 2"
+],
+[
+1045,
+"entry 5: missing is not 1"
+],
+[
+1054,
+"entry 0: mean is not -5"
+],
+[
+1056,
+"entry 2: mean is not -19"
+],
+[
+1057,
+"entry 2: mean is not -2"
+],
+[
+1064,
+"entry 0: mean is not -1"
+],
+[
+1065,
+"entry 3: mean is not -1"
+],
+[
+1066,
+"entry 9: mean is not 18"
+],
+[
+1069,
+"entry 0: mean is not -4"
+],
+[
+1071,
+"entry 0: mean is not 0"
+],
+[
+1077,
+"entry 0: missing is not 3"
+],
+[
+1079,
+"entry 0: mean is not -13"
+],
+[
+1082,
+"entry 8: mean is not 2"
+],
+[
+1084,
+"entry 6: mean is not 0"
+],
+[
+1085,
+"entry 3: mean is not 2"
+],
+[
+1086,
+"entry 0: mean is not -13"
+],
+[
+1088,
+"entry 1: mean is not -16"
+],
+[
+1089,
+"entry 6: mean is not -1"
+],
+[
+1092,
+"entry 4: mean is not -1"
+],
+[
+1095,
+"entry 0: mean is not 3"
+],
+[
+1099,
+"entry 0: mean is not 0"
+],
+[
+1103,
+"entry 0: missing is not 2"
+],
+[
+1105,
+"entry 0: mean is not 0"
+],
+[
+1109,
+"entry 3: mean is not 20"
+],
+[
+1113,
+"entry 7: mean is not 8"
+],
+[
+1114,
+"entry 5: mean is not -15"
+],
+[
+1115,
+"entry 7: mean is not 2"
+],
+[
+1123,
+"entry 5: mean is not 0"
+],
+[
+1124,
+"entry 3: mean is not -1"
+],
+[
+1126,
+"entry 2: mean is not 2"
+],
+[
+1127,
+"entry 0: mean is not -9"
+],
+[
+1128,
+"entry 7: mean is not -9"
+],
+[
+1131,
+"entry 7: missing is not 1"
+],
+[
+1135,
+"entry 0: mean is not -3"
+],
+[
+1140,
+"entry 0: missing is not 2"
+],
+[
+1141,
+"entry 0: mean is not 0"
+],
+[
+1142,
+"entry 5: missing is not 2"
+],
+[
+1147,
+"entry 3: mean is not -5"
+],
+[
+1149,
+"entry 0: mean is not 22"
+],
+[
+1154,
+"entry 1: mean is not 5"
+],
+[
+1155,
+"entry 8: mean is not -13"
+],
+[
+1156,
+"entry 1: mean is not -5"
+],
+[
+1164,
+"entry 0: missing is not 1"
+],
+[
+1171,
+"entry 6: mean is not 8"
+],
+[
+1172,
+"entry 0: mean is not 0"
+],
+[
+1176,
+"entry 3: mean is not -3"
+],
+[
+1180,
+"entry 7: missing is not 0"
+],
+[
+1182,
+"entry 6: mean is not -2"
+],
+[
+1188,
+"entry 5: mean is not 17"
+],
+[
+1189,
+"entry 0: mean is not 1"
+],
+[
+1193,
+"entry 0: mean is not -1"
+],
+[
+1196,
+"entry 4: mean is not 15"
+],
+[
+1200,
+"entry 5: mean is not -2"
+],
+[
+1202,
+"entry 4: mean is not -2"
+],
+[
+1203,
+"entry 0: mean is not 2"
+],
+[
+1204,
+"entry 10: mean is not -9"
+],
+[
+1212,
+"entry 5: mean is not 1"
+],
+[
+1218,
+"entry 0: missing is not 1"
+],
+[
+1222,
+"entry 3: mean is not -1"
+],
+[
+1224,
+"entry 8: mean is not 9"
+],
+[
+1227,
+"entry 0: mean is not -1"
+],
+[
+1231,
+"entry 2: mean is not 5"
+],
+[
+1233,
+"entry 1: mean is not 1"
+],
+[
+1234,
+"entry 0: missing is not 2"
+],
+[
+1235,
+"entry 1: mean is not 0"
+],
+[
+1237,
+"entry 0: mean is not 0"
+],
+[
+1238,
+"entry 7: mean is not 0"
+],
+[
+1252,
+"entry 4: mean is not -17"
+],
+[
+1253,
+"entry 2: mean is not -5"
+],
+[
+1254,
+"entry 0: mean is not 3"
+],
+[
+1256,
+"entry 0: missing is not 1"
+],
+[
+1264,
+"entry 1: mean is not 2"
+],
+[
+1268,
+"entry 10: mean is not 25"
+],
+[
+1278,
+"entry 1: mean is not 7"
+],
+[
+1280,
+"entry 1: mean is not 3"
+],
+[
+1281,
+"entry 1: mean is not -1"
+],
+[
+1282,
+"entry 6: mean is not 3"
+],
+[
+1285,
+"entry 6: mean is not 0"
+],
+[
+1287,
+"entry 8: mean is not 20"
+],
+[
+1293,
+"entry 5: mean is not 3"
+],
+[
+1295,
+"entry 0: mean is not 0"
+],
+[
+1298,
+"entry 0: mean is not -1"
+],
+[
+1300,
+"entry 2: mean is not 6"
+],
+[
+1301,
+"entry 0: mean is not -5"
+],
+[
+1306,
+"entry 0: mean is not 2"
+],
+[
+1311,
+"entry 11: mean is not 24"
+],
+[
+1313,
+"entry 6: mean is not 0"
+],
+[
+1318,
+"entry 0: missing is not 1"
+],
+[
+1320,
+"entry 12: mean is not 2"
+],
+[
+1323,
+"entry 6: mean is not -1"
+],
+[
+1326,
+"entry 1: mean is not -6"
+],
+[
+1328,
+"entry 1: mean is not -5"
+],
+[
+1330,
+"entry 0: mean is not 0"
+],
+[
+1333,
+"entry 3: mean is not 2"
+],
+[
+1334,
+"entry 3: mean is not -4"
+],
+[
+1336,
+"entry 2: mean is not -5"
+],
+[
+1340,
+"entry 1: mean is not 5"
+],
+[
+1341,
+"entry 0: mean is not 1"
+],
+[
+1342,
+"entry 1: mean is not -1"
+],
+[
+1345,
+"entry 0: mean is not 0"
+],
+[
+1347,
+"entry 2: missing is not 3"
+],
+[
+1348,
+"entry 2: mean is not -2"
+],
+[
+1353,
+"entry 0: missing is not 2"
+],
+[
+1356,
+"entry 0: mean is not 0"
+],
+[
+1358,
+"entry 1: mean is not -7"
+],
+[
+1361,
+"entry 4: mean is not -2"
+],
+[
+1364,
+"entry 8: mean is not 0"
+],
+[
+1365,
+"entry 14: mean is not 16"
+],
+[
+1366,
+"entry 6: mean is not 1"
+],
+[
+1370,
+"entry 2: mean is not 3"
+],
+[
+1374,
+"entry 6: mean is not 2"
+],
+[
+1378,
+"entry 5: mean is not 1"
+],
+[
+1379,
+"entry 1: mean is not 21"
+],
+[
+1382,
+"entry 0: missing is not 2"
+],
+[
+1383,
+"entry 0: mean is not 0"
+],
+[
+1386,
+"entry 2: mean is not 0"
+],
+[
+1388,
+"entry 3: mean is not 0"
+],
+[
+1391,
+"entry 0: mean is not 0"
+],
+[
+1395,
+"entry 13: mean is not 14"
+],
+[
+1396,
+"entry 1: mean is not 4"
+],
+[
+1402,
+"entry 1: mean is not -14"
+],
+[
+1404,
+"entry 0: mean is not 4"
+],
+[
+1407,
+"entry 6: mean is not -3"
+],
+[
+1412,
+"entry 6: mean is not -22"
+],
+[
+1415,
+"entry 0: missing is not 1"
+],
+[
+1416,
+"entry 14: mean is not -4"
+],
+[
+1417,
+"entry 4: mean is not -2"
+],
+[
+1418,
+"entry 0: mean is not 6"
+],
+[
+1419,
+"entry 0: mean is not -3"
+],
+[
+1424,
+"entry 0: missing is not 2"
+],
+[
+1429,
+"entry 3: mean is not 0"
+],
+[
+1434,
+"entry 7: mean is not -4"
+],
+[
+1443,
+"entry 0: mean is not 0"
+],
+[
+1450,
+"entry 4: mean is not 8"
+],
+[
+1452,
+"entry 0: missing is not 2"
+],
+[
+1453,
+"entry 0: mean is not 0"
+],
+[
+1455,
+"entry 1: mean is not 0"
+],
+[
+1456,
+"entry 1: missing is not 6"
+],
+[
+1458,
+"entry 3: mean is not 3"
+],
+[
+1459,
+"entry 4: mean is not -5"
+],
+[
+1461,
+"entry 1: mean is not 0"
+],
+[
+1464,
+"entry 0: mean is not 4"
+],
+[
+1467,
+"entry 7: mean is not -5"
+],
+[
+1469,
+"entry 5: mean is not 10"
+],
+[
+1470,
+"entry 3: mean is not 2"
+],
+[
+1473,
+"entry 0: mean is not 0"
+],
+[
+1477,
+"entry 2: mean is not 1"
+],
+[
+1478,
+"entry 4: mean is not 0"
+],
+[
+1486,
+"entry 9: mean is not 1"
+],
+[
+1490,
+"entry 2: mean is not 3"
+],
+[
+1494,
+"entry 3: mean is not 0"
+],
+[
+1500,
+"entry 0: mean is not 0"
+],
+[
+1501,
+"entry 1: mean is not 2"
+],
+[
+1504,
+"entry 1: mean is not -3"
+],
+[
+1505,
+"entry 13: mean is not 0"
+],
+[
+1509,
+"entry 0: mean is not 0"
+],
+[
+1511,
+"entry 0: missing is not 3"
+],
+[
+1517,
+"entry 2: mean is not 1"
+],
+[
+1520,
+"entry 4: mean is not -1"
+],
+[
+1527,
+"entry 0: mean is not -4"
+],
+[
+1529,
+"entry 2: mean is not 2"
+],
+[
+1531,
+"entry 22: mean is not 420825"
+],
+[
+1532,
+"entry 0: missing is not 2"
+],
+[
+1538,
+"entry 0: mean is not 0"
+],
+[
+1539,
+"entry 0: mean is not -12"
+],
+[
+1541,
+"entry 0: mean is not 0"
+],
+[
+1542,
+"entry 1: mean is not -4"
+],
+[
+1545,
+"entry 0: mean is not 1"
+],
+[
+1546,
+"entry 0: mean is not -2"
+],
+[
+1548,
+"entry 2: mean is not 0"
+],
+[
+1549,
+"entry 2: mean is not 1"
+],
+[
+1550,
+"entry 1: mean is not -18"
+],
+[
+1551,
+"entry 5: mean is not 6"
+],
+[
+1553,
+"entry 1: mean is not 18"
+],
+[
+1554,
+"entry 7: mean is not 2"
+],
+[
+1559,
+"entry 4: mean is not 1"
+],
+[
+1566,
+"entry 41: mean is not 873677"
+],
+[
+1567,
+"entry 1: missing is not 1"
+],
+[
+1570,
+"entry 1: mean is not 0"
+],
+[
+1574,
+"entry 5: mean is not 15"
+],
+[
+1577,
+"entry 1: mean is not -1"
+],
+[
+1578,
+"entry 2: mean is not 17"
+],
+[
+1579,
+"entry 8: mean is not 0"
+],
+[
+1580,
+"entry 2: missing is not 0"
+],
+[
+1581,
+"entry 2: mean is not 0"
+],
+[
+1589,
+"entry 1: mean is not 8"
+],
+[
+1591,
+"entry 0: mean is not -3"
+],
+[
+1592,
+"entry 1: mean is not -9"
+],
+[
+1595,
+"entry 11: mean is not -2"
+],
+[
+1596,
+"entry 0: mean is not -11"
+],
+[
+1597,
+"entry 6: mean is not 1"
+],
+[
+1604,
+"entry 3: mean is not -3"
+],
+[
+1606,
+"entry 2: mean is not 3"
+],
+[
+1608,
+"entry 2: mean is not -1"
+],
+[
+1610,
+"entry 2: mean is not -5"
+],
+[
+1611,
+"entry 5: mean is not 1"
+],
+[
+1616,
+"entry 1: mean is not 0"
+],
+[
+1618,
+"entry 7: mean is not 12"
+],
+[
+1623,
+"entry 2: mean is not -10"
+],
+[
+1625,
+"entry 0: mean is not -18"
+],
+[
+1629,
+"entry 8: missing is not 2"
+],
+[
+1632,
+"entry 3: mean is not -18"
+],
+[
+1636,
+"entry 1: mean is not 0"
+],
+[
+1638,
+"entry 1: mean is not 13"
+],
+[
+1639,
+"entry 2: mean is not 9"
+],
+[
+1640,
+"entry 0: mean is not 4"
+],
+[
+1641,
+"entry 0: mean is not 1"
+],
+[
+1647,
+"entry 4: mean is not -1"
+],
+[
+1648,
+"entry 1: mean is not 6"
+],
+[
+1651,
+"entry 4: mean is not 0"
+],
+[
+1654,
+"entry 55: mean is not 524836"
+],
+[
+1655,
+"entry 4: mean is not -3"
+],
+[
+1659,
+"entry 3: mean is not -2"
+],
+[
+1661,
+"entry 7: mean is not -1"
+],
+[
+1668,
+"entry 0: missing is not 3"
+],
+[
+1670,
+"entry 5: mean is not 0"
+],
+[
+1671,
+"entry 3: mean is not 7"
+],
+[
+1674,
+"entry 5: mean is not 2"
+],
+[
+1676,
+"entry 0: missing is not 2"
+],
+[
+1680,
+"entry 0: mean is not 8"
+],
+[
+1683,
+"entry 91: mean is not -641195"
+],
+[
+1685,
+"entry 5: mean is not 0"
+],
+[
+1689,
+"entry 5: mean is not 2"
+],
+[
+1690,
+"entry 5: mean is not 1"
+],
+[
+1694,
+"entry 0: mean is not -13"
+],
+[
+1695,
+"entry 5: mean is not -3"
+],
+[
+1699,
+"entry 0: missing is not 3"
+],
+[
+1704,
+"entry 4: mean is not -12"
+],
+[
+1706,
+"entry 4: mean is not 10"
+],
+[
+1707,
+"entry 0: mean is not 0"
+],
+[
+1709,
+"entry 3: mean is not -2"
+],
+[
+1713,
+"entry 1: mean is not 0"
+],
+[
+1717,
+"entry 2: mean is not 2"
+],
+[
+1720,
+"entry 0: missing is not 2"
+],
+[
+1728,
+"entry 0: mean is not -15"
+],
+[
+1732,
+"entry 2: mean is not 0"
+],
+[
+1736,
+"entry 0: mean is not 2"
+],
+[
+1737,
+"entry 4: mean is not 2"
+],
+[
+1748,
+"entry 10: mean is not -6"
+],
+[
+1751,
+"entry 0: mean is not 0"
+],
+[
+1753,
+"entry 2: mean is not 0"
+],
+[
+1755,
+"entry 0: missing is not 0"
+],
+[
+1762,
+"entry 0: missing is not 2"
+],
+[
+1763,
+"entry 11: mean is not 10"
+],
+[
+1764,
+"entry 0: mean is not 1"
+],
+[
+1770,
+"entry 1: mean is not 0"
+],
+[
+1771,
+"entry 2: mean is not 16"
+],
+[
+1772,
+"entry 10: mean is not 7"
+],
+[
+1775,
+"entry 1: mean is not 0"
+],
+[
+1778,
+"entry 9: mean is not -1"
+],
+[
+1780,
+"entry 94: mean is not -238437"
+],
+[
+1781,
+"entry 16: mean is not -8"
+],
+[
+1783,
+"entry 3: mean is not 12"
+],
+[
+1787,
+"entry 4: mean is not 0"
+],
+[
+1789,
+"entry 2: mean is not -1"
+],
+[
+1793,
+"entry 2: mean is not 0"
+],
+[
+1795,
+"entry 3: mean is not 0"
+],
+[
+1797,
+"entry 4: mean is not -7"
+],
+[
+1806,
+"entry 6: mean is not 1"
+],
+[
+1807,
+"entry 13: mean is not 241674"
+],
+[
+1809,
+"entry 3: mean is not 3"
+],
+[
+1814,
+"entry 0: mean is not 6"
+],
+[
+1818,
+"entry 1: mean is not 0"
+],
+[
+1819,
+"entry 2: mean is not 3"
+],
+[
+1820,
+"entry 3: mean is not 19"
+],
+[
+1821,
+"entry 0: missing is not 1"
+],
+[
+1824,
+"entry 3: mean is not 0"
+],
+[
+1826,
+"entry 15: mean is not 534095"
+],
+[
+1827,
+"entry 0: missing is not 1"
+],
+[
+1830,
+"entry 2: mean is not -8"
+],
+[
+1833,
+"entry 0: mean is not -16"
+],
+[
+1836,
+"entry 4: mean is not -1"
+],
+[
+1843,
+"entry 1: missing is not 0"
+],
+[
+1845,
+"entry 3: mean is not 0"
+],
+[
+1848,
+"entry 1: mean is not -3"
+],
+[
+1850,
+"entry 15: mean is not 11"
+],
+[
+1851,
+"entry 6: mean is not -3"
+],
+[
+1856,
+"entry 7: mean is not -4"
+],
+[
+1858,
+"entry 8: mean is not -4"
+],
+[
+1864,
+"entry 2: mean is not -1"
+],
+[
+1865,
+"entry 8: mean is not -15"
+],
+[
+1866,
+"entry 1: mean is not 0"
+],
+[
+1868,
+"entry 1: mean is not -3"
+],
+[
+1871,
+"entry 3: mean is not 4"
+],
+[
+1874,
+"entry 1: mean is not 1"
+],
+[
+1875,
+"entry 13: mean is not 1"
+],
+[
+1881,
+"entry 3: mean is not -4"
+],
+[
+1884,
+"entry 0: mean is not 2"
+],
+[
+1886,
+"entry 0: mean is not -1"
+],
+[
+1888,
+"entry 4: missing is not 2"
+],
+[
+1889,
+"entry 16: mean is not -10"
+],
+[
+1890,
+"entry 1: mean is not -3"
+],
+[
+1893,
+"entry 3: mean is not -15"
+],
+[
+1894,
+"entry 6: mean is not 1"
+],
+[
+1895,
+"entry 0: mean is not 6"
+],
+[
+1897,
+"entry 4: mean is not -12"
+],
+[
+1898,
+"entry 10: mean is not 0"
+],
+[
+1899,
+"entry 0: mean is not 1"
+],
+[
+1907,
+"entry 8: mean is not 2"
+],
+[
+1923,
+"entry 3: mean is not -2"
+],
+[
+1926,
+"entry 1: mean is not 3"
+],
+[
+1934,
+"entry 1: mean is not -9"
+],
+[
+1939,
+"entry 0: mean is not 0"
+],
+[
+1940,
+"entry 0: mean is not 6"
+],
+[
+1950,
+"entry 2: mean is not -9"
+],
+[
+1954,
+"entry 1: mean is not -19"
+],
+[
+1955,
+"entry 3: missing is not 1"
+],
+[
+1956,
+"entry 2: mean is not -16"
+],
+[
+1960,
+"entry 0: mean is not -1"
+],
+[
+1961,
+"entry 0: mean is not 6"
+],
+[
+1963,
+"entry 0: missing is not 3"
+],
+[
+1973,
+"entry 3: mean is not 0"
+],
+[
+1981,
+"entry 1: mean is not 1"
+],
+[
+1984,
+"entry 3: missing is not 0"
+],
+[
+1989,
+"entry 0: mean is not 10"
+],
+[
+1990,
+"entry 0: mean is not 4"
+],
+[
+1991,
+"entry 0: mean is not 12"
+],
+[
+1995,
+"entry 0: mean is not 9"
+],
+[
+1997,
+"entry 2: mean is not -1"
+],
+[
+1999,
+"entry 3: mean is not -1"
+],
+[
+2001,
+"entry 0: mean is not 1"
+],
+[
+2004,
+"entry 3: mean is not 1"
+],
+[
+2005,
+"entry 0: mean is not 0"
+],
+[
+2009,
+"entry 3: mean is not 2"
+],
+[
+2010,
+"entry 5: mean is not 0"
+],
+[
+2011,
+"entry 9: missing is not 0"
+],
+[
+2016,
+"entry 4: mean is not -2"
+],
+[
+2017,
+"entry 4: mean is not -5"
+],
+[
+2025,
+"entry 8: mean is not -5"
+],
+[
+2028,
+"entry 9: mean is not 1"
+],
+[
+2032,
+"entry 2: mean is not 2"
+],
+[
+2035,
+"entry 4: mean is not 0"
+],
+[
+2036,
+"entry 4: mean is not 0"
+],
+[
+2037,
+"entry 11: mean is not 1"
+],
+[
+2041,
+"entry 0: mean is not 0"
+],
+[
+2043,
+"entry 0: mean is not -1"
+],
+[
+2046,
+"entry 4: mean is not -2"
+],
+[
+2048,
+"entry 0: mean is not 0"
+],
+[
+2051,
+"entry 13: mean is not 15"
+],
+[
+2053,
+"entry 1: mean is not -1"
+],
+[
+2055,
+"entry 11: mean is not 20"
+],
+[
+2056,
+"entry 4: mean is not 4"
+],
+[
+2060,
+"entry 4: mean is not -3"
+],
+[
+2066,
+"entry 0: mean is not 0"
+],
+[
+2067,
+"entry 8: mean is not 0"
+],
+[
+2074,
+"entry 2: mean is not 1"
+],
+[
+2080,
+"entry 2: mean is not -4"
+],
+[
+2083,
+"entry 4: mean is not 3"
+],
+[
+2084,
+"entry 13: mean is not -22"
+],
+[
+2085,
+"entry 2: mean is not 2"
+],
+[
+2091,
+"entry 0: mean is not 4"
+],
+[
+2092,
+"entry 14: mean is not 23"
+],
+[
+2093,
+"entry 2: missing is not 1"
+],
+[
+2100,
+"entry 0: mean is not 2"
+],
+[
+2104,
+"entry 0: missing is not 1"
+],
+[
+2105,
+"entry 0: mean is not -1"
+],
+[
+2110,
+"entry 1: mean is not 8"
+],
+[
+2111,
+"entry 0: mean is not -4"
+],
+[
+2114,
+"entry 72: mean is not -399584"
+],
+[
+2116,
+"entry 6: mean is not 1"
+],
+[
+2118,
+"entry 7: mean is not -1"
+],
+[
+2119,
+"entry 0: mean is not 0"
+],
+[
+2124,
+"entry 9: mean is not 1"
+],
+[
+2125,
+"entry 0: missing is not 0"
+],
+[
+2127,
+"entry 0: mean is not 2"
+],
+[
+2129,
+"entry 11: mean is not -7"
+],
+[
+2131,
+"entry 2: mean is not -4"
+],
+[
+2136,
+"entry 0: mean is not 0"
+],
+[
+2137,
+"entry 79: mean is not 182691"
+],
+[
+2141,
+"entry 0: mean is not 0"
+],
+[
+2149,
+"entry 1: mean is not -2"
+],
+[
+2154,
+"entry 12: mean is not 23"
+],
+[
+2158,
+"entry 6: mean is not -9"
+],
+[
+2167,
+"entry 10: missing is not 1"
+],
+[
+2172,
+"entry 0: mean is not 2"
+],
+[
+2174,
+"entry 0: mean is not 14"
+],
+[
+2176,
+"entry 0: mean is not 14"
+],
+[
+2177,
+"entry 15: mean is not -5"
+],
+[
+2178,
+"entry 2: mean is not 2"
+],
+[
+2179,
+"entry 2: mean is not 0"
+],
+[
+2185,
+"entry 0: mean is not -7"
+],
+[
+2189,
+"entry 3: mean is not 0"
+],
+[
+2191,
+"entry 0: mean is not 1"
+],
+[
+2195,
+"entry 0: mean is not -2"
+],
+[
+2203,
+"entry 0: mean is not -2"
+],
+[
+2205,
+"entry 0: mean is not -1"
+],
+[
+2206,
+"entry 0: missing is not 1"
+],
+[
+2209,
+"entry 0: missing is not 1"
+],
+[
+2211,
+"entry 2: mean is not -19"
+],
+[
+2212,
+"entry 6: mean is not -16"
+],
+[
+2213,
+"entry 4: missing is not 3"
+],
+[
+2214,
+"entry 1: mean is not 1"
+],
+[
+2215,
+"entry 6: mean is not -18"
+],
+[
+2218,
+"entry 3: mean is not 8"
+],
+[
+2221,
+"entry 3: missing is not 1"
+],
+[
+2225,
+"entry 5: mean is not 3"
+],
+[
+2226,
+"entry 3: mean is not -2"
+],
+[
+2227,
+"entry 2: missing is not 1"
+],
+[
+2228,
+"entry 0: missing is not 4"
+],
+[
+2233,
+"entry 5: mean is not 2"
+],
+[
+2234,
+"entry 1: mean is not -1"
+],
+[
+2235,
+"entry 12: mean is not -577921"
+],
+[
+2242,
+"entry 0: missing is not 3"
+],
+[
+2250,
+"entry 3: mean is not 0"
+],
+[
+2262,
+"entry 2: mean is not 3"
+],
+[
+2268,
+"entry 3: mean is not 0"
+],
+[
+2272,
+"entry 5: mean is not -2"
+],
+[
+2273,
+"entry 6: mean is not 0"
+],
+[
+2276,
+"entry 2: mean is not -2"
+],
+[
+2277,
+"entry 1: mean is not -1"
+],
+[
+2279,
+"entry 2: mean is not -12"
+],
+[
+2280,
+"entry 7: missing is not 0"
+],
+[
+2282,
+"entry 4: mean is not -1"
+],
+[
+2283,
+"entry 3: mean is not -10"
+],
+[
+2286,
+"entry 1: mean is not -1"
+],
+[
+2288,
+"entry 6: mean is not -1"
+],
+[
+2291,
+"entry 0: mean is not 0"
+],
+[
+2293,
+"entry 6: mean is not 2"
+],
+[
+2295,
+"entry 77: mean is not -316406"
+],
+[
+2297,
+"entry 0: mean is not -4"
+],
+[
+2301,
+"entry 0: mean is not -2"
+],
+[
+2303,
+"entry 0: missing is not 0"
+],
+[
+2305,
+"entry 2: mean is not 8"
+],
+[
+2308,
+"entry 0: missing is not 3"
+],
+[
+2310,
+"entry 0: mean is not 3"
+],
+[
+2312,
+"entry 1: mean is not 0"
+],
+[
+2316,
+"entry 1: mean is not 0"
+],
+[
+2317,
+"entry 7: mean is not 9"
+],
+[
+2321,
+"entry 4: mean is not -5"
+],
+[
+2327,
+"entry 0: mean is not 0"
+],
+[
+2333,
+"entry 2: mean is not 8"
+],
+[
+2336,
+"entry 4: mean is not -5"
+],
+[
+2337,
+"entry 12: mean is not -8"
+],
+[
+2344,
+"entry 1: mean is not 10"
+],
+[
+2346,
+"entry 4: mean is not 5"
+],
+[
+2349,
+"entry 3: mean is not -1"
+],
+[
+2352,
+"entry 0: mean is not -12"
+],
+[
+2358,
+"entry 3: mean is not 18"
+],
+[
+2360,
+"entry 7: mean is not 8"
+],
+[
+2361,
+"entry 3: mean is not 2"
+],
+[
+2364,
+"entry 0: mean is not 3"
+],
+[
+2365,
+"entry 0: mean is not 1"
+],
+[
+2370,
+"entry 1: mean is not 0"
+],
+[
+2374,
+"entry 2: mean is not 0"
+],
+[
+2375,
+"entry 6: mean is not -3"
+],
+[
+2382,
+"entry 9: mean is not -914263"
+],
+[
+2384,
+"entry 2: mean is not 0"
+],
+[
+2389,
+"entry 10: mean is not -2"
+],
+[
+2392,
+"entry 2: missing is not 0"
+],
+[
+2396,
+"entry 4: mean is not 0"
+],
+[
+2398,
+"entry 0: mean is not 0"
+],
+[
+2399,
+"entry 2: mean is not 2"
+],
+[
+2403,
+"entry 2: mean is not 14"
+],
+[
+2404,
+"entry 5: mean is not 0"
+],
+[
+2406,
+"entry 0: mean is not 11"
+],
+[
+2409,
+"entry 1: mean is not -1"
+],
+[
+2411,
+"entry 5: mean is not -14"
+],
+[
+2414,
+"entry 8: mean is not 3"
+],
+[
+2415,
+"entry 1: mean is not -9"
+],
+[
+2418,
+"entry 9: mean is not 4"
+],
+[
+2419,
+"entry 0: mean is not -5"
+],
+[
+2421,
+"entry 2: mean is not 0"
+],
+[
+2428,
+"entry 5: mean is not -19"
+],
+[
+2430,
+"entry 0: mean is not 0"
+],
+[
+2431,
+"entry 4: mean is not 1"
+],
+[
+2435,
+"entry 5: mean is not 13"
+],
+[
+2442,
+"entry 4: mean is not -1"
+],
+[
+2454,
+"entry 0: missing is not 0"
+],
+[
+2457,
+"entry 0: mean is not -14"
+],
+[
+2458,
+"entry 3: mean is not -1"
+],
+[
+2459,
+"entry 3: mean is not -20"
+],
+[
+2461,
+"entry 3: mean is not 5"
+],
+[
+2465,
+"entry 9: mean is not 11"
+],
+[
+2466,
+"entry 1: mean is not 0"
+],
+[
+2468,
+"entry 1: mean is not 0"
+],
+[
+2469,
+"entry 8: mean is not 0"
+],
+[
+2474,
+"entry 2: mean is not -1"
+],
+[
+2479,
+"entry 7: mean is not 2"
+],
+[
+2487,
+"entry 3: mean is not -5"
+],
+[
+2488,
+"entry 2: mean is not 13"
+],
+[
+2492,
+"entry 2: mean is not 3"
+],
+[
+2496,
+"entry 5: mean is not 0"
+],
+[
+2498,
+"entry 0: missing is not 1"
+],
+[
+2503,
+"entry 0: mean is not 7"
+],
+[
+2505,
+"entry 2: mean is not 2"
+],
+[
+2507,
+"entry 0: mean is not 0"
+],
+[
+2508,
+"entry 0: mean is not 0"
+],
+[
+2512,
+"entry 0: missing is not 0"
+],
+[
+2513,
+"entry 7: mean is not 17"
+],
+[
+2514,
+"entry 1: mean is not 10"
+],
+[
+2516,
+"entry 5: missing is not 1"
+],
+[
+2519,
+"entry 3: mean is not 0"
+],
+[
+2520,
+"entry 2: mean is not 11"
+],
+[
+2521,
+"entry 5: mean is not -7"
+],
+[
+2524,
+"entry 0: mean is not 8"
+],
+[
+2527,
+"entry 6: mean is not -1"
+],
+[
+2529,
+"entry 4: mean is not 1"
+],
+[
+2531,
+"entry 0: missing is not 3"
+],
+[
+2532,
+"entry 1: mean is not -15"
+],
+[
+2533,
+"entry 3: mean is not -1"
+],
+[
+2536,
+"entry 1: mean is not -1"
+],
+[
+2537,
+"entry 6: mean is not 2"
+],
+[
+2540,
+"entry 2: mean is not 7"
+],
+[
+2542,
+"entry 70: mean is not -441871"
+],
+[
+2544,
+"entry 6: mean is not -2"
+],
+[
+2555,
+"entry 0: mean is not -4"
+],
+[
+2559,
+"entry 1: mean is not -11"
+],
+[
+2567,
+"entry 6: mean is not 1"
+],
+[
+2569,
+"entry 15: mean is not -4"
+],
+[
+2573,
+"entry 1: mean is not 4"
+],
+[
+2574,
+"entry 10: mean is not 5"
+],
+[
+2577,
+"entry 2: mean is not 2"
+],
+[
+2579,
+"entry 5: mean is not 2"
+],
+[
+2581,
+"entry 0: mean is not 15"
+],
+[
+2583,
+"entry 0: mean is not 3"
+],
+[
+2584,
+"entry 0: mean is not 3"
+],
+[
+2585,
+"entry 4: mean is not -3"
+],
+[
+2586,
+"entry 3: mean is not 2"
+],
+[
+2591,
+"entry 10: missing is not 2"
+],
+[
+2594,
+"entry 0: mean is not 13"
+],
+[
+2598,
+"entry 2: mean is not -1"
+],
+[
+2600,
+"entry 2: mean is not 15"
+],
+[
+2604,
+"entry 1: mean is not 14"
+],
+[
+2607,
+"entry 0: missing is not 1"
+],
+[
+2608,
+"entry 7: mean is not 1"
+],
+[
+2613,
+"entry 1: mean is not 0"
+],
+[
+2614,
+"entry 0: mean is not -2"
+],
+[
+2620,
+"entry 0: missing is not 0"
+],
+[
+2621,
+"entry 3: mean is not 12"
+],
+[
+2622,
+"entry 2: missing is not 0"
+],
+[
+2623,
+"entry 0: mean is not 1"
+],
+[
+2630,
+"entry 5: mean is not -5"
+],
+[
+2632,
+"entry 6: mean is not 22"
+],
+[
+2633,
+"entry 3: mean is not -2"
+],
+[
+2634,
+"entry 11: mean is not 7"
+],
+[
+2636,
+"entry 3: mean is not -2"
+],
+[
+2643,
+"entry 5: mean is not 3"
+],
+[
+2644,
+"entry 13: mean is not 15"
+],
+[
+2645,
+"entry 2: mean is not 0"
+],
+[
+2646,
+"entry 7: mean is not -16"
+],
+[
+2648,
+"entry 2: mean is not 0"
+],
+[
+2650,
+"entry 7: mean is not 8"
+],
+[
+2652,
+"entry 2: mean is not 20"
+],
+[
+2653,
+"entry 11: mean is not 4"
+],
+[
+2655,
+"entry 0: mean is not 1"
+],
+[
+2666,
+"entry 2: mean is not 15"
+],
+[
+2672,
+"entry 3: mean is not -4"
+],
+[
+2676,
+"entry 5: mean is not 1"
+],
+[
+2679,
+"entry 7: mean is not 16"
+],
+[
+2683,
+"entry 5: mean is not 3"
+],
+[
+2686,
+"entry 0: mean is not 9"
+],
+[
+2688,
+"entry 4: mean is not 0"
+],
+[
+2689,
+"entry 5: mean is not 4"
+],
+[
+2696,
+"entry 2: mean is not 5"
+],
+[
+2699,
+"entry 5: missing is not 2"
+],
+[
+2700,
+"entry 9: mean is not -15"
+],
+[
+2704,
+"entry 0: mean is not 1"
+],
+[
+2712,
+"entry 3: mean is not -1"
+],
+[
+2713,
+"entry 1: mean is not 0"
+],
+[
+2714,
+"entry 6: missing is not 2"
+],
+[
+2720,
+"entry 6: mean is not 1"
+],
+[
+2722,
+"entry 4: mean is not -9"
+],
+[
+2725,
+"entry 2: mean is not 12"
+],
+[
+2726,
+"entry 2: mean is not 12"
+],
+[
+2727,
+"entry 4: mean is not -3"
+],
+[
+2728,
+"entry 2: mean is not 0"
+],
+[
+2730,
+"entry 2: mean is not -2"
+],
+[
+2731,
+"entry 3: mean is not 3"
+],
+[
+2735,
+"entry 4: mean is not 0"
+],
+[
+2744,
+"entry 1: mean is not 0"
+],
+[
+2748,
+"entry 9: missing is not 0"
+],
+[
+2749,
+"entry 15: mean is not -15"
+],
+[
+2755,
+"entry 0: mean is not 16"
+],
+[
+2756,
+"entry 4: mean is not 4"
+],
+[
+2758,
+"entry 0: missing is not 1"
+],
+[
+2760,
+"entry 6: mean is not 12"
+],
+[
+2762,
+"entry 0: missing is not 0"
+],
+[
+2764,
+"entry 1: mean is not -2"
+],
+[
+2767,
+"entry 14: mean is not 12"
+],
+[
+2769,
+"entry 0: mean is not -4"
+],
+[
+2771,
+"entry 2: mean is not 1"
+],
+[
+2775,
+"entry 12: mean is not 921616"
+],
+[
+2776,
+"entry 5: mean is not -9"
+],
+[
+2777,
+"entry 0: mean is not -1"
+],
+[
+2781,
+"entry 13: mean is not 0"
+],
+[
+2783,
+"entry 3: missing is not 1"
+],
+[
+2785,
+"entry 12: mean is not 6"
+],
+[
+2786,
+"entry 16: mean is not -18"
+],
+[
+2787,
+"entry 2: mean is not 0"
+],
+[
+2789,
+"entry 0: mean is not -1"
+],
+[
+2799,
+"entry 14: mean is not -18"
+],
+[
+2800,
+"entry 6: mean is not -2"
+],
+[
+2801,
+"entry 19: mean is not 915354"
+],
+[
+2806,
+"entry 2: mean is not 13"
+],
+[
+2812,
+"entry 3: mean is not -6"
+],
+[
+2816,
+"entry 3: mean is not -3"
+],
+[
+2817,
+"entry 1: mean is not -2"
+],
+[
+2823,
+"entry 3: mean is not 1"
+],
+[
+2825,
+"entry 6: mean is not 0"
+],
+[
+2829,
+"entry 8: mean is not -2"
+],
+[
+2830,
+"entry 0: missing is not 2"
+],
+[
+2831,
+"entry 0: mean is not 1"
+],
+[
+2832,
+"entry 1: mean is not -9"
+],
+[
+2833,
+"entry 0: mean is not 1"
+],
+[
+2834,
+"entry 7: mean is not -3"
+],
+[
+2835,
+"entry 1: mean is not 17"
+],
+[
+2836,
+"entry 0: missing is not 1"
+],
+[
+2839,
+"entry 0: mean is not 0"
+],
+[
+2841,
+"entry 13: mean is not -5"
+],
+[
+2847,
+"entry 12: mean is not -1"
+],
+[
+2853,
+"entry 4: mean is not -2"
+],
+[
+2856,
+"entry 0: mean is not -1"
+],
+[
+2857,
+"entry 8: mean is not -12"
+],
+[
+2859,
+"entry 0: missing is not 0"
+],
+[
+2863,
+"entry 5: mean is not -1"
+],
+[
+2865,
+"entry 0: mean is not 8"
+],
+[
+2870,
+"entry 6: mean is not 1"
+],
+[
+2872,
+"entry 9: mean is not -6"
+],
+[
+2873,
+"entry 7: mean is not 0"
+],
+[
+2876,
+"entry 6: mean is not 1"
+],
+[
+2877,
+"entry 10: mean is not -13"
+],
+[
+2882,
+"entry 0: mean is not 1"
+],
+[
+2883,
+"entry 0: mean is not 4"
+],
+[
+2884,
+"entry 14: mean is not 1"
+],
+[
+2887,
+"entry 2: mean is not 3"
+],
+[
+2888,
+"entry 3: missing is not 0"
+],
+[
+2890,
+"entry 139: mean is not 377895"
+],
+[
+2891,
+"entry 0: mean is not 2"
+],
+[
+2895,
+"entry 0: mean is not 10"
+],
+[
+2897,
+"entry 8: mean is not 3"
+],
+[
+2900,
+"entry 1: mean is not -2"
+],
+[
+2901,
+"entry 1: mean is not -9"
+],
+[
+2902,
+"entry 0: mean is not 21"
+],
+[
+2905,
+"entry 8: missing is not 1"
+],
+[
+2908,
+"entry 3: mean is not 2"
+],
+[
+2909,
+"entry 0: mean is not -4"
+],
+[
+2910,
+"entry 0: mean is not 19"
+],
+[
+2911,
+"entry 2: mean is not -2"
+],
+[
+2912,
+"entry 5: mean is not 1"
+],
+[
+2914,
+"entry 3: missing is not 2"
+],
+[
+2915,
+"entry 3: mean is not 19"
+],
+[
+2917,
+"entry 2: mean is not 0"
+],
+[
+2918,
+"entry 1: mean is not -2"
+],
+[
+2921,
+"entry 7: mean is not 11"
+],
+[
+2922,
+"entry 1: mean is not 4"
+],
+[
+2923,
+"entry 4: mean is not -4"
+],
+[
+2924,
+"entry 0: mean is not 1"
+],
+[
+2939,
+"entry 7: mean is not 2"
+],
+[
+2941,
+"entry 1: mean is not -3"
+],
+[
+2943,
+"entry 11: mean is not 2"
+],
+[
+2945,
+"entry 22: mean is not -770166"
+],
+[
+2950,
+"entry 2: mean is not -7"
+],
+[
+2951,
+"entry 0: mean is not 2"
+],
+[
+2954,
+"entry 0: missing is not 2"
+],
+[
+2955,
+"entry 1: mean is not 5"
+],
+[
+2957,
+"entry 2: mean is not -3"
+],
+[
+2961,
+"entry 7: mean is not 3"
+],
+[
+2964,
+"entry 0: mean is not 0"
+],
+[
+2965,
+"entry 0: mean is not 1"
+],
+[
+2966,
+"entry 8: mean is not 4"
+],
+[
+2970,
+"entry 0: mean is not -1"
+],
+[
+2972,
+"entry 0: missing is not 3"
+],
+[
+2974,
+"entry 0: missing is not 0"
+],
+[
+2975,
+"entry 6: mean is not -2"
+],
+[
+2979,
+"entry 12: mean is not 11"
+],
+[
+2980,
+"entry 8: mean is not -4"
+],
+[
+2983,
+"entry 1: mean is not 1"
+],
+[
+2984,
+"entry 6: mean is not 5"
+],
+[
+2988,
+"entry 6: mean is not -11"
+],
+[
+2989,
+"entry 1: mean is not 0"
+],
+[
+2991,
+"entry 0: mean is not 3"
+],
+[
+2994,
+"entry 7: mean is not 1"
+],
+[
+2999,
+"entry 1: mean is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-4-6/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-4-6/05": {
+"verdict": "wrong",
+"failures": [
+[
+1,
+"entry 4: mean is not -2"
+],
+[
+3,
+"entry 1: mean is not -1"
+],
+[
+4,
+"entry 0: mean is not 3"
+],
+[
+5,
+"entry 1: mean is not -5"
+],
+[
+9,
+"entry 2: mean is not -1"
+],
+[
+12,
+"entry 3: mean is not 0"
+],
+[
+13,
+"entry 5: mean is not -2"
+],
+[
+16,
+"entry 5: mean is not -2"
+],
+[
+21,
+"entry 8: mean is not -802677"
+],
+[
+24,
+"entry 2: mean is not 0"
+],
+[
+29,
+"entry 0: missing is not 1"
+],
+[
+31,
+"entry 0: mean is not 0"
+],
+[
+33,
+"entry 7: mean is not 0"
+],
+[
+34,
+"entry 15: mean is not -14"
+],
+[
+36,
+"entry 7: mean is not -1"
+],
+[
+40,
+"entry 5: mean is not 1"
+],
+[
+44,
+"entry 1: mean is not 0"
+],
+[
+46,
+"entry 37: mean is not 964467"
+],
+[
+50,
+"entry 1: mean is not -2"
+],
+[
+55,
+"entry 4: mean is not -5"
+],
+[
+57,
+"entry 4: mean is not -13"
+],
+[
+60,
+"entry 8: mean is not 3"
+],
+[
+63,
+"entry 1: mean is not 0"
+],
+[
+69,
+"entry 2: mean is not 3"
+],
+[
+71,
+"entry 2: mean is not 0"
+],
+[
+73,
+"entry 2: mean is not 1"
+],
+[
+75,
+"entry 3: mean is not 0"
+],
+[
+77,
+"entry 3: mean is not 2"
+],
+[
+78,
+"entry 0: mean is not 0"
+],
+[
+83,
+"entry 4: missing is not 1"
+],
+[
+84,
+"entry 4: mean is not -1"
+],
+[
+85,
+"entry 3: mean is not 3"
+],
+[
+86,
+"entry 4: mean is not -4"
+],
+[
+88,
+"entry 0: mean is not 14"
+],
+[
+89,
+"entry 4: mean is not 0"
+],
+[
+93,
+"entry 114: mean is not 369158"
+],
+[
+99,
+"entry 0: mean is not 20"
+],
+[
+104,
+"entry 1: mean is not -4"
+],
+[
+105,
+"entry 0: mean is not 0"
+],
+[
+108,
+"entry 7: mean is not -16"
+],
+[
+109,
+"entry 6: missing is not 2"
+],
+[
+114,
+"entry 9: mean is not 0"
+],
+[
+115,
+"entry 0: mean is not 1"
+],
+[
+116,
+"entry 2: missing is not 0"
+],
+[
+119,
+"entry 3: mean is not -5"
+],
+[
+121,
+"entry 4: mean is not 15"
+],
+[
+127,
+"entry 9: mean is not -2"
+],
+[
+128,
+"entry 4: mean is not 0"
+],
+[
+132,
+"entry 0: mean is not 1"
+],
+[
+135,
+"entry 1: mean is not 0"
+],
+[
+146,
+"entry 1: mean is not -3"
+],
+[
+149,
+"entry 4: mean is not 2"
+],
+[
+154,
+"entry 0: mean is not -4"
+],
+[
+155,
+"entry 7: mean is not 4"
+],
+[
+157,
+"entry 3: mean is not 1"
+],
+[
+158,
+"entry 1: mean is not -3"
+],
+[
+161,
+"entry 1: mean is not -18"
+],
+[
+162,
+"entry 2: mean is not 0"
+],
+[
+167,
+"entry 5: mean is not -3"
+],
+[
+169,
+"entry 5: mean is not 20"
+],
+[
+173,
+"entry 10: mean is not 11"
+],
+[
+177,
+"entry 0: missing is not 1"
+],
+[
+183,
+"entry 6: missing is not 3"
+],
+[
+186,
+"entry 1: mean is not 8"
+],
+[
+187,
+"entry 0: missing is not 2"
+],
+[
+191,
+"entry 2: missing is not 2"
+],
+[
+193,
+"entry 3: mean is not 0"
+],
+[
+194,
+"entry 2: mean is not 1"
+],
+[
+195,
+"entry 2: mean is not 1"
+],
+[
+196,
+"entry 0: mean is not 1"
+],
+[
+200,
+"entry 143: mean is not 516962"
+],
+[
+201,
+"entry 1: mean is not -5"
+],
+[
+204,
+"entry 14: mean is not -12"
+],
+[
+205,
+"entry 1: mean is not 5"
+],
+[
+216,
+"entry 1: mean is not 1"
+],
+[
+217,
+"entry 3: mean is not 2"
+],
+[
+222,
+"entry 1: mean is not -7"
+],
+[
+226,
+"entry 2: mean is not 10"
+],
+[
+228,
+"entry 0: mean is not -3"
+],
+[
+233,
+"entry 6: mean is not 3"
+],
+[
+242,
+"entry 2: mean is not -1"
+],
+[
+248,
+"entry 0: missing is not 2"
+],
+[
+258,
+"entry 1: mean is not 2"
+],
+[
+260,
+"entry 7: mean is not 0"
+],
+[
+263,
+"entry 5: mean is not -6"
+],
+[
+265,
+"entry 4: mean is not -7"
+],
+[
+272,
+"entry 0: mean is not 1"
+],
+[
+278,
+"entry 1: mean is not 5"
+],
+[
+281,
+"entry 3: mean is not -14"
+],
+[
+287,
+"entry 1: mean is not -13"
+],
+[
+290,
+"entry 0: mean is not 0"
+],
+[
+291,
+"entry 0: missing is not 3"
+],
+[
+293,
+"entry 6: mean is not -2"
+],
+[
+296,
+"entry 9: mean is not -7"
+],
+[
+301,
+"entry 0: mean is not 0"
+],
+[
+303,
+"entry 6: mean is not 2"
+],
+[
+310,
+"entry 6: mean is not 1"
+],
+[
+321,
+"entry 13: mean is not -4"
+],
+[
+325,
+"entry 12: mean is not 19"
+],
+[
+326,
+"entry 2: mean is not 0"
+],
+[
+328,
+"entry 4: missing is not 1"
+],
+[
+330,
+"entry 0: missing is not 0"
+],
+[
+331,
+"entry 4: mean is not -1"
+],
+[
+334,
+"entry 8: mean is not -8"
+],
+[
+338,
+"entry 0: mean is not 13"
+],
+[
+339,
+"entry 2: mean is not -16"
+],
+[
+343,
+"entry 5: mean is not -3"
+],
+[
+344,
+"entry 9: mean is not -9"
+],
+[
+347,
+"entry 8: mean is not -2"
+],
+[
+348,
+"entry 7: mean is not 4"
+],
+[
+350,
+"entry 0: rank is not 7"
+],
+[
+351,
+"entry 3: mean is not -3"
+],
+[
+355,
+"entry 3: mean is not 10"
+],
+[
+357,
+"entry 4: missing is not 0"
+],
+[
+358,
+"entry 0: mean is not 0"
+],
+[
+359,
+"entry 0: mean is not -7"
+],
+[
+364,
+"entry 2: mean is not -3"
+],
+[
+379,
+"entry 4: missing is not 0"
+],
+[
+381,
+"entry 2: mean is not 0"
+],
+[
+382,
+"entry 3: mean is not -4"
+],
+[
+386,
+"entry 4: mean is not -14"
+],
+[
+388,
+"entry 0: mean is not 7"
+],
+[
+389,
+"entry 0: missing is not 6"
+],
+[
+396,
+"entry 2: mean is not -21"
+],
+[
+397,
+"entry 4: mean is not 5"
+],
+[
+398,
+"entry 2: mean is not -1"
+],
+[
+399,
+"entry 4: mean is not 1"
+],
+[
+403,
+"entry 5: missing is not 1"
+],
+[
+405,
+"entry 8: mean is not 1"
+],
+[
+406,
+"entry 1: mean is not 6"
+],
+[
+407,
+"entry 3: mean is not -2"
+],
+[
+409,
+"entry 1: mean is not 2"
+],
+[
+410,
+"entry 4: mean is not -3"
+],
+[
+412,
+"entry 1: mean is not 1"
+],
+[
+415,
+"entry 3: mean is not -10"
+],
+[
+420,
+"entry 4: mean is not -1"
+],
+[
+422,
+"entry 0: mean is not -1"
+],
+[
+424,
+"entry 0: mean is not 2"
+],
+[
+427,
+"entry 2: mean is not 3"
+],
+[
+428,
+"entry 11: mean is not 1"
+],
+[
+429,
+"entry 5: mean is not -2"
+],
+[
+430,
+"entry 0: mean is not 3"
+],
+[
+433,
+"entry 13: mean is not -3"
+],
+[
+434,
+"entry 2: mean is not 17"
+],
+[
+437,
+"entry 7: mean is not -5"
+],
+[
+439,
+"entry 2: mean is not -8"
+],
+[
+444,
+"entry 0: missing is not 2"
+],
+[
+449,
+"entry 5: mean is not 0"
+],
+[
+450,
+"entry 3: mean is not 1"
+],
+[
+451,
+"entry 1: mean is not 14"
+],
+[
+453,
+"entry 0: mean is not -11"
+],
+[
+454,
+"entry 3: mean is not 12"
+],
+[
+457,
+"entry 9: mean is not -3"
+],
+[
+459,
+"entry 0: mean is not 6"
+],
+[
+463,
+"entry 8: mean is not -1"
+],
+[
+465,
+"entry 1: mean is not 8"
+],
+[
+466,
+"entry 5: mean is not 3"
+],
+[
+467,
+"entry 6: mean is not 2"
+],
+[
+469,
+"entry 4: mean is not -1"
+],
+[
+470,
+"entry 3: mean is not 22"
+],
+[
+473,
+"entry 1: mean is not 1"
+],
+[
+478,
+"entry 0: missing is not 0"
+],
+[
+481,
+"entry 13: mean is not -3"
+],
+[
+486,
+"entry 0: missing is not 0"
+],
+[
+488,
+"entry 1: mean is not 0"
+],
+[
+489,
+"entry 3: mean is not 15"
+],
+[
+491,
+"entry 1: mean is not 1"
+],
+[
+492,
+"entry 9: mean is not -1"
+],
+[
+493,
+"entry 1: mean is not 0"
+],
+[
+496,
+"entry 1: mean is not 4"
+],
+[
+497,
+"entry 0: mean is not 0"
+],
+[
+499,
+"entry 0: mean is not 1"
+],
+[
+500,
+"entry 7: mean is not 0"
+],
+[
+505,
+"entry 1: mean is not 2"
+],
+[
+507,
+"entry 1: mean is not 0"
+],
+[
+520,
+"entry 4: mean is not 8"
+],
+[
+521,
+"entry 0: mean is not 1"
+],
+[
+522,
+"entry 3: mean is not 3"
+],
+[
+524,
+"entry 6: mean is not -2"
+],
+[
+526,
+"entry 1: mean is not 13"
+],
+[
+528,
+"entry 1: mean is not 2"
+],
+[
+531,
+"entry 2: mean is not 11"
+],
+[
+536,
+"entry 10: mean is not -16"
+],
+[
+545,
+"entry 1: mean is not 6"
+],
+[
+548,
+"entry 1: mean is not -2"
+],
+[
+549,
+"entry 0: missing is not 1"
+],
+[
+551,
+"entry 6: mean is not 14"
+],
+[
+554,
+"entry 3: mean is not -7"
+],
+[
+555,
+"entry 1: mean is not 1"
+],
+[
+556,
+"entry 14: mean is not 4"
+],
+[
+557,
+"entry 0: missing is not 2"
+],
+[
+560,
+"entry 0: mean is not 3"
+],
+[
+562,
+"entry 3: missing is not 0"
+],
+[
+569,
+"entry 0: mean is not -3"
+],
+[
+574,
+"entry 5: mean is not -12"
+],
+[
+577,
+"entry 0: mean is not 4"
+],
+[
+579,
+"entry 1: mean is not -12"
+],
+[
+583,
+"entry 6: mean is not 3"
+],
+[
+584,
+"entry 3: mean is not -11"
+],
+[
+588,
+"entry 0: mean is not -1"
+],
+[
+603,
+"entry 1: mean is not -27"
+],
+[
+605,
+"entry 0: mean is not -13"
+],
+[
+607,
+"entry 5: missing is not 3"
+],
+[
+619,
+"entry 3: mean is not 10"
+],
+[
+628,
+"entry 0: mean is not 0"
+],
+[
+631,
+"entry 0: missing is not 3"
+],
+[
+633,
+"entry 6: mean is not 0"
+],
+[
+635,
+"entry 2: mean is not -2"
+],
+[
+638,
+"entry 0: mean is not -1"
+],
+[
+640,
+"entry 0: mean is not 0"
+],
+[
+644,
+"entry 0: missing is not 2"
+],
+[
+645,
+"entry 11: mean is not 1"
+],
+[
+646,
+"entry 4: mean is not 14"
+],
+[
+647,
+"entry 2: mean is not 2"
+],
+[
+650,
+"entry 7: mean is not 10"
+],
+[
+651,
+"entry 5: mean is not -2"
+],
+[
+652,
+"entry 2: mean is not -2"
+],
+[
+654,
+"entry 2: missing is not 1"
+],
+[
+665,
+"entry 7: mean is not 3"
+],
+[
+672,
+"entry 1: mean is not -1"
+],
+[
+678,
+"entry 0: missing is not 1"
+],
+[
+679,
+"entry 14: mean is not 17"
+],
+[
+682,
+"entry 0: mean is not 3"
+],
+[
+688,
+"entry 3: mean is not 1"
+],
+[
+689,
+"entry 6: mean is not 0"
+],
+[
+693,
+"entry 0: mean is not -2"
+],
+[
+694,
+"entry 1: mean is not 2"
+],
+[
+695,
+"entry 0: missing is not 4"
+],
+[
+702,
+"entry 1: mean is not 0"
+],
+[
+704,
+"entry 4: mean is not -2"
+],
+[
+711,
+"entry 0: mean is not -3"
+],
+[
+713,
+"entry 0: mean is not -2"
+],
+[
+716,
+"entry 3: mean is not -21"
+],
+[
+717,
+"entry 5: mean is not 0"
+],
+[
+722,
+"entry 0: mean is not -1"
+],
+[
+724,
+"entry 3: mean is not -1"
+],
+[
+727,
+"entry 2: mean is not -2"
+],
+[
+728,
+"entry 4: mean is not 0"
+],
+[
+731,
+"entry 9: mean is not 1"
+],
+[
+735,
+"entry 6: mean is not -17"
+],
+[
+739,
+"entry 11: mean is not 11"
+],
+[
+741,
+"entry 0: mean is not 1"
+],
+[
+744,
+"entry 0: mean is not 0"
+],
+[
+748,
+"entry 0: mean is not 0"
+],
+[
+752,
+"entry 0: missing is not 0"
+],
+[
+754,
+"entry 3: mean is not -19"
+],
+[
+759,
+"entry 3: missing is not 1"
+],
+[
+769,
+"entry 11: mean is not 10"
+],
+[
+770,
+"entry 2: mean is not -1"
+],
+[
+774,
+"entry 4: mean is not -4"
+],
+[
+778,
+"entry 2: mean is not -6"
+],
+[
+787,
+"entry 0: mean is not 2"
+],
+[
+791,
+"entry 5: mean is not -1"
+],
+[
+796,
+"entry 0: missing is not 2"
+],
+[
+797,
+"entry 9: mean is not -4"
+],
+[
+800,
+"entry 2: mean is not -3"
+],
+[
+803,
+"entry 1: mean is not 1"
+],
+[
+805,
+"entry 3: mean is not 5"
+],
+[
+806,
+"entry 10: mean is not 0"
+],
+[
+808,
+"entry 1: mean is not -5"
+],
+[
+810,
+"entry 0: missing is not 1"
+],
+[
+811,
+"entry 5: mean is not 0"
+],
+[
+812,
+"entry 3: mean is not 0"
+],
+[
+814,
+"entry 1: mean is not 0"
+],
+[
+816,
+"entry 0: mean is not -2"
+],
+[
+817,
+"entry 4: mean is not -2"
+],
+[
+818,
+"entry 0: mean is not -2"
+],
+[
+819,
+"entry 5: mean is not -5"
+],
+[
+823,
+"entry 0: mean is not 1"
+],
+[
+827,
+"entry 2: mean is not -13"
+],
+[
+834,
+"entry 8: mean is not 11"
+],
+[
+837,
+"entry 0: missing is not 3"
+],
+[
+839,
+"entry 0: missing is not 2"
+],
+[
+846,
+"entry 0: mean is not 0"
+],
+[
+847,
+"entry 1: missing is not 1"
+],
+[
+848,
+"entry 1: missing is not 3"
+],
+[
+849,
+"entry 8: mean is not 0"
+],
+[
+852,
+"entry 8: mean is not 1"
+],
+[
+853,
+"entry 0: mean is not 14"
+],
+[
+854,
+"entry 1: mean is not -1"
+],
+[
+857,
+"entry 4: mean is not 18"
+],
+[
+859,
+"entry 1: mean is not 659353"
+],
+[
+861,
+"entry 3: missing is not 0"
+],
+[
+862,
+"entry 1: mean is not -3"
+],
+[
+866,
+"entry 0: mean is not 1"
+],
+[
+868,
+"entry 0: mean is not -1"
+],
+[
+874,
+"entry 4: mean is not 3"
+],
+[
+875,
+"entry 4: mean is not -6"
+],
+[
+883,
+"entry 7: mean is not 0"
+],
+[
+884,
+"entry 2: mean is not -12"
+],
+[
+885,
+"entry 3: mean is not 0"
+],
+[
+889,
+"entry 1: mean is not -1"
+],
+[
+891,
+"entry 0: mean is not -13"
+],
+[
+894,
+"entry 0: mean is not -1"
+],
+[
+896,
+"entry 0: mean is not -1"
+],
+[
+897,
+"entry 10: mean is not 2"
+],
+[
+902,
+"entry 0: mean is not 5"
+],
+[
+908,
+"entry 5: mean is not 0"
+],
+[
+910,
+"entry 4: mean is not -16"
+],
+[
+911,
+"entry 8: mean is not -3"
+],
+[
+912,
+"entry 1: mean is not 3"
+],
+[
+916,
+"entry 13: mean is not 1"
+],
+[
+917,
+"entry 3: mean is not 4"
+],
+[
+922,
+"entry 11: mean is not 2"
+],
+[
+927,
+"entry 7: mean is not -2"
+],
+[
+929,
+"entry 2: mean is not 2"
+],
+[
+933,
+"entry 0: mean is not 1"
+],
+[
+935,
+"entry 0: missing is not 1"
+],
+[
+943,
+"entry 4: mean is not 0"
+],
+[
+949,
+"entry 1: mean is not -1"
+],
+[
+950,
+"entry 4: mean is not 8"
+],
+[
+951,
+"entry 2: mean is not -1"
+],
+[
+954,
+"entry 3: mean is not -19"
+],
+[
+958,
+"entry 3: mean is not 0"
+],
+[
+967,
+"entry 6: mean is not 5"
+],
+[
+973,
+"entry 2: mean is not -2"
+],
+[
+975,
+"entry 0: missing is not 3"
+],
+[
+976,
+"entry 0: mean is not 2"
+],
+[
+983,
+"entry 1: mean is not 12"
+],
+[
+986,
+"entry 8: mean is not 0"
+],
+[
+988,
+"entry 3: mean is not -15"
+],
+[
+989,
+"entry 8: mean is not 2"
+],
+[
+991,
+"entry 1: mean is not 10"
+],
+[
+992,
+"entry 2: mean is not 13"
+],
+[
+994,
+"entry 0: mean is not 2"
+],
+[
+995,
+"entry 9: missing is not 0"
+],
+[
+996,
+"entry 2: missing is not 1"
+],
+[
+1005,
+"entry 13: mean is not -4"
+],
+[
+1006,
+"entry 1: mean is not -16"
+],
+[
+1007,
+"entry 3: mean is not -14"
+],
+[
+1009,
+"entry 4: mean is not 5"
+],
+[
+1011,
+"entry 5: mean is not 0"
+],
+[
+1012,
+"entry 0: mean is not -2"
+],
+[
+1013,
+"entry 0: mean is not -5"
+],
+[
+1014,
+"entry 0: missing is not 1"
+],
+[
+1015,
+"entry 2: mean is not -26"
+],
+[
+1025,
+"entry 2: mean is not -1"
+],
+[
+1027,
+"entry 6: mean is not 13"
+],
+[
+1031,
+"entry 0: mean is not -2"
+],
+[
+1032,
+"entry 0: mean is not 2"
+],
+[
+1033,
+"entry 1: mean is not 0"
+],
+[
+1034,
+"entry 4: mean is not 0"
+],
+[
+1035,
+"entry 3: mean is not 4"
+],
+[
+1044,
+"entry 3: mean is not 2"
+],
+[
+1045,
+"entry 5: missing is not 1"
+],
+[
+1054,
+"entry 0: mean is not -5"
+],
+[
+1056,
+"entry 2: mean is not -19"
+],
+[
+1057,
+"entry 2: mean is not -2"
+],
+[
+1064,
+"entry 0: mean is not -1"
+],
+[
+1065,
+"entry 3: mean is not -1"
+],
+[
+1066,
+"entry 9: mean is not 18"
+],
+[
+1069,
+"entry 0: mean is not -4"
+],
+[
+1071,
+"entry 0: mean is not 0"
+],
+[
+1077,
+"entry 0: missing is not 3"
+],
+[
+1079,
+"entry 0: mean is not -13"
+],
+[
+1082,
+"entry 8: mean is not 2"
+],
+[
+1084,
+"entry 6: mean is not 0"
+],
+[
+1085,
+"entry 3: mean is not 2"
+],
+[
+1086,
+"entry 0: mean is not -13"
+],
+[
+1088,
+"entry 1: mean is not -16"
+],
+[
+1089,
+"entry 6: mean is not -1"
+],
+[
+1092,
+"entry 4: mean is not -1"
+],
+[
+1095,
+"entry 0: mean is not 3"
+],
+[
+1099,
+"entry 0: mean is not 0"
+],
+[
+1103,
+"entry 0: missing is not 2"
+],
+[
+1105,
+"entry 0: mean is not 0"
+],
+[
+1109,
+"entry 3: mean is not 20"
+],
+[
+1113,
+"entry 7: mean is not 8"
+],
+[
+1114,
+"entry 5: mean is not -15"
+],
+[
+1115,
+"entry 7: mean is not 2"
+],
+[
+1123,
+"entry 5: mean is not 0"
+],
+[
+1124,
+"entry 3: mean is not -1"
+],
+[
+1126,
+"entry 2: mean is not 2"
+],
+[
+1127,
+"entry 0: mean is not -9"
+],
+[
+1128,
+"entry 7: mean is not -9"
+],
+[
+1131,
+"entry 7: missing is not 1"
+],
+[
+1135,
+"entry 0: mean is not -3"
+],
+[
+1140,
+"entry 0: missing is not 2"
+],
+[
+1141,
+"entry 0: mean is not 0"
+],
+[
+1142,
+"entry 5: missing is not 2"
+],
+[
+1147,
+"entry 3: mean is not -5"
+],
+[
+1149,
+"entry 0: mean is not 22"
+],
+[
+1154,
+"entry 1: mean is not 5"
+],
+[
+1155,
+"entry 8: mean is not -13"
+],
+[
+1156,
+"entry 1: mean is not -5"
+],
+[
+1164,
+"entry 0: missing is not 1"
+],
+[
+1171,
+"entry 6: mean is not 8"
+],
+[
+1172,
+"entry 0: mean is not 0"
+],
+[
+1176,
+"entry 3: mean is not -3"
+],
+[
+1180,
+"entry 7: missing is not 0"
+],
+[
+1182,
+"entry 6: mean is not -2"
+],
+[
+1188,
+"entry 5: mean is not 17"
+],
+[
+1189,
+"entry 0: mean is not 1"
+],
+[
+1193,
+"entry 0: mean is not -1"
+],
+[
+1196,
+"entry 4: mean is not 15"
+],
+[
+1200,
+"entry 5: mean is not -2"
+],
+[
+1202,
+"entry 4: mean is not -2"
+],
+[
+1203,
+"entry 0: mean is not 2"
+],
+[
+1204,
+"entry 10: mean is not -9"
+],
+[
+1212,
+"entry 5: mean is not 1"
+],
+[
+1218,
+"entry 0: missing is not 1"
+],
+[
+1222,
+"entry 3: mean is not -1"
+],
+[
+1224,
+"entry 8: mean is not 9"
+],
+[
+1227,
+"entry 0: mean is not -1"
+],
+[
+1231,
+"entry 2: mean is not 5"
+],
+[
+1233,
+"entry 1: mean is not 1"
+],
+[
+1234,
+"entry 0: missing is not 2"
+],
+[
+1235,
+"entry 1: mean is not 0"
+],
+[
+1237,
+"entry 0: mean is not 0"
+],
+[
+1238,
+"entry 7: mean is not 0"
+],
+[
+1252,
+"entry 4: mean is not -17"
+],
+[
+1253,
+"entry 2: mean is not -5"
+],
+[
+1254,
+"entry 0: mean is not 3"
+],
+[
+1256,
+"entry 0: missing is not 1"
+],
+[
+1264,
+"entry 1: mean is not 2"
+],
+[
+1268,
+"entry 10: mean is not 25"
+],
+[
+1278,
+"entry 1: mean is not 7"
+],
+[
+1280,
+"entry 1: mean is not 3"
+],
+[
+1281,
+"entry 1: mean is not -1"
+],
+[
+1282,
+"entry 6: mean is not 3"
+],
+[
+1285,
+"entry 6: mean is not 0"
+],
+[
+1287,
+"entry 8: mean is not 20"
+],
+[
+1293,
+"entry 5: mean is not 3"
+],
+[
+1295,
+"entry 0: mean is not 0"
+],
+[
+1298,
+"entry 0: mean is not -1"
+],
+[
+1300,
+"entry 2: mean is not 6"
+],
+[
+1301,
+"entry 0: mean is not -5"
+],
+[
+1306,
+"entry 0: mean is not 2"
+],
+[
+1311,
+"entry 11: mean is not 24"
+],
+[
+1313,
+"entry 6: mean is not 0"
+],
+[
+1318,
+"entry 0: missing is not 1"
+],
+[
+1320,
+"entry 12: mean is not 2"
+],
+[
+1323,
+"entry 6: mean is not -1"
+],
+[
+1326,
+"entry 1: mean is not -6"
+],
+[
+1328,
+"entry 1: mean is not -5"
+],
+[
+1330,
+"entry 0: mean is not 0"
+],
+[
+1333,
+"entry 3: mean is not 2"
+],
+[
+1334,
+"entry 3: mean is not -4"
+],
+[
+1336,
+"entry 2: mean is not -5"
+],
+[
+1340,
+"entry 1: mean is not 5"
+],
+[
+1341,
+"entry 0: mean is not 1"
+],
+[
+1342,
+"entry 1: mean is not -1"
+],
+[
+1345,
+"entry 0: mean is not 0"
+],
+[
+1347,
+"entry 2: missing is not 3"
+],
+[
+1348,
+"entry 2: mean is not -2"
+],
+[
+1353,
+"entry 0: missing is not 2"
+],
+[
+1356,
+"entry 0: mean is not 0"
+],
+[
+1358,
+"entry 1: mean is not -7"
+],
+[
+1361,
+"entry 4: mean is not -2"
+],
+[
+1364,
+"entry 8: mean is not 0"
+],
+[
+1365,
+"entry 14: mean is not 16"
+],
+[
+1366,
+"entry 6: mean is not 1"
+],
+[
+1370,
+"entry 2: mean is not 3"
+],
+[
+1374,
+"entry 6: mean is not 2"
+],
+[
+1378,
+"entry 5: mean is not 1"
+],
+[
+1379,
+"entry 1: mean is not 21"
+],
+[
+1382,
+"entry 0: missing is not 2"
+],
+[
+1383,
+"entry 0: mean is not 0"
+],
+[
+1386,
+"entry 2: mean is not 0"
+],
+[
+1388,
+"entry 3: mean is not 0"
+],
+[
+1391,
+"entry 0: mean is not 0"
+],
+[
+1395,
+"entry 13: mean is not 14"
+],
+[
+1396,
+"entry 1: mean is not 4"
+],
+[
+1402,
+"entry 1: mean is not -14"
+],
+[
+1404,
+"entry 0: mean is not 4"
+],
+[
+1407,
+"entry 6: mean is not -3"
+],
+[
+1412,
+"entry 6: mean is not -22"
+],
+[
+1415,
+"entry 0: missing is not 1"
+],
+[
+1416,
+"entry 14: mean is not -4"
+],
+[
+1417,
+"entry 4: mean is not -2"
+],
+[
+1418,
+"entry 0: mean is not 6"
+],
+[
+1419,
+"entry 0: mean is not -3"
+],
+[
+1424,
+"entry 0: missing is not 2"
+],
+[
+1429,
+"entry 3: mean is not 0"
+],
+[
+1434,
+"entry 7: mean is not -4"
+],
+[
+1443,
+"entry 0: mean is not 0"
+],
+[
+1450,
+"entry 4: mean is not 8"
+],
+[
+1452,
+"entry 0: missing is not 2"
+],
+[
+1453,
+"entry 0: mean is not 0"
+],
+[
+1455,
+"entry 1: mean is not 0"
+],
+[
+1456,
+"entry 1: missing is not 6"
+],
+[
+1458,
+"entry 3: mean is not 3"
+],
+[
+1459,
+"entry 4: mean is not -5"
+],
+[
+1461,
+"entry 1: mean is not 0"
+],
+[
+1464,
+"entry 0: mean is not 4"
+],
+[
+1467,
+"entry 7: mean is not -5"
+],
+[
+1469,
+"entry 5: mean is not 10"
+],
+[
+1470,
+"entry 3: mean is not 2"
+],
+[
+1473,
+"entry 0: mean is not 0"
+],
+[
+1477,
+"entry 2: mean is not 1"
+],
+[
+1478,
+"entry 4: mean is not 0"
+],
+[
+1486,
+"entry 9: mean is not 1"
+],
+[
+1490,
+"entry 2: mean is not 3"
+],
+[
+1494,
+"entry 3: mean is not 0"
+],
+[
+1500,
+"entry 0: mean is not 0"
+],
+[
+1501,
+"entry 1: mean is not 2"
+],
+[
+1504,
+"entry 1: mean is not -3"
+],
+[
+1505,
+"entry 13: mean is not 0"
+],
+[
+1509,
+"entry 0: mean is not 0"
+],
+[
+1511,
+"entry 0: missing is not 3"
+],
+[
+1517,
+"entry 2: mean is not 1"
+],
+[
+1520,
+"entry 4: mean is not -1"
+],
+[
+1527,
+"entry 0: mean is not -4"
+],
+[
+1529,
+"entry 2: mean is not 2"
+],
+[
+1531,
+"entry 22: mean is not 420825"
+],
+[
+1532,
+"entry 0: missing is not 2"
+],
+[
+1538,
+"entry 0: mean is not 0"
+],
+[
+1539,
+"entry 0: mean is not -12"
+],
+[
+1541,
+"entry 0: mean is not 0"
+],
+[
+1542,
+"entry 1: mean is not -4"
+],
+[
+1545,
+"entry 0: mean is not 1"
+],
+[
+1546,
+"entry 0: mean is not -2"
+],
+[
+1548,
+"entry 2: mean is not 0"
+],
+[
+1549,
+"entry 2: mean is not 1"
+],
+[
+1550,
+"entry 1: mean is not -18"
+],
+[
+1551,
+"entry 5: mean is not 6"
+],
+[
+1553,
+"entry 1: mean is not 18"
+],
+[
+1554,
+"entry 7: mean is not 2"
+],
+[
+1559,
+"entry 4: mean is not 1"
+],
+[
+1566,
+"entry 41: mean is not 873677"
+],
+[
+1567,
+"entry 1: missing is not 1"
+],
+[
+1570,
+"entry 1: mean is not 0"
+],
+[
+1574,
+"entry 5: mean is not 15"
+],
+[
+1577,
+"entry 1: mean is not -1"
+],
+[
+1578,
+"entry 2: mean is not 17"
+],
+[
+1579,
+"entry 8: mean is not 0"
+],
+[
+1580,
+"entry 2: missing is not 0"
+],
+[
+1581,
+"entry 2: mean is not 0"
+],
+[
+1589,
+"entry 1: mean is not 8"
+],
+[
+1591,
+"entry 0: mean is not -3"
+],
+[
+1592,
+"entry 1: mean is not -9"
+],
+[
+1595,
+"entry 11: mean is not -2"
+],
+[
+1596,
+"entry 0: mean is not -11"
+],
+[
+1597,
+"entry 6: mean is not 1"
+],
+[
+1604,
+"entry 3: mean is not -3"
+],
+[
+1606,
+"entry 2: mean is not 3"
+],
+[
+1608,
+"entry 2: mean is not -1"
+],
+[
+1610,
+"entry 2: mean is not -5"
+],
+[
+1611,
+"entry 5: mean is not 1"
+],
+[
+1616,
+"entry 1: mean is not 0"
+],
+[
+1618,
+"entry 7: mean is not 12"
+],
+[
+1623,
+"entry 2: mean is not -10"
+],
+[
+1625,
+"entry 0: mean is not -18"
+],
+[
+1629,
+"entry 8: missing is not 2"
+],
+[
+1632,
+"entry 3: mean is not -18"
+],
+[
+1636,
+"entry 1: mean is not 0"
+],
+[
+1638,
+"entry 1: mean is not 13"
+],
+[
+1639,
+"entry 2: mean is not 9"
+],
+[
+1640,
+"entry 0: mean is not 4"
+],
+[
+1641,
+"entry 0: mean is not 1"
+],
+[
+1647,
+"entry 4: mean is not -1"
+],
+[
+1648,
+"entry 1: mean is not 6"
+],
+[
+1651,
+"entry 4: mean is not 0"
+],
+[
+1654,
+"entry 55: mean is not 524836"
+],
+[
+1655,
+"entry 4: mean is not -3"
+],
+[
+1659,
+"entry 3: mean is not -2"
+],
+[
+1661,
+"entry 7: mean is not -1"
+],
+[
+1668,
+"entry 0: missing is not 3"
+],
+[
+1670,
+"entry 5: mean is not 0"
+],
+[
+1671,
+"entry 3: mean is not 7"
+],
+[
+1674,
+"entry 5: mean is not 2"
+],
+[
+1676,
+"entry 0: missing is not 2"
+],
+[
+1680,
+"entry 0: mean is not 8"
+],
+[
+1683,
+"entry 91: mean is not -641195"
+],
+[
+1685,
+"entry 5: mean is not 0"
+],
+[
+1689,
+"entry 5: mean is not 2"
+],
+[
+1690,
+"entry 5: mean is not 1"
+],
+[
+1694,
+"entry 0: mean is not -13"
+],
+[
+1695,
+"entry 5: mean is not -3"
+],
+[
+1699,
+"entry 0: missing is not 3"
+],
+[
+1704,
+"entry 4: mean is not -12"
+],
+[
+1706,
+"entry 4: mean is not 10"
+],
+[
+1707,
+"entry 0: mean is not 0"
+],
+[
+1709,
+"entry 3: mean is not -2"
+],
+[
+1713,
+"entry 1: mean is not 0"
+],
+[
+1717,
+"entry 2: mean is not 2"
+],
+[
+1720,
+"entry 0: missing is not 2"
+],
+[
+1728,
+"entry 0: mean is not -15"
+],
+[
+1732,
+"entry 2: mean is not 0"
+],
+[
+1736,
+"entry 0: mean is not 2"
+],
+[
+1737,
+"entry 4: mean is not 2"
+],
+[
+1748,
+"entry 10: mean is not -6"
+],
+[
+1751,
+"entry 0: mean is not 0"
+],
+[
+1753,
+"entry 2: mean is not 0"
+],
+[
+1755,
+"entry 0: missing is not 0"
+],
+[
+1762,
+"entry 0: missing is not 2"
+],
+[
+1763,
+"entry 11: mean is not 10"
+],
+[
+1764,
+"entry 0: mean is not 1"
+],
+[
+1770,
+"entry 1: mean is not 0"
+],
+[
+1771,
+"entry 2: mean is not 16"
+],
+[
+1772,
+"entry 10: mean is not 7"
+],
+[
+1775,
+"entry 1: mean is not 0"
+],
+[
+1778,
+"entry 9: mean is not -1"
+],
+[
+1780,
+"entry 94: mean is not -238437"
+],
+[
+1781,
+"entry 16: mean is not -8"
+],
+[
+1783,
+"entry 3: mean is not 12"
+],
+[
+1787,
+"entry 4: mean is not 0"
+],
+[
+1789,
+"entry 2: mean is not -1"
+],
+[
+1793,
+"entry 2: mean is not 0"
+],
+[
+1795,
+"entry 3: mean is not 0"
+],
+[
+1797,
+"entry 4: mean is not -7"
+],
+[
+1806,
+"entry 6: mean is not 1"
+],
+[
+1807,
+"entry 13: mean is not 241674"
+],
+[
+1809,
+"entry 3: mean is not 3"
+],
+[
+1814,
+"entry 0: mean is not 6"
+],
+[
+1818,
+"entry 1: mean is not 0"
+],
+[
+1819,
+"entry 2: mean is not 3"
+],
+[
+1820,
+"entry 3: mean is not 19"
+],
+[
+1821,
+"entry 0: missing is not 1"
+],
+[
+1824,
+"entry 3: mean is not 0"
+],
+[
+1826,
+"entry 15: mean is not 534095"
+],
+[
+1827,
+"entry 0: missing is not 1"
+],
+[
+1830,
+"entry 2: mean is not -8"
+],
+[
+1833,
+"entry 0: mean is not -16"
+],
+[
+1836,
+"entry 4: mean is not -1"
+],
+[
+1843,
+"entry 1: missing is not 0"
+],
+[
+1845,
+"entry 3: mean is not 0"
+],
+[
+1848,
+"entry 1: mean is not -3"
+],
+[
+1850,
+"entry 15: mean is not 11"
+],
+[
+1851,
+"entry 6: mean is not -3"
+],
+[
+1856,
+"entry 7: mean is not -4"
+],
+[
+1858,
+"entry 8: mean is not -4"
+],
+[
+1864,
+"entry 2: mean is not -1"
+],
+[
+1865,
+"entry 8: mean is not -15"
+],
+[
+1866,
+"entry 1: mean is not 0"
+],
+[
+1868,
+"entry 1: mean is not -3"
+],
+[
+1871,
+"entry 3: mean is not 4"
+],
+[
+1874,
+"entry 1: mean is not 1"
+],
+[
+1875,
+"entry 13: mean is not 1"
+],
+[
+1881,
+"entry 3: mean is not -4"
+],
+[
+1884,
+"entry 0: mean is not 2"
+],
+[
+1886,
+"entry 0: mean is not -1"
+],
+[
+1888,
+"entry 4: missing is not 2"
+],
+[
+1889,
+"entry 16: mean is not -10"
+],
+[
+1890,
+"entry 1: mean is not -3"
+],
+[
+1893,
+"entry 3: mean is not -15"
+],
+[
+1894,
+"entry 6: mean is not 1"
+],
+[
+1895,
+"entry 0: mean is not 6"
+],
+[
+1897,
+"entry 4: mean is not -12"
+],
+[
+1898,
+"entry 10: mean is not 0"
+],
+[
+1899,
+"entry 0: mean is not 1"
+],
+[
+1907,
+"entry 8: mean is not 2"
+],
+[
+1923,
+"entry 3: mean is not -2"
+],
+[
+1926,
+"entry 1: mean is not 3"
+],
+[
+1934,
+"entry 1: mean is not -9"
+],
+[
+1939,
+"entry 0: mean is not 0"
+],
+[
+1940,
+"entry 0: mean is not 6"
+],
+[
+1950,
+"entry 2: mean is not -9"
+],
+[
+1954,
+"entry 1: mean is not -19"
+],
+[
+1955,
+"entry 3: missing is not 1"
+],
+[
+1956,
+"entry 2: mean is not -16"
+],
+[
+1960,
+"entry 0: mean is not -1"
+],
+[
+1961,
+"entry 0: mean is not 6"
+],
+[
+1963,
+"entry 0: missing is not 3"
+],
+[
+1973,
+"entry 3: mean is not 0"
+],
+[
+1981,
+"entry 1: mean is not 1"
+],
+[
+1984,
+"entry 3: missing is not 0"
+],
+[
+1989,
+"entry 0: mean is not 10"
+],
+[
+1990,
+"entry 0: mean is not 4"
+],
+[
+1991,
+"entry 0: mean is not 12"
+],
+[
+1995,
+"entry 0: mean is not 9"
+],
+[
+1997,
+"entry 2: mean is not -1"
+],
+[
+1999,
+"entry 3: mean is not -1"
+],
+[
+2001,
+"entry 0: mean is not 1"
+],
+[
+2004,
+"entry 3: mean is not 1"
+],
+[
+2005,
+"entry 0: mean is not 0"
+],
+[
+2009,
+"entry 3: mean is not 2"
+],
+[
+2010,
+"entry 5: mean is not 0"
+],
+[
+2011,
+"entry 9: missing is not 0"
+],
+[
+2016,
+"entry 4: mean is not -2"
+],
+[
+2017,
+"entry 4: mean is not -5"
+],
+[
+2025,
+"entry 8: mean is not -5"
+],
+[
+2028,
+"entry 9: mean is not 1"
+],
+[
+2032,
+"entry 2: mean is not 2"
+],
+[
+2035,
+"entry 4: mean is not 0"
+],
+[
+2036,
+"entry 4: mean is not 0"
+],
+[
+2037,
+"entry 11: mean is not 1"
+],
+[
+2041,
+"entry 0: mean is not 0"
+],
+[
+2043,
+"entry 0: mean is not -1"
+],
+[
+2046,
+"entry 4: mean is not -2"
+],
+[
+2048,
+"entry 0: mean is not 0"
+],
+[
+2051,
+"entry 13: mean is not 15"
+],
+[
+2053,
+"entry 1: mean is not -1"
+],
+[
+2055,
+"entry 11: mean is not 20"
+],
+[
+2056,
+"entry 4: mean is not 4"
+],
+[
+2060,
+"entry 4: mean is not -3"
+],
+[
+2066,
+"entry 0: mean is not 0"
+],
+[
+2067,
+"entry 8: mean is not 0"
+],
+[
+2074,
+"entry 2: mean is not 1"
+],
+[
+2080,
+"entry 2: mean is not -4"
+],
+[
+2083,
+"entry 4: mean is not 3"
+],
+[
+2084,
+"entry 13: mean is not -22"
+],
+[
+2085,
+"entry 2: mean is not 2"
+],
+[
+2091,
+"entry 0: mean is not 4"
+],
+[
+2092,
+"entry 14: mean is not 23"
+],
+[
+2093,
+"entry 2: missing is not 1"
+],
+[
+2100,
+"entry 0: mean is not 2"
+],
+[
+2104,
+"entry 0: missing is not 1"
+],
+[
+2105,
+"entry 0: mean is not -1"
+],
+[
+2110,
+"entry 1: mean is not 8"
+],
+[
+2111,
+"entry 0: mean is not -4"
+],
+[
+2114,
+"entry 72: mean is not -399584"
+],
+[
+2116,
+"entry 6: mean is not 1"
+],
+[
+2118,
+"entry 7: mean is not -1"
+],
+[
+2119,
+"entry 0: mean is not 0"
+],
+[
+2124,
+"entry 9: mean is not 1"
+],
+[
+2125,
+"entry 0: missing is not 0"
+],
+[
+2127,
+"entry 0: mean is not 2"
+],
+[
+2129,
+"entry 11: mean is not -7"
+],
+[
+2131,
+"entry 2: mean is not -4"
+],
+[
+2136,
+"entry 0: mean is not 0"
+],
+[
+2137,
+"entry 79: mean is not 182691"
+],
+[
+2141,
+"entry 0: mean is not 0"
+],
+[
+2149,
+"entry 1: mean is not -2"
+],
+[
+2154,
+"entry 12: mean is not 23"
+],
+[
+2158,
+"entry 6: mean is not -9"
+],
+[
+2167,
+"entry 10: missing is not 1"
+],
+[
+2172,
+"entry 0: mean is not 2"
+],
+[
+2174,
+"entry 0: mean is not 14"
+],
+[
+2176,
+"entry 0: mean is not 14"
+],
+[
+2177,
+"entry 15: mean is not -5"
+],
+[
+2178,
+"entry 2: mean is not 2"
+],
+[
+2179,
+"entry 2: mean is not 0"
+],
+[
+2185,
+"entry 0: mean is not -7"
+],
+[
+2189,
+"entry 3: mean is not 0"
+],
+[
+2191,
+"entry 0: mean is not 1"
+],
+[
+2195,
+"entry 0: mean is not -2"
+],
+[
+2203,
+"entry 0: mean is not -2"
+],
+[
+2205,
+"entry 0: mean is not -1"
+],
+[
+2206,
+"entry 0: missing is not 1"
+],
+[
+2209,
+"entry 0: missing is not 1"
+],
+[
+2211,
+"entry 2: mean is not -19"
+],
+[
+2212,
+"entry 6: mean is not -16"
+],
+[
+2213,
+"entry 4: missing is not 3"
+],
+[
+2214,
+"entry 1: mean is not 1"
+],
+[
+2215,
+"entry 6: mean is not -18"
+],
+[
+2218,
+"entry 3: mean is not 8"
+],
+[
+2221,
+"entry 3: missing is not 1"
+],
+[
+2225,
+"entry 5: mean is not 3"
+],
+[
+2226,
+"entry 3: mean is not -2"
+],
+[
+2227,
+"entry 2: missing is not 1"
+],
+[
+2228,
+"entry 0: missing is not 4"
+],
+[
+2233,
+"entry 5: mean is not 2"
+],
+[
+2234,
+"entry 1: mean is not -1"
+],
+[
+2235,
+"entry 12: mean is not -577921"
+],
+[
+2242,
+"entry 0: missing is not 3"
+],
+[
+2250,
+"entry 3: mean is not 0"
+],
+[
+2262,
+"entry 2: mean is not 3"
+],
+[
+2268,
+"entry 3: mean is not 0"
+],
+[
+2272,
+"entry 5: mean is not -2"
+],
+[
+2273,
+"entry 6: mean is not 0"
+],
+[
+2276,
+"entry 2: mean is not -2"
+],
+[
+2277,
+"entry 1: mean is not -1"
+],
+[
+2279,
+"entry 2: mean is not -12"
+],
+[
+2280,
+"entry 7: missing is not 0"
+],
+[
+2282,
+"entry 4: mean is not -1"
+],
+[
+2283,
+"entry 3: mean is not -10"
+],
+[
+2286,
+"entry 1: mean is not -1"
+],
+[
+2288,
+"entry 6: mean is not -1"
+],
+[
+2291,
+"entry 0: mean is not 0"
+],
+[
+2293,
+"entry 6: mean is not 2"
+],
+[
+2295,
+"entry 77: mean is not -316406"
+],
+[
+2297,
+"entry 0: mean is not -4"
+],
+[
+2301,
+"entry 0: mean is not -2"
+],
+[
+2303,
+"entry 0: missing is not 0"
+],
+[
+2305,
+"entry 2: mean is not 8"
+],
+[
+2308,
+"entry 0: missing is not 3"
+],
+[
+2310,
+"entry 0: mean is not 3"
+],
+[
+2312,
+"entry 1: mean is not 0"
+],
+[
+2316,
+"entry 1: mean is not 0"
+],
+[
+2317,
+"entry 7: mean is not 9"
+],
+[
+2321,
+"entry 4: mean is not -5"
+],
+[
+2327,
+"entry 0: mean is not 0"
+],
+[
+2333,
+"entry 2: mean is not 8"
+],
+[
+2336,
+"entry 4: mean is not -5"
+],
+[
+2337,
+"entry 12: mean is not -8"
+],
+[
+2344,
+"entry 1: mean is not 10"
+],
+[
+2346,
+"entry 4: mean is not 5"
+],
+[
+2349,
+"entry 3: mean is not -1"
+],
+[
+2352,
+"entry 0: mean is not -12"
+],
+[
+2358,
+"entry 3: mean is not 18"
+],
+[
+2360,
+"entry 7: mean is not 8"
+],
+[
+2361,
+"entry 3: mean is not 2"
+],
+[
+2364,
+"entry 0: mean is not 3"
+],
+[
+2365,
+"entry 0: mean is not 1"
+],
+[
+2370,
+"entry 1: mean is not 0"
+],
+[
+2374,
+"entry 2: mean is not 0"
+],
+[
+2375,
+"entry 6: mean is not -3"
+],
+[
+2382,
+"entry 9: mean is not -914263"
+],
+[
+2384,
+"entry 2: mean is not 0"
+],
+[
+2389,
+"entry 10: mean is not -2"
+],
+[
+2392,
+"entry 2: missing is not 0"
+],
+[
+2396,
+"entry 4: mean is not 0"
+],
+[
+2398,
+"entry 0: mean is not 0"
+],
+[
+2399,
+"entry 2: mean is not 2"
+],
+[
+2403,
+"entry 2: mean is not 14"
+],
+[
+2404,
+"entry 5: mean is not 0"
+],
+[
+2406,
+"entry 0: mean is not 11"
+],
+[
+2409,
+"entry 1: mean is not -1"
+],
+[
+2411,
+"entry 5: mean is not -14"
+],
+[
+2414,
+"entry 8: mean is not 3"
+],
+[
+2415,
+"entry 1: mean is not -9"
+],
+[
+2418,
+"entry 9: mean is not 4"
+],
+[
+2419,
+"entry 0: mean is not -5"
+],
+[
+2421,
+"entry 2: mean is not 0"
+],
+[
+2428,
+"entry 5: mean is not -19"
+],
+[
+2430,
+"entry 0: mean is not 0"
+],
+[
+2431,
+"entry 4: mean is not 1"
+],
+[
+2435,
+"entry 5: mean is not 13"
+],
+[
+2442,
+"entry 4: mean is not -1"
+],
+[
+2454,
+"entry 0: missing is not 0"
+],
+[
+2457,
+"entry 0: mean is not -14"
+],
+[
+2458,
+"entry 3: mean is not -1"
+],
+[
+2459,
+"entry 3: mean is not -20"
+],
+[
+2461,
+"entry 3: mean is not 5"
+],
+[
+2465,
+"entry 9: mean is not 11"
+],
+[
+2466,
+"entry 1: mean is not 0"
+],
+[
+2468,
+"entry 1: mean is not 0"
+],
+[
+2469,
+"entry 8: mean is not 0"
+],
+[
+2474,
+"entry 2: mean is not -1"
+],
+[
+2479,
+"entry 7: mean is not 2"
+],
+[
+2487,
+"entry 3: mean is not -5"
+],
+[
+2488,
+"entry 2: mean is not 13"
+],
+[
+2492,
+"entry 2: mean is not 3"
+],
+[
+2496,
+"entry 5: mean is not 0"
+],
+[
+2498,
+"entry 0: missing is not 1"
+],
+[
+2503,
+"entry 0: mean is not 7"
+],
+[
+2505,
+"entry 2: mean is not 2"
+],
+[
+2507,
+"entry 0: mean is not 0"
+],
+[
+2508,
+"entry 0: mean is not 0"
+],
+[
+2512,
+"entry 0: missing is not 0"
+],
+[
+2513,
+"entry 7: mean is not 17"
+],
+[
+2514,
+"entry 1: mean is not 10"
+],
+[
+2516,
+"entry 5: missing is not 1"
+],
+[
+2519,
+"entry 3: mean is not 0"
+],
+[
+2520,
+"entry 2: mean is not 11"
+],
+[
+2521,
+"entry 5: mean is not -7"
+],
+[
+2524,
+"entry 0: mean is not 8"
+],
+[
+2527,
+"entry 6: mean is not -1"
+],
+[
+2529,
+"entry 4: mean is not 1"
+],
+[
+2531,
+"entry 0: missing is not 3"
+],
+[
+2532,
+"entry 1: mean is not -15"
+],
+[
+2533,
+"entry 3: mean is not -1"
+],
+[
+2536,
+"entry 1: mean is not -1"
+],
+[
+2537,
+"entry 6: mean is not 2"
+],
+[
+2540,
+"entry 2: mean is not 7"
+],
+[
+2542,
+"entry 70: mean is not -441871"
+],
+[
+2544,
+"entry 6: mean is not -2"
+],
+[
+2555,
+"entry 0: mean is not -4"
+],
+[
+2559,
+"entry 1: mean is not -11"
+],
+[
+2567,
+"entry 6: mean is not 1"
+],
+[
+2569,
+"entry 15: mean is not -4"
+],
+[
+2573,
+"entry 1: mean is not 4"
+],
+[
+2574,
+"entry 10: mean is not 5"
+],
+[
+2577,
+"entry 2: mean is not 2"
+],
+[
+2579,
+"entry 5: mean is not 2"
+],
+[
+2581,
+"entry 0: mean is not 15"
+],
+[
+2583,
+"entry 0: mean is not 3"
+],
+[
+2584,
+"entry 0: mean is not 3"
+],
+[
+2585,
+"entry 4: mean is not -3"
+],
+[
+2586,
+"entry 3: mean is not 2"
+],
+[
+2591,
+"entry 10: missing is not 2"
+],
+[
+2594,
+"entry 0: mean is not 13"
+],
+[
+2598,
+"entry 2: mean is not -1"
+],
+[
+2600,
+"entry 2: mean is not 15"
+],
+[
+2604,
+"entry 1: mean is not 14"
+],
+[
+2607,
+"entry 0: missing is not 1"
+],
+[
+2608,
+"entry 7: mean is not 1"
+],
+[
+2613,
+"entry 1: mean is not 0"
+],
+[
+2614,
+"entry 0: mean is not -2"
+],
+[
+2620,
+"entry 0: missing is not 0"
+],
+[
+2621,
+"entry 3: mean is not 12"
+],
+[
+2622,
+"entry 2: missing is not 0"
+],
+[
+2623,
+"entry 0: mean is not 1"
+],
+[
+2630,
+"entry 5: mean is not -5"
+],
+[
+2632,
+"entry 6: mean is not 22"
+],
+[
+2633,
+"entry 3: mean is not -2"
+],
+[
+2634,
+"entry 11: mean is not 7"
+],
+[
+2636,
+"entry 3: mean is not -2"
+],
+[
+2643,
+"entry 5: mean is not 3"
+],
+[
+2644,
+"entry 13: mean is not 15"
+],
+[
+2645,
+"entry 2: mean is not 0"
+],
+[
+2646,
+"entry 7: mean is not -16"
+],
+[
+2648,
+"entry 2: mean is not 0"
+],
+[
+2650,
+"entry 7: mean is not 8"
+],
+[
+2652,
+"entry 2: mean is not 20"
+],
+[
+2653,
+"entry 11: mean is not 4"
+],
+[
+2655,
+"entry 0: mean is not 1"
+],
+[
+2666,
+"entry 2: mean is not 15"
+],
+[
+2672,
+"entry 3: mean is not -4"
+],
+[
+2676,
+"entry 5: mean is not 1"
+],
+[
+2679,
+"entry 7: mean is not 16"
+],
+[
+2683,
+"entry 5: mean is not 3"
+],
+[
+2686,
+"entry 0: mean is not 9"
+],
+[
+2688,
+"entry 4: mean is not 0"
+],
+[
+2689,
+"entry 5: mean is not 4"
+],
+[
+2696,
+"entry 2: mean is not 5"
+],
+[
+2699,
+"entry 5: missing is not 2"
+],
+[
+2700,
+"entry 9: mean is not -15"
+],
+[
+2704,
+"entry 0: mean is not 1"
+],
+[
+2712,
+"entry 3: mean is not -1"
+],
+[
+2713,
+"entry 1: mean is not 0"
+],
+[
+2714,
+"entry 6: missing is not 2"
+],
+[
+2720,
+"entry 6: mean is not 1"
+],
+[
+2722,
+"entry 4: mean is not -9"
+],
+[
+2725,
+"entry 2: mean is not 12"
+],
+[
+2726,
+"entry 2: mean is not 12"
+],
+[
+2727,
+"entry 4: mean is not -3"
+],
+[
+2728,
+"entry 2: mean is not 0"
+],
+[
+2730,
+"entry 2: mean is not -2"
+],
+[
+2731,
+"entry 3: mean is not 3"
+],
+[
+2735,
+"entry 4: mean is not 0"
+],
+[
+2744,
+"entry 1: mean is not 0"
+],
+[
+2748,
+"entry 9: missing is not 0"
+],
+[
+2749,
+"entry 15: mean is not -15"
+],
+[
+2755,
+"entry 0: mean is not 16"
+],
+[
+2756,
+"entry 4: mean is not 4"
+],
+[
+2758,
+"entry 0: missing is not 1"
+],
+[
+2760,
+"entry 6: mean is not 12"
+],
+[
+2762,
+"entry 0: missing is not 0"
+],
+[
+2764,
+"entry 1: mean is not -2"
+],
+[
+2767,
+"entry 14: mean is not 12"
+],
+[
+2769,
+"entry 0: mean is not -4"
+],
+[
+2771,
+"entry 2: mean is not 1"
+],
+[
+2775,
+"entry 12: mean is not 921616"
+],
+[
+2776,
+"entry 5: mean is not -9"
+],
+[
+2777,
+"entry 0: mean is not -1"
+],
+[
+2781,
+"entry 13: mean is not 0"
+],
+[
+2783,
+"entry 3: missing is not 1"
+],
+[
+2785,
+"entry 12: mean is not 6"
+],
+[
+2786,
+"entry 16: mean is not -18"
+],
+[
+2787,
+"entry 2: mean is not 0"
+],
+[
+2789,
+"entry 0: mean is not -1"
+],
+[
+2799,
+"entry 14: mean is not -18"
+],
+[
+2800,
+"entry 6: mean is not -2"
+],
+[
+2801,
+"entry 19: mean is not 915354"
+],
+[
+2806,
+"entry 2: mean is not 13"
+],
+[
+2812,
+"entry 3: mean is not -6"
+],
+[
+2816,
+"entry 3: mean is not -3"
+],
+[
+2817,
+"entry 1: mean is not -2"
+],
+[
+2823,
+"entry 3: mean is not 1"
+],
+[
+2825,
+"entry 6: mean is not 0"
+],
+[
+2829,
+"entry 8: mean is not -2"
+],
+[
+2830,
+"entry 0: missing is not 2"
+],
+[
+2831,
+"entry 0: mean is not 1"
+],
+[
+2832,
+"entry 1: mean is not -9"
+],
+[
+2833,
+"entry 0: mean is not 1"
+],
+[
+2834,
+"entry 7: mean is not -3"
+],
+[
+2835,
+"entry 1: mean is not 17"
+],
+[
+2836,
+"entry 0: missing is not 1"
+],
+[
+2839,
+"entry 0: mean is not 0"
+],
+[
+2841,
+"entry 13: mean is not -5"
+],
+[
+2847,
+"entry 12: mean is not -1"
+],
+[
+2853,
+"entry 4: mean is not -2"
+],
+[
+2856,
+"entry 0: mean is not -1"
+],
+[
+2857,
+"entry 8: mean is not -12"
+],
+[
+2859,
+"entry 0: missing is not 0"
+],
+[
+2863,
+"entry 5: mean is not -1"
+],
+[
+2865,
+"entry 0: mean is not 8"
+],
+[
+2870,
+"entry 6: mean is not 1"
+],
+[
+2872,
+"entry 9: mean is not -6"
+],
+[
+2873,
+"entry 7: mean is not 0"
+],
+[
+2876,
+"entry 6: mean is not 1"
+],
+[
+2877,
+"entry 10: mean is not -13"
+],
+[
+2882,
+"entry 0: mean is not 1"
+],
+[
+2883,
+"entry 0: mean is not 4"
+],
+[
+2884,
+"entry 14: mean is not 1"
+],
+[
+2887,
+"entry 2: mean is not 3"
+],
+[
+2888,
+"entry 3: missing is not 0"
+],
+[
+2890,
+"entry 139: mean is not 377895"
+],
+[
+2891,
+"entry 0: mean is not 2"
+],
+[
+2895,
+"entry 0: mean is not 10"
+],
+[
+2897,
+"entry 8: mean is not 3"
+],
+[
+2900,
+"entry 1: mean is not -2"
+],
+[
+2901,
+"entry 1: mean is not -9"
+],
+[
+2902,
+"entry 0: mean is not 21"
+],
+[
+2905,
+"entry 8: missing is not 1"
+],
+[
+2908,
+"entry 3: mean is not 2"
+],
+[
+2909,
+"entry 0: mean is not -4"
+],
+[
+2910,
+"entry 0: mean is not 19"
+],
+[
+2911,
+"entry 2: mean is not -2"
+],
+[
+2912,
+"entry 5: mean is not 1"
+],
+[
+2914,
+"entry 3: missing is not 2"
+],
+[
+2915,
+"entry 3: mean is not 19"
+],
+[
+2917,
+"entry 2: mean is not 0"
+],
+[
+2918,
+"entry 1: mean is not -2"
+],
+[
+2921,
+"entry 7: mean is not 11"
+],
+[
+2922,
+"entry 1: mean is not 4"
+],
+[
+2923,
+"entry 4: mean is not -4"
+],
+[
+2924,
+"entry 0: mean is not 1"
+],
+[
+2939,
+"entry 7: mean is not 2"
+],
+[
+2941,
+"entry 1: mean is not -3"
+],
+[
+2943,
+"entry 11: mean is not 2"
+],
+[
+2945,
+"entry 22: mean is not -770166"
+],
+[
+2950,
+"entry 2: mean is not -7"
+],
+[
+2951,
+"entry 0: mean is not 2"
+],
+[
+2954,
+"entry 0: missing is not 2"
+],
+[
+2955,
+"entry 1: mean is not 5"
+],
+[
+2957,
+"entry 2: mean is not -3"
+],
+[
+2961,
+"entry 7: mean is not 3"
+],
+[
+2964,
+"entry 0: mean is not 0"
+],
+[
+2965,
+"entry 0: mean is not 1"
+],
+[
+2966,
+"entry 8: mean is not 4"
+],
+[
+2970,
+"entry 0: mean is not -1"
+],
+[
+2972,
+"entry 0: missing is not 3"
+],
+[
+2974,
+"entry 0: missing is not 0"
+],
+[
+2975,
+"entry 6: mean is not -2"
+],
+[
+2979,
+"entry 12: mean is not 11"
+],
+[
+2980,
+"entry 8: mean is not -4"
+],
+[
+2983,
+"entry 1: mean is not 1"
+],
+[
+2984,
+"entry 6: mean is not 5"
+],
+[
+2988,
+"entry 6: mean is not -11"
+],
+[
+2989,
+"entry 1: mean is not 0"
+],
+[
+2991,
+"entry 0: mean is not 3"
+],
+[
+2994,
+"entry 7: mean is not 1"
+],
+[
+2999,
+"entry 1: mean is not 3"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/01": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/02": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/03": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/04": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+}
+}
