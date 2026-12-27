@@ -10,6 +10,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [hardening-test-part-1.md](hardening-test-part-1.md) | follow-up: all graders on the same number of inputs |
 | [hardening-test-part-2.md](hardening-test-part-2.md) | follow-up: 48 new AI authors, half of whom saw made-up bugs |
 | [hardening-test-second-set.md](hardening-test-second-set.md) | the same test with 48 more authors, and both sets together |
+| [gauge.md](gauge.md) | exploratory: can made-up bugs measure a grader, and how much easier are several mistakes to catch than one? |
 | [related-work.md](related-work.md) | earlier papers, and how closely each was read |
 | [next-steps.md](next-steps.md) | questions this study leaves open, and what an answer would show |
 
@@ -23,6 +24,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [pilot.md](pilot.md), [pilot-result.md](pilot-result.md) | the pilot that picked the model and the difficulty of the tasks |
 | [set-c.md](set-c.md) | how the model's solutions were collected |
 | [hardening-test-plan.md](hardening-test-plan.md) | the plan of the follow-up tests |
+| [gauge-plan.md](gauge-plan.md) | the method of that exploration |
 | [sealed.md](sealed.md) | fingerprints of scores that stayed unopened until a person had checked the labels |
 
 ## The working record

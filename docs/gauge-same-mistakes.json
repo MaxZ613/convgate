@@ -1,0 +1,33 @@
+{
+ "same": {
+  "bus_timetable": [["early_departure_expected_early", "early_bus"], ["window_uses_planned_time", "window_by_plan"]],
+  "click_sessions": [["half_rounded_to_even", "average"], ["user_from_event_before", "missing_user"], ["source_only_from_first_click", "source_of_a_session"]],
+  "daily_z": [["baseline_reaches_past_lookback", "gaps_replaced"]],
+  "field_parser": [["empty_quoted_item_left_out", "empty_items"], ["spaces_in_quotes_removed", "quoted_text"]],
+  "grade_book": [["total_and_minimum_from_rounded_results", "early_rounding"]],
+  "irrigation_plan": [["off_days_use_up_delay", "off_days_in_delay"], ["starts_before_earlier_placed_zone", "start_before_others"]],
+  "loan_schedule": [["interest_from_payment_date", "period_ends"], ["search_back_never_runs", "month_turn"]],
+  "port_rules": [["gap_closed_by_rule_joined", "gaps_closed_by_a_rule"]],
+  "rating_update": [["low_rating_raised_to_floor", "decay_floor"]],
+  "room_bookings": [["blocker_considered_first", "named_blocker"], ["refused_bookings_block_too", "refused_blockers"]],
+  "rota_handover": [["last_date_not_checked", "day_off_overlap"]],
+  "season_table": [["tied_players_get_full_points", "shared_points"]],
+  "shift_pay": [["overtime_in_input_order", "overtime_order"]],
+  "survey_scale": [["tie_keeps_first_sheet", "equally_full_sheets"], ["half_to_even", "rounding"]],
+  "trailing_stats": [["start_of_window_left_out", "window_start"], ["rank_without_the_trimmed_values", "trimmed_rank"]],
+  "uptime_report": [["incident_in_every_month", "month_of_an_incident"]]
+ },
+ "near": {
+  "click_sessions": [["user_from_last_event_on_device", "missing_user"]],
+  "cohort_retention": [["first_listed_closing_event_ends_observation", "closing_event"]],
+  "field_parser": [["set_without_items_leaves_an_empty_key", "set_nothing"]],
+  "grade_book": [["deduction_limit_half_of_max", "late_limit"]],
+  "rating_update": [["opponent_rating_already_updated", "running_ratings"]],
+  "room_bookings": [["dates_before_period_ignored", "times_start"], ["missing_day_becomes_an_earlier_day", "short_month"], ["series_ends_at_month_without_the_day", "short_month"], ["blocker_with_the_earliest_series_date", "named_blocker"]],
+  "season_table": [["tied_players_split_one_place", "shared_points"]],
+  "shift_pay": [["break_at_start", "break_place"], ["sunday_put_in_week_before", "week_start"], ["shift_all_in_week_of_its_start", "past_midnight"]],
+  "stock_expiry": [["count_includes_later_batches", "moment_of_the_count"]],
+  "trailing_stats": [["flagged_not_reported_as_missing", "flagged_later_on"]],
+  "version_pick": [["fix_with_counter_waits", "who_has_to_wait"], ["upto_counts_unwritten_parts", "reach_of_upto"]]
+ }
+}
