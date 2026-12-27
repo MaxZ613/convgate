@@ -1,8 +1,10 @@
-"""Step 1 of docs/stronger-models-plan.md: do newer models, without thinking, give enough wrong solutions to study?
+"""The paid calls of docs/stronger-models-plan.md: attempts of newer models, without thinking, and which of them are wrong.
+
+Step 1 (attempts 1 to 5, three models) is done. `plan` and `collect` are now about step 2: attempts 6 to 10 of the models that qualified.
 
 python -m convgate.stronger plan      what would be sent, and what it can cost. Sends nothing
-python -m convgate.stronger collect   makes the paid calls that have no saved reply yet; never spends more than CAP in all
-python -m convgate.stronger check     runs the saved attempts, in Docker, through the truth check, and applies the plan's rule
+python -m convgate.stronger collect   makes the paid calls that have no saved reply yet; never spends more than CAP on step 2
+python -m convgate.stronger check     runs the saved attempts, in Docker, through the truth check, and applies the plan's rule to step 1
 """
 import json
 import sys
@@ -17,7 +19,9 @@ from convgate.truth import N, Truth
 
 # Dollars per million tokens, in and out (platform.claude.com, 2026-12-26).
 PRICE = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-4-6": (3.00, 15.00), "claude-sonnet-5": (2.00, 10.00)}
-ATTEMPTS, CAP, AT_ONCE, CONTAINERS = 5, 15.00, 6, 6
+GO_ON = ("claude-haiku-5-5", "claude-sonnet-5")  # by step 1's rule
+STEPS = {1: (range(1, 6), tuple(PRICE)), 2: (range(6, 11), GO_ON)}  # attempts, models
+CAP, AT_ONCE, CONTAINERS = 5.00, 6, 6  # step 1 had its own cap, $15
 ENOUGH_WRONG, ENOUGH_TASKS = 20, 6
 OUT = RESULTS / "stronger_truth"
 
@@ -27,10 +31,11 @@ def request(task, model):
     return pilot.request(task, pilot.OLDER) | {"model": model, "thinking": {"type": "disabled"}, "output_config": {"effort": "high"}}
 
 
-def jobs(tasks=TASKS):
-    """(request, where its reply is saved). The first three are one of each model, so that a refused setting shows at once."""
+def jobs(step, tasks=TASKS):
+    """(request, where its reply is saved). The first ones are one of each model, so that a refused setting shows at once."""
+    attempts, models = STEPS[step]
     return [(request(task, model), tasks / task / "attempts" / "stronger" / model / f"{number:02}.json")
-            for number in range(1, ATTEMPTS + 1) for task in names() for model in PRICE]
+            for number in attempts for task in names() for model in models]
 
 
 def cost(model, tokens_in, tokens_out):
@@ -86,35 +91,36 @@ def enough(wrong):
 
 def check():
     OUT.mkdir(parents=True, exist_ok=True)
-    kinds, wrong = defaultdict(Counter), defaultdict(Counter)
+    kinds, wrong, first = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
     with ThreadPoolExecutor(CONTAINERS) as pool:
         for name in names():
             truth = Truth(Task(TASKS / name), n=FEWER_INPUTS.get(name, N))
             paths = sorted((TASKS / name / "attempts" / "stronger").glob("*/*.json"))
             found = {f"{path.parent.name}/{path.stem}": one for path, one in zip(paths, pool.map(lambda path: verdict(truth, path), paths))}
             for key, one in found.items():
-                model = key.split("/")[0]
+                model, number = key.split("/")
                 kinds[model][one["verdict"]] += 1
                 wrong[model][name] += one["verdict"] == "wrong"
+                first[model][name] += one["verdict"] == "wrong" and int(number) in STEPS[1][0]
             (OUT / f"{name}.json").write_text(json.dumps(found, indent=0) + "\n", encoding="utf-8", newline="\n")
             print(f"{name:<16} wrong: " + ", ".join(f"{model} {wrong[model][name]}" for model in PRICE), flush=True)
     for model in PRICE:
         tasks = sum(count > 0 for count in wrong[model].values())
-        print(f"{model}: {dict(kinds[model])}, wrong in {tasks} tasks -> {'go on' if enough(wrong[model]) else 'too few'}")
+        print(f"{model}: {dict(kinds[model])}, wrong in {tasks} tasks; step 1 alone: {'go on' if enough(first[model]) else 'too few'}")
 
 
 def main(action):
     if action == "check":
         return check()
-    everything = jobs()
+    everything = jobs(2)
     if action == "plan":
         todo = [sent for sent, path in everything if not path.exists()]
-        for model in PRICE:
+        for model in GO_ON:
             mine = [sent for sent in todo if sent["model"] == model]
-            # Tokens of earlier calls, and 30 % more for the models with the newer tokenizer.
-            likely = len(mine) * cost(model, 1250, 1700) * (1 if model == "claude-sonnet-4-6" else 1.3)
+            before = [spent(path) for sent, path in jobs(1) if sent["model"] == model]
+            likely = len(mine) * sum(before) / len(before)
             print(f"{model}: {len(mine)} calls, likely about ${likely:.2f}")
-        print(f"At most ${CAP:.2f} in all, whatever happens. Settings of every call: thinking off, effort high, {pilot.MAX_TOKENS} tokens at most.")
+        print(f"At most ${CAP:.2f} on these calls, whatever happens. Settings of every call: thinking off, effort high, {pilot.MAX_TOKENS} tokens at most.")
         return None
     require_frozen()
     import anthropic  # only needed here

@@ -26,9 +26,12 @@ class Client:
 
 
 def test_the_calls_are_those_of_the_plan(tmp_path):
-    jobs = stronger.jobs(tmp_path)
-    assert len(jobs) == len({path for _, path in jobs}) == 360
-    assert {sent["model"] for sent, _ in jobs[:3]} == set(stronger.PRICE)
+    first, second = stronger.jobs(1, tmp_path), stronger.jobs(2, tmp_path)
+    jobs = first + second
+    assert (len(first), len(second), len({path for _, path in jobs})) == (360, 240, 600)
+    assert {sent["model"] for sent, _ in first[:3]} == set(stronger.PRICE)
+    assert {sent["model"] for sent, _ in second[:2]} == {sent["model"] for sent, _ in second} == {"claude-haiku-5-5", "claude-sonnet-5"}
+    assert {path.stem for _, path in second} == {"06", "07", "08", "09", "10"}
     old = {path.parts[-4]: sent for sent, path in set_c.jobs(tmp_path)}
     for sent, path in jobs:
         assert sent["thinking"] == {"type": "disabled"} and sent["output_config"] == {"effort": "high"}
@@ -38,7 +41,7 @@ def test_the_calls_are_those_of_the_plan(tmp_path):
 
 
 def test_every_call_is_made_once_and_a_later_run_makes_none(tmp_path):
-    jobs, client = stronger.jobs(tmp_path)[:30], Client(1000)
+    jobs, client = stronger.jobs(2, tmp_path)[:30], Client(1000)
     total = stronger.collect(client, jobs)
     assert len(client.sent) == 30 and all(path.exists() and path.with_suffix(".py").exists() for _, path in jobs)
     again = Client(1000)
@@ -46,14 +49,14 @@ def test_every_call_is_made_once_and_a_later_run_makes_none(tmp_path):
 
 
 def test_the_cap_holds_even_if_every_reply_is_as_long_as_it_may_be(tmp_path):
-    jobs, client = stronger.jobs(tmp_path), Client(16_000)
+    jobs, client = stronger.jobs(2, tmp_path), Client(16_000)
     total = stronger.collect(client, jobs, cap=3)
-    assert 2 < total <= 3 and 0 < len(client.sent) < 360
+    assert 2 < total <= 3 and 0 < len(client.sent) < 240
     assert stronger.collect(Client(16_000), jobs, cap=3) <= 3  # what an earlier run spent counts
 
 
 def test_an_error_stops_the_calls_and_keeps_what_was_paid_for(tmp_path):
-    jobs, client = stronger.jobs(tmp_path), Client(1000, fail_at=10)
+    jobs, client = stronger.jobs(2, tmp_path), Client(1000, fail_at=10)
     with pytest.raises(RuntimeError, match="refused"):
         stronger.collect(client, jobs)
     assert len(client.sent) < 25
@@ -72,6 +75,7 @@ def test_nothing_is_sent_before_the_graders_are_frozen(monkeypatch):
 
     monkeypatch.setattr(stronger, "require_frozen", refuse)
     monkeypatch.setattr(stronger, "collect", lambda *_: pytest.fail("a call was made"))
+    monkeypatch.setattr(stronger, "spent", lambda _: 0.01)
     stronger.main("plan")
     with pytest.raises(SystemExit, match="locked"):
         stronger.main("collect")

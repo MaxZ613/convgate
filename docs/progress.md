@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Stronger models, step 1 done; step 2 waits for the user's yes
-state: planning
+step: Stronger models, step 2: 240 more calls
+state: building
 updated: 2026-12-26
 ```
 

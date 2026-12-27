@@ -1,6 +1,6 @@
 # Plan: do the same tests miss more of a stronger model's wrong answers?
 
-Status: step 1 done on 2026-12-26: Haiku 5.5 and Sonnet 5 go on, Sonnet 4.6 doesn't. Step 2 is not approved yet.
+Status: step 1 done on 2026-12-26: Haiku 5.5 and Sonnet 5 go on, Sonnet 4.6 doesn't. Step 2's 240 calls are approved (about $3, stops at $5); its labelling is not.
 
 ## The question
 
@@ -47,7 +47,7 @@ make sure the solutions and not our spec are at fault.
 
 ## Step 2: only if step 1 finds enough
 
-1. **More attempts,** up to 10 per task, for the models that qualified: at most about $8 more, asked for again.
+1. **More attempts,** up to 10 per task, for the models that qualified: 240 calls (Haiku 5.5 and Sonnet 5, attempts 6 to 10), about $3, and the script stops at $5.
 2. **Main result:** the share of a model's wrong solutions that pass the frozen hardened grader at 20 inputs, minus Haiku 4.5's share on the same tasks. No labels needed.
 3. **Second result:** mistakes per wrong solution, minus Haiku 4.5's on the same tasks. AI labellers find and repair the mistakes as before, without being told the
    model, with some of Haiku 4.5's solutions mixed in to see that they count the same way. This is the heavy part, on the user's plan.
@@ -64,3 +64,5 @@ make sure the solutions and not our spec are at fault.
 
 - 2026-12-26, before any call: effort is set to `high` for all three models, because Haiku 5.5 would otherwise run at `medium`. The script counts the longest
   possible reply of every running call against the $15, so it can't go over. The likely cost is nearer $7.
+- 2026-12-26, after step 1 and before any grader was run: the user approved the 240 calls above. `check` still applies the rule for going on to
+  attempts 1 to 5 only.
