@@ -1,6 +1,6 @@
 # Plan: do the same tests miss more of a stronger model's wrong answers?
 
-Status: step 1 done on 2026-12-26: Haiku 5.5 and Sonnet 5 go on, Sonnet 4.6 doesn't. Step 2's 240 calls are approved (about $3, stops at $5); its labelling is not.
+Status: step 1 done on 2026-12-26: Haiku 5.5 and Sonnet 5 go on, Sonnet 4.6 doesn't. Step 2's 240 calls and main result done on 2026-12-27, see [stronger-models.md](stronger-models.md). Its second result needs labelling, which is not approved.
 
 ## The question
 
@@ -72,3 +72,4 @@ the spec before any grader was run (Haiku 5.5's and Sonnet 5's only). In all fou
   possible reply of every running call against the $15, so it can't go over. The likely cost is nearer $7.
 - 2026-12-26, after step 1 and before any grader was run: the user approved the 240 calls above. `check` still applies the rule for going on to
   attempts 1 to 5 only.
+- 2026-12-27, after the main result was known: added checks of how fragile it is (`stronger_score doubts`). They don't change the rule for "detected".

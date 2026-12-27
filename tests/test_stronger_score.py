@@ -53,6 +53,28 @@ def test_a_difference_is_detected_only_if_the_interval_excludes_0():
     assert s.detected({n: 0.5 for n in range(5)}, old) is None
 
 
+def test_sign_flip_is_small_only_if_tasks_agree():
+    assert s.sign_flip([0.1] * 10) < 0.01
+    assert s.sign_flip([0.5, -0.5, 0.5, -0.5]) == 1
+    assert 0.2 < s.sign_flip([1] + [0] * 9 + [0.001]) <= 1  # one task alone proves nothing
+
+
+def test_per_attempt_counts_tasks_without_wrong_solutions():
+    found = s.per_attempt([one("room_bookings", "1", 1), one("room_bookings", "2", 0.5)])
+    assert len(found) == 24 and found["room_bookings"] == pytest.approx(0.15) and sum(found.values()) == pytest.approx(0.15)
+
+
+def test_twins_need_the_same_task_and_places():
+    singles = [one("t", "01__x", 0.5), one("u", "01__y", 1), one("t", "02__z", 0, rejects=True)]
+    rows = [one("t", "same", 0.5), one("t", "other", 0.25), one("t", "place of u", 1), one("t", "examples", 0, rejects=True)]
+    assert [row["solution"] for row in s.twins(rows, singles)] == ["same"]
+
+
+def test_only_series_without_any_end_are_open():
+    series = [{"every": 12, "stop": None, "times": 3}, {"every": 9, "stop": "2026-01-01", "times": None}, {"every": 2, "stop": None, "times": None}]
+    assert s.longest_open_step({"series": series}) == 2 and s.longest_open_step({"series": series[:2]}) == 0
+
+
 def test_nothing_is_scored_if_a_grader_changed(monkeypatch):
     def refuse():
         raise SystemExit("changed")

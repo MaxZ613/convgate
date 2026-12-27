@@ -2,9 +2,9 @@
 
 ```progress
 stage: 5
-step: Stronger models, step 2: 240 more calls
-state: building
-updated: 2026-12-26
+step: Stronger models: main result written up
+state: done
+updated: 2026-12-27
 ```
 
 Stage 0 (setup and planning) is done. The stages are in `build-plan.md`.
