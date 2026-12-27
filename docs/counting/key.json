@@ -1,0 +1,191 @@
+{
+ "room_bookings": {
+  "01": "stronger/claude-haiku-5-5/01",
+  "02": "stronger/claude-sonnet-5/03",
+  "03": "stronger/claude-sonnet-5/04",
+  "04": "stronger/claude-sonnet-5/02",
+  "05": "stronger/claude-sonnet-5/01",
+  "06": "stronger/claude-haiku-5-5/03",
+  "07": "stronger/claude-haiku-5-5/07",
+  "08": "stronger/claude-sonnet-5/06",
+  "09": "stronger/claude-haiku-5-5/02",
+  "10": "c/10",
+  "11": "stronger/claude-haiku-5-5/10",
+  "12": "stronger/claude-haiku-5-5/05",
+  "13": "c/02",
+  "14": "stronger/claude-sonnet-5/08",
+  "15": "stronger/claude-sonnet-5/07",
+  "16": "stronger/claude-haiku-5-5/04",
+  "17": "stronger/claude-sonnet-5/05"
+ },
+ "cohort_retention": {
+  "01": "stronger/claude-sonnet-5/01",
+  "02": "stronger/claude-sonnet-5/08",
+  "03": "c/02",
+  "04": "stronger/claude-sonnet-5/09",
+  "05": "stronger/claude-sonnet-5/07",
+  "06": "c/05"
+ },
+ "daily_z": {
+  "01": "c/02",
+  "02": "stronger/claude-haiku-5-5/05"
+ },
+ "irrigation_plan": {
+  "01": "stronger/claude-sonnet-5/01",
+  "02": "stronger/claude-haiku-5-5/03",
+  "03": "stronger/claude-haiku-5-5/10",
+  "04": "stronger/claude-sonnet-5/03",
+  "05": "stronger/claude-haiku-5-5/02",
+  "06": "stronger/claude-sonnet-5/02",
+  "07": "c/02",
+  "08": "stronger/claude-haiku-5-5/07",
+  "09": "stronger/claude-haiku-5-5/05",
+  "10": "c/08",
+  "11": "stronger/claude-haiku-5-5/01",
+  "12": "stronger/claude-haiku-5-5/09",
+  "13": "stronger/claude-haiku-5-5/06",
+  "14": "stronger/claude-sonnet-5/06",
+  "15": "stronger/claude-haiku-5-5/08",
+  "16": "stronger/claude-haiku-5-5/04"
+ },
+ "port_rules": {
+  "01": "stronger/claude-haiku-5-5/05",
+  "02": "stronger/claude-sonnet-5/03",
+  "03": "c/07",
+  "04": "stronger/claude-haiku-5-5/04",
+  "05": "stronger/claude-sonnet-5/09",
+  "06": "stronger/claude-haiku-5-5/01",
+  "07": "stronger/claude-sonnet-5/04",
+  "08": "stronger/claude-sonnet-5/08",
+  "09": "stronger/claude-sonnet-5/10",
+  "10": "c/02"
+ },
+ "bus_timetable": {
+  "01": "c/03",
+  "02": "c/10",
+  "03": "stronger/claude-haiku-5-5/10",
+  "04": "stronger/claude-sonnet-5/01",
+  "05": "stronger/claude-haiku-5-5/04"
+ },
+ "shift_pay": {
+  "01": "stronger/claude-sonnet-5/06",
+  "02": "stronger/claude-sonnet-5/10",
+  "03": "c/03",
+  "04": "stronger/claude-sonnet-5/01",
+  "05": "stronger/claude-haiku-5-5/10",
+  "06": "stronger/claude-sonnet-5/03",
+  "07": "stronger/claude-sonnet-5/08",
+  "08": "stronger/claude-sonnet-5/02",
+  "09": "c/07",
+  "10": "stronger/claude-sonnet-5/04",
+  "11": "stronger/claude-sonnet-5/07",
+  "12": "stronger/claude-sonnet-5/05"
+ },
+ "survey_scale": {
+  "01": "stronger/claude-haiku-5-5/02",
+  "02": "stronger/claude-haiku-5-5/06",
+  "03": "stronger/claude-haiku-5-5/07",
+  "04": "stronger/claude-haiku-5-5/08",
+  "05": "c/02",
+  "06": "stronger/claude-haiku-5-5/10",
+  "07": "c/01",
+  "08": "stronger/claude-haiku-5-5/05",
+  "09": "stronger/claude-haiku-5-5/04",
+  "10": "stronger/claude-haiku-5-5/03",
+  "11": "stronger/claude-haiku-5-5/09"
+ },
+ "trailing_stats": {
+  "01": "stronger/claude-haiku-5-5/04",
+  "02": "c/05",
+  "03": "c/06",
+  "04": "stronger/claude-sonnet-5/10"
+ },
+ "grade_book": {
+  "01": "c/03",
+  "02": "stronger/claude-sonnet-5/10",
+  "03": "c/08"
+ },
+ "uptime_report": {
+  "01": "stronger/claude-sonnet-5/09",
+  "02": "stronger/claude-sonnet-5/05",
+  "03": "stronger/claude-sonnet-5/04",
+  "04": "stronger/claude-sonnet-5/08",
+  "05": "stronger/claude-sonnet-5/10",
+  "06": "stronger/claude-haiku-5-5/06",
+  "07": "stronger/claude-sonnet-5/06",
+  "08": "stronger/claude-sonnet-5/02",
+  "09": "stronger/claude-sonnet-5/07",
+  "10": "stronger/claude-sonnet-5/01",
+  "11": "c/06",
+  "12": "stronger/claude-sonnet-5/03",
+  "13": "c/02"
+ },
+ "version_pick": {
+  "01": "stronger/claude-sonnet-5/08",
+  "02": "stronger/claude-haiku-5-5/03",
+  "03": "stronger/claude-sonnet-5/09",
+  "04": "c/09",
+  "05": "stronger/claude-sonnet-5/01",
+  "06": "stronger/claude-sonnet-5/06",
+  "07": "c/10",
+  "08": "stronger/claude-sonnet-5/05",
+  "09": "stronger/claude-sonnet-5/10"
+ },
+ "rating_update": {
+  "01": "c/02",
+  "02": "c/05",
+  "03": "stronger/claude-haiku-5-5/10",
+  "04": "stronger/claude-haiku-5-5/04",
+  "05": "stronger/claude-haiku-5-5/02",
+  "06": "stronger/claude-sonnet-5/05",
+  "07": "stronger/claude-haiku-5-5/05"
+ },
+ "sensor_rollup": {
+  "01": "stronger/claude-sonnet-5/07",
+  "02": "c/01",
+  "03": "stronger/claude-sonnet-5/01",
+  "04": "c/02",
+  "05": "stronger/claude-sonnet-5/09",
+  "06": "stronger/claude-sonnet-5/04"
+ },
+ "field_parser": {
+  "01": "stronger/claude-haiku-5-5/09",
+  "02": "stronger/claude-sonnet-5/04",
+  "03": "stronger/claude-haiku-5-5/05",
+  "04": "stronger/claude-sonnet-5/03",
+  "05": "c/02",
+  "06": "c/05",
+  "07": "stronger/claude-haiku-5-5/10"
+ },
+ "stock_expiry": {
+  "01": "stronger/claude-haiku-5-5/03",
+  "02": "stronger/claude-haiku-5-5/08",
+  "03": "stronger/claude-haiku-5-5/05",
+  "04": "stronger/claude-haiku-5-5/01",
+  "05": "stronger/claude-haiku-5-5/06",
+  "06": "c/02",
+  "07": "c/07"
+ },
+ "rota_handover": {
+  "01": "stronger/claude-sonnet-5/07",
+  "02": "stronger/claude-sonnet-5/04",
+  "03": "stronger/claude-sonnet-5/03",
+  "04": "c/07",
+  "05": "c/05",
+  "06": "stronger/claude-sonnet-5/08",
+  "07": "stronger/claude-sonnet-5/06"
+ },
+ "library_loans": {
+  "01": "stronger/claude-sonnet-5/05",
+  "02": "stronger/claude-sonnet-5/03",
+  "03": "stronger/claude-sonnet-5/02",
+  "04": "c/07",
+  "05": "c/04",
+  "06": "stronger/claude-sonnet-5/04"
+ },
+ "invoice_run": {
+  "01": "c/10",
+  "02": "c/04",
+  "03": "stronger/claude-haiku-5-5/05"
+ }
+}

@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Stronger models: main result written up
-state: done
+step: Counting mistakes in the newer models' wrong solutions
+state: building
 updated: 2026-12-27
 ```
 

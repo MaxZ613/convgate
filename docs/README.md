@@ -27,6 +27,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [hardening-test-plan.md](hardening-test-plan.md) | the plan of the follow-up tests |
 | [gauge-plan.md](gauge-plan.md) | the method of that exploration |
 | [stronger-models-plan.md](stronger-models-plan.md) | the plan of the comparison with newer models |
+| [count-plan.md](count-plan.md) | the plan for counting the newer models' mistakes |
 | [sealed.md](sealed.md) | fingerprints of scores that stayed unopened until a person had checked the labels |
 
 ## The working record
