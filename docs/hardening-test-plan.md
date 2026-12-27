@@ -122,3 +122,4 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   with set A and 23 of 825 written without (`hardening-3/reviews/`), which changed 7 and 11 graders. On the edge inputs, seeds 1 to 40, no grader rejects a tuning
   solution, before or after the review, so nothing was repaired. Then frozen in `hardening-3/frozen.json`.
 - 2026-12-26: the second set is scored, see `hardening-test-second-set.md`. Nobody looked at a score before all five sets were complete.
+- 2026-12-26, correction: the 23 of 825 above counts strikes. The properties struck, some only in part, are 28 of 825 without bugs and 12 of 817 with.

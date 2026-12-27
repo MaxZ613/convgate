@@ -1,6 +1,6 @@
 # Do tests hardened on made-up bugs catch a model's real mistakes?
 
-*Draft of 2026-12-25. Labels, specs, made-up bugs and graders were written by Claude.*
+*Draft of 2026-12-26. Labels, specs, made-up bugs and graders were written by Claude.*
 
 ## The question
 
@@ -296,10 +296,11 @@ the same again, so each task has two authors of each kind. All of a task's check
 | Set B, made up and kept aside | 15.5% | 13.9% | +1.7 (-1.3 to +4.5) |
 | Set A, the bugs that half the authors saw | 13.9% | 11.9% | +2.0 (-0.5 to +4.8) |
 
-By the rule we had fixed in advance, no difference was detected. But a real benefit from seeing the bugs is unlikely in this setup, as the range reaches only
-0.1 points in their favour. If anything, the checks written with bugs were slightly worse: both sets of authors lean that way, and with only 5 inputs the range
-excludes 0 (+5.2, +1.9 to +9.1). That isn't enough to say that seeing bugs does harm. A few tasks carry much of the difference, and it is
-about gone at 200 inputs. No grader rejected a right solution. Details: `docs/hardening-test-part-2.md` and `docs/hardening-test-second-set.md`.
+By the rule we had fixed in advance, no difference was detected. But at 20 inputs, a benefit of more than a fraction of a point on the model's mistakes is
+unlikely, as the range reaches only 0.1 points in favour of seeing the bugs. If anything, the checks written with bugs were slightly worse. Both sets of authors lean
+that way, and the range excludes 0 with only 5 inputs (+5.2, +1.9 to +9.1), and also at 20 if we take the checks as they were before the blind review struck
+some of them (+3.8, +0.8 to +7.0). These weren't the comparison fixed in advance, and a few tasks carry much of the difference, so that isn't enough to say that seeing
+bugs does harm. At 200 inputs the difference is small and unclear (+0.6, -2.2 to +3.4). No grader rejected a right solution. Details: `docs/hardening-test-part-2.md` and `docs/hardening-test-second-set.md`.
 
 **Inputs, with equal numbers of new ones.** When all 20 inputs of targeted are new, it lets through 5.0% of the single mistakes, against 6.3% for edge
 (-1.3 points, -4.1 to +0.9): again no difference detected. At 5 inputs targeted did better (12.4% against 19.2%), but its inputs are also

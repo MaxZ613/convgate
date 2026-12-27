@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Hardening test: scoring the second set
-state: working
+step: Hardening test done; website wording waits for the user
+state: reviewing
 updated: 2026-12-26
 ```
 
