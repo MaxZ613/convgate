@@ -1,0 +1,184 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "fc90ecb6628fd0c6c4fb0039558952020c1d6632ff24a25cd9f04fbea1411fe8",
+  "mistakes": [
+   {
+    "alone": 98,
+    "breaks": 0,
+    "bug": "gap_ports_count_for_default",
+    "only": 98
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "bb123e119cce892d41c06754fa91fea41e1620eaf8b55ff7d669ce0bbb5cfb71",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "closed_gap_ports_counted_as_open",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "d0ab277ec99e5b8953ffa4accc4c730196e45b8910ad2fcb91a99a26f1c43edb",
+  "mistakes": [
+   {
+    "alone": 4,
+    "breaks": 0,
+    "bug": "switched_off_rule_passes_no_protocol",
+    "only": 13
+   },
+   {
+    "alone": 1,
+    "breaks": 0,
+    "bug": "equal_rule_mistaken_for_first",
+    "only": 7
+   },
+   {
+    "alone": 61,
+    "breaks": 1,
+    "bug": "final_leaves_the_port_loop",
+    "only": 90
+   },
+   {
+    "alone": 101,
+    "breaks": 0,
+    "bug": "range_rule_is_highest_number",
+    "only": 131
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "6483be0829217351fc206f6acb02b8066a9bf1de6a21beb3dc43d69b3b371489",
+  "mistakes": [
+   {
+    "alone": 98,
+    "breaks": 0,
+    "bug": "gap_ports_count_for_default",
+    "only": 98
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3478e36e0050fc79ed426aa2a965a1478d6078717216f3baaff28c5db934e295",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "gap_closed_by_rule_is_joined",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "86f3d32056904f3c2e0669a109150e1f540885bc461cd43f80bcaa86bd89ee6d",
+  "mistakes": [
+   {
+    "alone": 79,
+    "breaks": 0,
+    "bug": "gap_ports_count_for_default",
+    "only": 98
+   },
+   {
+    "alone": 76,
+    "breaks": 0,
+    "bug": "reset_port_counts_as_ruled",
+    "only": 95
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "a44b9e994b55660d57d410c553c8468f7e0d9e24d7f8f8133b221557e0e24557",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "any_is_for_neither_protocol",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "04fde31a83ba5f2a2be2a04587fde96f719a1fe06787970e82bf043c4bc9a4cf",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "gap_closed_by_rule_is_joined",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3caba098ddbd70483400d6535e1bea002f22c69a2b49b20e6b38576cfdf8d52c",
+  "mistakes": [
+   {
+    "alone": 79,
+    "breaks": 0,
+    "bug": "gap_ports_count_for_default",
+    "only": 98
+   },
+   {
+    "alone": 76,
+    "breaks": 0,
+    "bug": "reset_port_counts_as_ruled",
+    "only": 95
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "81f1c27eeb36b96cb90475527d8cd4a0514ff1dfba92e2885ac9ba046e8e42a4",
+  "mistakes": [
+   {
+    "alone": 61,
+    "breaks": 19,
+    "bug": "gap_measured_one_too_long",
+    "only": 95
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "gap_closed_by_rule_is_joined",
+    "only": 21
+   },
+   {
+    "alone": 11,
+    "breaks": 0,
+    "bug": "closed_gap_ports_counted_as_open",
+    "only": 57
+   }
+  ],
+  "not_run": 0
+ }
+}

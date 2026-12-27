@@ -1,0 +1,108 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2c0a5d5b8564e9674769f2dacfdf2f50e83e8a189664365dbf7ebba6a524d333",
+  "mistakes": [
+   {
+    "alone": 126,
+    "breaks": 0,
+    "bug": "minutes_added_to_a_plain_date",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "cancelled_taken_as_no_update",
+    "only": 37
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "board_window_by_planned_time",
+    "only": 41
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "sorted_by_time_of_day",
+    "only": 18
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "a9991cc2d54d9eb5bdf3126b2c26d40f281a30ce1035b337a7fd78134a72cb1b",
+  "mistakes": [
+   {
+    "alone": 103,
+    "breaks": 0,
+    "bug": "next_day_not_shifted",
+    "only": 227
+   },
+   {
+    "alone": 3,
+    "breaks": 40,
+    "bug": "previous_service_day_left_out",
+    "only": 70
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 28
+   },
+   {
+    "alone": 7,
+    "breaks": 0,
+    "bug": "holiday_ignores_period",
+    "only": 26
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3eb2c0a51f8716a4e5598d5955d8b809c26549aa74fdfb6c9edb5deb8d0ea233",
+  "mistakes": [
+   {
+    "alone": 143,
+    "breaks": 0,
+    "bug": "exception_far_outside_period_ignored",
+    "only": 143
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "583ce6cac6ecf71c9ca517ecf6d33a91c9d9c08e75752b54bbc716f0ee9657e0",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "early_departure_expected_early",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b949fa63f0b2bde99225e96fb7758ec3fe88dfedb0b8620c802f7c21dddeb1f7",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "nothing_runs_on_holidays",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

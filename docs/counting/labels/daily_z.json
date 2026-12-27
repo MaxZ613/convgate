@@ -1,0 +1,32 @@
+{
+ "01": [
+  {
+   "bug": "earlier_days_fill_empty_ones",
+   "does": "The baseline is the last `lookback` days that have events, however far back, instead of the `lookback` calendar days just before. When there are too few such days, the search runs back past the year 1 and the program stops with an error.",
+   "edits": [
+    [
+     "                    days_counted += 1\n                baseline_date -= timedelta(days=1)",
+     "                days_counted += 1\n                baseline_date -= timedelta(days=1)"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.",
+   "unclear": "Most failures show as an error rather than a wrong number, but the error comes from the same wrong rule and one repair removes both, so it is counted once."
+  }
+ ],
+ "02": [
+  {
+   "bug": "earlier_days_fill_empty_ones",
+   "does": "The baseline is the last `lookback` days that have events, instead of the `lookback` calendar days just before. The search stops at `lookback` days before `first_day`.",
+   "edits": [
+    [
+     "while len(base) < lookback:",
+     "while k <= lookback:"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.",
+   "unclear": "Unlike the other attempt with this slug, the search has a limit (`lookback` days before `first_day`), so the wrong rule is the same but its reach differs."
+  }
+ ]
+}

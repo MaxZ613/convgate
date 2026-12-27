@@ -1,0 +1,110 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "4cf1ab153e597eed77a164e0686decb5670997e24a121db546ed887c2a99cc88",
+  "mistakes": [
+   {
+    "alone": 103,
+    "breaks": 0,
+    "bug": "loan_period_starts_day_after",
+    "only": 185
+   },
+   {
+    "alone": 15,
+    "breaks": 0,
+    "bug": "renewal_period_starts_day_after",
+    "only": 97
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "c385a47c033d9217674f74ebc59354d8a691c2630dfb5edcc7495bb2cf58fd84",
+  "mistakes": [
+   {
+    "alone": 103,
+    "breaks": 0,
+    "bug": "loan_period_starts_day_after",
+    "only": 185
+   },
+   {
+    "alone": 15,
+    "breaks": 0,
+    "bug": "renewal_period_starts_day_after",
+    "only": 97
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "f1d83c870a028f9c3becf4895424a489a802e97a613bd63bdcecb8c4d1b31ec5",
+  "mistakes": [
+   {
+    "alone": 103,
+    "breaks": 0,
+    "bug": "loan_period_starts_day_after",
+    "only": 185
+   },
+   {
+    "alone": 15,
+    "breaks": 0,
+    "bug": "renewal_period_starts_day_after",
+    "only": 97
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8accf60954b4baa3b0d13b137739a2347a9c99c30ad34bd5fc650c67100e8b73",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "suspension_always_follows_earlier_one",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "0a4adeb9dc94777e4b1d3bfd3d6e24cbe041a982da03567d5b77a0bf51fd3c2f",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "overlapping_suspensions_run_together",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "834a9db86264a3fe1d9fa588649a641396f11b6cca7852ae309110afafd18679",
+  "mistakes": [
+   {
+    "alone": 103,
+    "breaks": 0,
+    "bug": "loan_period_starts_day_after",
+    "only": 185
+   },
+   {
+    "alone": 15,
+    "breaks": 0,
+    "bug": "renewal_period_starts_day_after",
+    "only": 97
+   }
+  ],
+  "not_run": 0
+ }
+}

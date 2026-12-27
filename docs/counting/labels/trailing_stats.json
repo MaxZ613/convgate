@@ -1,0 +1,210 @@
+{
+ "01": [
+  {
+   "bug": "samples_at_restart_left_out",
+   "kind": "convention",
+   "rule": "The window of a sample taken later than a restart holds no samples taken before that restart. Samples taken at the very time of a restart don't count as taken before it.",
+   "does": "Samples taken at the very time of the last restart are left out of later windows, as if they came before it.",
+   "unclear": "",
+   "edits": [
+    [
+     "lower_incl = lo if rs is None else max(lo, rs + 1)",
+     "lower_incl = lo if rs is None else max(lo, rs)"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "samples_at_restart_left_out",
+   "kind": "convention",
+   "rule": "The window of a sample taken later than a restart holds no samples taken before that restart. Samples taken at the very time of a restart don't count as taken before it.",
+   "does": "Samples taken at the very time of the last restart are left out of later windows, as if they came before it.",
+   "unclear": "",
+   "edits": [
+    [
+     "ot > most_recent_restart:\n                    window.append(",
+     "ot >= most_recent_restart:\n                    window.append("
+    ],
+    [
+     "ot > most_recent_restart:\n                    if other_idx",
+     "ot >= most_recent_restart:\n                    if other_idx"
+    ],
+    [
+     "(most_recent_restart is None or other[\"time\"] > most_recent_restart))",
+     "(most_recent_restart is None or other[\"time\"] >= most_recent_restart))"
+    ],
+    [
+     "(most_recent_restart is None or other[\"time\"] > most_recent_restart) and",
+     "(most_recent_restart is None or other[\"time\"] >= most_recent_restart) and"
+    ]
+   ]
+  },
+  {
+   "bug": "window_cut_by_restart_at_own_time",
+   "kind": "convention",
+   "rule": "Samples taken at the very time of a restart don't count as taken before it, and their own windows are not cut by it.",
+   "does": "A sample taken at the very time of a restart gets an empty window: the restart cuts it.",
+   "unclear": "",
+   "edits": [
+    [
+     "            elif r == t:\n                most_recent_restart = r\n                break\n        \n        # Build window",
+     "        \n        # Build window"
+    ],
+    [
+     "            elif r == t:\n                most_recent_restart = r\n                break\n",
+     ""
+    ]
+   ]
+  },
+  {
+   "bug": "window_start_left_out",
+   "kind": "convention",
+   "rule": "The window of a sample taken at time t holds the samples taken from t - span up to t, including those at t - span and excluding those at t.",
+   "does": "Samples taken exactly at t - span are left out of the window.",
+   "unclear": "",
+   "edits": [
+    [
+     "        # Build window\n        window = []\n        for j, (other_idx, other) in enumerate(indexed_samples):\n            ot = other[\"time\"]\n            if ot < t and ot > t - span:",
+     "        # Build window\n        window = []\n        for j, (other_idx, other) in enumerate(indexed_samples):\n            ot = other[\"time\"]\n            if ot < t and ot >= t - span:"
+    ],
+    [
+     "ot > t - span:",
+     "ot >= t - span:"
+    ],
+    [
+     "other[\"time\"] > t - span and\n                                (",
+     "other[\"time\"] >= t - span and\n                                ("
+    ],
+    [
+     "other[\"time\"] > t - span and\n                         (",
+     "other[\"time\"] >= t - span and\n                         ("
+    ]
+   ]
+  },
+  {
+   "bug": "half_away_from_zero",
+   "kind": "convention",
+   "rule": "If the mean is exactly halfway between two whole numbers, it is rounded to the one closer to zero.",
+   "does": "A mean exactly halfway is rounded to the whole number further from zero.",
+   "unclear": "",
+   "edits": [
+    [
+     "from math import floor",
+     "from math import ceil, floor"
+    ],
+    [
+     "            if mean_exact >= 0:\n                mean = floor(mean_exact + 0.5)\n            else:\n                mean = -floor(-mean_exact + 0.5)\n            \n            if abs(",
+     "            if mean_exact >= 0:\n                mean = ceil(mean_exact - 0.5)\n            else:\n                mean = -ceil(-mean_exact - 0.5)\n            \n            if abs("
+    ],
+    [
+     "            if mean_exact >= 0:\n                mean = floor(mean_exact + 0.5)\n            else:\n                mean = -floor(-mean_exact + 0.5)\n            \n            if value is not None",
+     "            if mean_exact >= 0:\n                mean = ceil(mean_exact - 0.5)\n            else:\n                mean = -ceil(-mean_exact - 0.5)\n            \n            if value is not None"
+    ]
+   ]
+  },
+  {
+   "bug": "flags_decided_with_flagged_samples_in_window",
+   "kind": "convention",
+   "rule": "In the windows of later samples, a flagged sample is a missing one.",
+   "does": "Which samples are missing for later windows is decided in a first round in which flagged samples still count with their values. Only the second round treats them as missing, and the flags it finds are not used for later windows.",
+   "unclear": "The kind: the rule is known and applied, but in two rounds instead of sample by sample, so it could also be called logic.",
+   "edits": [
+    [
+     "num_missing = sum(1 for _, s in window if s[\"value\"] is None)",
+     "num_missing = sum(1 for k, s in window if s[\"value\"] is None or k in flagged)"
+    ],
+    [
+     "        if is_usable and value is not None:\n            values = [s[\"value\"] for _, s in window if s[\"value\"] is not None]",
+     "        if is_usable and value is not None:\n            values = [s[\"value\"] for k, s in window if s[\"value\"] is not None and k not in flagged]"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "samples_at_restart_left_out",
+   "kind": "convention",
+   "rule": "The window of a sample taken later than a restart holds no samples taken before that restart. Samples taken at the very time of a restart don't count as taken before it.",
+   "does": "Samples taken at the very time of the last restart are left out of later windows, as if they came before it.",
+   "unclear": "",
+   "edits": [
+    [
+     "other_time > window_start and other_time > last_restart",
+     "other_time > window_start and other_time >= last_restart"
+    ],
+    [
+     "other_time == window_start and other_time > last_restart",
+     "other_time == window_start and other_time >= last_restart"
+    ]
+   ]
+  },
+  {
+   "bug": "window_cut_by_restart_at_own_time",
+   "kind": "convention",
+   "rule": "Samples taken at the very time of a restart don't count as taken before it, and their own windows are not cut by it.",
+   "does": "A sample taken at the very time of a restart gets an empty window: the restart cuts it.",
+   "unclear": "",
+   "edits": [
+    [
+     "if restart_time <= time:",
+     "if restart_time < time:"
+    ]
+   ]
+  },
+  {
+   "bug": "rank_without_trimmed_values",
+   "kind": "convention",
+   "rule": "The rank says where a sample's value stands among the values in its window, including those that trimming leaves out of the mean.",
+   "does": "If the mean is trimmed, the highest and the lowest value are left out of the ranking too.",
+   "unclear": "The kind: the list of values is overwritten by the trimmed one and then used again, which may be an oversight, so it could also be called logic.",
+   "edits": [
+    [
+     "all_values = values + [value]",
+     "all_values = [v for _, v, is_missing in window_samples if not is_missing] + [value]"
+    ]
+   ]
+  },
+  {
+   "bug": "same_time_in_reverse_order",
+   "kind": "convention",
+   "rule": "Samples with the same time are in the order in which they appear in samples.",
+   "does": "Samples with the same time are listed in the reverse of their order in samples.",
+   "unclear": "The kind: a comment in the code says the order is kept for the same time, so it could also be called logic.",
+   "edits": [
+    [
+     "key=lambda x: (-x[0], -x[1])",
+     "key=lambda x: (-x[0], x[1])"
+    ]
+   ]
+  },
+  {
+   "bug": "negative_mean_always_rounded_down",
+   "kind": "logic",
+   "rule": "The mean is rounded to the nearest whole number. If it is exactly halfway between two whole numbers, it is rounded to the one closer to zero.",
+   "does": "A negative mean that isn't whole is always rounded down, away from zero, so -2.3 becomes -3. The code means to compare with the whole number above, but takes the one below.",
+   "unclear": "",
+   "edits": [
+    [
+     "        upper = floor(x)\n",
+     "        upper = -floor(-x)\n"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "ties_get_the_first_place",
+   "kind": "convention",
+   "rule": "Equal values all have the last of the places they take up together: if two values share the top, both have rank 2.",
+   "does": "Equal values all get the first of the places they share, so two values that share the top both have rank 1.",
+   "unclear": "The kind: a comment in the code states the right rule and the code does another, so it could also be called logic.",
+   "edits": [
+    [
+     "            rank = 1\n            for v in all_vals_sorted_desc:\n                if v > own_val:",
+     "            rank = 0\n            for v in all_vals_sorted_desc:\n                if v >= own_val:"
+    ]
+   ]
+  }
+ ]
+}

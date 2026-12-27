@@ -1,0 +1,92 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "bf3ec7b25e940c2d070042453ada179cea990f54f0b38cca2e0c0171f7c41463",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "ties_with_start_not_returns",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "5ea59cbb3ed88293e5613ab6ed45a4ede6a053611d047ce22bdabe340953d913",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "ties_with_start_not_returns",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "a3ebcfa7c60b37b1a75820e12e41d49212a3db8e62d9399305d72604d0c8ea6f",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "offset_sign_cut_off",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "24df75964338435402e51768f4fa900b8fcb39900dccc8d2c8cf6a935c114e09",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "user_offset_minutes_cut_wrong",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "1a57d01ed9e46a21d848dc3a70ad77154ba0e2c4b082c6ff3dabb21d7d7e6320",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "ties_with_start_not_returns",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ec6d0020f34023061144f2a5b724c18e543abc9bbeac6d988c9ccd25b9f417c1",
+  "mistakes": [
+   {
+    "alone": 48,
+    "breaks": 0,
+    "bug": "first_listed_closing_event",
+    "only": 48
+   },
+   {
+    "alone": 152,
+    "breaks": 0,
+    "bug": "weeks_without_users_missing",
+    "only": 152
+   }
+  ],
+  "not_run": 0
+ }
+}

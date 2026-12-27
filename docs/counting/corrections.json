@@ -1,0 +1,10 @@
+[
+ {
+  "task": "field_parser",
+  "attempts": ["05"],
+  "add": -1,
+  "bugs": ["text_after_closing_quote_allowed", "unclosed_quote_allowed"],
+  "why": "Both labels cite the same stated rule, and one sentence tells both: an item that starts with a quote doesn't have to end with one. The third quote label, quote_in_unquoted_item_allowed, breaks another stated rule and stays its own. Not sure, because the two show on different inputs and need two separate repairs (attempt 06 makes the first without the second).",
+  "sure": false
+ }
+]

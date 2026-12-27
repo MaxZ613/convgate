@@ -1,0 +1,120 @@
+{
+ "01": [
+  {
+   "bug": "points_cut_to_whole",
+   "kind": "convention",
+   "rule": "All results are worked out exactly. Rounding happens only where the output is described.",
+   "does": "The points after the deduction for late work are cut down to whole points.",
+   "unclear": "",
+   "edits": [
+    [
+     "points = int(Decimal(points) - deduction)",
+     "points = Decimal(points) - deduction"
+    ]
+   ]
+  },
+  {
+   "bug": "missing_work_due_today_counts",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before as_of. If it is due on as_of or later, it is left out for that student.",
+   "does": "Missing work that is due on as_of itself already counts as 0 points.",
+   "unclear": "",
+   "edits": [
+    [
+     "if assign_due <= as_of:",
+     "if assign_due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "dropped holds the ids of the dropped assignments, in the order of assignments.",
+   "does": "The dropped ids are listed from the lowest mark up, not in the order of assignments.",
+   "unclear": "",
+   "edits": [
+    [
+     "for m in dropped_marks]",
+     "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "lowered_by_one_step_at_most",
+   "kind": "convention",
+   "rule": "For each category whose result is below its minimum, the grade is then lowered by one step to the next worse grade.",
+   "does": "The grade is lowered by one step in all, however many categories are below their minimum.",
+   "unclear": "",
+   "edits": [
+    [
+     "lower = False",
+     "lower = 0"
+    ],
+    [
+     "                        lower = True\n                        break\n",
+     "                        lower += 1\n"
+    ],
+    [
+     "min(chosen_idx + 1, len(grades) - 1)",
+     "min(chosen_idx + lower, len(grades) - 1)"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "category_used_as_its_name",
+   "kind": "crash",
+   "rule": "categories has one entry for each category, in the order of the input: name, result, dropped.",
+   "does": "When the output is put together, the whole category entry is used where its name is needed, which raises an exception for every input.",
+   "unclear": "The kind: it is a mix-up of variables, so it could also be called logic; it is a crash because it breaks no stated rule and only raises.",
+   "edits": [
+    [
+     "for cat_name in data[\"categories\"]:",
+     "for cat_name in categories:"
+    ]
+   ]
+  },
+  {
+   "bug": "deduction_limit_is_half_of_max",
+   "kind": "convention",
+   "rule": "The deduction is never more than half of the points given for the work.",
+   "does": "The deduction is limited to half of the assignment's max, not half of the points given.",
+   "unclear": "",
+   "edits": [
+    [
+     "max_deduction = Decimal(asg[\"max\"]) * Decimal(\"0.5\")",
+     "max_deduction = Decimal(mark[\"points\"]) * Decimal(\"0.5\")"
+    ]
+   ]
+  },
+  {
+   "bug": "missing_work_due_today_counts",
+   "kind": "convention",
+   "rule": "Missing work counts as a mark of 0 points if the assignment was due before as_of. If it is due on as_of or later, it is left out for that student.",
+   "does": "Missing work that is due on as_of itself already counts as 0 points.",
+   "unclear": "",
+   "edits": [
+    [
+     "if due <= as_of:",
+     "if due < as_of:"
+    ]
+   ]
+  },
+  {
+   "bug": "dropped_in_order_of_dropping",
+   "kind": "convention",
+   "rule": "dropped holds the ids of the dropped assignments, in the order of assignments.",
+   "does": "The dropped ids are listed from the lowest mark up, not in the order of assignments.",
+   "unclear": "",
+   "edits": [
+    [
+     "dropped_ids = [m[\"id\"] for m in regular_marks_sorted[:drop_count]]",
+     "dropped_ids = [m[\"id\"] for m in sorted(regular_marks_sorted[:drop_count], key=lambda m: m[\"asg_index\"])]"
+    ]
+   ]
+  }
+ ]
+}

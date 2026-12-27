@@ -1,0 +1,144 @@
+{
+ "01": [
+  {
+   "bug": "loan_period_starts_day_after",
+   "kind": "convention",
+   "rule": "The day of borrowing is the first day of the loan period",
+   "does": "the loan period starts on the day after borrowing, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "add_days_open(borrowed, days)",
+     "add_days_open(borrowed, days - 1)"
+    ]
+   ]
+  },
+  {
+   "bug": "renewal_period_starts_day_after",
+   "kind": "convention",
+   "rule": "a renewal period begins, with the day of the request as its first day",
+   "does": "the renewal period starts on the day after the request, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "add_days_open(req, renewal_days)",
+     "add_days_open(req, renewal_days - 1)"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "loan_period_starts_day_after",
+   "kind": "convention",
+   "rule": "The day of borrowing is the first day of the loan period",
+   "does": "the loan period starts on the day after borrowing, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "borrowed + timedelta(days=days)",
+     "borrowed + timedelta(days=days - 1)"
+    ]
+   ]
+  },
+  {
+   "bug": "renewal_period_starts_day_after",
+   "kind": "convention",
+   "rule": "a renewal period begins, with the day of the request as its first day",
+   "does": "the renewal period starts on the day after the request, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "req + timedelta(days=renewal_days)",
+     "req + timedelta(days=renewal_days - 1)"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "loan_period_starts_day_after",
+   "kind": "convention",
+   "rule": "The day of borrowing is the first day of the loan period",
+   "does": "the loan period starts on the day after borrowing, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "borrowed + timedelta(days=days)",
+     "borrowed + timedelta(days=days - 1)"
+    ]
+   ]
+  },
+  {
+   "bug": "renewal_period_starts_day_after",
+   "kind": "convention",
+   "rule": "a renewal period begins, with the day of the request as its first day",
+   "does": "the renewal period starts on the day after the request, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "req + timedelta(days=renewal_days)",
+     "req + timedelta(days=renewal_days - 1)"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "loan_period_starts_day_after",
+   "kind": "convention",
+   "rule": "The day of borrowing is the first day of the loan period",
+   "does": "the loan period starts on the day after borrowing, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "add_days(borrowed, days)",
+     "add_days(borrowed, days - 1)"
+    ]
+   ]
+  },
+  {
+   "bug": "renewal_period_starts_day_after",
+   "kind": "convention",
+   "rule": "a renewal period begins, with the day of the request as its first day",
+   "does": "the renewal period starts on the day after the request, so the item is due one day later",
+   "unclear": "The count: the same slip is made for the loan period and for the renewal period. The spec states the first day of each in its own sentence, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "add_days(req, renewal_days)",
+     "add_days(req, renewal_days - 1)"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "suspension_always_follows_earlier_one",
+   "kind": "convention",
+   "rule": "If an earlier suspension of the member is still running on that day, the new one begins on the day after the earlier one ends instead.",
+   "does": "a second suspension always begins right after the earlier one ends, also if that was over long before the check-in",
+   "unclear": "The kind: the code or its comments aim at the right rule, so this could also be called a logic slip. What it does can be told as another rule for a stated convention, so it is labelled convention.",
+   "edits": [
+    [
+     "if suspension_start <= member_suspensions[member]:",
+     "if check_in_date + timedelta(days=1) <= member_suspensions[member]:"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "overlapping_suspensions_run_together",
+   "kind": "convention",
+   "rule": "If an earlier suspension of the member is still running on that day, the new one begins on the day after the earlier one ends instead.",
+   "does": "a suspension that begins while an earlier one is running runs at the same time, and the later of the two ends counts",
+   "unclear": "",
+   "edits": [
+    [
+     "max(current_suspension_end, susp_end)",
+     "current_suspension_end + (susp_end - susp_start) + timedelta(days=1)"
+    ]
+   ]
+  }
+ ]
+}

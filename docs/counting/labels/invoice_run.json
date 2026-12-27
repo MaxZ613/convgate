@@ -1,0 +1,119 @@
+{
+ "01": [
+  {
+   "bug": "discount_rounded_to_hundredth_of_cent",
+   "kind": "convention",
+   "rule": "The volume discount and the customer discount of a line are each rounded to a whole cent",
+   "does": "the two discounts are rounded to a hundredth of a cent",
+   "unclear": "The count: discounts and tax are both rounded to a hundredth of a cent, probably because the amounts were taken for whole currency units. The spec states the two roundings separately, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "Decimal(tier_discount_bp) / Decimal(10000)).quantize(Decimal(\"0.01\")",
+     "Decimal(tier_discount_bp) / Decimal(10000)).quantize(Decimal(\"1\")"
+    ],
+    [
+     "Decimal(customer_discount_bp) / Decimal(10000)).quantize(Decimal(\"0.01\")",
+     "Decimal(customer_discount_bp) / Decimal(10000)).quantize(Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "tax_rounded_to_hundredth_of_cent",
+   "kind": "convention",
+   "rule": "The tax of a class is its taxable amount times its rate, rounded once to the nearest cent.",
+   "does": "the tax is rounded to a hundredth of a cent",
+   "unclear": "The count: discounts and tax are both rounded to a hundredth of a cent, probably because the amounts were taken for whole currency units. The spec states the two roundings separately, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "Decimal(rate_bp) / Decimal(10000)).quantize(Decimal(\"0.01\")",
+     "Decimal(rate_bp) / Decimal(10000)).quantize(Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "amounts_returned_times_100",
+   "kind": "convention",
+   "rule": "All money is in whole cents.",
+   "does": "takes the amounts for whole currency units and multiplies every amount in the output by 100",
+   "unclear": "The count: this and the two rounding bugs probably come from one misreading of the unit of money. Another solution has the rounding without this, so it is labelled on its own.",
+   "edits": [
+    [
+     "int(tax_amount * 100)",
+     "int(tax_amount)"
+    ],
+    [
+     "int(top_up * 100)",
+     "int(top_up)"
+    ],
+    [
+     "int(net_total * 100)",
+     "int(net_total)"
+    ],
+    [
+     "int(total * 100)",
+     "int(total)"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "minus_on_date_text",
+   "kind": "crash",
+   "rule": "A customer's invoices are listed by `issued`, newest first",
+   "does": "tries to put a minus sign before a date that is text, so every call with an invoice ends in an error",
+   "unclear": "",
+   "edits": [
+    [
+     "invoices_list.sort(key=lambda x: (-x[0], x[1]))",
+     "invoices_list.sort(key=lambda x: x[0], reverse=True)"
+    ]
+   ]
+  },
+  {
+   "bug": "discount_rounded_to_hundredth_of_cent",
+   "kind": "convention",
+   "rule": "The volume discount and the customer discount of a line are each rounded to a whole cent",
+   "does": "the two discounts are rounded to a hundredth of a cent",
+   "unclear": "The count: discounts and tax are both rounded to a hundredth of a cent, probably because the amounts were taken for whole currency units. The spec states the two roundings separately, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "volume_discount.quantize(Decimal(\"0.01\")",
+     "volume_discount.quantize(Decimal(\"1\")"
+    ],
+    [
+     "customer_disc.quantize(Decimal(\"0.01\")",
+     "customer_disc.quantize(Decimal(\"1\")"
+    ]
+   ]
+  },
+  {
+   "bug": "tax_rounded_to_hundredth_of_cent",
+   "kind": "convention",
+   "rule": "The tax of a class is its taxable amount times its rate, rounded once to the nearest cent.",
+   "does": "the tax is rounded to a hundredth of a cent",
+   "unclear": "The count: discounts and tax are both rounded to a hundredth of a cent, probably because the amounts were taken for whole currency units. The spec states the two roundings separately, so they are labelled as two bugs; one could count them as one.",
+   "edits": [
+    [
+     "tax.quantize(Decimal(\"0.01\")",
+     "tax.quantize(Decimal(\"1\")"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "same_day_invoices_reversed",
+   "kind": "convention",
+   "rule": "invoices issued on the same day keep the order they have in the input",
+   "does": "invoices of one customer issued on the same day come out in reverse order",
+   "unclear": "The kind: the code or its comments aim at the right rule, so this could also be called a logic slip. What it does can be told as another rule for a stated convention, so it is labelled convention.",
+   "edits": [
+    [
+     "items.sort(key=lambda t: (t[0], -t[1]))",
+     "items.sort(key=lambda t: (t[0], t[1]))"
+    ]
+   ]
+  }
+ ]
+}

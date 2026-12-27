@@ -1,0 +1,109 @@
+{
+ "01": [
+  {
+   "bug": "ties_with_start_not_returns",
+   "does": "Only events later than the start count as returns, so other activity events at the very time of the start are lost and the user may be missing among those retained on day 0.",
+   "edits": [
+    [
+     "returns = [t for t in activity_events if t > start]",
+     "returns = sorted(activity_events)[1:]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "If several activity events share the earliest time, one of them is the start and the others are not. Every activity event except the start is a return.",
+   "unclear": ""
+  }
+ ],
+ "02": [
+  {
+   "bug": "ties_with_start_not_returns",
+   "does": "Only events later than the start count as returns, so other activity events at the very time of the start are lost and the user may be missing among those retained on day 0.",
+   "edits": [
+    [
+     "returns = [t for t in activity_events if t > start]",
+     "returns = sorted(activity_events)[1:]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "If several activity events share the earliest time, one of them is the start and the others are not. Every activity event except the start is a return.",
+   "unclear": ""
+  }
+ ],
+ "03": [
+  {
+   "bug": "offset_sign_cut_off",
+   "does": "The time is split at the sign of its offset, which throws the sign away; the next step then takes the first digit of the offset for its sign. So +05:00 is read as -05:00, and +12:00 or -12:00 as -02:00.",
+   "edits": [
+    [
+     "dt_part, offset_part = dt_str.rsplit('+', 1) if '+' in dt_str else dt_str.rsplit('-', 1)\n    if '-' in offset_part:\n        offset_part = '-' + offset_part",
+     "dt_part, offset_part = dt_str[:-6], dt_str[-6:]"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "The UTC time is the time written minus the offset.",
+   "unclear": "It shows in two ways (plus read as minus, and the tens of the hours lost), but both come from the one lost character and one repair removes both."
+  }
+ ],
+ "04": [
+  {
+   "bug": "user_offset_minutes_cut_wrong",
+   "does": "The minutes of the user's offset are read from the wrong place in the text, one character too early, so the program stops with an error for every user.",
+   "edits": [
+    [
+     "om = int(s[3:5])",
+     "om = int(s[4:6])"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`utc_offset` is the user's own offset from UTC, written `+HH:MM` or `-HH:MM`.",
+   "unclear": "Could be called logic, as it is a slip in cutting the text; it is a crash because it always shows as an error."
+  }
+ ],
+ "05": [
+  {
+   "bug": "ties_with_start_not_returns",
+   "does": "Only events later than the start count as returns, so other activity events at the very time of the start are lost and the user may be missing among those retained on day 0.",
+   "edits": [
+    [
+     "returns = [t for t in activity_evs if t > start]",
+     "returns = sorted(activity_evs)[1:]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "If several activity events share the earliest time, one of them is the start and the others are not. Every activity event except the start is a return.",
+   "unclear": ""
+  }
+ ],
+ "06": [
+  {
+   "bug": "first_listed_closing_event",
+   "does": "The closing event that comes first in the input list is used, not the one that is earliest in time.",
+   "edits": [
+    [
+     "                end_of_observation = min(end_of_observation, event[\"utc\"])\n                break\n        \n        # Filter",
+     "                end_of_observation = min(end_of_observation, event[\"utc\"])\n        \n        # Filter"
+    ],
+    [
+     "                        end_of_observation = min(end_of_observation, event[\"utc\"])\n                        break\n",
+     "                        end_of_observation = min(end_of_observation, event[\"utc\"])\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "A user is observed until `observed_until`, or until the user's earliest event with a type in `closing_types` if that is earlier.",
+   "unclear": "Could be called logic: the code takes a minimum, but leaves the loop after the first closing event. The result can be told as another rule, so it is a convention here."
+  },
+  {
+   "bug": "weeks_without_users_missing",
+   "does": "Only weeks that have users are listed; the empty weeks between them are missing.",
+   "edits": [
+    [
+     "sorted_cohort_weeks = sorted(cohorts.keys())",
+     "sorted_cohort_weeks = [min(cohorts) + timedelta(days=7 * n) for n in range((max(cohorts) - min(cohorts)).days // 7 + 1)]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "It runs from the earliest cohort that has a user to the latest one, and includes every week between them, also those without users.",
+   "unclear": ""
+  }
+ ]
+}

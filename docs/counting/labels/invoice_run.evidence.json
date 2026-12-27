@@ -1,0 +1,68 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "1e29bc734cad062d93cb12832f28572db75d219d72de30be513c50a134d5dc3d",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "discount_rounded_to_hundredth_of_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_cent",
+    "only": 157
+   },
+   {
+    "alone": 27,
+    "breaks": 0,
+    "bug": "amounts_returned_times_100",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "9e7dd94eddeb62d554c5a5a6bb5a3d78fd485dca75146a8462a4017608e3658f",
+  "mistakes": [
+   {
+    "alone": 27,
+    "breaks": 0,
+    "bug": "minus_on_date_text",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "discount_rounded_to_hundredth_of_cent",
+    "only": 133
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "tax_rounded_to_hundredth_of_cent",
+    "only": 157
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "c64f463616d29bc800a357726b499895ce0f5fc613b09b37a5f256774c18f7b8",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "same_day_invoices_reversed",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

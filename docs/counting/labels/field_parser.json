@@ -1,0 +1,287 @@
+{
+ "01": [
+  {
+   "bug": "append_without_items_makes_key",
+   "kind": "convention",
+   "rule": "If the line has no items, `+=` changes nothing.",
+   "does": "`+=` without items, on a key the section doesn't have, creates the key with an empty list",
+   "unclear": "",
+   "edits": [
+    [
+     "            else:\n                sec[key] = list(items)",
+     "            elif items:\n                sec[key] = list(items)"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "section_reset_each_time",
+   "kind": "logic",
+   "rule": "A header whose name was used before goes on with the earlier section.",
+   "does": "the list of known sections is never filled, so every field and header starts its section anew, empties it and lists it again",
+   "unclear": "",
+   "edits": [
+    [
+     "        sections_order.append(name)",
+     "        sections_order.append(name)\n            sections_data[name] = True"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "append_without_items_makes_key",
+   "kind": "convention",
+   "rule": "If the line has no items, `+=` changes nothing.",
+   "does": "`+=` without items, on a key the section doesn't have, creates the key with an empty list",
+   "unclear": "",
+   "edits": [
+    [
+     "            else:\n                sec['keys'][key] = list(items)",
+     "            elif items:\n                sec['keys'][key] = list(items)"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "quote_never_closed_in_value",
+   "kind": "logic",
+   "rule": "Quoted text runs from a double quote to the next double quote on the line. ... Commas in quoted text don't separate items.",
+   "does": "when the value is split, quoted text never ends, so no comma after the first double quote separates items",
+   "unclear": "The kind: it could be told as 'quoted text runs to the end of the line', but the code for comments in the same file ends quoted text correctly, so it looks like a forgotten step.",
+   "edits": [
+    [
+     "            if in_quote:\n                buf.append(c)\n                i += 1",
+     "            if in_quote:\n                buf.append(c)\n                if c == '\"':\n                    in_quote = False\n                i += 1"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "equals_keeps_old_place",
+   "kind": "convention",
+   "rule": "The key is then the last one of its section, even if it had an earlier place before.",
+   "does": "`=` on a key that exists replaces its items but leaves it at its old place",
+   "unclear": "",
+   "edits": [
+    [
+     "            if items:\n                sections[current_section][key_lower] = items",
+     "            if items:\n                sections[current_section].pop(key_lower, None)\n                sections[current_section][key_lower] = items"
+    ]
+   ]
+  },
+  {
+   "bug": "append_without_items_makes_key",
+   "kind": "convention",
+   "rule": "If the line has no items, `+=` changes nothing.",
+   "does": "`+=` without items, on a key the section doesn't have, creates the key with an empty list",
+   "unclear": "",
+   "edits": [
+    [
+     "            else:\n                sections[current_section][key_lower] = items",
+     "            elif items:\n                sections[current_section][key_lower] = items"
+    ]
+   ]
+  },
+  {
+   "bug": "spaces_in_quotes_stripped",
+   "kind": "convention",
+   "rule": "Between them ... everything else, spaces included, is kept as it is.",
+   "does": "spaces at the start and end of quoted text are removed as well",
+   "unclear": "",
+   "edits": [
+    [
+     "            current_item.append(value_part[i])",
+     "            current_item.append('\\x01' if in_quotes and value_part[i] == ' ' else value_part[i])"
+    ],
+    [
+     "    return items",
+     "    return [item.replace('\\x01', ' ') for item in items]"
+    ]
+   ]
+  },
+  {
+   "bug": "quote_in_unquoted_item_allowed",
+   "kind": "convention",
+   "rule": "An item that doesn't start with a double quote can't contain any.",
+   "does": "an unquoted item may contain quotes; they are removed and the line is not an error",
+   "unclear": "The count: this solution accepts several kinds of wrongly quoted item. They are labelled one per stated rule (text after the closing quote, no closing quote, a quote in an unquoted item), but could be told together as 'quotes are not checked'.",
+   "edits": [
+    [
+     "                in_quotes = True",
+     "                if ''.join(current_item).strip():\n                    raise ValueError\n                in_quotes = True"
+    ]
+   ]
+  },
+  {
+   "bug": "quoted_empty_item_dropped",
+   "kind": "convention",
+   "rule": "Items with nothing in them are left out, unless they are quoted: `\"\"` is an item, the empty string.",
+   "does": "a quoted empty item is left out like an unquoted one",
+   "unclear": "",
+   "edits": [
+    [
+     "in_quotes = True\n                i += 1",
+     "in_quotes = True\n                current_item.append('')\n                i += 1"
+    ],
+    [
+     "            if item_str or any(",
+     "            if item_str or '' in current_item or any("
+    ],
+    [
+     "\n    if item_str or any(",
+     "\n    if item_str or '' in current_item or any("
+    ]
+   ]
+  },
+  {
+   "bug": "text_after_closing_quote_allowed",
+   "kind": "convention",
+   "rule": "An item that starts with a double quote must end with another one",
+   "does": "text after the closing quote is joined to the item instead of making the line an error",
+   "unclear": "The count: this solution accepts several kinds of wrongly quoted item. They are labelled one per stated rule (text after the closing quote, no closing quote, a quote in an unquoted item), but could be told together as 'quotes are not checked'.",
+   "edits": [
+    [
+     "in_quotes = False\n                    i += 1",
+     "in_quotes = False\n                    i += 1\n                    if value_part[i:].lstrip(' ')[:1] not in ('', ','):\n                        raise ValueError"
+    ]
+   ]
+  },
+  {
+   "bug": "unclosed_quote_allowed",
+   "kind": "convention",
+   "rule": "An item that starts with a double quote must end with another one",
+   "does": "a quote that is never closed is accepted, and the rest of the line becomes the item",
+   "unclear": "The count: this solution accepts several kinds of wrongly quoted item. They are labelled one per stated rule (text after the closing quote, no closing quote, a quote in an unquoted item), but could be told together as 'quotes are not checked'.",
+   "edits": [
+    [
+     "\n    item_str = ",
+     "\n    if in_quotes:\n        raise ValueError\n    item_str = "
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "only_last_two_lines_joined",
+   "kind": "logic",
+   "rule": "The joined line is continued in turn if the next line ends in a backslash too.",
+   "does": "when three or more lines are joined, each step starts again from the latest line, so all but the last two are lost",
+   "unclear": "",
+   "edits": [
+    [
+     "line = lines[i][:-1]",
+     "line = line[:-1]"
+    ]
+   ]
+  },
+  {
+   "bug": "space_before_quote_is_error",
+   "kind": "convention",
+   "rule": "Spaces at the start and end of each item are removed.",
+   "does": "a space before the opening quote of an item makes the line an error",
+   "unclear": "",
+   "edits": [
+    [
+     "if not in_quotes and not current_item:",
+     "if not in_quotes and value_str[:i].rstrip(' ')[-1:] in ('', ','):"
+    ]
+   ]
+  },
+  {
+   "bug": "text_after_closing_quote_allowed",
+   "kind": "convention",
+   "rule": "An item that starts with a double quote must end with another one",
+   "does": "text after the closing quote is joined to the item instead of making the line an error",
+   "unclear": "",
+   "edits": [
+    [
+     "in_quotes = False\n                            i += 1",
+     "in_quotes = False\n                            i += 1\n                            if value_str[i:].lstrip(' ')[:1] not in ('', ','):\n                                return None"
+    ]
+   ]
+  },
+  {
+   "bug": "spaces_in_quotes_stripped",
+   "kind": "convention",
+   "rule": "Between them ... everything else, spaces included, is kept as it is.",
+   "does": "spaces at the start and end of quoted text are removed as well",
+   "unclear": "",
+   "edits": [
+    [
+     "                        current_item.append(value_str[i])",
+     "                        current_item.append('\\x01' if value_str[i] == ' ' else value_str[i])"
+    ],
+    [
+     "    return items",
+     "    return [item.replace('\\x01', ' ') for item in items]"
+    ]
+   ]
+  },
+  {
+   "bug": "quoted_empty_item_dropped",
+   "kind": "convention",
+   "rule": "Items with nothing in them are left out, unless they are quoted: `\"\"` is an item, the empty string.",
+   "does": "a quoted empty item is left out like an unquoted one",
+   "unclear": "",
+   "edits": [
+    [
+     "                if in_quotes:\n                    return None",
+     "                if in_quotes:\n                    return None\n                current_item.append('')"
+    ],
+    [
+     "            if item_str or current_item and",
+     "            if item_str or '' in current_item or current_item and"
+    ],
+    [
+     "    if item_str or (current_item",
+     "    if item_str or '' in current_item or (current_item"
+    ]
+   ]
+  },
+  {
+   "bug": "blank_item_kept",
+   "kind": "convention",
+   "rule": "Items with nothing in them are left out, unless they are quoted",
+   "does": "an unquoted item of only spaces before a comma is kept as an empty string",
+   "unclear": "",
+   "edits": [
+    [
+     " or current_item and all(c == ' ' for c in current_item)",
+     ""
+    ]
+   ]
+  },
+  {
+   "bug": "doubled_quote_in_last_item_is_error",
+   "kind": "logic",
+   "rule": "Between them, two double quotes in a row stand for one double quote",
+   "does": "a doubled quote in the last item of a line makes the line an error, unless it stands at the very start of the item",
+   "unclear": "The kind: it breaks a stated rule, but only for the last item, through a check that comes too late, so it is labelled logic.",
+   "edits": [
+    [
+     "        if '\"' in ''.join(current_item) and not (current_item and current_item[0] == '\"'):\n            return None\n",
+     ""
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "comment_after_header_not_removed",
+   "kind": "convention",
+   "rule": "A `#` outside quoted text starts a comment if it is the first character of the line or comes directly after a space. The comment ... is removed.",
+   "does": "comments are removed from fields only, so a section header with a comment after it is an error",
+   "unclear": "",
+   "edits": [
+    [
+     "    for lineno, line in _join_lines(text):",
+     "    for lineno, line in _join_lines(text):\n        line = _strip_comment(line)"
+    ]
+   ]
+  }
+ ]
+}

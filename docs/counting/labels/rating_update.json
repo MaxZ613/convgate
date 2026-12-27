@@ -1,0 +1,176 @@
+{
+ "01": [
+  {
+   "bug": "decay_grows_each_period",
+   "kind": "convention",
+   "rule": "A player with a rating who doesn't take part for more than `grace` periods in a row loses `decay` points in each period after the first `grace` of that row.",
+   "does": "The loss grows with the length of the row: `decay` points in the first period after the grace, twice `decay` in the next, three times in the one after, and so on, each taken from a rating that is already lowered.",
+   "unclear": "The kind: the code takes the total loss of the whole row off again in every period, which could also be called a slip in the logic.",
+   "edits": [
+    [
+     "decay_amount = decay * (periods_inactive - grace)",
+     "decay_amount = decay"
+    ]
+   ]
+  },
+  {
+   "bug": "floor_raises_low_ratings",
+   "kind": "convention",
+   "rule": "The loss stops at `floor`, and a rating that is already at or below `floor` doesn't change.",
+   "does": "A rating that is already below `floor` is raised to `floor` when the player stays away.",
+   "unclear": "",
+   "edits": [
+    [
+     "max(players[name][\"rating\"] - decay_amount, floor)",
+     "min(players[name][\"rating\"], max(players[name][\"rating\"] - decay_amount, floor))"
+    ]
+   ]
+  },
+  {
+   "bug": "absence_counted_one_short",
+   "kind": "convention",
+   "rule": "A player with a rating who doesn't take part for more than `grace` periods in a row loses `decay` points in each period after the first `grace` of that row.",
+   "does": "The period that is just ending is left out when the periods away are counted, so the loss starts one period too late.",
+   "unclear": "The kind: this could also be called a counting slip (logic).",
+   "edits": [
+    [
+     "periods_inactive = period_idx - players[name][\"last_played_period\"] - 1",
+     "periods_inactive = period_idx - players[name][\"last_played_period\"]"
+    ]
+   ]
+  },
+  {
+   "bug": "first_absence_restarted",
+   "kind": "logic",
+   "rule": "A player with a rating who doesn't take part for more than `grace` periods in a row loses `decay` points in each period after the first `grace` of that row.",
+   "does": "For a player who had a rating from the outset and is away in the first period, the count of periods away starts again in the second period, so one period away is lost. The code uses -1 for 'not set yet', but -1 is also the value it stores in the first period.",
+   "unclear": "Both this and absence_counted_one_short make the loss start a period late. They are kept apart as they have separate causes, and this one only touches players who have not played since the first period. It could also be told as a rule (the first period away doesn't count), which would make it convention.",
+   "edits": [
+    [
+     "players[name][\"last_played_period\"] = period_idx - 1",
+     "players[name][\"last_played_period\"] = -1"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "decay_grows_each_period",
+   "kind": "convention",
+   "rule": "A player with a rating who doesn't take part for more than `grace` periods in a row loses `decay` points in each period after the first `grace` of that row.",
+   "does": "The loss grows with the length of the row: `decay` points in the first period after the grace, twice `decay` in the next, three times in the one after, and so on, each taken from a rating that is already lowered.",
+   "unclear": "The kind: the code takes the total loss of the whole row off again in every period, which could also be called a slip in the logic.",
+   "edits": [
+    [
+     "decay_amount = decay * (periods_inactive - grace)",
+     "decay_amount = decay"
+    ]
+   ]
+  },
+  {
+   "bug": "floor_raises_low_ratings",
+   "kind": "convention",
+   "rule": "The loss stops at `floor`, and a rating that is already at or below `floor` doesn't change.",
+   "does": "A rating that is already below `floor` is raised to `floor` when the player stays away.",
+   "unclear": "",
+   "edits": [
+    [
+     "max(floor, state[\"rating\"] - decay_amount)",
+     "min(state[\"rating\"], max(floor, state[\"rating\"] - decay_amount))"
+    ]
+   ]
+  },
+  {
+   "bug": "draw_worth_as_a_loss",
+   "kind": "convention",
+   "rule": "Each is worth the opponent's rating at the start of the period in which it was played, plus 400 for a win and minus 400 for a loss.",
+   "does": "For a player without a rating, a draw is worth the opponent's rating minus 400, the same as a loss.",
+   "unclear": "",
+   "edits": [
+    [
+     "worth = b_rating + (400 if winner == a else -400)",
+     "worth = b_rating + (400 if winner == a else 0 if winner is None else -400)"
+    ],
+    [
+     "worth = a_rating + (400 if winner == b else -400)",
+     "worth = a_rating + (400 if winner == b else 0 if winner is None else -400)"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "draw_worth_as_a_loss",
+   "kind": "convention",
+   "rule": "Each is worth the opponent's rating at the start of the period in which it was played, plus 400 for a win and minus 400 for a loss.",
+   "does": "For a player without a rating, a draw is worth the opponent's rating minus 400, the same as a loss.",
+   "unclear": "",
+   "edits": [
+    [
+     "worth = ro - 400",
+     "worth = ro if w is None else ro - 400"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "top_player_by_rating_not_peak",
+   "kind": "convention",
+   "rule": "10 for a top player, whose peak at the start of the period is `top` or more.",
+   "does": "A player counts as a top player only while the current rating is `top` or more; one whose peak reached `top` but whose rating has since dropped below it gets factor 20 or 40.",
+   "unclear": "",
+   "edits": [
+    [
+     "if start[n] >= top and peak[n] is not None and peak[n] >= top:",
+     "if peak[n] is not None and peak[n] >= top:"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "top_player_by_rating_not_peak",
+   "kind": "convention",
+   "rule": "10 for a top player, whose peak at the start of the period is `top` or more.",
+   "does": "A player counts as a top player only while the current rating is `top` or more; one whose peak reached `top` but whose rating has since dropped below it gets factor 20 or 40.",
+   "unclear": "",
+   "edits": [
+    [
+     "if r0 >= top:",
+     "if pk >= top:"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "collected_games_not_reported",
+   "kind": "convention",
+   "rule": "Players without a rating follow. Their `games` is the number of games collected so far.",
+   "does": "For a player who still has no rating at the end, `games` is given as in the input (0) and not as the number of games collected.",
+   "unclear": "The kind: the code collects the games correctly and only fails to report them, which could be called an oversight (logic).",
+   "edits": [
+    [
+     "\"games\": st[\"games\"],",
+     "\"games\": len(st[\"collected\"]) if st[\"rating\"] is None else st[\"games\"],"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "top_player_by_rating_not_peak",
+   "kind": "convention",
+   "rule": "10 for a top player, whose peak at the start of the period is `top` or more.",
+   "does": "A player counts as a top player only while the current rating is `top` or more; one whose peak reached `top` but whose rating has since dropped below it gets factor 20 or 40.",
+   "unclear": "",
+   "edits": [
+    [
+     "if start[n] >= top:",
+     "if peak[n] >= top:"
+    ]
+   ]
+  }
+ ]
+}
