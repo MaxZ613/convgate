@@ -1,0 +1,106 @@
+# Newer models get it wrong less often, and usually by one mistake
+
+*December 2026. A follow-up to "Do tests hardened on made-up bugs catch a model's real mistakes?" Claude, an AI model by Anthropic, wrote the tasks, tests, labels
+and this text. A person set the question and made the main decisions.*
+
+## The question
+
+In the first study, we asked an older model, Claude Haiku 4.5, to solve 24 small coding tasks, and checked how many of its wrong answers got past our automatic tests.
+Almost none did. But its wrong answers had 3.4 mistakes each on average, and a test only has to notice one. When we repaired all but one of
+them, a broken rule that was left got through our best tests about one time in six.
+
+So maybe our tests looked good because the model was making several mistakes at once. A newer model might make just one. Would the same tests then miss more of its wrong
+answers?
+
+## In short
+
+We gave the same 24 tasks to two newer models, Claude Haiku 5.5 and Claude Sonnet 5, 10 times each, and changed nothing about the tests.
+
+1. **The newer models' wrong answers usually hold one mistake.** The average is about 1.1, against about 3.5 for Haiku 4.5 on the same tasks. This is
+   the solid part.
+2. **More of their wrong answers got past our tests, but that evidence is fragile.** It was 17% and 13%, against 1% to 2% for Haiku 4.5. Two of the tasks carry most of the
+   difference.
+3. **The first is a likely reason for the second.** With one mistake, nothing else gives the answer away. In one task we can watch it happen. We can't show that it is the
+   whole reason.
+
+*What it means:* tests that catch an older model's wrong answers may not catch a newer one's. Check them again for each new model, and check them on
+answers with a single mistake.
+
+## One mistake, not several
+
+| | Haiku 4.5 | Haiku 5.5 | Sonnet 5 |
+|---|---|---|---|
+| Wrong answers, of 240 | 193 | 49 | 65 |
+| Mistakes in them | 665 | 53 | 74 |
+
+To compare fairly, we look only at tasks that both models of a pair got wrong at least once, and let each task count once.
+
+<!-- CHART: grouped bar
+title: Mistakes per wrong answer, on the same tasks
+max: 4 | unit: mistakes
+label,Haiku 4.5,newer model
+Haiku 5.5 (14 tasks),3.46,1.05
+Sonnet 5 (15 tasks),3.51,1.12
+Caption: "The differences are -2.41 (95% interval -3.21 to -1.65) and -2.40 (-3.28 to -1.54)." -->
+
+The newer model's number is lower in 13 of 14 tasks for Haiku 5.5 and in 14 of 15 for Sonnet 5. It isn't that their mistakes keep apart in some special way. They make far fewer of them, so two seldom
+meet in the same answer.
+
+A mistake only counted if repairing it made failures go away. To check that we counted as in the first study, we mixed in 37 of Haiku 4.5's answers and counted
+them again without saying so. 34 got the same number.
+
+## What gets past the tests
+
+These are the shares of wrong answers that pass our *hardened* tests. After three worked examples, those run a program on 20 generated inputs and check that the results make sense, without knowing the right answer.
+
+| | Haiku 4.5, same tasks | Newer model | Difference in points (95% interval) |
+|---|---|---|---|
+| Haiku 5.5 | 0.8% | 17.2% | +16.5 (1.6 to 34.9) |
+| Sonnet 5 | 1.8% | 13.3% | +11.5 (1.5 to 25.3) |
+
+By the rule we set beforehand, both differences count as detected. But look closer and they are shaky. Two tasks supply 72% to 80% of them. Without those two, the difference is about 4
+points and could be chance. Another common test, chosen afterwards, gives p = 0.09 and 0.06, short of the usual 0.05.
+
+It also doesn't mean that more bad code gets through overall. The newer models are wrong far less often. Of *all* their answers, 3.9% and 5.9% were wrong and still passed, against 0.9%
+for Haiku 4.5, and with this few tasks that difference could be chance too.
+
+## Watching it happen
+
+One task works out pay for shifts. Its spec says that an employee's pay for a week is added up exactly and then rounded once, with an exact half cent rounded up. A tempting
+shortcut is to round a little along the way. Then an exact half can land just below, and the pay is one cent short.
+
+All 10 of Haiku 4.5's answers do this. So do all 9 of Sonnet 5's wrong ones.
+
+| Who, and what else is wrong | Answers | Pass the hardened tests |
+|---|---|---|
+| Haiku 4.5, always with other mistakes | 10 | at most 2.5% of the time |
+| Haiku 4.5, with the others repaired | 10 | always |
+| Sonnet 5, with a second mistake | 1 | never |
+| Sonnet 5, with only this one | 8 | always |
+
+The mistake is the same. What changed is the company it keeps. One cent too little still looks like a sensible amount, so a test that doesn't know the right answer has nothing to object to.
+
+It isn't always this neat. In the other tasks it also matters which mistake is left. Leaving out the two tasks that carry the result, the newer models' answers pass *less* often than
+Haiku 4.5's repaired down to one mistake. So we see no sign that newer models' mistakes are sneakier one for one.
+
+## A gap in our own tests
+
+The other task that carries the result is about repeating room bookings. Two wrong answers from each newer model crash on a series that has no end date and repeats, for instance, only every 12 weeks. The spec allows that.
+None of our 24,000 generated inputs contained one, so no test could catch it, however many inputs we ran. Six of Haiku 4.5's ten answers also let such a series run on without end, but each had other mistakes, and those got it caught. So the gap stayed hidden until a model made only this one.
+
+## What this doesn't show
+
+- **How big the effect is.** The ranges are wide, and there are only 14 and 15 tasks to compare. More tasks would help most.
+- **How models do when they think first.** None of the three did here. With thinking on, Haiku 5.5 and Sonnet 5.5 got 1 of 180 answers wrong in our small pilots.
+- **Anything about other companies' models,** or about tests that we didn't write.
+- **That being newer or stronger is the cause.** The models differ in other ways too.
+- **Two independent confirmations.** The two newer models share 10 tasks and are compared with the same older one.
+
+Some details on trust:
+
+- AI agents found and counted the mistakes, and no person checked these labels. They weren't told which model wrote what, but said that style let them guess which answers belonged together.
+- Only mistakes that show on the inputs we use to decide what is right are counted, for every model. The labellers saw a few others in the code.
+- The rules for both comparisons were written down before we saw the results. The checks of how fragile they are, and the look at repaired answers, came afterwards.
+- We haven't searched for earlier work on this particular question.
+
+Everything is public, with scripts that rebuild each number: [github.com/MaxZ613/convgate](https://github.com/MaxZ613/convgate). The two full reports are `docs/stronger-models.md` and `docs/mistakes-per-solution.md`.
