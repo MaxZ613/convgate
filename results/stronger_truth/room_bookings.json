@@ -637,6 +637,249 @@
 ],
 "not_run": 0
 },
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "wrong",
+"failures": [
+[
+5,
+"entry 5: series is not b"
+],
+[
+13,
+"entry 3: series is not e"
+],
+[
+17,
+"OverflowError: date value out of range"
+],
+[
+20,
+"entry 6: series is not mc"
+],
+[
+24,
+"entry 4: series is not c"
+],
+[
+31,
+"OverflowError: date value out of range"
+],
+[
+32,
+"entry 2: series is not md"
+],
+[
+37,
+"entry 8: series is not mc"
+],
+[
+44,
+"entry 8: series is not md"
+],
+[
+54,
+"entry 0: series is not c"
+],
+[
+60,
+"entry 0: series is not zd"
+],
+[
+66,
+"entry 0: series is not ze"
+],
+[
+67,
+"entry 0: series is not mb"
+],
+[
+68,
+"entry 1: series is not zc"
+],
+[
+81,
+"entry 1: series is not zd"
+],
+[
+83,
+"OverflowError: date value out of range"
+],
+[
+86,
+"entry 12: series is not b"
+],
+[
+87,
+"entry 0: series is not zc"
+],
+[
+89,
+"entry 1: series is not d"
+],
+[
+96,
+"entry 1: series is not zc"
+],
+[
+119,
+"entry 0: series is not zb"
+],
+[
+120,
+"entry 0: series is not b"
+],
+[
+132,
+"entry 0: series is not mc"
+],
+[
+141,
+"entry 1: series is not zc"
+],
+[
+143,
+"entry 5: granted is not True"
+],
+[
+146,
+"entry 11: series is not zd"
+],
+[
+147,
+"OverflowError: date value out of range"
+],
+[
+148,
+"OverflowError: date value out of range"
+],
+[
+150,
+"entry 1: granted is not True"
+],
+[
+160,
+"entry 14: series is not me"
+],
+[
+167,
+"OverflowError: date value out of range"
+],
+[
+178,
+"OverflowError: date value out of range"
+],
+[
+187,
+"entry 8: series is not c"
+],
+[
+203,
+"entry 1: series is not mb"
+],
+[
+207,
+"OverflowError: date value out of range"
+],
+[
+210,
+"entry 4: series is not c"
+],
+[
+214,
+"entry 0: granted is not True"
+],
+[
+215,
+"entry 9: granted is not True"
+],
+[
+224,
+"OverflowError: date value out of range"
+],
+[
+225,
+"OverflowError: date value out of range"
+],
+[
+226,
+"entry 2: series is not b"
+],
+[
+227,
+"OverflowError: date value out of range"
+],
+[
+228,
+"entry 1: series is not zc"
+],
+[
+237,
+"entry 3: granted is not True"
+]
+],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "wrong",
+"failures": [
+[
+5,
+"not a list of 9 entries"
+],
+[
+13,
+"not a list of 9 entries"
+],
+[
+32,
+"not a list of 6 entries"
+],
+[
+101,
+"not a list of 15 entries"
+],
+[
+160,
+"not a list of 17 entries"
+],
+[
+169,
+"not a list of 61 entries"
+],
+[
+196,
+"not a list of 8 entries"
+],
+[
+213,
+"not a list of 16 entries"
+],
+[
+224,
+"not a list of 179 entries"
+],
+[
+292,
+"not a list of 3 entries"
+]
+],
+"not_run": 0
+},
 "claude-sonnet-4-6/01": {
 "verdict": "wrong",
 "failures": [
@@ -2472,29 +2715,9 @@
 [
 21,
 "timed out after 5 s"
-],
-[
-31,
-"OverflowError: date value out of range"
-],
-[
-37,
-"timed out after 5 s"
-],
-[
-38,
-"timed out after 5 s"
-],
-[
-39,
-"timed out after 5 s"
-],
-[
-43,
-"timed out after 5 s"
 ]
 ],
-"not_run": 256
+"not_run": 278
 },
 "claude-sonnet-5/05": {
 "verdict": "wrong",
@@ -2576,6 +2799,1458 @@
 "not a list of 3 entries"
 ]
 ],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "wrong",
+"failures": [
+[
+0,
+"not a list of 13 entries"
+],
+[
+5,
+"not a list of 9 entries"
+],
+[
+6,
+"not a list of 10 entries"
+],
+[
+8,
+"not a list of 6 entries"
+],
+[
+10,
+"not a list of 156 entries"
+],
+[
+13,
+"not a list of 9 entries"
+],
+[
+15,
+"not a list of 4 entries"
+],
+[
+17,
+"not a list of 4 entries"
+],
+[
+18,
+"not a list of 11 entries"
+],
+[
+19,
+"not a list of 1 entries"
+],
+[
+20,
+"not a list of 24 entries"
+],
+[
+21,
+"not a list of 18 entries"
+],
+[
+22,
+"not a list of 7 entries"
+],
+[
+26,
+"not a list of 11 entries"
+],
+[
+27,
+"not a list of 2 entries"
+],
+[
+32,
+"not a list of 6 entries"
+],
+[
+37,
+"not a list of 11 entries"
+],
+[
+38,
+"not a list of 3 entries"
+],
+[
+39,
+"not a list of 9 entries"
+],
+[
+40,
+"not a list of 4 entries"
+],
+[
+41,
+"not a list of 5 entries"
+],
+[
+43,
+"not a list of 24 entries"
+],
+[
+44,
+"not a list of 12 entries"
+],
+[
+47,
+"not a list of 6 entries"
+],
+[
+48,
+"not a list of 2 entries"
+],
+[
+49,
+"not a list of 3 entries"
+],
+[
+51,
+"not a list of 2 entries"
+],
+[
+52,
+"not a list of 4 entries"
+],
+[
+54,
+"not a list of 20 entries"
+],
+[
+56,
+"not a list of 3 entries"
+],
+[
+57,
+"not a list of 9 entries"
+],
+[
+59,
+"not a list of 7 entries"
+],
+[
+60,
+"not a list of 18 entries"
+],
+[
+62,
+"not a list of 2 entries"
+],
+[
+66,
+"not a list of 9 entries"
+],
+[
+68,
+"not a list of 6 entries"
+],
+[
+71,
+"not a list of 1 entries"
+],
+[
+74,
+"not a list of 8 entries"
+],
+[
+75,
+"not a list of 3 entries"
+],
+[
+77,
+"not a list of 1 entries"
+],
+[
+78,
+"not a list of 6 entries"
+],
+[
+79,
+"not a list of 2 entries"
+],
+[
+81,
+"not a list of 9 entries"
+],
+[
+82,
+"not a list of 7 entries"
+],
+[
+83,
+"not a list of 65 entries"
+],
+[
+84,
+"not a list of 8 entries"
+],
+[
+85,
+"not a list of 14 entries"
+],
+[
+88,
+"not a list of 7 entries"
+],
+[
+89,
+"not a list of 9 entries"
+],
+[
+90,
+"not a list of 5 entries"
+],
+[
+91,
+"not a list of 13 entries"
+],
+[
+97,
+"not a list of 8 entries"
+],
+[
+101,
+"not a list of 15 entries"
+],
+[
+103,
+"not a list of 6 entries"
+],
+[
+104,
+"not a list of 5 entries"
+],
+[
+107,
+"not a list of 3 entries"
+],
+[
+108,
+"not a list of 4 entries"
+],
+[
+109,
+"not a list of 24 entries"
+],
+[
+111,
+"not a list of 5 entries"
+],
+[
+112,
+"not a list of 2 entries"
+],
+[
+115,
+"not a list of 2 entries"
+],
+[
+118,
+"not a list of 7 entries"
+],
+[
+119,
+"not a list of 4 entries"
+],
+[
+120,
+"not a list of 10 entries"
+],
+[
+122,
+"not a list of 4 entries"
+],
+[
+124,
+"not a list of 2 entries"
+],
+[
+126,
+"not a list of 14 entries"
+],
+[
+127,
+"not a list of 18 entries"
+],
+[
+128,
+"not a list of 15 entries"
+],
+[
+130,
+"not a list of 10 entries"
+],
+[
+132,
+"not a list of 9 entries"
+],
+[
+137,
+"not a list of 5 entries"
+],
+[
+139,
+"not a list of 21 entries"
+],
+[
+140,
+"not a list of 5 entries"
+],
+[
+141,
+"not a list of 7 entries"
+],
+[
+142,
+"not a list of 12 entries"
+],
+[
+145,
+"not a list of 3 entries"
+],
+[
+146,
+"not a list of 20 entries"
+],
+[
+147,
+"not a list of 3 entries"
+],
+[
+150,
+"not a list of 6 entries"
+],
+[
+155,
+"not a list of 18 entries"
+],
+[
+158,
+"not a list of 1 entries"
+],
+[
+159,
+"not a list of 1 entries"
+],
+[
+160,
+"not a list of 17 entries"
+],
+[
+161,
+"not a list of 21 entries"
+],
+[
+163,
+"not a list of 14 entries"
+],
+[
+165,
+"not a list of 6 entries"
+],
+[
+167,
+"not a list of 7 entries"
+],
+[
+168,
+"not a list of 7 entries"
+],
+[
+169,
+"not a list of 61 entries"
+],
+[
+176,
+"not a list of 24 entries"
+],
+[
+178,
+"not a list of 54 entries"
+],
+[
+179,
+"not a list of 3 entries"
+],
+[
+182,
+"not a list of 1 entries"
+],
+[
+184,
+"not a list of 4 entries"
+],
+[
+185,
+"not a list of 23 entries"
+],
+[
+187,
+"not a list of 18 entries"
+],
+[
+188,
+"not a list of 6 entries"
+],
+[
+192,
+"not a list of 5 entries"
+],
+[
+193,
+"not a list of 75 entries"
+],
+[
+194,
+"not a list of 4 entries"
+],
+[
+195,
+"not a list of 5 entries"
+],
+[
+196,
+"not a list of 8 entries"
+],
+[
+200,
+"not a list of 6 entries"
+],
+[
+201,
+"not a list of 28 entries"
+],
+[
+207,
+"not a list of 3 entries"
+],
+[
+210,
+"not a list of 18 entries"
+],
+[
+211,
+"not a list of 8 entries"
+],
+[
+212,
+"not a list of 2 entries"
+],
+[
+213,
+"not a list of 16 entries"
+],
+[
+214,
+"not a list of 6 entries"
+],
+[
+215,
+"not a list of 11 entries"
+],
+[
+216,
+"not a list of 6 entries"
+],
+[
+217,
+"not a list of 6 entries"
+],
+[
+218,
+"not a list of 24 entries"
+],
+[
+220,
+"not a list of 4 entries"
+],
+[
+224,
+"not a list of 179 entries"
+],
+[
+227,
+"not a list of 66 entries"
+],
+[
+228,
+"not a list of 8 entries"
+],
+[
+233,
+"not a list of 11 entries"
+],
+[
+237,
+"not a list of 8 entries"
+],
+[
+238,
+"not a list of 5 entries"
+],
+[
+240,
+"not a list of 6 entries"
+],
+[
+242,
+"not a list of 11 entries"
+],
+[
+245,
+"not a list of 8 entries"
+],
+[
+249,
+"not a list of 5 entries"
+],
+[
+250,
+"not a list of 7 entries"
+],
+[
+254,
+"not a list of 6 entries"
+],
+[
+255,
+"not a list of 3 entries"
+],
+[
+256,
+"not a list of 11 entries"
+],
+[
+259,
+"not a list of 6 entries"
+],
+[
+260,
+"not a list of 7 entries"
+],
+[
+261,
+"not a list of 7 entries"
+],
+[
+263,
+"not a list of 1 entries"
+],
+[
+264,
+"not a list of 6 entries"
+],
+[
+267,
+"not a list of 5 entries"
+],
+[
+269,
+"not a list of 4 entries"
+],
+[
+273,
+"not a list of 2 entries"
+],
+[
+278,
+"not a list of 10 entries"
+],
+[
+283,
+"not a list of 11 entries"
+],
+[
+285,
+"not a list of 4 entries"
+],
+[
+286,
+"not a list of 2 entries"
+],
+[
+287,
+"not a list of 1 entries"
+],
+[
+288,
+"not a list of 12 entries"
+],
+[
+290,
+"not a list of 9 entries"
+],
+[
+292,
+"not a list of 3 entries"
+],
+[
+294,
+"not a list of 20 entries"
+],
+[
+296,
+"not a list of 7 entries"
+],
+[
+299,
+"not a list of 4 entries"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "wrong",
+"failures": [
+[
+0,
+"entry 2: granted is not True"
+],
+[
+5,
+"entry 0: granted is not True"
+],
+[
+6,
+"entry 1: granted is not True"
+],
+[
+8,
+"entry 3: granted is not True"
+],
+[
+10,
+"entry 1: granted is not False"
+],
+[
+12,
+"entry 1: granted is not True"
+],
+[
+13,
+"entry 0: blocked_by is not a"
+],
+[
+15,
+"entry 1: granted is not True"
+],
+[
+16,
+"entry 2: granted is not True"
+],
+[
+17,
+"entry 1: granted is not True"
+],
+[
+18,
+"entry 5: granted is not True"
+],
+[
+20,
+"entry 1: granted is not True"
+],
+[
+21,
+"entry 3: granted is not True"
+],
+[
+22,
+"entry 2: granted is not True"
+],
+[
+24,
+"entry 2: granted is not True"
+],
+[
+25,
+"entry 0: granted is not True"
+],
+[
+26,
+"entry 2: granted is not True"
+],
+[
+27,
+"entry 1: granted is not True"
+],
+[
+31,
+"entry 1: granted is not True"
+],
+[
+32,
+"entry 2: granted is not True"
+],
+[
+33,
+"entry 1: granted is not True"
+],
+[
+34,
+"entry 1: granted is not True"
+],
+[
+35,
+"entry 4: granted is not True"
+],
+[
+37,
+"entry 1: blocked_by is not zd"
+],
+[
+38,
+"entry 2: granted is not True"
+],
+[
+39,
+"entry 4: granted is not True"
+],
+[
+40,
+"entry 1: granted is not True"
+],
+[
+41,
+"entry 2: granted is not True"
+],
+[
+43,
+"entry 7: granted is not True"
+],
+[
+44,
+"entry 1: granted is not True"
+],
+[
+46,
+"entry 1: granted is not True"
+],
+[
+47,
+"entry 3: granted is not True"
+],
+[
+49,
+"entry 2: granted is not True"
+],
+[
+51,
+"entry 1: granted is not True"
+],
+[
+52,
+"entry 2: granted is not True"
+],
+[
+53,
+"entry 1: granted is not True"
+],
+[
+54,
+"entry 3: granted is not False"
+],
+[
+56,
+"entry 0: granted is not True"
+],
+[
+57,
+"entry 2: granted is not True"
+],
+[
+58,
+"entry 3: granted is not True"
+],
+[
+59,
+"entry 1: blocked_by is not ma"
+],
+[
+60,
+"entry 4: granted is not True"
+],
+[
+61,
+"entry 0: granted is not True"
+],
+[
+62,
+"entry 1: granted is not True"
+],
+[
+63,
+"entry 1: granted is not True"
+],
+[
+64,
+"entry 2: granted is not True"
+],
+[
+66,
+"entry 5: granted is not True"
+],
+[
+68,
+"entry 4: granted is not True"
+],
+[
+72,
+"entry 1: granted is not True"
+],
+[
+74,
+"entry 2: granted is not True"
+],
+[
+75,
+"entry 0: granted is not True"
+],
+[
+76,
+"entry 1: granted is not True"
+],
+[
+78,
+"entry 1: granted is not True"
+],
+[
+79,
+"entry 1: granted is not True"
+],
+[
+80,
+"entry 6: granted is not True"
+],
+[
+81,
+"entry 1: granted is not True"
+],
+[
+82,
+"entry 3: granted is not True"
+],
+[
+83,
+"entry 0: blocked_by is not c"
+],
+[
+84,
+"entry 0: granted is not True"
+],
+[
+85,
+"entry 1: granted is not True"
+],
+[
+86,
+"entry 0: granted is not True"
+],
+[
+87,
+"entry 2: granted is not True"
+],
+[
+88,
+"entry 2: granted is not True"
+],
+[
+89,
+"entry 5: granted is not True"
+],
+[
+90,
+"entry 3: granted is not True"
+],
+[
+91,
+"entry 1: granted is not True"
+],
+[
+96,
+"entry 5: granted is not True"
+],
+[
+97,
+"entry 1: granted is not True"
+],
+[
+100,
+"entry 0: granted is not True"
+],
+[
+101,
+"entry 2: granted is not True"
+],
+[
+102,
+"entry 0: granted is not True"
+],
+[
+103,
+"entry 1: granted is not True"
+],
+[
+104,
+"entry 0: blocked_by is not za"
+],
+[
+106,
+"entry 1: granted is not True"
+],
+[
+107,
+"entry 1: granted is not True"
+],
+[
+108,
+"entry 1: granted is not True"
+],
+[
+109,
+"entry 0: blocked_by is not mc"
+],
+[
+110,
+"entry 3: granted is not True"
+],
+[
+111,
+"entry 1: granted is not True"
+],
+[
+112,
+"entry 1: granted is not True"
+],
+[
+113,
+"entry 4: granted is not True"
+],
+[
+117,
+"entry 2: granted is not True"
+],
+[
+118,
+"entry 4: granted is not True"
+],
+[
+119,
+"entry 2: granted is not True"
+],
+[
+120,
+"entry 4: granted is not True"
+],
+[
+122,
+"entry 1: granted is not True"
+],
+[
+123,
+"entry 2: granted is not True"
+],
+[
+124,
+"entry 1: granted is not True"
+],
+[
+126,
+"entry 4: granted is not True"
+],
+[
+127,
+"entry 0: granted is not True"
+],
+[
+128,
+"entry 2: granted is not True"
+],
+[
+129,
+"entry 2: granted is not True"
+],
+[
+130,
+"entry 4: granted is not True"
+],
+[
+131,
+"entry 2: granted is not True"
+],
+[
+132,
+"entry 0: granted is not True"
+],
+[
+133,
+"entry 1: granted is not True"
+],
+[
+137,
+"entry 2: granted is not True"
+],
+[
+139,
+"entry 0: granted is not True"
+],
+[
+140,
+"entry 1: granted is not True"
+],
+[
+141,
+"entry 3: granted is not True"
+],
+[
+142,
+"entry 1: granted is not True"
+],
+[
+143,
+"entry 3: granted is not True"
+],
+[
+145,
+"entry 1: granted is not True"
+],
+[
+146,
+"entry 5: granted is not True"
+],
+[
+147,
+"entry 1: granted is not True"
+],
+[
+148,
+"entry 4: granted is not True"
+],
+[
+150,
+"entry 3: granted is not True"
+],
+[
+153,
+"entry 2: granted is not True"
+],
+[
+154,
+"entry 1: granted is not True"
+],
+[
+155,
+"entry 3: granted is not True"
+],
+[
+160,
+"entry 3: granted is not True"
+],
+[
+161,
+"entry 3: granted is not True"
+],
+[
+162,
+"entry 4: granted is not True"
+],
+[
+163,
+"entry 2: granted is not True"
+],
+[
+164,
+"entry 1: granted is not True"
+],
+[
+165,
+"entry 1: granted is not True"
+],
+[
+166,
+"entry 1: granted is not True"
+],
+[
+167,
+"entry 1: granted is not True"
+],
+[
+168,
+"entry 0: granted is not True"
+],
+[
+169,
+"entry 2: granted is not True"
+],
+[
+171,
+"entry 1: granted is not True"
+],
+[
+176,
+"entry 3: granted is not True"
+],
+[
+178,
+"entry 3: granted is not True"
+],
+[
+179,
+"entry 2: granted is not True"
+],
+[
+185,
+"entry 4: granted is not True"
+],
+[
+187,
+"entry 1: granted is not True"
+],
+[
+188,
+"entry 4: granted is not True"
+],
+[
+189,
+"entry 2: granted is not True"
+],
+[
+190,
+"entry 1: granted is not True"
+],
+[
+192,
+"entry 2: granted is not True"
+],
+[
+193,
+"entry 1: blocked_by is not mb"
+],
+[
+194,
+"entry 0: granted is not False"
+],
+[
+195,
+"entry 1: granted is not True"
+],
+[
+196,
+"entry 0: granted is not True"
+],
+[
+197,
+"entry 2: granted is not True"
+],
+[
+200,
+"entry 0: granted is not True"
+],
+[
+201,
+"entry 0: granted is not True"
+],
+[
+202,
+"entry 1: granted is not True"
+],
+[
+203,
+"entry 1: granted is not True"
+],
+[
+205,
+"entry 2: granted is not True"
+],
+[
+207,
+"entry 2: granted is not True"
+],
+[
+209,
+"entry 1: granted is not True"
+],
+[
+210,
+"entry 0: granted is not True"
+],
+[
+211,
+"entry 3: granted is not True"
+],
+[
+212,
+"entry 1: granted is not True"
+],
+[
+213,
+"entry 5: granted is not True"
+],
+[
+214,
+"entry 0: granted is not True"
+],
+[
+215,
+"entry 1: granted is not True"
+],
+[
+216,
+"entry 0: granted is not True"
+],
+[
+217,
+"entry 1: granted is not True"
+],
+[
+218,
+"entry 2: granted is not True"
+],
+[
+219,
+"entry 2: granted is not True"
+],
+[
+220,
+"entry 3: granted is not True"
+],
+[
+222,
+"entry 1: granted is not True"
+],
+[
+224,
+"entry 3: blocked_by is not d"
+],
+[
+226,
+"entry 4: granted is not True"
+],
+[
+227,
+"entry 2: granted is not True"
+],
+[
+228,
+"entry 5: granted is not True"
+],
+[
+231,
+"entry 4: granted is not True"
+],
+[
+233,
+"entry 4: granted is not True"
+],
+[
+234,
+"entry 1: granted is not True"
+],
+[
+236,
+"entry 1: granted is not True"
+],
+[
+237,
+"entry 5: granted is not True"
+],
+[
+238,
+"entry 1: granted is not True"
+],
+[
+240,
+"entry 2: granted is not True"
+],
+[
+242,
+"entry 4: granted is not True"
+],
+[
+245,
+"entry 2: granted is not True"
+],
+[
+247,
+"entry 0: granted is not True"
+],
+[
+249,
+"entry 2: granted is not True"
+],
+[
+250,
+"entry 2: granted is not False"
+],
+[
+251,
+"entry 2: granted is not True"
+],
+[
+253,
+"entry 1: granted is not True"
+],
+[
+254,
+"entry 1: granted is not True"
+],
+[
+255,
+"entry 0: granted is not True"
+],
+[
+256,
+"entry 5: granted is not True"
+],
+[
+259,
+"entry 2: granted is not True"
+],
+[
+260,
+"entry 2: granted is not True"
+],
+[
+261,
+"entry 1: granted is not True"
+],
+[
+264,
+"entry 4: granted is not True"
+],
+[
+266,
+"entry 2: granted is not True"
+],
+[
+267,
+"entry 0: granted is not True"
+],
+[
+269,
+"entry 2: granted is not True"
+],
+[
+274,
+"entry 1: granted is not True"
+],
+[
+275,
+"entry 1: granted is not True"
+],
+[
+278,
+"entry 4: granted is not True"
+],
+[
+279,
+"entry 4: granted is not True"
+],
+[
+280,
+"entry 2: granted is not True"
+],
+[
+283,
+"entry 0: granted is not True"
+],
+[
+284,
+"entry 3: granted is not True"
+],
+[
+285,
+"entry 0: granted is not True"
+],
+[
+286,
+"entry 1: granted is not True"
+],
+[
+288,
+"entry 3: granted is not True"
+],
+[
+289,
+"entry 4: granted is not True"
+],
+[
+290,
+"entry 0: granted is not True"
+],
+[
+291,
+"entry 2: granted is not True"
+],
+[
+292,
+"entry 2: granted is not True"
+],
+[
+293,
+"entry 1: granted is not True"
+],
+[
+294,
+"entry 5: granted is not True"
+],
+[
+295,
+"entry 1: granted is not True"
+],
+[
+296,
+"entry 1: granted is not True"
+],
+[
+297,
+"entry 1: granted is not True"
+],
+[
+299,
+"entry 2: granted is not True"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "wrong",
+"failures": [
+[
+10,
+"ValueError: year 10000 is out of range"
+],
+[
+147,
+"ValueError: year 10000 is out of range"
+],
+[
+148,
+"ValueError: year 10000 is out of range"
+],
+[
+169,
+"ValueError: year 10000 is out of range"
+],
+[
+193,
+"ValueError: year 10000 is out of range"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
+"verdict": "right",
+"failures": [],
 "not_run": 0
 }
 }

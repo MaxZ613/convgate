@@ -1507,6 +1507,31 @@
 ],
 "not_run": 0
 },
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
 "claude-sonnet-4-6/01": {
 "verdict": "right",
 "failures": [],
@@ -9913,6 +9938,2698 @@
 "claude-sonnet-5/05": {
 "verdict": "right",
 "failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+51,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+54,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+62,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+137,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+140,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+142,
+"output.udp.ranges: 4 entries expected"
+],
+[
+145,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+148,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+159,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+179,
+"output.udp.ranges: 6 entries expected"
+],
+[
+184,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+191,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+230,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+236,
+"output.udp.ranges: 4 entries expected"
+],
+[
+254,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+294,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+296,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+298,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+302,
+"output.udp.ranges: 4 entries expected"
+],
+[
+307,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+316,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+326,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+334,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+336,
+"output.udp.ranges: 4 entries expected"
+],
+[
+337,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+348,
+"output.udp.ranges: 4 entries expected"
+],
+[
+355,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+360,
+"output.udp.ranges: 11 entries expected"
+],
+[
+365,
+"output.tcp.ranges: 8 entries expected"
+],
+[
+398,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+413,
+"output.udp.ranges: 4 entries expected"
+],
+[
+420,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+425,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+432,
+"output.udp.ranges: 3 entries expected"
+],
+[
+442,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+447,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+449,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+450,
+"output.udp.ranges: 4 entries expected"
+],
+[
+471,
+"output.udp.ranges: 3 entries expected"
+],
+[
+488,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+501,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+506,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+508,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+524,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+530,
+"output.udp.ranges: 2 entries expected"
+],
+[
+535,
+"output.udp.ranges: 3 entries expected"
+],
+[
+549,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+554,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+564,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+570,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+573,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+576,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+600,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+629,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+632,
+"output.udp.ranges: 2 entries expected"
+],
+[
+646,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+660,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+666,
+"output.udp.ranges: 4 entries expected"
+],
+[
+677,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+686,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+695,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+727,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+746,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+761,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+773,
+"output.tcp.ranges: 7 entries expected"
+],
+[
+783,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+784,
+"output.udp.ranges: 5 entries expected"
+],
+[
+786,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+795,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+854,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+866,
+"output.udp.ranges: 4 entries expected"
+],
+[
+875,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+898,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+899,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+905,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+908,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+945,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+963,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+980,
+"output.udp.ranges: 6 entries expected"
+],
+[
+982,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+987,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+990,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1004,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1006,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1008,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1019,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1031,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1039,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1053,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1059,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1069,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1080,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1102,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1109,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1125,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1130,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1140,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1141,
+"output.tcp.ranges: 15 entries expected"
+],
+[
+1156,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1163,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1165,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1188,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1240,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1244,
+"output.udp.ranges: 4 entries expected"
+],
+[
+1251,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1262,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1270,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1271,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1297,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1300,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1319,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1320,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1328,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1353,
+"output.udp.ranges: 4 entries expected"
+],
+[
+1360,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1364,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1366,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1367,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1378,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1386,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1387,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1390,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1406,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1418,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1422,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1451,
+"output.tcp.ranges: 7 entries expected"
+],
+[
+1455,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1457,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1471,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1489,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1501,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1515,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1520,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1527,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1529,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1535,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1541,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1551,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1562,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1566,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1579,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1613,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1616,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1640,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1660,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1684,
+"output.tcp.ranges: 9 entries expected"
+],
+[
+1727,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1731,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1734,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1744,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1745,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1751,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1772,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1777,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1785,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1798,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1833,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1845,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1847,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1861,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1867,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1869,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1912,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1933,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1944,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1957,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1959,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1981,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2006,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2022,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2032,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2034,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2036,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2039,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2043,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2053,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2078,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2087,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2089,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2096,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2099,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2124,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2126,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2139,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2155,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2156,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2157,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2163,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2188,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2195,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2205,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2207,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2214,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2225,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2227,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2237,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2260,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2265,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2266,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2275,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2303,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2328,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2375,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2379,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2385,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2400,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2421,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2422,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2432,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2453,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2463,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2478,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2495,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2516,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2522,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2537,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2541,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2547,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2559,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2581,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2630,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2631,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2646,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2647,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2656,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2658,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2669,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2700,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2756,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2781,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2784,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2788,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2818,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2826,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2828,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2842,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2848,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2898,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2958,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2976,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2978,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2980,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2981,
+"output.udp.ranges: 6 entries expected"
+],
+[
+2985,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2995,
+"output.tcp.ranges: 4 entries expected"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "wrong",
+"failures": [
+[
+9,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+51,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+54,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+62,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+137,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+140,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+142,
+"output.udp.ranges: 4 entries expected"
+],
+[
+145,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+148,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+159,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+179,
+"output.udp.ranges: 6 entries expected"
+],
+[
+184,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+191,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+230,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+236,
+"output.udp.ranges: 4 entries expected"
+],
+[
+254,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+294,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+296,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+298,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+302,
+"output.udp.ranges: 4 entries expected"
+],
+[
+307,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+316,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+326,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+334,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+336,
+"output.udp.ranges: 4 entries expected"
+],
+[
+337,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+348,
+"output.udp.ranges: 4 entries expected"
+],
+[
+355,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+360,
+"output.udp.ranges: 11 entries expected"
+],
+[
+365,
+"output.tcp.ranges: 8 entries expected"
+],
+[
+398,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+413,
+"output.udp.ranges: 4 entries expected"
+],
+[
+420,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+425,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+432,
+"output.udp.ranges: 3 entries expected"
+],
+[
+442,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+447,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+449,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+450,
+"output.udp.ranges: 4 entries expected"
+],
+[
+471,
+"output.udp.ranges: 3 entries expected"
+],
+[
+488,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+501,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+506,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+508,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+524,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+530,
+"output.udp.ranges: 2 entries expected"
+],
+[
+535,
+"output.udp.ranges: 3 entries expected"
+],
+[
+549,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+554,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+564,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+570,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+573,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+576,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+600,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+629,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+632,
+"output.udp.ranges: 2 entries expected"
+],
+[
+646,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+660,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+666,
+"output.udp.ranges: 4 entries expected"
+],
+[
+677,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+686,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+695,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+727,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+746,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+761,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+773,
+"output.tcp.ranges: 7 entries expected"
+],
+[
+783,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+784,
+"output.udp.ranges: 5 entries expected"
+],
+[
+786,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+795,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+854,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+866,
+"output.udp.ranges: 4 entries expected"
+],
+[
+875,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+898,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+899,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+905,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+908,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+945,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+963,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+980,
+"output.udp.ranges: 6 entries expected"
+],
+[
+982,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+987,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+990,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1004,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1006,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1008,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1019,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1031,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1039,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1053,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1059,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1069,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1080,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1102,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1109,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1125,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1130,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1140,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1141,
+"output.tcp.ranges: 15 entries expected"
+],
+[
+1156,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1163,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1165,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1188,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1240,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1244,
+"output.udp.ranges: 4 entries expected"
+],
+[
+1251,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1262,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1270,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1271,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1297,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1300,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1319,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1320,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1328,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1353,
+"output.udp.ranges: 4 entries expected"
+],
+[
+1360,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1364,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1366,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1367,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1378,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1386,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1387,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1390,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1406,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1418,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1422,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1451,
+"output.tcp.ranges: 7 entries expected"
+],
+[
+1455,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1457,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1471,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1489,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1501,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1515,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1520,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1527,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1529,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1535,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1541,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1551,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1562,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1566,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1579,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1613,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1616,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1640,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1660,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1684,
+"output.tcp.ranges: 9 entries expected"
+],
+[
+1727,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1731,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1734,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+1744,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1745,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1751,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1772,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1777,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1785,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1798,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1833,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1845,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1847,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1861,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1867,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1869,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1912,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1933,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1944,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1957,
+"output.udp.ranges: 3 entries expected"
+],
+[
+1959,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1981,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2006,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2022,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2032,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2034,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2036,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2039,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2043,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2053,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2078,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2087,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2089,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2096,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2099,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2124,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2126,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2139,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2155,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2156,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2157,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2163,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2188,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2195,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2205,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2207,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2214,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2225,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2227,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2237,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2260,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2265,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2266,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2275,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2303,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2328,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2375,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2379,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2385,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2400,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2421,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2422,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2432,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2453,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2463,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2478,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2495,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2516,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2522,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2537,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2541,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2547,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2559,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2581,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2630,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2631,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2646,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2647,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2656,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2658,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2669,
+"output.udp.ranges: 4 entries expected"
+],
+[
+2700,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2756,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2781,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2784,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2788,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2818,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2826,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2828,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2842,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2848,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2898,
+"output.udp.ranges: 5 entries expected"
+],
+[
+2958,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2976,
+"output.tcp.ranges: 5 entries expected"
+],
+[
+2978,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2980,
+"output.udp.ranges: 3 entries expected"
+],
+[
+2981,
+"output.udp.ranges: 6 entries expected"
+],
+[
+2985,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2995,
+"output.tcp.ranges: 4 entries expected"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
+"verdict": "wrong",
+"failures": [
+[
+3,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+13,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+32,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+53,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+54,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+76,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+82,
+"output.udp.ranges: 3 entries expected"
+],
+[
+119,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+135,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+142,
+"output.udp.ranges: 4 entries expected"
+],
+[
+164,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+171,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+183,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+206,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+207,
+"output.tcp.ranges[2].rule: not 2"
+],
+[
+230,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+246,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+251,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+253,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+258,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+306,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+346,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+357,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+390,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+429,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+432,
+"output.udp.ranges: 3 entries expected"
+],
+[
+444,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+494,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+503,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+508,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+515,
+"output.udp.ranges: 1 entries expected"
+],
+[
+545,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+554,
+"output.tcp.ranges[2].rule: not 3"
+],
+[
+570,
+"output.tcp.ranges[1].rule: not 5"
+],
+[
+579,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+628,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+630,
+"output.udp.ranges: 3 entries expected"
+],
+[
+635,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+646,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+649,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+687,
+"output.udp.ranges[1].rule: not 1"
+],
+[
+691,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+695,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+708,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+710,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+723,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+725,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+728,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+765,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+787,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+796,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+838,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+844,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+874,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+898,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+908,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+914,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+921,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+930,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+937,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+945,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1004,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1028,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1119,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1127,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1130,
+"output.tcp.ranges[2].rule: not 1"
+],
+[
+1137,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1179,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1188,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1189,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1227,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1242,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+1251,
+"output.tcp.ranges: 6 entries expected"
+],
+[
+1257,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1271,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1287,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1310,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1323,
+"output.udp.ranges: 2 entries expected"
+],
+[
+1344,
+"output.udp.ranges[0].rule: not 6"
+],
+[
+1362,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1364,
+"output.udp.ranges[1].rule: not 6"
+],
+[
+1382,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1385,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1403,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+1405,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1408,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1421,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1445,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1455,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1456,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1459,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1467,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1508,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1514,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1515,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1575,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1577,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1607,
+"output.udp.ranges: 1 entries expected"
+],
+[
+1638,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1650,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1655,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1660,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+1678,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1693,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1696,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1710,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1723,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1737,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+1751,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+1788,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1808,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+1859,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+1877,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1925,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+1931,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1933,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+1939,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+1977,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+1995,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2006,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2014,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2017,
+"output.udp.ranges: 2 entries expected"
+],
+[
+2025,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2053,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2071,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2078,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2087,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2115,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2122,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2124,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2128,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2135,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2150,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2167,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2190,
+"output.tcp.ranges[0].rule: not 4"
+],
+[
+2197,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2209,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2223,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2231,
+"output.tcp.ranges[0].rule: not 6"
+],
+[
+2237,
+"output.tcp.ranges: 4 entries expected"
+],
+[
+2254,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2325,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2370,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2407,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2418,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2426,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2442,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2486,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2495,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2522,
+"output.tcp.ranges: 3 entries expected"
+],
+[
+2548,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2551,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2565,
+"output.udp.ranges: 1 entries expected"
+],
+[
+2576,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2591,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2621,
+"output.tcp.ranges[2].rule: not 4"
+],
+[
+2647,
+"output.tcp.ranges[1].rule: not 4"
+],
+[
+2656,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2658,
+"output.tcp.ranges[1].rule: not 3"
+],
+[
+2666,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2676,
+"output.udp.ranges: 7 entries expected"
+],
+[
+2725,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2730,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2826,
+"output.tcp.ranges[1].rule: not 2"
+],
+[
+2844,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2858,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2860,
+"output.tcp.ranges[0].rule: not 2"
+],
+[
+2872,
+"output.tcp.ranges: 2 entries expected"
+],
+[
+2874,
+"output.tcp.ranges[0].rule: not 1"
+],
+[
+2879,
+"output.tcp.ranges: 1 entries expected"
+],
+[
+2888,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2932,
+"output.tcp.ranges[0].rule: not 5"
+],
+[
+2958,
+"output.tcp.ranges[0].rule: not 3"
+],
+[
+2980,
+"output.tcp.ranges: 6 entries expected"
+]
+],
 "not_run": 0
 }
 }

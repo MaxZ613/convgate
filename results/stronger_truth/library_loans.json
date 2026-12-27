@@ -24,6 +24,31 @@
 "failures": [],
 "not_run": 0
 },
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
 "claude-sonnet-4-6/01": {
 "verdict": "right",
 "failures": [],
@@ -59135,6 +59160,31 @@
 "loans 0: due is not 2099-05-12"
 ]
 ],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
+"verdict": "right",
+"failures": [],
 "not_run": 0
 }
 }

@@ -1941,6 +1941,3853 @@
 ],
 "not_run": 0
 },
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "wrong",
+"failures": [
+[
+1,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['b', '=', '#', '\\\\', '=', 'x\"y']}]}"
+],
+[
+5,
+"not a list of 1 sections"
+],
+[
+11,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['a,b', ' ']}, {'key': 'k', 'items': [' ', '#']}]}"
+],
+[
+32,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': [', ']}, {'key': 'k', 'items': ['', '\\\\', 'x#y', 'p=q']}]}"
+],
+[
+33,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['[n]']}]}"
+],
+[
+36,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['a,b', 'c d']}, {'key': '0', 'items': ['\\\\', 'a,b', '=#']}, {'key': 'k', 'items': ['# a']}]}"
+],
+[
+58,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['# a']}]}"
+],
+[
+63,
+"not a list of 2 sections"
+],
+[
+67,
+"section 1 is not {'name': 't', 'fields': [{'key': 'k', 'items': ['a,b', 'p=q', ' a # b ', 'A']}]}"
+],
+[
+75,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['#']}]}"
+],
+[
+82,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['\\\\', '=', ' a # b ', 'a', ' ']}, {'key': 'k', 'items': ['a']}]}"
+],
+[
+83,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': [', ']}, {'key': 'n', 'items': ['a']}]}"
+],
+[
+90,
+"section 2 is not {'name': 't', 'fields': [{'key': '0', 'items': ['x#y', '=', '\"', '#z']}, {'key': '-', 'items': ['[n]', ', ', ', ', '+']}]}"
+],
+[
+93,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['p=q', '']}]}"
+],
+[
+95,
+"section 1 is not {'name': '-_', 'fields': [{'key': '-', 'items': ['=', 'p=q', 'b', '#z']}]}"
+],
+[
+102,
+"section 1 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['A', '\\\\', 'x\"y']}, {'key': '-', 'items': ['[n]', 'a\\\\b', '\\\\', 'b', '#']}, {'key': 'k', 'items': ['a\\\\b', ' a # b ']}, {'key': 'm.1', 'items': [', ', '+']}]}"
+],
+[
+109,
+"not a list of 1 sections"
+],
+[
+110,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['# a [s# c [t]']}]}"
+],
+[
+121,
+"not a list of 1 sections"
+],
+[
+123,
+"section 1 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['\\\\']}]}"
+],
+[
+124,
+"section 0 is not {'name': 't', 'fields': [{'key': 'k', 'items': ['# a']}, {'key': '0', 'items': ['A', 'A']}]}"
+],
+[
+142,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['p=q']}, {'key': 'n', 'items': [' a # b ', '\"']}]}"
+],
+[
+143,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['+', '#', 'a']}]}"
+],
+[
+155,
+"section 0 is not {'name': 's', 'fields': [{'key': 'm.1', 'items': ['b', 'a,b', '+# c']}]}"
+],
+[
+159,
+"section 2 is not {'name': '-_', 'fields': [{'key': 'm.1', 'items': ['=']}, {'key': 'k', 'items': ['', '[n]', '\"']}]}"
+],
+[
+161,
+"not a list of 1 sections"
+],
+[
+164,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'key', 'items': ['a', '', '', 'p=q']}, {'key': '0', 'items': ['a', 'a,b']}, {'key': 'k', 'items': ['p=q']}]}"
+],
+[
+172,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['']}]}"
+],
+[
+175,
+"section 1 is not {'name': 't', 'fields': [{'key': 'k', 'items': ['[n]', 'Key = c d', 'p=q', 'p=q', ', ', 'x#y']}, {'key': '0', 'items': ['c d', '+']}]}"
+],
+[
+191,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['a\\\\b', 'x\"y']}, {'key': 'n', 'items': [' a # b ', '#']}]}"
+],
+[
+192,
+"section 2 is not {'name': 't', 'fields': [{'key': '0', 'items': ['p=q', 'p=q']}, {'key': 'm_2', 'items': ['x\"y', ' a # b ', '']}, {'key': 'k', 'items': ['\\\\']}]}"
+],
+[
+207,
+"section 4 is not {'name': '-_', 'fields': [{'key': 'm_2', 'items': ['A']}]}"
+],
+[
+209,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['\\\\', '\\\\']}, {'key': 'k', 'items': ['x\"y', '']}]}"
+],
+[
+213,
+"section 2 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['b', '=', ' a # b ', 'x#y# c']}, {'key': 'k', 'items': ['#']}]}"
+],
+[
+214,
+"not a list of 3 sections"
+],
+[
+217,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a', ', ', 'x\"y', 'a']}, {'key': 'n', 'items': ['\"']}]}"
+],
+[
+220,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['[ 0 ]']}, {'key': 'key', 'items': ['b', '#']}]}"
+],
+[
+223,
+"not a list of 1 sections"
+],
+[
+224,
+"section 0 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': ['# a']}]}"
+],
+[
+226,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a,b', '=', ' a # b ', 'c d']}]}"
+],
+[
+227,
+"not a list of 1 sections"
+],
+[
+230,
+"section 1 is not {'name': '0', 'fields': [{'key': '0', 'items': ['\\\\', '=']}, {'key': 'k', 'items': [' a # b ', 'a\\\\b']}, {'key': 'm_2', 'items': ['[n]# c']}, {'key': '-', 'items': ['p=q', '', 'b']}]}"
+],
+[
+234,
+"not a list of 0 sections"
+],
+[
+237,
+"section 0 is not {'name': '0', 'fields': [{'key': 'k', 'items': ['a\\\\b', '#z']}, {'key': 'm.1', 'items': ['a\\\\b']}]}"
+],
+[
+242,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'k', 'items': ['# a', '=', 'x\"y', ', ', ' ', 'a\\\\b', 'b']}, {'key': 'm.1', 'items': ['a', 'x#y', '+', '']}, {'key': '0', 'items': ['\\\\', ', ']}, {'key': '-', 'items': ['=']}]}"
+],
+[
+244,
+"section 0 is not {'name': '0', 'fields': [{'key': 'm_2', 'items': ['a\\\\b', '#', 'a', 'x#y']}, {'key': 'key', 'items': ['A']}]}"
+],
+[
+253,
+"not a list of 3 sections"
+],
+[
+254,
+"section 0 is not {'name': 'S', 'fields': [{'key': 'm_2', 'items': [', ']}, {'key': 'm.1', 'items': [', ']}, {'key': 'key', 'items': [', ']}]}"
+],
+[
+279,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['# c [t]']}, {'key': 'key', 'items': ['=', ' ']}, {'key': 'm.1', 'items': [', ', 'a\\\\b', ', ', 'a']}]}"
+],
+[
+282,
+"section 2 is not {'name': '0', 'fields': [{'key': 'm_2', 'items': ['p=q']}, {'key': '0', 'items': ['+', 'b']}, {'key': 'k', 'items': [', ', 'c d']}, {'key': '-', 'items': ['x\"y', '']}, {'key': 'key', 'items': ['b', '#z', ', ']}]}"
+],
+[
+288,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'k', 'items': ['p=q']}]}"
+],
+[
+292,
+"section 1 is not {'name': 's', 'fields': [{'key': 'm.1', 'items': ['x#y', 'a,b']}, {'key': 'k', 'items': ['\"', ', ', 'b']}, {'key': 'm_2', 'items': ['=', '[0  ]']}, {'key': 'key', 'items': [' ', '=', '\\\\']}]}"
+],
+[
+293,
+"section 1 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['', ' a # b ', 'x\"y']}, {'key': 'k', 'items': ['a\\\\b', 'a,b', '\\\\', 'a\\\\b']}, {'key': 'm.1', 'items': ['+']}, {'key': 'key', 'items': ['a,b']}]}"
+],
+[
+299,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': [', ', ' ', 'p=q', 'p=q']}]}"
+],
+[
+301,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['+', 'p=q', 'x#y']}, {'key': 'n', 'items': ['\"', ', ', '\\\\']}]}"
+],
+[
+302,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['x\"y', '\\\\']}]}"
+],
+[
+304,
+"not a list of 0 sections"
+],
+[
+307,
+"not a list of 0 sections"
+],
+[
+312,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': [' ']}]}"
+],
+[
+313,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['b', ', ']}]}"
+],
+[
+318,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'm.1', 'items': [' a # b ', '']}, {'key': '-', 'items': ['[n]']}, {'key': '0', 'items': ['a', 'p=q', '\\\\', 'a,b']}]}"
+],
+[
+330,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\', 'x#y']}]}"
+],
+[
+343,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['=']}, {'key': 'm_2', 'items': ['\"']}]}"
+],
+[
+359,
+"section 0 is not {'name': 't', 'fields': [{'key': '-', 'items': ['b', '=', 'x#y', 'p=q']}, {'key': 'k', 'items': ['b', ', ']}]}"
+],
+[
+363,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['a']}, {'key': 'm.1', 'items': ['b', '=', '=', 'c d', '']}, {'key': 'k', 'items': [' a # b ', '[n]', '']}]}"
+],
+[
+365,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['+']}, {'key': '0', 'items': ['', ', ']}]}"
+],
+[
+381,
+"not a list of 0 sections"
+],
+[
+384,
+"section 1 is not {'name': '-_', 'fields': [{'key': '0', 'items': ['c d']}, {'key': 'k', 'items': ['\"', '#', 'c d', 'b']}, {'key': '-', 'items': ['+', ', ']}]}"
+],
+[
+387,
+"section 1 is not {'name': 't', 'fields': [{'key': '-', 'items': ['a\\\\b']}, {'key': 'key', 'items': [' ', 'b', '=']}, {'key': 'k', 'items': ['x#y', '=', 'x#y', 'A']}, {'key': '0', 'items': ['A']}]}"
+],
+[
+388,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['b']}]}"
+],
+[
+392,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['a\\\\b', 'c d']}]}"
+],
+[
+398,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['b']}]}"
+],
+[
+408,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['b', '\\\\']}, {'key': 'n', 'items': ['b', '[n]', ' a # b ', 'c d']}, {'key': 'm', 'items': ['b']}]}"
+],
+[
+410,
+"section 1 is not {'name': 's', 'fields': [{'key': '0', 'items': ['#', 'c d']}]}"
+],
+[
+433,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['#', '']}, {'key': 'k', 'items': ['\"']}, {'key': 'key', 'items': ['']}]}"
+],
+[
+440,
+"section 0 is not {'name': 's', 'fields': [{'key': 'key', 'items': ['a']}, {'key': '-', 'items': ['[n]', 'b', 'a']}, {'key': 'k', 'items': ['# a']}, {'key': '0', 'items': ['p=q', 'a\\\\b']}]}"
+],
+[
+446,
+"section 2 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['a\\\\b', 'b']}, {'key': 'key', 'items': ['=']}]}"
+],
+[
+453,
+"not a list of 1 sections"
+],
+[
+456,
+"not a list of 5 sections"
+],
+[
+459,
+"not a list of 2 sections"
+],
+[
+469,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': [' ', '\"']}]}"
+],
+[
+473,
+"not a list of 0 sections"
+],
+[
+491,
+"section 1 is not {'name': '-_', 'fields': [{'key': '-', 'items': [', ', 'a', '\\\\']}]}"
+],
+[
+496,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['']}]}"
+],
+[
+498,
+"not a list of 0 sections"
+],
+[
+501,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'm.1', 'items': ['\\\\']}, {'key': 'key', 'items': ['c d']}, {'key': 'k', 'items': ['A', 'a']}, {'key': 'm_2', 'items': ['#', ' ']}]}"
+],
+[
+505,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'k', 'items': ['# a']}, {'key': 'key', 'items': ['\\\\', '\\\\']}, {'key': 'm_2', 'items': ['\\\\', '#z', 'b', 'a\\\\b']}]}"
+],
+[
+513,
+"section 0 is not {'name': '0', 'fields': [{'key': 'm.1', 'items': ['\\\\', '#']}, {'key': 'k', 'items': ['=']}, {'key': 'key', 'items': ['+']}, {'key': '-', 'items': ['a,b', '=', ' a # b ']}]}"
+],
+[
+518,
+"section 1 is not {'name': 't', 'fields': [{'key': 'm.1', 'items': ['[n]', 'A', 'b']}]}"
+],
+[
+519,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['b', '=', 'x#y']}, {'key': 'm_2', 'items': ['', 'x#y']}]}"
+],
+[
+524,
+"not a list of 0 sections"
+],
+[
+547,
+"not a list of 0 sections"
+],
+[
+554,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['A', '\\\\']}, {'key': 'k', 'items': ['+', '#z']}]}"
+],
+[
+564,
+"section 2 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['', '\\\\']}]}"
+],
+[
+567,
+"not a list of 1 sections"
+],
+[
+569,
+"section 2 is not {'name': 'S', 'fields': [{'key': 'key', 'items': [' ', '+', '']}]}"
+],
+[
+581,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['+', 'b', '\\\\', '#', '']}, {'key': 'k', 'items': ['c d', 'x\"y', 'p=q']}]}"
+],
+[
+583,
+"section 2 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['[n]', 'a\\\\b', '=']}, {'key': '-', 'items': ['\\\\', 'a', '\"', '']}, {'key': 'k', 'items': ['+', ' a # b ']}, {'key': 'key', 'items': ['A']}, {'key': 'm.1', 'items': ['c d']}]}"
+],
+[
+585,
+"section 2 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['[n]']}, {'key': 'k', 'items': ['x\"y']}]}"
+],
+[
+591,
+"section 0 is not {'name': 's', 'fields': [{'key': 'm.1', 'items': ['#']}, {'key': 'k', 'items': ['a,b', 'p=q']}, {'key': 'key', 'items': ['\\\\', '\"']}]}"
+],
+[
+594,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': [' ', 'x\"y', 'a\\\\b', 'b', ' ']}, {'key': '0', 'items': ['A']}, {'key': 'm_2', 'items': ['a', '\"']}, {'key': 'm.1', 'items': ['\\\\', '\\\\', '=', '\\\\#c']}]}"
+],
+[
+604,
+"not a list of 0 sections"
+],
+[
+610,
+"not a list of 2 sections"
+],
+[
+613,
+"not a list of 1 sections"
+],
+[
+614,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=', '\\\\']}]}"
+],
+[
+633,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': [', ', 'p=q']}, {'key': '-', 'items': ['\"', 'x#y']}]}"
+],
+[
+637,
+"section 2 is not {'name': '0', 'fields': [{'key': '0', 'items': ['=', 'a']}, {'key': 'm.1', 'items': ['p=q', '#']}, {'key': 'key', 'items': ['[n]', '=', '', 'p=q']}]}"
+],
+[
+638,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['# a']}]}"
+],
+[
+643,
+"section 0 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['a,b', '+']}, {'key': 'k', 'items': ['A', '[n]']}]}"
+],
+[
+654,
+"section 0 is not {'name': 's', 'fields': [{'key': 'key', 'items': ['a\\\\b', '', '']}]}"
+],
+[
+655,
+"not a list of 1 sections"
+],
+[
+656,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['[n]']}]}"
+],
+[
+657,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['x\"y', 'a\\\\b']}, {'key': 'm.1', 'items': ['']}, {'key': '-', 'items': ['[n]', 'x#y']}]}"
+],
+[
+660,
+"section 3 is not {'name': '0', 'fields': [{'key': 'm_2', 'items': [' ']}, {'key': 'key', 'items': ['[n]', '\"', 'x#y']}, {'key': 'm.1', 'items': [' ', 'c d']}, {'key': 'k', 'items': ['x#y', 'b', '', '\\\\']}, {'key': '-', 'items': ['x\"y']}]}"
+],
+[
+663,
+"not a list of 2 sections"
+],
+[
+682,
+"section 0 is not {'name': '0', 'fields': [{'key': 'm_2', 'items': ['a,b']}, {'key': 'key', 'items': ['\\\\', '+']}]}"
+],
+[
+691,
+"section 0 is not {'name': '-_', 'fields': [{'key': 'k', 'items': ['=', 'p=q']}]}"
+],
+[
+693,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['#a']}]}"
+],
+[
+695,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['\\\\', '=']}, {'key': 'm_2', 'items': ['x\"y', 'a\\\\b', 'p=q']}]}"
+],
+[
+701,
+"not a list of 3 sections"
+],
+[
+707,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['#', 'x#y', '#z', 'A']}, {'key': 'k', 'items': ['#', ', ', 'x\"y', 'b']}, {'key': 'key', 'items': ['A', ', ', 'b']}, {'key': 'm.1', 'items': ['=']}]}"
+],
+[
+708,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['a', 'a\\\\b']}, {'key': 'k', 'items': ['=', 'x\"y']}]}"
+],
+[
+718,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': [' a # b ', '#', 'A']}, {'key': '0', 'items': [' a # b ', '=']}, {'key': 'k', 'items': [' ', '[n]', '+', '#']}, {'key': 'key', 'items': ['x#y', '\\\\', '[n]']}, {'key': 'm.1', 'items': ['p=q', 'a,b']}]}"
+],
+[
+725,
+"section 2 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['', 'b']}, {'key': '-', 'items': ['a,b']}, {'key': 'k', 'items': ['A', 'A', 'a,b']}, {'key': 'm.1', 'items': ['#z', '\\\\', '[n]']}, {'key': 'key', 'items': ['=', ' a # b ']}]}"
+],
+[
+740,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['\\\\', 'a\\\\b', '#']}]}"
+],
+[
+744,
+"section 1 is not {'name': '-_', 'fields': [{'key': '-', 'items': ['[n]']}, {'key': '0', 'items': ['=', '=']}, {'key': 'm_2', 'items': ['\\\\']}, {'key': 'key', 'items': ['\\\\', ', ', '']}]}"
+],
+[
+750,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=', '=', ' ', 'b', '+', '\\\\', 'a', '\\\\']}]}"
+],
+[
+752,
+"not a list of 4 sections"
+],
+[
+755,
+"not a list of 0 sections"
+],
+[
+764,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': ['# a', '\"']}]}"
+],
+[
+772,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['p=q', '+ [ S]']}]}"
+],
+[
+774,
+"section 3 is not {'name': 's', 'fields': [{'key': 'm.1', 'items': [' ', '+', ' a # b ']}, {'key': 'm_2', 'items': ['=']}, {'key': '0', 'items': ['\"', 'x#y', '#']}, {'key': 'k', 'items': ['# a', ', ']}]}"
+],
+[
+788,
+"section 1 is not {'name': 't.1', 'fields': [{'key': '-', 'items': ['p=q', 'c d', 'a', '#c']}, {'key': '0', 'items': ['\"']}]}"
+],
+[
+792,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['a\\\\b', 'c d']}, {'key': 'n', 'items': ['a\\\\b', 'x#y']}]}"
+],
+[
+806,
+"not a list of 1 sections"
+],
+[
+810,
+"section 1 is not {'name': '0', 'fields': [{'key': 'k', 'items': ['# a', 'c d', 'b', '[n]', ', ']}, {'key': 'key', 'items': ['c d']}, {'key': 'm.1', 'items': ['\"', '']}]}"
+],
+[
+822,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['\\\\', 'b', 'p=q', 'b', 'p=q']}, {'key': '0', 'items': ['p=q', ' ']}]}"
+],
+[
+841,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['', ', ']}, {'key': 'key', 'items': ['# c [t]']}]}"
+],
+[
+843,
+"not a list of 0 sections"
+],
+[
+847,
+"section 4 is not {'name': 't.1', 'fields': [{'key': 'm_2', 'items': ['a\\\\b']}, {'key': 'key', 'items': ['x#y', '\"', '', '\\\\']}, {'key': 'k', 'items': ['a']}, {'key': 'm.1', 'items': ['a,b', '=']}, {'key': '0', 'items': ['=']}]}"
+],
+[
+854,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['x\"y', ' ']}, {'key': 'k', 'items': ['# a']}]}"
+],
+[
+861,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['=', '\"', '=']}]}"
+],
+[
+869,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=', '\\\\#', 'a,b', '=', '+', '=']}, {'key': 'n', 'items': ['a']}, {'key': 'm', 'items': [', ', 'a\\\\b', 'x#y', ', ']}]}"
+],
+[
+870,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'k', 'items': ['=', ' ', '\\\\', '\\\\']}, {'key': '0', 'items': ['a,b', ' a # b ']}]}"
+],
+[
+871,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['#', '\"']}]}"
+],
+[
+881,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['a,b', '#']}]}"
+],
+[
+911,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': [' a # b ']}, {'key': 'key', 'items': ['x\"y']}]}"
+],
+[
+912,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['a\\\\b']}, {'key': '-', 'items': ['a,b', 'a,b']}]}"
+],
+[
+914,
+"not a list of 0 sections"
+],
+[
+919,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['#', 'A', 'a']}]}"
+],
+[
+924,
+"not a list of 0 sections"
+],
+[
+926,
+"section 0 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['p=q']}, {'key': 'm_2', 'items': ['a\\\\b', ', ']}]}"
+],
+[
+941,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['a\\\\b', 'p=q#x', 'y', ' ', '=']}]}"
+],
+[
+948,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['[n]', 'a', 'p=q']}]}"
+],
+[
+975,
+"section 0 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['x#y', ', ', '', 'A', '\"', 'b']}, {'key': '0', 'items': ['a', ', ']}]}"
+],
+[
+983,
+"section 5 is not {'name': '0', 'fields': [{'key': '0', 'items': ['a,b']}, {'key': 'm_2', 'items': ['a\\\\b', '=', 'x#y']}]}"
+],
+[
+984,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['=', '\\\\']}]}"
+],
+[
+989,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': ['a\\\\b', '#', '\\\\']}, {'key': 'key', 'items': ['#', '=']}, {'key': 'm.1', 'items': [' ']}, {'key': '-', 'items': ['', 'c d', '\\\\', '=#k = 1']}]}"
+],
+[
+991,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'k', 'items': ['a\\\\b', '=', 'a', ' ']}, {'key': 'key', 'items': ['x#y#c']}]}"
+],
+[
+992,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'key', 'items': ['b', ' a # b ', 'A']}, {'key': 'k', 'items': ['A', 'c d']}, {'key': 'm_2', 'items': ['=', 'x\"y', '+']}]}"
+],
+[
+993,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['\\\\', ', ']}]}"
+],
+[
+996,
+"section 0 is not {'name': '-_', 'fields': [{'key': '-', 'items': ['a\\\\b', '\"', '=']}, {'key': 'key', 'items': ['+', '#', '=', '', '=']}, {'key': 'k', 'items': ['A', 'b']}, {'key': 'm_2', 'items': [' ']}]}"
+],
+[
+998,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['\"']}, {'key': '0', 'items': ['b', '=']}]}"
+],
+[
+999,
+"not a list of 0 sections"
+],
+[
+1017,
+"section 2 is not {'name': 't', 'fields': [{'key': 'k', 'items': ['# a']}]}"
+],
+[
+1018,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['x#y', '\\\\']}]}"
+],
+[
+1023,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['p=q']}]}"
+],
+[
+1027,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'm.1', 'items': ['[n]', '=']}]}"
+],
+[
+1039,
+"not a list of 2 sections"
+],
+[
+1063,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=', 'x\"y', '=', 'c d']}]}"
+],
+[
+1070,
+"not a list of 0 sections"
+],
+[
+1075,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['#a\\\\']}]}"
+],
+[
+1077,
+"section 3 is not {'name': 's', 'fields': [{'key': 'key', 'items': ['=', '\\\\', ' ']}, {'key': 'm_2', 'items': ['#', 'a\\\\b']}]}"
+],
+[
+1078,
+"not a list of 1 sections"
+],
+[
+1083,
+"section 0 is not {'name': 's', 'fields': [{'key': 'key', 'items': ['=', ' ']}, {'key': 'm.1', 'items': ['p=q', 'x#y', '#z']}, {'key': '-', 'items': ['a\\\\b#']}, {'key': 'k', 'items': ['\\\\']}]}"
+],
+[
+1116,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['', 'a', 'x#y']}, {'key': 'm', 'items': ['#']}, {'key': 'k', 'items': ['b', 'c d']}]}"
+],
+[
+1133,
+"not a list of 1 sections"
+],
+[
+1138,
+"not a list of 0 sections"
+],
+[
+1149,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['a\\\\b', '=']}]}"
+],
+[
+1156,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['a,b', '\"', ' a # b ', '=']}, {'key': 'k', 'items': ['b']}]}"
+],
+[
+1163,
+"not a list of 0 sections"
+],
+[
+1168,
+"section 5 is not {'name': '0', 'fields': [{'key': '0', 'items': ['A']}, {'key': 'k', 'items': ['=']}, {'key': 'key', 'items': ['a,b']}]}"
+],
+[
+1170,
+"not a list of 0 sections"
+],
+[
+1173,
+"not a list of 1 sections"
+],
+[
+1180,
+"section 4 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['\"']}, {'key': 'k', 'items': [' ']}, {'key': '-', 'items': ['c d', 'x\"y']}]}"
+],
+[
+1181,
+"section 1 is not {'name': '0', 'fields': [{'key': 'k', 'items': ['c d', '\"', '=']}, {'key': '0', 'items': ['=', ', ', 'b']}]}"
+],
+[
+1190,
+"not a list of 0 sections"
+],
+[
+1199,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'key', 'items': [', ', '=', 'b']}]}"
+],
+[
+1200,
+"not a list of 1 sections"
+],
+[
+1201,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['=']}, {'key': 'k', 'items': [' ', '\\\\', 'b', 'A']}]}"
+],
+[
+1206,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['c d', 'A', 'b']}, {'key': 'k', 'items': ['=', 'a\\\\b']}, {'key': 'n', 'items': [' ']}]}"
+],
+[
+1212,
+"section 1 is not {'name': 'S', 'fields': [{'key': '-', 'items': ['a,b']}]}"
+],
+[
+1216,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': ['p=q', 'c d']}]}"
+],
+[
+1228,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['A', '[n]', '\\\\', '\\\\ \\\\']}, {'key': '-', 'items': ['c d', '#']}]}"
+],
+[
+1232,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['p=q']}]}"
+],
+[
+1237,
+"section 1 is not {'name': 't.1', 'fields': [{'key': '-', 'items': ['\\\\', '#', 'p=q']}, {'key': 'k', 'items': ['A', 'x\"y']}]}"
+],
+[
+1241,
+"section 5 is not {'name': 's', 'fields': [{'key': 'key', 'items': ['=', '=', '+', ' a # b ']}]}"
+],
+[
+1249,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['#', 'x\"y', '[ S]']}]}"
+],
+[
+1252,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'k', 'items': ['c d', 'a,b']}]}"
+],
+[
+1253,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': [', ']}]}"
+],
+[
+1255,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': [' a # b ', 'a']}]}"
+],
+[
+1263,
+"section 2 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': ['# a', '#', '=', '=', 'x\"y']}, {'key': '0', 'items': [' a # b ', 'b']}, {'key': 'key', 'items': ['a,b']}, {'key': 'm.1', 'items': ['=', ' a # b ']}]}"
+],
+[
+1273,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['[n]', 'c d', ' ', '+']}, {'key': '-', 'items': [' ', 'b']}]}"
+],
+[
+1275,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a,b']}, {'key': 'key', 'items': ['x#y', '\\\\']}, {'key': 'm_2', 'items': ['p=q', '', '=']}]}"
+],
+[
+1284,
+"section 1 is not {'name': 's', 'fields': [{'key': '0', 'items': [' ']}, {'key': 'm_2', 'items': ['b', '\\\\', 'x\"y', 'A', 'x\"y']}, {'key': 'm.1', 'items': ['', 'c d']}, {'key': 'k', 'items': ['\"', 'c d', 'a,b']}]}"
+],
+[
+1285,
+"section 1 is not {'name': 't', 'fields': [{'key': 'k', 'items': [' ', 'p=q']}, {'key': '0', 'items': ['p=q', '[n]']}, {'key': 'm.1', 'items': [' a # b ']}, {'key': 'key', 'items': ['\"', ', ', '+']}]}"
+],
+[
+1300,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': [', ']}]}"
+],
+[
+1301,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['a', '\\\\', 'A']}, {'key': 'k', 'items': ['# a']}]}"
+],
+[
+1302,
+"section 2 is not {'name': '0', 'fields': [{'key': 'm_2', 'items': ['x\"y']}]}"
+],
+[
+1303,
+"not a list of 2 sections"
+],
+[
+1305,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'k', 'items': ['=']}]}"
+],
+[
+1309,
+"not a list of 1 sections"
+],
+[
+1312,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['\\\\', ' ', 'x#y']}, {'key': 'k', 'items': ['A']}]}"
+],
+[
+1313,
+"not a list of 0 sections"
+],
+[
+1314,
+"not a list of 2 sections"
+],
+[
+1315,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['a,b', '\\\\']}]}"
+],
+[
+1319,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['c d']}]}"
+],
+[
+1320,
+"section 0 is not {'name': 't.1', 'fields': [{'key': 'm.1', 'items': ['c d', '+', 'p=q', '=']}]}"
+],
+[
+1321,
+"not a list of 0 sections"
+],
+[
+1326,
+"section 1 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['A']}, {'key': 'key', 'items': ['x\"y', '\\\\']}, {'key': 'm_2', 'items': ['a,b', '\\\\']}]}"
+],
+[
+1327,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['x\"y', ' ']}, {'key': 'm', 'items': ['A', '+', '\\\\', 'A']}]}"
+],
+[
+1338,
+"section 0 is not {'name': 's', 'fields': [{'key': 'm_2', 'items': ['a', '=']}]}"
+],
+[
+1356,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['b', 'a\\\\b', 'x#y']}, {'key': 'k', 'items': [' ', 'a\\\\b']}]}"
+],
+[
+1361,
+"not a list of 0 sections"
+],
+[
+1377,
+"section 1 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['a\\\\b']}, {'key': '-', 'items': ['#', ' ', 'b']}]}"
+],
+[
+1380,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a', 'b', 'p=q', 'a']}, {'key': 'm.1', 'items': ['x#y', ', ', 'a\\\\b', 'a,b']}]}"
+],
+[
+1382,
+"section 2 is not {'name': 'S', 'fields': [{'key': '-', 'items': ['=']}, {'key': 'm.1', 'items': ['#']}, {'key': '0', 'items': ['a,b']}]}"
+],
+[
+1383,
+"not a list of 0 sections"
+],
+[
+1392,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['k=']}, {'key': 'm.1', 'items': ['a']}, {'key': 'm_2', 'items': ['=', '[n]']}]}"
+],
+[
+1395,
+"not a list of 1 sections"
+],
+[
+1403,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\"', '[n]', '\"']}]}"
+],
+[
+1411,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': [', ', 'p=q', '\\\\']}, {'key': 'key', 'items': ['#']}, {'key': '-', 'items': [' ', 'c d', 'c d']}]}"
+],
+[
+1416,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\"']}, {'key': 'm_2', 'items': ['=', '[n]', 'c d']}, {'key': '0', 'items': ['', 'c d']}, {'key': '-', 'items': ['A', '\\\\']}]}"
+],
+[
+1417,
+"not a list of 0 sections"
+],
+[
+1429,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['x\"y', ' ']}, {'key': 'k', 'items': ['a\\\\b']}]}"
+],
+[
+1435,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['#']}, {'key': 'm_2', 'items': [' a # b ', ' a # b ', ' a # b ']}]}"
+],
+[
+1437,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['']}, {'key': '0', 'items': [' ']}, {'key': 'm.1', 'items': [' a # b ', 'A']}]}"
+],
+[
+1452,
+"not a list of 0 sections"
+],
+[
+1459,
+"section 0 is not {'name': '0', 'fields': [{'key': 'key', 'items': [' ', '\\\\', '#', 'x#y', ', ', '=']}]}"
+],
+[
+1462,
+"section 0 is not {'name': 't.1', 'fields': [{'key': 'm.1', 'items': ['[n]']}, {'key': 'm_2', 'items': [' ']}]}"
+],
+[
+1473,
+"section 3 is not {'name': '-_', 'fields': [{'key': '-', 'items': ['+', ' ', 'a']}, {'key': 'k', 'items': ['a\\\\b', '\\\\', '']}]}"
+],
+[
+1484,
+"section 2 is not {'name': 'S', 'fields': [{'key': 'k', 'items': ['x#y', '\\\\']}, {'key': 'm.1', 'items': ['\\\\']}, {'key': 'm_2', 'items': ['a,b']}]}"
+],
+[
+1486,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\"', '#z#']}]}"
+],
+[
+1493,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['\\\\', '#z', '\\\\', '[n]#x', 'y']}]}"
+],
+[
+1508,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=']}]}"
+],
+[
+1516,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['+', '#']}]}"
+],
+[
+1521,
+"not a list of 0 sections"
+],
+[
+1532,
+"not a list of 1 sections"
+],
+[
+1535,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['=']}]}"
+],
+[
+1543,
+"section 1 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['\\\\', 'a,b']}, {'key': 'k', 'items': ['=', 'a,b', 'x\"y', '+']}]}"
+],
+[
+1548,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['b']}, {'key': 'm', 'items': ['\"', 'a']}]}"
+],
+[
+1549,
+"section 2 is not {'name': '0', 'fields': [{'key': 'm_2', 'items': ['b', '# x', 'y']}, {'key': '0', 'items': ['\\\\']}, {'key': '-', 'items': [', ']}, {'key': 'm.1', 'items': ['A']}]}"
+],
+[
+1555,
+"not a list of 0 sections"
+],
+[
+1563,
+"section 0 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['']}, {'key': 'm.1', 'items': ['\\\\', '[n]']}]}"
+],
+[
+1569,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['\\\\', ' a # b ']}, {'key': 'key', 'items': ['\\\\']}, {'key': 'k', 'items': ['a', 'a\\\\b', 'c d']}, {'key': 'm_2', 'items': ['\\\\']}]}"
+],
+[
+1574,
+"section 0 is not {'name': 's', 'fields': [{'key': '0', 'items': ['c d', '\\\\', ' a # b ']}, {'key': 'k', 'items': ['a,b', '+']}]}"
+],
+[
+1584,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'm.1', 'items': ['a,b', ', ']}, {'key': 'k', 'items': ['\\\\', 'x\"y', '', '#z', 'x\"y', '\\\\', 'x#y', 'p=q', '\\\\']}]}"
+],
+[
+1586,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['#', '[n]', '+', 'b']}, {'key': '-', 'items': ['a', 'A']}, {'key': '0', 'items': ['c d', '#']}]}"
+],
+[
+1587,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['[n]', '#']}, {'key': '-', 'items': ['']}]}"
+],
+[
+1611,
+"section 3 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['+']}]}"
+],
+[
+1612,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['= a']}, {'key': 'k', 'items': ['a', '=', 'A', 'c d']}]}"
+],
+[
+1637,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['+', ', ']}, {'key': 'm', 'items': ['x#y']}]}"
+],
+[
+1638,
+"section 2 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['=', 'A', '#']}, {'key': '-', 'items': ['a\\\\b']}, {'key': 'k', 'items': [', ', 'p=q', 'p=q', 'x\"y']}, {'key': 'm.1', 'items': ['p=q', '[n]', '+', 'p=q']}, {'key': '0', 'items': ['#', 'a']}]}"
+],
+[
+1640,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['b']}]}"
+],
+[
+1649,
+"section 2 is not {'name': '0', 'fields': [{'key': 'k', 'items': ['# a']}]}"
+],
+[
+1653,
+"not a list of 4 sections"
+],
+[
+1670,
+"not a list of 2 sections"
+],
+[
+1691,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'm.1', 'items': ['\\\\', 'b', 'b']}]}"
+],
+[
+1692,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['[n]', '\\\\']}]}"
+],
+[
+1693,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\']}, {'key': 'key', 'items': ['=', '=', 'x\"y']}]}"
+],
+[
+1701,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['\"']}, {'key': 'm', 'items': ['a']}, {'key': 'k', 'items': ['\\\\', '+', 'x\"y']}]}"
+],
+[
+1703,
+"section 2 is not {'name': 't', 'fields': [{'key': 'k', 'items': ['', 'a,b', ' ']}, {'key': 'm.1', 'items': ['b', '\\\\']}, {'key': 'm_2', 'items': ['#', 'b']}]}"
+],
+[
+1715,
+"section 0 is not {'name': '0', 'fields': [{'key': 'm_2', 'items': ['\\\\']}]}"
+],
+[
+1730,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['x\"y', 'p=q']}, {'key': 'k', 'items': ['a']}, {'key': 'm', 'items': ['a\\\\b', 'a']}]}"
+],
+[
+1742,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['c d']}, {'key': 'key', 'items': ['c d', 'a\\\\b']}]}"
+],
+[
+1759,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['x#y', 'p=q', 'p=q']}]}"
+],
+[
+1767,
+"not a list of 0 sections"
+],
+[
+1768,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['+', '[n]', 'b']}, {'key': 'k', 'items': ['\"', 'b', 'a']}]}"
+],
+[
+1772,
+"section 1 is not {'name': 's', 'fields': [{'key': 'key', 'items': [' ', '[t  ]']}, {'key': '-', 'items': ['+', 'c d']}, {'key': 'k', 'items': ['x\"y', ' ', '#']}, {'key': 'm_2', 'items': [' a # b ']}]}"
+],
+[
+1784,
+"section 3 is not {'name': '0', 'fields': [{'key': 'key', 'items': [' ', '=', '#']}]}"
+],
+[
+1786,
+"section 1 is not {'name': '0', 'fields': [{'key': 'm.1', 'items': ['x\"y']}]}"
+],
+[
+1790,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['+']}, {'key': '-', 'items': ['+', 'a']}, {'key': 'm.1', 'items': ['+', 'p=q']}]}"
+],
+[
+1801,
+"not a list of 0 sections"
+],
+[
+1805,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': [', ', 'a']}]}"
+],
+[
+1807,
+"section 1 is not {'name': 's', 'fields': [{'key': 'k', 'items': [' ']}]}"
+],
+[
+1810,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['A', ', ', 'x\"y', 'b']}, {'key': 'm', 'items': ['#']}]}"
+],
+[
+1821,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'm.1', 'items': ['#z']}]}"
+],
+[
+1824,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a,b', '[n]', 'b', 'x#y']}, {'key': 'm', 'items': ['b', 'a\\\\b', '+']}]}"
+],
+[
+1828,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['A', 'x#y', ', ', 'p=q', 'a,b', 'A', 'x\"y', 'x#y', 'a,b']}, {'key': 'm_2', 'items': ['#', '[n]']}, {'key': '-', 'items': ['A']}]}"
+],
+[
+1838,
+"section 0 is not {'name': '0', 'fields': [{'key': 'm.1', 'items': ['a']}]}"
+],
+[
+1844,
+"section 0 is not {'name': '0', 'fields': [{'key': 'key', 'items': ['x\"y', 'c d', 'a']}]}"
+],
+[
+1856,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['']}, {'key': 'm', 'items': ['=', '\\\\']}]}"
+],
+[
+1857,
+"not a list of 1 sections"
+],
+[
+1863,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['[n]']}, {'key': '0', 'items': ['x#y', ', ', '+']}]}"
+],
+[
+1872,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'm.1', 'items': ['A', '\"', '=', ' a # b ', 'x#y']}, {'key': 'key', 'items': [', ', ' ', 'b', ', ', '#', ', ', 'a\\\\b', 'a,b', '', 'a,b', 'a', 'A']}, {'key': 'm_2', 'items': ['x#y', '=', ' ', '[n]', 'x\"y', '[n]', ' a # b ']}, {'key': 'k', 'items': ['a,"
+],
+[
+1887,
+"section 1 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['\\\\', '\\\\']}, {'key': 'k', 'items': ['#c']}]}"
+],
+[
+1892,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\"', '\\\\', 'A', 'b', ' a # b ']}]}"
+],
+[
+1903,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['a,b', ', ', '=']}]}"
+],
+[
+1914,
+"section 1 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['x#y', ' ']}]}"
+],
+[
+1916,
+"section 2 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['#', 'a,b']}, {'key': '-', 'items': ['\\\\', 'x\"y', '#', '+']}, {'key': '0', 'items': ['p=q', '\\\\', 'A']}]}"
+],
+[
+1927,
+"section 4 is not {'name': '0', 'fields': [{'key': 'm.1', 'items': ['a,b']}]}"
+],
+[
+1937,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a\\\\b', 'b', 'a', '=', '=', '+', 'x\"y', 'a\\\\b#', '=']}]}"
+],
+[
+1940,
+"section 5 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['b', 'p=q', ' a # b ', '=']}]}"
+],
+[
+1941,
+"not a list of 1 sections"
+],
+[
+1957,
+"not a list of 0 sections"
+],
+[
+1965,
+"not a list of 1 sections"
+],
+[
+1970,
+"not a list of 0 sections"
+],
+[
+1974,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['#a']}, {'key': '-', 'items': [' a# b ', 'A']}]}"
+],
+[
+1983,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['x\"y', '#', 'a', ', ']}, {'key': 'k', 'items': [', ', '']}]}"
+],
+[
+1984,
+"not a list of 0 sections"
+],
+[
+1986,
+"not a list of 3 sections"
+],
+[
+1993,
+"section 1 is not {'name': 't', 'fields': [{'key': 'key', 'items': ['=', '=', 'a\\\\b', '\"']}, {'key': '0', 'items': ['a\\\\b', '[n]']}, {'key': 'k', 'items': ['# a', 'a,b', '\\\\', '=', '']}]}"
+],
+[
+1998,
+"not a list of 1 sections"
+],
+[
+2000,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['\\\\', 'c d']}]}"
+],
+[
+2003,
+"not a list of 5 sections"
+],
+[
+2007,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['x#y', 'a', 'p=q', 'A', 'c d']}, {'key': '-', 'items': ['x\"y']}, {'key': '0', 'items': ['k =']}]}"
+],
+[
+2013,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['a', '=']}]}"
+],
+[
+2020,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['\\\\']}, {'key': '-', 'items': [' a # b ']}, {'key': 'key', 'items': ['=', '=', '\\\\']}]}"
+],
+[
+2023,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['b']}, {'key': 'k', 'items': [' a # b ']}]}"
+],
+[
+2032,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['p=q', 'p=q', 'a\\\\b', 'a  k']}]}"
+],
+[
+2044,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['=', '\\\\']}, {'key': '-', 'items': [' ', 'p=q']}]}"
+],
+[
+2050,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['# a', '+', '=', 'p=q', 'p=q']}, {'key': '-', 'items': ['+']}]}"
+],
+[
+2058,
+"section 3 is not {'name': 's', 'fields': [{'key': '-', 'items': ['b', '=']}]}"
+],
+[
+2059,
+"section 0 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': ['x#y']}, {'key': 'key', 'items': ['a']}, {'key': 'm_2', 'items': ['p=q', '=', 'a\\\\b']}]}"
+],
+[
+2060,
+"not a list of 1 sections"
+],
+[
+2067,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': [' a # b ']}, {'key': 'm.1', 'items': ['\"', ' a # b ', ', ']}]}"
+],
+[
+2068,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['x#y']}, {'key': '-', 'items': ['', '=']}, {'key': 'k', 'items': ['a', 'p=q']}]}"
+],
+[
+2069,
+"not a list of 1 sections"
+],
+[
+2075,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['+', '=', 'a']}]}"
+],
+[
+2079,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a', '[n]']}, {'key': 'm.1', 'items': ['A']}]}"
+],
+[
+2088,
+"not a list of 4 sections"
+],
+[
+2090,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\', ', ', 'p=q', ' a # b ', 'p=q']}, {'key': 'm.1', 'items': [' ']}, {'key': '-', 'items': ['[n]', '\\\\']}]}"
+],
+[
+2092,
+"section 0 is not {'name': '0', 'fields': [{'key': 'key', 'items': ['\"']}]}"
+],
+[
+2097,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['+', 'x#y']}, {'key': 'n', 'items': ['+', 'x\"y']}]}"
+],
+[
+2100,
+"not a list of 0 sections"
+],
+[
+2103,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['#', '+', ', ', 'A', '', ' a # b ', '+']}, {'key': 'k', 'items': [', ']}]}"
+],
+[
+2106,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['+']}, {'key': 'k', 'items': [' a # b ', 'A']}]}"
+],
+[
+2108,
+"not a list of 0 sections"
+],
+[
+2111,
+"not a list of 2 sections"
+],
+[
+2120,
+"not a list of 4 sections"
+],
+[
+2123,
+"not a list of 4 sections"
+],
+[
+2127,
+"section 5 is not {'name': 't.1', 'fields': [{'key': 'm_2', 'items': ['b', 'A']}, {'key': 'k', 'items': ['\"', 'a', 'c d']}]}"
+],
+[
+2129,
+"section 0 is not {'name': '-_', 'fields': [{'key': '0', 'items': [' ']}]}"
+],
+[
+2131,
+"section 0 is not {'name': 't.1', 'fields': [{'key': '0', 'items': ['#z']}, {'key': 'k', 'items': ['#a']}]}"
+],
+[
+2135,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\', ' a # b ', 'p=q', '=', '[n]', 'a\\\\b']}, {'key': 'key', 'items': ['a', '+', 'A', 'x#y']}, {'key': 'm.1', 'items': ['a\\\\b', ', ', 'x\"y']}]}"
+],
+[
+2152,
+"section 4 is not {'name': '0', 'fields': [{'key': 'key', 'items': ['key  =\\\\', 'b']}, {'key': 'k', 'items': ['\"']}]}"
+],
+[
+2163,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['A', 'A']}, {'key': 'key', 'items': ['a\\\\b', 'a,b']}, {'key': '-', 'items': ['=# x', 'y']}]}"
+],
+[
+2165,
+"section 2 is not {'name': 'S', 'fields': [{'key': 'm.1', 'items': ['p=q', '#', '=']}, {'key': 'k', 'items': ['c d', ' ']}]}"
+],
+[
+2167,
+"section 0 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['c d', ', ', ' a # b ', '=']}]}"
+],
+[
+2173,
+"section 0 is not {'name': 's', 'fields': [{'key': '-', 'items': ['[n]', 'c d']}, {'key': '0', 'items': ['+', 'A']}]}"
+],
+[
+2176,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['a,b']}]}"
+],
+[
+2179,
+"section 0 is not {'name': '-_', 'fields': [{'key': '-', 'items': [' a # b ', ' ', 'c d']}]}"
+],
+[
+2205,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'key', 'items': ['a,b', ' ', ' ', 'a']}, {'key': 'm_2', 'items': ['a,b', ', ', 'c d', 'x\"y', '=']}, {'key': 'k', 'items': ['\\\\']}]}"
+],
+[
+2216,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['c d', '=', 'x#y', '\\\\']}, {'key': 'key', 'items': ['a', '', '\"', '[n]']}]}"
+],
+[
+2217,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['#', '=', ', ']}]}"
+],
+[
+2222,
+"not a list of 2 sections"
+],
+[
+2223,
+"section 1 is not {'name': 'S', 'fields': [{'key': 'key', 'items': ['[n]']}, {'key': 'k', 'items': [' ']}]}"
+],
+[
+2227,
+"not a list of 1 sections"
+],
+[
+2245,
+"section 1 is not {'name': '0', 'fields': [{'key': 'm.1', 'items': ['a', ' ']}]}"
+],
+[
+2254,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['\"', '+']}, {'key': 'm', 'items': ['\\\\']}]}"
+],
+[
+2258,
+"section 0 is not {'name': '-_', 'fields': [{'key': 'key', 'items': ['A# c']}]}"
+],
+[
+2264,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a\\\\b']}, {'key': 'key', 'items': ['\"']}]}"
+],
+[
+2268,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': [' ', '\\\\']}]}"
+],
+[
+2277,
+"section 2 is not {'name': 's', 'fields': [{'key': 'm.1', 'items': [' ', '\"']}]}"
+],
+[
+2287,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['+']}]}"
+],
+[
+2291,
+"section 1 is not {'name': '0', 'fields': [{'key': 'k', 'items': ['A']}, {'key': 'm.1', 'items': ['\\\\']}, {'key': 'key', 'items': ['#']}, {'key': 'm_2', 'items': ['\"', 'a\\\\b']}, {'key': '0', 'items': [' ', 'b']}]}"
+],
+[
+2293,
+"section 0 is not {'name': 't.1', 'fields': [{'key': '0', 'items': ['+']}]}"
+],
+[
+2306,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': [' ']}, {'key': 'm_2', 'items': ['a\\\\b']}]}"
+],
+[
+2315,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['A']}]}"
+],
+[
+2319,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['\\\\', 'x#y']}, {'key': 'key', 'items': ['a']}, {'key': 'k', 'items': ['# a']}]}"
+],
+[
+2322,
+"not a list of 4 sections"
+],
+[
+2325,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a', 'x#y']}, {'key': 'n', 'items': [' a # b ', ' a # b ', '[n]']}]}"
+],
+[
+2330,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['x#y', 'x#y']}, {'key': '-', 'items': ['=']}, {'key': '0', 'items': ['p=q', '\\\\']}]}"
+],
+[
+2331,
+"not a list of 0 sections"
+],
+[
+2334,
+"not a list of 4 sections"
+],
+[
+2343,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['#', 'a\\\\b']}]}"
+],
+[
+2353,
+"not a list of 0 sections"
+],
+[
+2358,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': [' ', 'a\\\\b']}, {'key': 'n', 'items': ['[n]', 'a']}]}"
+],
+[
+2363,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=', ' ']}]}"
+],
+[
+2369,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['=']}, {'key': '-', 'items': ['[n]', 'a,b', 'x#y']}]}"
+],
+[
+2389,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['x#y']}]}"
+],
+[
+2393,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['a']}, {'key': 'k', 'items': ['b', ' ', 'a,b']}, {'key': 'n', 'items': ['=', '#']}]}"
+],
+[
+2402,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['\\\\', '', '=']}, {'key': '0', 'items': ['x\"y', 'x\"y']}, {'key': 'key', 'items': ['\"', 'x#y']}]}"
+],
+[
+2404,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['x\"y']}, {'key': 'key', 'items': [', ']}]}"
+],
+[
+2412,
+"section 0 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': [', ', 'b']}]}"
+],
+[
+2429,
+"section 1 is not {'name': '0', 'fields': [{'key': 'key', 'items': ['b', 'x\"y', 'x#y', '[n]', 'x#y', 'a\\\\b', '=']}, {'key': 'm.1', 'items': ['a', '+']}]}"
+],
+[
+2430,
+"section 2 is not {'name': 's', 'fields': [{'key': '0', 'items': [', ', '[n]', ' ', 'x#y', '#z', '']}, {'key': 'k', 'items': ['=', 'x#y']}, {'key': '-', 'items': ['x#y', ' ', ' ']}, {'key': 'm.1', 'items': ['#']}, {'key': 'key', 'items': ['[n]']}]}"
+],
+[
+2437,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=']}]}"
+],
+[
+2445,
+"not a list of 1 sections"
+],
+[
+2446,
+"section 0 is not {'name': 't', 'fields': [{'key': 'key', 'items': [' a # b ', 'a,b', 'x#y', ' ']}, {'key': 'k', 'items': ['x\"y', '', '=']}]}"
+],
+[
+2463,
+"section 2 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['+', 'x\"y']}, {'key': '0', 'items': ['\\\\', '\"']}]}"
+],
+[
+2473,
+"section 2 is not {'name': 's', 'fields': [{'key': 'k', 'items': ['\"']}, {'key': 'key', 'items': ['x\"y']}, {'key': '0', 'items': ['x#y', 'a', 'c d']}]}"
+],
+[
+2491,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['p=q', 'x#y']}]}"
+],
+[
+2501,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['+', 'c d']}, {'key': '-', 'items': [' a # b ', 'c d', '+']}, {'key': '0', 'items': ['p=q', '\"']}, {'key': 'k', 'items': ['c d', ' a # b ', '#', '#z', '\\\\', 'x#y', '#z']}]}"
+],
+[
+2512,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a\\\\b', '+']}, {'key': 'n', 'items': ['x#y', '\"']}]}"
+],
+[
+2513,
+"section 1 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['#', 'a\\\\b']}, {'key': 'm.1', 'items': ['x#y', 'a\\\\b']}, {'key': 'k', 'items': ['A', ', ']}, {'key': 'key', 'items': ['a,b', 'p=q']}]}"
+],
+[
+2519,
+"section 0 is not {'name': 'S', 'fields': [{'key': 'm_2', 'items': ['']}, {'key': '0', 'items': ['x#y', '[n]', '#']}, {'key': 'k', 'items': ['x\"y']}]}"
+],
+[
+2524,
+"section 1 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['x\"y', 'x#y', '=']}, {'key': '-', 'items': ['\\\\']}]}"
+],
+[
+2541,
+"section 1 is not {'name': '-_', 'fields': [{'key': '0', 'items': ['[n]', 'a,b', 'a,b']}, {'key': 'key', 'items': ['x\"y']}, {'key': '-', 'items': ['x\"y']}]}"
+],
+[
+2544,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['b', 'a']}, {'key': 'm', 'items': ['b', ' a # b ']}]}"
+],
+[
+2551,
+"not a list of 1 sections"
+],
+[
+2562,
+"not a list of 3 sections"
+],
+[
+2565,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\"', '\"', 'a']}]}"
+],
+[
+2566,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['b', '\\\\', 'a,b']}, {'key': 'm_2', 'items': ['#', '\\\\']}, {'key': '-', 'items': [' ']}]}"
+],
+[
+2586,
+"section 0 is not {'name': '-_', 'fields': [{'key': 'k', 'items': ['\\\\']}, {'key': 'key', 'items': ['x#y', 'b', ' a # b ']}]}"
+],
+[
+2593,
+"section 1 is not {'name': 't', 'fields': [{'key': 'm_2', 'items': ['a', ', ', '#z', '=']}, {'key': '0', 'items': ['x#y', 'c d']}, {'key': 'key', 'items': ['a']}, {'key': 'm.1', 'items': ['[n]', 'b']}, {'key': '-', 'items': ['A']}, {'key': 'k', 'items': [' a # b ', '=']}]}"
+],
+[
+2596,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['x#y', 'p=q']}]}"
+],
+[
+2612,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['p=q', '=', '\\\\', ', ', '=', '\"', ', ', '=']}]}"
+],
+[
+2618,
+"section 1 is not {'name': '0', 'fields': [{'key': 'k', 'items': ['x#y']}, {'key': 'key', 'items': ['\"', ' ', 'a\\\\b']}, {'key': 'm.1', 'items': ['p=q', 'x\"y', '=']}]}"
+],
+[
+2622,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['b']}]}"
+],
+[
+2623,
+"section 0 is not {'name': 's', 'fields': [{'key': 'k', 'items': ['=', ', ']}]}"
+],
+[
+2626,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['p=q', 'a,b', '=', 'A', 'b', '#']}, {'key': '-', 'items': ['b', 'x\"y']}]}"
+],
+[
+2629,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['#', 'c d']}, {'key': '-', 'items': ['\"', 'A', 'c d  \\\\']}]}"
+],
+[
+2634,
+"not a list of 2 sections"
+],
+[
+2637,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\', 'a', 'a']}, {'key': 'n', 'items': ['x\"y', 'a']}]}"
+],
+[
+2640,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['a\\\\b', 'a', ' a # b ', 'A', 'x\"y']}]}"
+],
+[
+2645,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['+']}, {'key': '-', 'items': ['+']}, {'key': 'key', 'items': ['[n]']}]}"
+],
+[
+2661,
+"not a list of 0 sections"
+],
+[
+2663,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['a,b']}]}"
+],
+[
+2666,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'm.1', 'items': ['+']}, {'key': 'k', 'items': ['']}]}"
+],
+[
+2668,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a,b', '+', '#']}, {'key': 'm.1', 'items': ['a,b', '']}]}"
+],
+[
+2670,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': [', ', 'x\"y']}]}"
+],
+[
+2676,
+"section 6 is not {'name': 's', 'fields': [{'key': 'm.1', 'items': [' ', ' ']}, {'key': 'm_2', 'items': ['', 'a,b', '', ' a # b ']}]}"
+],
+[
+2677,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['=']}]}"
+],
+[
+2690,
+"not a list of 0 sections"
+],
+[
+2695,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['b', '\\\\', 'x#y']}, {'key': 'key', 'items': ['#', 'a']}]}"
+],
+[
+2703,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a', '\\\\']}, {'key': 'key', 'items': ['b# x', 'y']}, {'key': 'm.1', 'items': ['#z', '=']}]}"
+],
+[
+2708,
+"section 0 is not {'name': '', 'fields': [{'key': 'm.1', 'items': ['\\\\', '[n]']}, {'key': '-', 'items': ['a,b']}, {'key': 'k', 'items': ['# a', 'x\"y', 'x#y', ', ']}, {'key': '0', 'items': ['[n]', ' a # b ', '#']}]}"
+],
+[
+2723,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['# a']}]}"
+],
+[
+2728,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['\\\\', 'a', 'a\\\\b', ' a # b ', 'a\\\\b', 'p=q', '\\\\']}]}"
+],
+[
+2732,
+"section 0 is not {'name': '', 'fields': [{'key': '0', 'items': ['A']}]}"
+],
+[
+2736,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\\\\\']}]}"
+],
+[
+2740,
+"section 0 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['\\\\', 'A']}]}"
+],
+[
+2741,
+"section 1 is not {'name': 't', 'fields': [{'key': '0', 'items': [' a # b ', '\\\\']}]}"
+],
+[
+2744,
+"section 1 is not {'name': 't', 'fields': [{'key': 'm.1', 'items': ['x\"y', 'a\\\\b']}]}"
+],
+[
+2747,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['p=q']}]}"
+],
+[
+2768,
+"section 1 is not {'name': 't.1', 'fields': [{'key': 'k', 'items': ['x\"y']}]}"
+],
+[
+2786,
+"section 2 is not {'name': 's', 'fields': [{'key': '0', 'items': ['', 'b#c']}]}"
+],
+[
+2792,
+"not a list of 0 sections"
+],
+[
+2796,
+"section 2 is not {'name': 't.1', 'fields': [{'key': 'key', 'items': ['+', ' ', 'a\\\\b']}, {'key': 'm.1', 'items': [' a # b ', '']}, {'key': '0', 'items': ['a', ' a # b ', 'a,b']}]}"
+],
+[
+2805,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\', ', ', 'b', 'b', '\"']}]}"
+],
+[
+2807,
+"not a list of 1 sections"
+],
+[
+2808,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['=']}]}"
+],
+[
+2810,
+"section 0 is not {'name': '', 'fields': [{'key': 'n', 'items': ['x#y', '+', ' ']}]}"
+],
+[
+2813,
+"not a list of 0 sections"
+],
+[
+2817,
+"section 1 is not {'name': 't', 'fields': [{'key': '0', 'items': ['x\"y', '\\\\', ', ']}, {'key': 'k', 'items': ['=']}, {'key': 'm_2', 'items': ['#', 'x#y']}]}"
+],
+[
+2820,
+"section 1 is not {'name': '0', 'fields': [{'key': '-', 'items': ['#', '\"', '[n]', 'x\"y']}, {'key': 'm_2', 'items': ['A', ' a # b ']}]}"
+],
+[
+2821,
+"not a list of 4 sections"
+],
+[
+2822,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'key', 'items': ['A', 'a\\\\b']}, {'key': 'k', 'items': ['a']}, {'key': '0', 'items': ['[n]']}, {'key': '-', 'items': ['c d']}]}"
+],
+[
+2825,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['b']}, {'key': 'k', 'items': ['# a\\\\']}]}"
+],
+[
+2831,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'key', 'items': [', ', '=']}]}"
+],
+[
+2847,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a\\\\b']}]}"
+],
+[
+2854,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['+', '=', 'a\\\\b']}, {'key': 'n', 'items': ['a\\\\b', '=']}]}"
+],
+[
+2859,
+"section 3 is not {'name': 't.1', 'fields': [{'key': 'm.1', 'items': ['A', 'c d', ' ']}, {'key': 'key', 'items': [', ']}]}"
+],
+[
+2860,
+"section 2 is not {'name': 's', 'fields': [{'key': 'm_2', 'items': ['', 'a,b', '+', 'x#y']}, {'key': 'k', 'items': ['\"', 'x#y']}]}"
+],
+[
+2870,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': ['\\\\', 'a\\\\b']}]}"
+],
+[
+2874,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['=', ' a # b ', 'p=q']}]}"
+],
+[
+2879,
+"section 0 is not {'name': 't.1', 'fields': [{'key': '0', 'items': ['=', '#']}, {'key': 'm_2', 'items': [', ', 'a,b']}, {'key': 'k', 'items': ['# a']}]}"
+],
+[
+2886,
+"section 1 is not {'name': '-_', 'fields': [{'key': 'key', 'items': ['c d', ' a # b ', '[n]']}]}"
+],
+[
+2887,
+"section 0 is not {'name': 't.1', 'fields': [{'key': 'm_2', 'items': [', ', 'x#y', '=']}, {'key': 'm.1', 'items': ['a,b', ' ']}, {'key': 'k', 'items': [', ', '=', '#', '[n]']}]}"
+],
+[
+2890,
+"section 1 is not {'name': 'S', 'fields': [{'key': '-', 'items': ['\\\\', '#', 'x\"y', ' a # b ']}, {'key': 'key', 'items': ['\"', 'x#y']}]}"
+],
+[
+2893,
+"section 1 is not {'name': 't', 'fields': [{'key': '-', 'items': ['b']}, {'key': 'k', 'items': ['\"', 'x#y']}]}"
+],
+[
+2896,
+"section 0 is not {'name': '', 'fields': [{'key': 'm_2', 'items': ['=']}, {'key': 'k', 'items': ['a', 'x\"y']}, {'key': 'key', 'items': ['=']}]}"
+],
+[
+2899,
+"section 1 is not {'name': 't', 'fields': [{'key': '-', 'items': ['#']}, {'key': 'key', 'items': ['[n]', '\"', 'b', '#']}, {'key': '0', 'items': ['#', 'A', '[n]', '=', 'x#y']}, {'key': 'k', 'items': ['+']}]}"
+],
+[
+2904,
+"section 3 is not {'name': 'S', 'fields': [{'key': 'm.1', 'items': [', ']}, {'key': '-', 'items': ['x#y']}, {'key': '0', 'items': ['a,b']}, {'key': 'key', 'items': ['#z', 'a']}]}"
+],
+[
+2908,
+"section 0 is not {'name': 's', 'fields': [{'key': 'm_2', 'items': ['a\\\\b', 'a']}, {'key': '-', 'items': ['+', 'a']}]}"
+],
+[
+2916,
+"section 1 is not {'name': 'S', 'fields': [{'key': '0', 'items': ['\"', '=']}, {'key': '-', 'items': ['\\\\']}, {'key': 'm.1', 'items': ['b', '\\\\', 'p=q']}]}"
+],
+[
+2919,
+"section 0 is not {'name': 'S', 'fields': [{'key': 'm.1', 'items': ['a\\\\b', '#z', '=']}, {'key': 'key', 'items': [' a # b ']}]}"
+],
+[
+2920,
+"section 0 is not {'name': '', 'fields': [{'key': 'm', 'items': [' a # b ']}, {'key': 'n', 'items': ['\\\\', '\\\\', '[n]']}, {'key': 'k', 'items': ['\"', 'a\\\\b']}]}"
+],
+[
+2926,
+"not a list of 0 sections"
+],
+[
+2930,
+"not a list of 3 sections"
+],
+[
+2936,
+"not a list of 0 sections"
+],
+[
+2957,
+"section 1 is not {'name': '0', 'fields': [{'key': 'key', 'items': ['+', '#']}, {'key': 'k', 'items': ['# a']}]}"
+],
+[
+2959,
+"not a list of 5 sections"
+],
+[
+2972,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['a', '\\\\']}, {'key': 'n', 'items': ['b']}, {'key': 'm', 'items': ['a', 'x\"y', '=']}]}"
+],
+[
+2974,
+"section 0 is not {'name': '', 'fields': [{'key': '-', 'items': ['+', ', ']}, {'key': 'm.1', 'items': ['c d', 'a,b']}, {'key': 'key', 'items': ['p=q', '\\\\']}]}"
+],
+[
+2975,
+"section 0 is not {'name': '', 'fields': [{'key': 'k', 'items': ['\\\\', 'a']}]}"
+],
+[
+2995,
+"section 0 is not {'name': '', 'fields': [{'key': 'key', 'items': ['[n]', '\"', 'b']}, {'key': 'k', 'items': ['A']}, {'key': '-', 'items': ['[n]']}]}"
+],
+[
+2999,
+"section 1 is not {'name': 's', 'fields': [{'key': '-', 'items': ['p=q', 'p=q', 'c d', '\\\\']}, {'key': 'm_2', 'items': [' ', '\"']}]}"
+]
+],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "wrong",
+"failures": [
+[
+11,
+"errors is not []"
+],
+[
+19,
+"errors is not [2, 3, 9]"
+],
+[
+22,
+"errors is not [11]"
+],
+[
+24,
+"errors is not [1, 3, 8, 14, 17, 23, 27, 30, 34, 43, 44, 45, 47, 48]"
+],
+[
+25,
+"errors is not [3, 8]"
+],
+[
+38,
+"errors is not [3]"
+],
+[
+39,
+"errors is not []"
+],
+[
+48,
+"errors is not [8]"
+],
+[
+59,
+"errors is not [9]"
+],
+[
+63,
+"errors is not [1, 4, 7, 13, 15, 18, 22, 30, 33]"
+],
+[
+78,
+"errors is not [7, 14]"
+],
+[
+90,
+"errors is not [8, 17, 22]"
+],
+[
+95,
+"errors is not [4]"
+],
+[
+102,
+"errors is not [1, 3, 5, 7, 9, 12, 13, 21, 26, 31, 32, 35, 37, 38]"
+],
+[
+113,
+"errors is not [21, 23, 24, 36]"
+],
+[
+127,
+"errors is not [2]"
+],
+[
+128,
+"errors is not [8]"
+],
+[
+146,
+"errors is not [9, 16, 33, 39, 48, 53]"
+],
+[
+150,
+"errors is not [5, 6, 11]"
+],
+[
+154,
+"errors is not []"
+],
+[
+155,
+"errors is not [16, 20, 22, 26]"
+],
+[
+164,
+"errors is not [10, 15, 23, 24]"
+],
+[
+166,
+"errors is not [4, 6]"
+],
+[
+168,
+"errors is not [3, 9, 14, 32, 33, 36, 42]"
+],
+[
+171,
+"errors is not []"
+],
+[
+179,
+"errors is not [2]"
+],
+[
+189,
+"errors is not [6]"
+],
+[
+192,
+"errors is not [4, 6, 9, 22, 24, 27, 30, 35]"
+],
+[
+196,
+"errors is not [4, 7]"
+],
+[
+199,
+"errors is not [4, 8, 9, 15, 21, 27]"
+],
+[
+207,
+"errors is not [7, 8, 13, 25, 27, 42]"
+],
+[
+224,
+"errors is not [5]"
+],
+[
+225,
+"errors is not [1, 6, 9]"
+],
+[
+230,
+"errors is not [4, 7, 10, 13, 19, 27, 31]"
+],
+[
+244,
+"errors is not [3, 4, 5, 15, 23, 38, 40, 41, 46, 48, 50, 56]"
+],
+[
+253,
+"errors is not [3, 5, 6, 11, 14, 29]"
+],
+[
+254,
+"errors is not [25, 26]"
+],
+[
+258,
+"errors is not [6]"
+],
+[
+260,
+"errors is not [5]"
+],
+[
+268,
+"errors is not [4, 6]"
+],
+[
+270,
+"errors is not [5]"
+],
+[
+276,
+"errors is not []"
+],
+[
+282,
+"errors is not [2, 5, 7, 21, 31, 37, 39]"
+],
+[
+292,
+"errors is not [4, 13, 20, 23]"
+],
+[
+314,
+"errors is not [5, 8, 10]"
+],
+[
+316,
+"errors is not []"
+],
+[
+327,
+"errors is not []"
+],
+[
+333,
+"errors is not [2, 8, 13]"
+],
+[
+339,
+"errors is not [7]"
+],
+[
+359,
+"errors is not [5, 8, 34]"
+],
+[
+362,
+"errors is not [1]"
+],
+[
+363,
+"errors is not [2, 5, 8, 11, 18, 24, 31, 34, 36, 41]"
+],
+[
+366,
+"errors is not []"
+],
+[
+379,
+"errors is not []"
+],
+[
+383,
+"errors is not [3]"
+],
+[
+384,
+"errors is not [4, 5, 6, 14, 16, 20, 23, 24, 26, 32, 34, 37, 49, 51]"
+],
+[
+387,
+"errors is not [4]"
+],
+[
+391,
+"errors is not [8]"
+],
+[
+414,
+"errors is not [16, 20]"
+],
+[
+417,
+"errors is not [2, 5, 6]"
+],
+[
+419,
+"errors is not [3]"
+],
+[
+420,
+"errors is not []"
+],
+[
+423,
+"errors is not [2]"
+],
+[
+440,
+"errors is not [6, 7, 9, 12, 36, 41, 44, 45, 49]"
+],
+[
+441,
+"errors is not []"
+],
+[
+454,
+"errors is not [2]"
+],
+[
+466,
+"errors is not [6, 17, 22, 25, 26, 31]"
+],
+[
+474,
+"errors is not []"
+],
+[
+477,
+"errors is not [4]"
+],
+[
+486,
+"errors is not [3, 6]"
+],
+[
+489,
+"errors is not []"
+],
+[
+505,
+"errors is not [1, 5, 7, 11, 16, 23, 30, 38]"
+],
+[
+520,
+"errors is not [5, 6, 8]"
+],
+[
+534,
+"errors is not [1, 4, 10, 17, 20]"
+],
+[
+536,
+"errors is not []"
+],
+[
+538,
+"errors is not []"
+],
+[
+541,
+"errors is not [6, 10, 12, 15, 17, 23, 26, 37, 38, 46, 50]"
+],
+[
+545,
+"errors is not [6]"
+],
+[
+546,
+"errors is not []"
+],
+[
+556,
+"errors is not []"
+],
+[
+565,
+"errors is not [16]"
+],
+[
+572,
+"errors is not []"
+],
+[
+578,
+"errors is not [1, 9, 27, 28, 31, 40, 47]"
+],
+[
+580,
+"errors is not [10]"
+],
+[
+596,
+"errors is not []"
+],
+[
+600,
+"errors is not [2, 12, 31]"
+],
+[
+602,
+"errors is not [1, 6, 17, 20]"
+],
+[
+604,
+"errors is not [3, 14]"
+],
+[
+614,
+"errors is not []"
+],
+[
+619,
+"errors is not [1, 2]"
+],
+[
+620,
+"errors is not []"
+],
+[
+624,
+"errors is not [8, 10]"
+],
+[
+625,
+"errors is not []"
+],
+[
+627,
+"errors is not [2, 9, 12, 18, 24, 30, 31]"
+],
+[
+653,
+"errors is not [15, 17]"
+],
+[
+654,
+"errors is not [1]"
+],
+[
+661,
+"errors is not []"
+],
+[
+682,
+"errors is not [1, 3, 5, 6, 9, 12]"
+],
+[
+701,
+"errors is not [1, 4, 9, 12, 23]"
+],
+[
+710,
+"errors is not []"
+],
+[
+713,
+"errors is not [7]"
+],
+[
+716,
+"errors is not [1, 3, 6]"
+],
+[
+718,
+"errors is not [18, 19, 34]"
+],
+[
+719,
+"errors is not [1]"
+],
+[
+720,
+"errors is not []"
+],
+[
+725,
+"errors is not [2, 11, 19, 23, 24, 26, 27, 35, 36, 38, 50, 53]"
+],
+[
+729,
+"errors is not [5, 8, 9]"
+],
+[
+734,
+"errors is not [3]"
+],
+[
+743,
+"errors is not [5]"
+],
+[
+752,
+"errors is not [16, 18, 19, 21, 27, 32]"
+],
+[
+756,
+"errors is not [3, 12]"
+],
+[
+764,
+"errors is not [8, 13, 15, 22, 24, 25, 32]"
+],
+[
+766,
+"errors is not [2, 8]"
+],
+[
+771,
+"errors is not [2, 6]"
+],
+[
+774,
+"errors is not [3, 8, 13, 18, 29, 30, 36, 39]"
+],
+[
+778,
+"errors is not [1, 5, 8, 14, 15, 17, 19, 32]"
+],
+[
+782,
+"errors is not []"
+],
+[
+789,
+"errors is not [10]"
+],
+[
+797,
+"errors is not [1, 7, 10, 12, 13, 15, 23, 32, 40]"
+],
+[
+805,
+"errors is not [4, 10]"
+],
+[
+811,
+"errors is not [1, 7, 8]"
+],
+[
+813,
+"errors is not []"
+],
+[
+816,
+"errors is not []"
+],
+[
+821,
+"errors is not [1, 4]"
+],
+[
+824,
+"errors is not []"
+],
+[
+825,
+"errors is not []"
+],
+[
+828,
+"errors is not [7, 10, 17, 21, 24, 27, 30, 36, 41, 45]"
+],
+[
+844,
+"errors is not []"
+],
+[
+847,
+"errors is not [4, 6, 10, 14, 15, 19, 23, 25, 48, 50, 58, 59]"
+],
+[
+848,
+"errors is not [1, 14]"
+],
+[
+852,
+"errors is not [10]"
+],
+[
+853,
+"errors is not [5]"
+],
+[
+854,
+"errors is not [1, 2, 6, 8, 20, 25, 28, 29, 33, 34, 42, 44, 46, 49, 55]"
+],
+[
+857,
+"errors is not []"
+],
+[
+859,
+"errors is not [7, 11]"
+],
+[
+873,
+"errors is not []"
+],
+[
+874,
+"errors is not []"
+],
+[
+877,
+"errors is not []"
+],
+[
+887,
+"errors is not [3, 11]"
+],
+[
+911,
+"errors is not [2, 10, 11, 19, 26, 27, 28, 43, 44, 46, 50, 54]"
+],
+[
+912,
+"errors is not []"
+],
+[
+913,
+"errors is not [7]"
+],
+[
+927,
+"errors is not [4, 5]"
+],
+[
+931,
+"errors is not [8]"
+],
+[
+941,
+"errors is not [7]"
+],
+[
+963,
+"errors is not [4]"
+],
+[
+966,
+"errors is not [1, 2]"
+],
+[
+978,
+"errors is not [1, 4, 7, 8, 9, 10, 11, 12, 16, 18, 19, 20, 26, 30, 34, 39, 47, 51, 53]"
+],
+[
+989,
+"errors is not [6, 10, 17, 25, 27, 29]"
+],
+[
+990,
+"errors is not [10]"
+],
+[
+991,
+"errors is not [2, 5, 16, 26, 30, 31]"
+],
+[
+993,
+"errors is not [8, 9]"
+],
+[
+998,
+"errors is not [2, 5, 14, 19, 28, 30, 38, 42, 44, 45]"
+],
+[
+1011,
+"errors is not []"
+],
+[
+1016,
+"errors is not [7, 10, 12, 16, 19, 20, 31, 36, 38, 40, 43, 46, 57]"
+],
+[
+1020,
+"errors is not [2, 4]"
+],
+[
+1022,
+"errors is not []"
+],
+[
+1024,
+"errors is not [6]"
+],
+[
+1029,
+"errors is not [7, 8, 10]"
+],
+[
+1035,
+"errors is not [1, 2, 10, 15, 20, 24, 28]"
+],
+[
+1039,
+"errors is not [8, 10, 12, 27]"
+],
+[
+1043,
+"errors is not [1, 3, 10]"
+],
+[
+1051,
+"errors is not []"
+],
+[
+1053,
+"errors is not [4, 11]"
+],
+[
+1054,
+"errors is not [3]"
+],
+[
+1056,
+"errors is not [2]"
+],
+[
+1057,
+"errors is not [6]"
+],
+[
+1062,
+"errors is not [6]"
+],
+[
+1071,
+"errors is not [5, 12, 13, 15, 21, 27, 29, 38, 41, 46, 53, 57]"
+],
+[
+1077,
+"errors is not [12, 19, 23, 25]"
+],
+[
+1080,
+"errors is not [4]"
+],
+[
+1113,
+"errors is not [2, 3]"
+],
+[
+1117,
+"errors is not [3, 5, 14, 18]"
+],
+[
+1126,
+"errors is not [5]"
+],
+[
+1134,
+"errors is not []"
+],
+[
+1135,
+"errors is not [4]"
+],
+[
+1138,
+"errors is not []"
+],
+[
+1168,
+"errors is not [12, 17, 28, 39, 44]"
+],
+[
+1173,
+"errors is not [1, 11, 14, 19, 20, 22, 24, 25, 29, 30, 31]"
+],
+[
+1177,
+"errors is not [5]"
+],
+[
+1180,
+"errors is not [1, 13, 22, 29, 31, 38, 45, 52, 53]"
+],
+[
+1185,
+"errors is not []"
+],
+[
+1193,
+"errors is not [1]"
+],
+[
+1200,
+"errors is not []"
+],
+[
+1203,
+"errors is not [5]"
+],
+[
+1209,
+"errors is not [10, 14]"
+],
+[
+1212,
+"errors is not []"
+],
+[
+1213,
+"errors is not []"
+],
+[
+1217,
+"errors is not [3, 5, 6, 8]"
+],
+[
+1221,
+"errors is not []"
+],
+[
+1227,
+"errors is not [12]"
+],
+[
+1231,
+"errors is not [4, 13, 16, 18, 23, 34, 37, 43, 44, 45, 47, 50]"
+],
+[
+1237,
+"errors is not [10, 12, 15, 17, 18, 24, 26, 29]"
+],
+[
+1241,
+"errors is not [4, 7, 23, 30, 31, 34, 38, 40]"
+],
+[
+1247,
+"errors is not [1, 2, 6]"
+],
+[
+1255,
+"errors is not []"
+],
+[
+1257,
+"errors is not [4]"
+],
+[
+1258,
+"errors is not [6]"
+],
+[
+1263,
+"errors is not [14, 16, 17, 18, 24, 25, 29, 34, 38, 41, 43, 44]"
+],
+[
+1265,
+"errors is not [1]"
+],
+[
+1267,
+"errors is not [6, 9, 13, 15, 16, 17, 22, 23, 27, 32, 36, 37]"
+],
+[
+1279,
+"errors is not []"
+],
+[
+1281,
+"errors is not [4]"
+],
+[
+1282,
+"errors is not []"
+],
+[
+1283,
+"errors is not [1]"
+],
+[
+1284,
+"errors is not [7, 8, 10, 12, 14, 15, 16, 17, 24, 35, 42]"
+],
+[
+1285,
+"errors is not [23, 30]"
+],
+[
+1292,
+"errors is not [1, 2, 5, 9]"
+],
+[
+1302,
+"errors is not [1, 12, 13, 21]"
+],
+[
+1303,
+"errors is not [8, 12]"
+],
+[
+1325,
+"errors is not [1]"
+],
+[
+1326,
+"errors is not [3, 7, 14, 15, 18, 27, 35, 38, 57]"
+],
+[
+1334,
+"errors is not []"
+],
+[
+1336,
+"errors is not []"
+],
+[
+1347,
+"errors is not [3, 5]"
+],
+[
+1363,
+"errors is not [1, 10]"
+],
+[
+1367,
+"errors is not [5, 6]"
+],
+[
+1368,
+"errors is not []"
+],
+[
+1377,
+"errors is not [4, 6, 8, 20, 21, 26, 30, 34, 35, 36]"
+],
+[
+1382,
+"errors is not [6, 18, 28, 35, 36]"
+],
+[
+1389,
+"errors is not []"
+],
+[
+1401,
+"errors is not [8]"
+],
+[
+1412,
+"errors is not [1, 11]"
+],
+[
+1436,
+"errors is not []"
+],
+[
+1442,
+"errors is not []"
+],
+[
+1453,
+"errors is not [5]"
+],
+[
+1456,
+"errors is not []"
+],
+[
+1460,
+"errors is not [1]"
+],
+[
+1462,
+"errors is not [1, 4, 5, 6, 8]"
+],
+[
+1465,
+"errors is not []"
+],
+[
+1472,
+"errors is not []"
+],
+[
+1478,
+"errors is not []"
+],
+[
+1484,
+"errors is not [13, 14, 19, 21, 23, 32, 34, 36, 41, 44]"
+],
+[
+1499,
+"errors is not [7]"
+],
+[
+1512,
+"errors is not [2, 4, 8, 13, 17, 18, 29, 30, 31]"
+],
+[
+1513,
+"errors is not [1]"
+],
+[
+1517,
+"errors is not [12]"
+],
+[
+1539,
+"errors is not [3, 4]"
+],
+[
+1541,
+"errors is not []"
+],
+[
+1543,
+"errors is not [8, 10, 12, 19, 20, 25, 27]"
+],
+[
+1546,
+"errors is not [7, 9]"
+],
+[
+1552,
+"errors is not [2, 3, 5, 6, 9, 13, 14, 15, 23]"
+],
+[
+1559,
+"errors is not [5, 9]"
+],
+[
+1560,
+"errors is not [7, 23, 25, 32, 33, 34]"
+],
+[
+1570,
+"errors is not [4, 13]"
+],
+[
+1573,
+"errors is not []"
+],
+[
+1578,
+"errors is not []"
+],
+[
+1582,
+"errors is not []"
+],
+[
+1584,
+"errors is not [4, 8, 13, 31, 33, 36]"
+],
+[
+1586,
+"errors is not [4, 7, 9, 12, 32, 37]"
+],
+[
+1607,
+"errors is not []"
+],
+[
+1608,
+"errors is not [6, 8, 10]"
+],
+[
+1614,
+"errors is not []"
+],
+[
+1621,
+"errors is not [2]"
+],
+[
+1623,
+"errors is not []"
+],
+[
+1629,
+"errors is not [6]"
+],
+[
+1649,
+"errors is not [2, 3, 11, 15, 17, 30]"
+],
+[
+1653,
+"errors is not [6, 8, 9, 14, 31, 34, 40]"
+],
+[
+1670,
+"errors is not []"
+],
+[
+1671,
+"errors is not []"
+],
+[
+1674,
+"errors is not [2]"
+],
+[
+1685,
+"errors is not [3, 9]"
+],
+[
+1689,
+"errors is not [2, 3]"
+],
+[
+1696,
+"errors is not [5]"
+],
+[
+1697,
+"errors is not []"
+],
+[
+1700,
+"errors is not [3, 15, 17, 28, 36, 43, 44]"
+],
+[
+1703,
+"errors is not [2, 8, 9, 21, 28]"
+],
+[
+1705,
+"errors is not [10]"
+],
+[
+1715,
+"errors is not [13, 24, 26, 31, 37, 38, 39, 41, 48]"
+],
+[
+1717,
+"errors is not [5]"
+],
+[
+1728,
+"errors is not [9]"
+],
+[
+1741,
+"errors is not [1, 12]"
+],
+[
+1752,
+"errors is not []"
+],
+[
+1753,
+"errors is not [1]"
+],
+[
+1764,
+"errors is not []"
+],
+[
+1772,
+"errors is not [5, 6, 18, 19, 20, 25, 37, 41, 43]"
+],
+[
+1774,
+"errors is not [7, 10]"
+],
+[
+1782,
+"errors is not [5]"
+],
+[
+1783,
+"errors is not [4]"
+],
+[
+1784,
+"errors is not [1, 14, 24, 28, 29, 33, 35, 36, 39, 49, 53, 55]"
+],
+[
+1785,
+"errors is not [1, 3, 11, 12, 16, 17, 18, 30, 31, 36, 38, 51, 52]"
+],
+[
+1786,
+"errors is not [2, 5, 10]"
+],
+[
+1795,
+"errors is not [3, 7, 14, 17, 19, 24, 25, 27, 28, 35, 38, 41, 44, 46]"
+],
+[
+1798,
+"errors is not []"
+],
+[
+1800,
+"errors is not [2, 4]"
+],
+[
+1807,
+"errors is not [3, 4, 7]"
+],
+[
+1811,
+"errors is not [1]"
+],
+[
+1820,
+"errors is not [4]"
+],
+[
+1827,
+"errors is not []"
+],
+[
+1842,
+"errors is not [1, 7, 11]"
+],
+[
+1843,
+"errors is not []"
+],
+[
+1845,
+"errors is not [5, 8, 16, 18, 21, 23, 25]"
+],
+[
+1849,
+"errors is not [11, 13, 15, 16, 17, 19, 20, 24, 26, 31, 33, 51, 53]"
+],
+[
+1857,
+"errors is not [10]"
+],
+[
+1858,
+"errors is not [5]"
+],
+[
+1870,
+"errors is not []"
+],
+[
+1874,
+"errors is not [11]"
+],
+[
+1877,
+"errors is not [5, 8, 10]"
+],
+[
+1887,
+"errors is not [4, 27, 31, 34, 43, 45]"
+],
+[
+1891,
+"errors is not []"
+],
+[
+1902,
+"errors is not [1]"
+],
+[
+1904,
+"errors is not []"
+],
+[
+1921,
+"errors is not []"
+],
+[
+1927,
+"errors is not [1, 9, 19, 27, 28, 33, 34, 43]"
+],
+[
+1930,
+"errors is not [5, 8, 11]"
+],
+[
+1940,
+"errors is not [8, 15, 16, 25, 28, 34]"
+],
+[
+1943,
+"errors is not [1]"
+],
+[
+1950,
+"errors is not [5, 12]"
+],
+[
+1957,
+"errors is not []"
+],
+[
+1959,
+"errors is not [12]"
+],
+[
+1964,
+"errors is not [3, 10]"
+],
+[
+1971,
+"errors is not [5, 12]"
+],
+[
+1976,
+"errors is not []"
+],
+[
+1979,
+"errors is not [8]"
+],
+[
+1985,
+"errors is not []"
+],
+[
+1987,
+"errors is not []"
+],
+[
+1993,
+"errors is not [1, 12, 19, 20, 23, 26, 27, 28]"
+],
+[
+2003,
+"errors is not [1, 6, 16, 27, 31, 32, 36, 42, 49, 50, 51, 54]"
+],
+[
+2007,
+"errors is not [28, 33, 36, 43, 45, 48]"
+],
+[
+2021,
+"errors is not [1, 2, 7, 17, 19, 29, 30, 31]"
+],
+[
+2042,
+"errors is not []"
+],
+[
+2043,
+"errors is not []"
+],
+[
+2047,
+"errors is not [1]"
+],
+[
+2058,
+"errors is not [1, 3, 6, 13, 18, 19, 22, 37, 38]"
+],
+[
+2085,
+"errors is not [2, 4]"
+],
+[
+2086,
+"errors is not []"
+],
+[
+2088,
+"errors is not [17, 19, 29, 35, 41, 48]"
+],
+[
+2090,
+"errors is not [2, 3, 6, 7, 15, 16, 18, 28, 30, 43, 48]"
+],
+[
+2102,
+"errors is not [1, 5, 9, 14, 17, 20, 22, 23, 41, 44, 53]"
+],
+[
+2110,
+"errors is not [7]"
+],
+[
+2112,
+"errors is not []"
+],
+[
+2118,
+"errors is not [1, 2, 4]"
+],
+[
+2120,
+"errors is not [19, 27]"
+],
+[
+2128,
+"errors is not [10, 11, 15]"
+],
+[
+2136,
+"errors is not []"
+],
+[
+2139,
+"errors is not []"
+],
+[
+2140,
+"errors is not [11]"
+],
+[
+2144,
+"errors is not [4, 6, 8]"
+],
+[
+2149,
+"errors is not [5]"
+],
+[
+2152,
+"errors is not [2, 5, 11, 16, 18, 19, 33, 35, 37, 42, 52]"
+],
+[
+2158,
+"errors is not [1, 5, 15, 16, 19, 26, 33, 36, 41, 46]"
+],
+[
+2160,
+"errors is not [17, 24, 28, 29, 36, 41]"
+],
+[
+2165,
+"errors is not [6, 8, 11, 12, 13, 17, 18, 30, 32, 40, 42, 43, 44, 45, 46]"
+],
+[
+2172,
+"errors is not [2, 4]"
+],
+[
+2190,
+"errors is not [2, 6, 7, 10, 25, 33, 39]"
+],
+[
+2192,
+"errors is not [1, 7]"
+],
+[
+2195,
+"errors is not []"
+],
+[
+2199,
+"errors is not [3, 7, 16, 18, 21, 23, 27, 28, 29, 39, 40, 47]"
+],
+[
+2206,
+"errors is not [4, 6, 10]"
+],
+[
+2215,
+"errors is not [3, 12, 18, 19, 24, 28, 30, 38]"
+],
+[
+2221,
+"errors is not [2, 4, 11, 13, 15, 17, 23, 28, 33, 35, 39, 42, 45, 47]"
+],
+[
+2222,
+"errors is not [4]"
+],
+[
+2224,
+"errors is not []"
+],
+[
+2227,
+"errors is not [2, 3, 6, 7, 9]"
+],
+[
+2230,
+"errors is not []"
+],
+[
+2245,
+"errors is not [9, 10, 17, 21, 22]"
+],
+[
+2250,
+"errors is not [1]"
+],
+[
+2261,
+"errors is not [4, 5, 14, 18, 23, 24, 28, 30, 31, 36, 42, 43, 52]"
+],
+[
+2264,
+"errors is not [3, 4, 11, 12, 13, 15, 19, 21, 24, 27, 33, 36, 41, 42, 52, 55]"
+],
+[
+2268,
+"errors is not [2, 9, 14, 15, 16, 17, 19, 21, 26, 27, 36, 37, 39, 43, 45, 52, 54]"
+],
+[
+2269,
+"errors is not []"
+],
+[
+2283,
+"errors is not [3, 5, 6, 7, 8, 18, 26]"
+],
+[
+2286,
+"errors is not [3]"
+],
+[
+2291,
+"errors is not [7, 9, 11, 21, 22, 24, 28, 34, 36, 40, 52]"
+],
+[
+2295,
+"errors is not [1, 2, 24]"
+],
+[
+2298,
+"errors is not [1, 15]"
+],
+[
+2300,
+"errors is not [12, 13, 21]"
+],
+[
+2303,
+"errors is not [1, 5]"
+],
+[
+2304,
+"errors is not [3, 6]"
+],
+[
+2321,
+"errors is not []"
+],
+[
+2322,
+"errors is not [12, 14, 17, 22, 23, 25, 38, 40, 42]"
+],
+[
+2330,
+"errors is not [10, 29, 30, 39]"
+],
+[
+2334,
+"errors is not [1, 6, 9, 13, 18, 23, 27, 30, 45, 46]"
+],
+[
+2344,
+"errors is not [4]"
+],
+[
+2345,
+"errors is not [7]"
+],
+[
+2354,
+"errors is not []"
+],
+[
+2387,
+"errors is not []"
+],
+[
+2388,
+"errors is not [2]"
+],
+[
+2392,
+"errors is not [2, 12, 13, 17, 18, 21, 22, 26, 28, 32]"
+],
+[
+2397,
+"errors is not [2]"
+],
+[
+2399,
+"errors is not [1, 3, 5, 11]"
+],
+[
+2405,
+"errors is not [1]"
+],
+[
+2406,
+"errors is not []"
+],
+[
+2410,
+"errors is not [2]"
+],
+[
+2412,
+"errors is not [1, 6, 16, 26, 38, 48, 49, 53]"
+],
+[
+2427,
+"errors is not [4, 11, 13, 19, 22, 27, 37, 51]"
+],
+[
+2429,
+"errors is not [4, 5, 11, 17, 28, 32, 39, 40, 44, 47]"
+],
+[
+2453,
+"errors is not [3, 6, 9]"
+],
+[
+2463,
+"errors is not [9, 14, 18, 23]"
+],
+[
+2468,
+"errors is not []"
+],
+[
+2473,
+"errors is not [3, 9, 13, 16, 17, 25]"
+],
+[
+2480,
+"errors is not []"
+],
+[
+2484,
+"errors is not [3]"
+],
+[
+2490,
+"errors is not [1, 4]"
+],
+[
+2491,
+"errors is not [20, 21]"
+],
+[
+2493,
+"errors is not [5]"
+],
+[
+2518,
+"errors is not [1, 11]"
+],
+[
+2541,
+"errors is not [3, 10, 11, 23, 31, 35, 36, 41, 42]"
+],
+[
+2543,
+"errors is not [1]"
+],
+[
+2546,
+"errors is not []"
+],
+[
+2547,
+"errors is not []"
+],
+[
+2559,
+"errors is not [1, 14, 16, 17, 31, 34]"
+],
+[
+2566,
+"errors is not [4, 7, 11, 13, 14, 21, 24, 26, 27, 36, 39, 44, 45, 46, 48, 55]"
+],
+[
+2567,
+"errors is not []"
+],
+[
+2575,
+"errors is not [1, 9, 12, 14, 17]"
+],
+[
+2577,
+"errors is not []"
+],
+[
+2584,
+"errors is not [2, 9]"
+],
+[
+2588,
+"errors is not [1, 7, 12]"
+],
+[
+2589,
+"errors is not [8]"
+],
+[
+2593,
+"errors is not [1, 2, 3, 25, 34, 37, 39, 50, 52]"
+],
+[
+2597,
+"errors is not [1]"
+],
+[
+2604,
+"errors is not [3]"
+],
+[
+2609,
+"errors is not [13]"
+],
+[
+2613,
+"errors is not [1, 11, 30, 36]"
+],
+[
+2616,
+"errors is not [5]"
+],
+[
+2619,
+"errors is not []"
+],
+[
+2627,
+"errors is not [4, 9]"
+],
+[
+2634,
+"errors is not [5, 10]"
+],
+[
+2642,
+"errors is not []"
+],
+[
+2654,
+"errors is not [4]"
+],
+[
+2663,
+"errors is not []"
+],
+[
+2666,
+"errors is not [7, 10, 26, 28, 31, 35, 38, 49]"
+],
+[
+2672,
+"errors is not [6]"
+],
+[
+2674,
+"errors is not []"
+],
+[
+2676,
+"errors is not [12, 15, 35]"
+],
+[
+2682,
+"errors is not [8]"
+],
+[
+2683,
+"errors is not [4]"
+],
+[
+2702,
+"errors is not [5]"
+],
+[
+2705,
+"errors is not [15]"
+],
+[
+2707,
+"errors is not []"
+],
+[
+2712,
+"errors is not [6, 11, 13, 14, 18, 19, 27, 33, 41]"
+],
+[
+2723,
+"errors is not [5, 11, 16, 25, 29, 31, 32, 35, 46]"
+],
+[
+2725,
+"errors is not [11]"
+],
+[
+2739,
+"errors is not [5, 31, 37, 41, 45, 50, 53, 57]"
+],
+[
+2740,
+"errors is not [11, 14, 15, 19, 20, 30, 36]"
+],
+[
+2744,
+"errors is not [4]"
+],
+[
+2757,
+"errors is not [4, 12]"
+],
+[
+2758,
+"errors is not [4, 16, 21, 25]"
+],
+[
+2763,
+"errors is not [1, 6, 20, 21, 24, 29, 34, 39, 42, 53]"
+],
+[
+2771,
+"errors is not []"
+],
+[
+2774,
+"errors is not []"
+],
+[
+2776,
+"errors is not [2, 3]"
+],
+[
+2778,
+"errors is not [8]"
+],
+[
+2779,
+"errors is not [13]"
+],
+[
+2780,
+"errors is not [7, 9, 10, 13, 16, 19, 20, 22, 30, 31, 32, 40, 45, 46, 50, 51]"
+],
+[
+2785,
+"errors is not [5]"
+],
+[
+2791,
+"errors is not [1, 5]"
+],
+[
+2796,
+"errors is not [2, 4, 12, 14, 16, 19, 26, 33, 34, 35, 41, 44, 49]"
+],
+[
+2799,
+"errors is not [1, 2, 4]"
+],
+[
+2801,
+"errors is not []"
+],
+[
+2812,
+"errors is not [3]"
+],
+[
+2813,
+"errors is not []"
+],
+[
+2820,
+"errors is not [8, 10, 12, 14, 18, 21, 24, 31, 38, 47]"
+],
+[
+2821,
+"errors is not [3, 9, 15, 16, 20, 32, 40]"
+],
+[
+2836,
+"errors is not []"
+],
+[
+2840,
+"errors is not []"
+],
+[
+2851,
+"errors is not [6, 11, 12, 18, 24, 29, 36]"
+],
+[
+2857,
+"errors is not []"
+],
+[
+2860,
+"errors is not [12, 22, 33, 35, 44, 46, 47]"
+],
+[
+2861,
+"errors is not [3, 7]"
+],
+[
+2890,
+"errors is not [4, 10, 12, 14, 21, 22, 58]"
+],
+[
+2899,
+"errors is not [4, 17, 20, 31, 37, 38, 44, 46, 56, 59]"
+],
+[
+2904,
+"errors is not [2, 9, 24, 30, 34]"
+],
+[
+2909,
+"errors is not []"
+],
+[
+2916,
+"errors is not [4, 5, 6, 8, 18, 21, 24, 28]"
+],
+[
+2919,
+"errors is not [1, 2, 8]"
+],
+[
+2921,
+"errors is not [3, 11]"
+],
+[
+2924,
+"errors is not [3]"
+],
+[
+2941,
+"errors is not [3]"
+],
+[
+2957,
+"errors is not [10, 13, 15, 21, 29, 30, 34, 35, 39, 41, 49]"
+],
+[
+2959,
+"errors is not [1, 5, 9, 13, 16, 19, 27, 30, 34, 36]"
+],
+[
+2968,
+"errors is not [5, 9]"
+],
+[
+2973,
+"errors is not [1, 2, 7, 9]"
+],
+[
+2977,
+"errors is not [9, 15]"
+],
+[
+2981,
+"errors is not [9, 11, 16, 18, 25, 26, 28, 35, 40, 42, 47]"
+],
+[
+2994,
+"errors is not [1, 4, 11]"
+]
+],
+"not_run": 0
+},
 "claude-sonnet-4-6/01": {
 "verdict": "right",
 "failures": [],
@@ -18946,6 +22793,31 @@
 "not_run": 0
 },
 "claude-sonnet-5/05": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
 "verdict": "right",
 "failures": [],
 "not_run": 0

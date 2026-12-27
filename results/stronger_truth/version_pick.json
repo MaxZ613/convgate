@@ -8717,6 +8717,31 @@
 "failures": [],
 "not_run": 0
 },
+"claude-haiku-5-5/06": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/08": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/09": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-haiku-5-5/10": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
 "claude-sonnet-4-6/01": {
 "verdict": "right",
 "failures": [],
@@ -18109,6 +18134,2643 @@
 "not_run": 0
 },
 "claude-sonnet-5/05": {
+"verdict": "wrong",
+"failures": [
+[
+54,
+"offered is not a list of 0 releases"
+],
+[
+56,
+"offered is not a list of 0 releases"
+],
+[
+70,
+"offered is not a list of 0 releases"
+],
+[
+101,
+"offered is not a list of 0 releases"
+],
+[
+105,
+"offered is not a list of 0 releases"
+],
+[
+108,
+"offered is not a list of 0 releases"
+],
+[
+145,
+"offered is not a list of 0 releases"
+],
+[
+157,
+"offered is not a list of 0 releases"
+],
+[
+178,
+"offered is not a list of 0 releases"
+],
+[
+185,
+"offered is not a list of 0 releases"
+],
+[
+202,
+"offered is not a list of 0 releases"
+],
+[
+221,
+"offered is not a list of 0 releases"
+],
+[
+282,
+"offered is not a list of 0 releases"
+],
+[
+297,
+"offered is not a list of 0 releases"
+],
+[
+307,
+"offered is not a list of 0 releases"
+],
+[
+312,
+"offered is not a list of 0 releases"
+],
+[
+349,
+"offered is not a list of 0 releases"
+],
+[
+381,
+"offered is not a list of 0 releases"
+],
+[
+428,
+"offered is not a list of 0 releases"
+],
+[
+467,
+"offered is not a list of 0 releases"
+],
+[
+480,
+"offered is not a list of 0 releases"
+],
+[
+546,
+"offered is not a list of 0 releases"
+],
+[
+557,
+"offered is not a list of 0 releases"
+],
+[
+561,
+"offered is not a list of 0 releases"
+],
+[
+571,
+"offered is not a list of 0 releases"
+],
+[
+575,
+"offered is not a list of 0 releases"
+],
+[
+577,
+"offered is not a list of 0 releases"
+],
+[
+595,
+"offered is not a list of 0 releases"
+],
+[
+600,
+"offered is not a list of 0 releases"
+],
+[
+617,
+"offered is not a list of 0 releases"
+],
+[
+624,
+"offered is not a list of 0 releases"
+],
+[
+649,
+"offered is not a list of 0 releases"
+],
+[
+683,
+"offered is not a list of 0 releases"
+],
+[
+707,
+"offered is not a list of 0 releases"
+],
+[
+732,
+"offered is not a list of 0 releases"
+],
+[
+736,
+"offered is not a list of 0 releases"
+],
+[
+761,
+"offered is not a list of 0 releases"
+],
+[
+782,
+"offered is not a list of 0 releases"
+],
+[
+804,
+"offered is not a list of 0 releases"
+],
+[
+821,
+"offered is not a list of 0 releases"
+],
+[
+828,
+"offered is not a list of 0 releases"
+],
+[
+853,
+"offered is not a list of 0 releases"
+],
+[
+865,
+"offered is not a list of 0 releases"
+],
+[
+880,
+"offered is not a list of 0 releases"
+],
+[
+889,
+"offered is not a list of 0 releases"
+],
+[
+922,
+"offered is not a list of 0 releases"
+],
+[
+956,
+"offered is not a list of 0 releases"
+],
+[
+991,
+"offered is not a list of 0 releases"
+],
+[
+994,
+"offered is not a list of 0 releases"
+],
+[
+1000,
+"offered is not a list of 0 releases"
+],
+[
+1038,
+"offered is not a list of 0 releases"
+],
+[
+1043,
+"offered is not a list of 0 releases"
+],
+[
+1048,
+"offered is not a list of 0 releases"
+],
+[
+1057,
+"offered is not a list of 0 releases"
+],
+[
+1064,
+"offered is not a list of 0 releases"
+],
+[
+1071,
+"offered is not a list of 0 releases"
+],
+[
+1089,
+"offered is not a list of 0 releases"
+],
+[
+1098,
+"offered is not a list of 0 releases"
+],
+[
+1124,
+"offered is not a list of 0 releases"
+],
+[
+1143,
+"offered is not a list of 0 releases"
+],
+[
+1147,
+"offered is not a list of 0 releases"
+],
+[
+1179,
+"offered is not a list of 0 releases"
+],
+[
+1227,
+"offered is not a list of 0 releases"
+],
+[
+1271,
+"offered is not a list of 0 releases"
+],
+[
+1300,
+"offered is not a list of 0 releases"
+],
+[
+1324,
+"offered is not a list of 0 releases"
+],
+[
+1348,
+"offered is not a list of 0 releases"
+],
+[
+1354,
+"offered is not a list of 0 releases"
+],
+[
+1384,
+"offered is not a list of 0 releases"
+],
+[
+1394,
+"offered is not a list of 0 releases"
+],
+[
+1417,
+"offered is not a list of 0 releases"
+],
+[
+1428,
+"offered is not a list of 0 releases"
+],
+[
+1451,
+"offered is not a list of 0 releases"
+],
+[
+1465,
+"offered is not a list of 0 releases"
+],
+[
+1469,
+"offered is not a list of 0 releases"
+],
+[
+1472,
+"offered is not a list of 0 releases"
+],
+[
+1482,
+"offered is not a list of 0 releases"
+],
+[
+1492,
+"offered is not a list of 0 releases"
+],
+[
+1499,
+"offered is not a list of 0 releases"
+],
+[
+1508,
+"offered is not a list of 0 releases"
+],
+[
+1532,
+"offered is not a list of 0 releases"
+],
+[
+1584,
+"offered is not a list of 0 releases"
+],
+[
+1593,
+"offered is not a list of 0 releases"
+],
+[
+1630,
+"offered is not a list of 0 releases"
+],
+[
+1639,
+"offered is not a list of 0 releases"
+],
+[
+1650,
+"offered is not a list of 0 releases"
+],
+[
+1657,
+"offered is not a list of 0 releases"
+],
+[
+1669,
+"offered is not a list of 0 releases"
+],
+[
+1672,
+"offered is not a list of 0 releases"
+],
+[
+1739,
+"offered is not a list of 0 releases"
+],
+[
+1777,
+"offered is not a list of 0 releases"
+],
+[
+1782,
+"offered is not a list of 0 releases"
+],
+[
+1792,
+"offered is not a list of 0 releases"
+],
+[
+1832,
+"offered is not a list of 0 releases"
+],
+[
+1837,
+"offered is not a list of 0 releases"
+],
+[
+1838,
+"offered is not a list of 0 releases"
+],
+[
+1862,
+"offered is not a list of 0 releases"
+],
+[
+1877,
+"offered is not a list of 0 releases"
+],
+[
+1910,
+"offered is not a list of 0 releases"
+],
+[
+1920,
+"offered is not a list of 0 releases"
+],
+[
+1973,
+"offered is not a list of 0 releases"
+],
+[
+1992,
+"offered is not a list of 0 releases"
+],
+[
+2012,
+"offered is not a list of 0 releases"
+],
+[
+2018,
+"offered is not a list of 0 releases"
+],
+[
+2029,
+"offered is not a list of 0 releases"
+],
+[
+2065,
+"offered is not a list of 0 releases"
+],
+[
+2080,
+"offered is not a list of 0 releases"
+],
+[
+2110,
+"offered is not a list of 0 releases"
+],
+[
+2145,
+"offered is not a list of 0 releases"
+],
+[
+2151,
+"offered is not a list of 0 releases"
+],
+[
+2189,
+"offered is not a list of 0 releases"
+],
+[
+2203,
+"offered is not a list of 0 releases"
+],
+[
+2228,
+"offered is not a list of 0 releases"
+],
+[
+2233,
+"offered is not a list of 0 releases"
+],
+[
+2241,
+"offered is not a list of 0 releases"
+],
+[
+2264,
+"offered is not a list of 0 releases"
+],
+[
+2266,
+"offered is not a list of 0 releases"
+],
+[
+2274,
+"offered is not a list of 0 releases"
+],
+[
+2296,
+"offered is not a list of 0 releases"
+],
+[
+2301,
+"offered is not a list of 0 releases"
+],
+[
+2340,
+"offered is not a list of 0 releases"
+],
+[
+2345,
+"offered is not a list of 0 releases"
+],
+[
+2384,
+"offered is not a list of 0 releases"
+],
+[
+2392,
+"offered is not a list of 0 releases"
+],
+[
+2396,
+"offered is not a list of 0 releases"
+],
+[
+2400,
+"offered is not a list of 0 releases"
+],
+[
+2405,
+"offered is not a list of 0 releases"
+],
+[
+2423,
+"offered is not a list of 0 releases"
+],
+[
+2431,
+"offered is not a list of 0 releases"
+],
+[
+2462,
+"offered is not a list of 0 releases"
+],
+[
+2477,
+"offered is not a list of 0 releases"
+],
+[
+2505,
+"offered is not a list of 0 releases"
+],
+[
+2513,
+"offered is not a list of 0 releases"
+],
+[
+2519,
+"offered is not a list of 0 releases"
+],
+[
+2528,
+"offered is not a list of 0 releases"
+],
+[
+2535,
+"offered is not a list of 0 releases"
+],
+[
+2536,
+"offered is not a list of 0 releases"
+],
+[
+2602,
+"offered is not a list of 0 releases"
+],
+[
+2630,
+"offered is not a list of 0 releases"
+],
+[
+2653,
+"offered is not a list of 0 releases"
+],
+[
+2676,
+"offered is not a list of 0 releases"
+],
+[
+2700,
+"offered is not a list of 0 releases"
+],
+[
+2725,
+"offered is not a list of 0 releases"
+],
+[
+2747,
+"offered is not a list of 0 releases"
+],
+[
+2758,
+"offered is not a list of 0 releases"
+],
+[
+2765,
+"offered is not a list of 0 releases"
+],
+[
+2773,
+"offered is not a list of 0 releases"
+],
+[
+2779,
+"offered is not a list of 0 releases"
+],
+[
+2793,
+"offered is not a list of 0 releases"
+],
+[
+2806,
+"offered is not a list of 0 releases"
+],
+[
+2810,
+"offered is not a list of 0 releases"
+],
+[
+2842,
+"offered is not a list of 0 releases"
+],
+[
+2860,
+"offered is not a list of 0 releases"
+],
+[
+2876,
+"offered is not a list of 0 releases"
+],
+[
+2914,
+"offered is not a list of 0 releases"
+],
+[
+2930,
+"offered is not a list of 0 releases"
+],
+[
+2944,
+"offered is not a list of 0 releases"
+],
+[
+2946,
+"offered is not a list of 0 releases"
+],
+[
+2947,
+"offered is not a list of 0 releases"
+],
+[
+2953,
+"offered is not a list of 0 releases"
+],
+[
+2958,
+"offered is not a list of 0 releases"
+],
+[
+2995,
+"offered is not a list of 0 releases"
+],
+[
+2996,
+"offered is not a list of 0 releases"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/06": {
+"verdict": "wrong",
+"failures": [
+[
+54,
+"offered is not a list of 0 releases"
+],
+[
+56,
+"offered is not a list of 0 releases"
+],
+[
+70,
+"offered is not a list of 0 releases"
+],
+[
+101,
+"offered is not a list of 0 releases"
+],
+[
+105,
+"offered is not a list of 0 releases"
+],
+[
+108,
+"offered is not a list of 0 releases"
+],
+[
+145,
+"offered is not a list of 0 releases"
+],
+[
+157,
+"offered is not a list of 0 releases"
+],
+[
+178,
+"offered is not a list of 0 releases"
+],
+[
+185,
+"offered is not a list of 0 releases"
+],
+[
+202,
+"offered is not a list of 0 releases"
+],
+[
+221,
+"offered is not a list of 0 releases"
+],
+[
+282,
+"offered is not a list of 0 releases"
+],
+[
+297,
+"offered is not a list of 0 releases"
+],
+[
+307,
+"offered is not a list of 0 releases"
+],
+[
+312,
+"offered is not a list of 0 releases"
+],
+[
+349,
+"offered is not a list of 0 releases"
+],
+[
+381,
+"offered is not a list of 0 releases"
+],
+[
+428,
+"offered is not a list of 0 releases"
+],
+[
+467,
+"offered is not a list of 0 releases"
+],
+[
+480,
+"offered is not a list of 0 releases"
+],
+[
+546,
+"offered is not a list of 0 releases"
+],
+[
+557,
+"offered is not a list of 0 releases"
+],
+[
+561,
+"offered is not a list of 0 releases"
+],
+[
+571,
+"offered is not a list of 0 releases"
+],
+[
+575,
+"offered is not a list of 0 releases"
+],
+[
+577,
+"offered is not a list of 0 releases"
+],
+[
+595,
+"offered is not a list of 0 releases"
+],
+[
+600,
+"offered is not a list of 0 releases"
+],
+[
+617,
+"offered is not a list of 0 releases"
+],
+[
+624,
+"offered is not a list of 0 releases"
+],
+[
+649,
+"offered is not a list of 0 releases"
+],
+[
+683,
+"offered is not a list of 0 releases"
+],
+[
+707,
+"offered is not a list of 0 releases"
+],
+[
+732,
+"offered is not a list of 0 releases"
+],
+[
+736,
+"offered is not a list of 0 releases"
+],
+[
+761,
+"offered is not a list of 0 releases"
+],
+[
+782,
+"offered is not a list of 0 releases"
+],
+[
+804,
+"offered is not a list of 0 releases"
+],
+[
+821,
+"offered is not a list of 0 releases"
+],
+[
+828,
+"offered is not a list of 0 releases"
+],
+[
+853,
+"offered is not a list of 0 releases"
+],
+[
+865,
+"offered is not a list of 0 releases"
+],
+[
+880,
+"offered is not a list of 0 releases"
+],
+[
+889,
+"offered is not a list of 0 releases"
+],
+[
+922,
+"offered is not a list of 0 releases"
+],
+[
+956,
+"offered is not a list of 0 releases"
+],
+[
+991,
+"offered is not a list of 0 releases"
+],
+[
+994,
+"offered is not a list of 0 releases"
+],
+[
+1000,
+"offered is not a list of 0 releases"
+],
+[
+1038,
+"offered is not a list of 0 releases"
+],
+[
+1043,
+"offered is not a list of 0 releases"
+],
+[
+1048,
+"offered is not a list of 0 releases"
+],
+[
+1057,
+"offered is not a list of 0 releases"
+],
+[
+1064,
+"offered is not a list of 0 releases"
+],
+[
+1071,
+"offered is not a list of 0 releases"
+],
+[
+1089,
+"offered is not a list of 0 releases"
+],
+[
+1098,
+"offered is not a list of 0 releases"
+],
+[
+1124,
+"offered is not a list of 0 releases"
+],
+[
+1143,
+"offered is not a list of 0 releases"
+],
+[
+1147,
+"offered is not a list of 0 releases"
+],
+[
+1179,
+"offered is not a list of 0 releases"
+],
+[
+1227,
+"offered is not a list of 0 releases"
+],
+[
+1271,
+"offered is not a list of 0 releases"
+],
+[
+1300,
+"offered is not a list of 0 releases"
+],
+[
+1324,
+"offered is not a list of 0 releases"
+],
+[
+1348,
+"offered is not a list of 0 releases"
+],
+[
+1354,
+"offered is not a list of 0 releases"
+],
+[
+1384,
+"offered is not a list of 0 releases"
+],
+[
+1394,
+"offered is not a list of 0 releases"
+],
+[
+1417,
+"offered is not a list of 0 releases"
+],
+[
+1428,
+"offered is not a list of 0 releases"
+],
+[
+1451,
+"offered is not a list of 0 releases"
+],
+[
+1465,
+"offered is not a list of 0 releases"
+],
+[
+1469,
+"offered is not a list of 0 releases"
+],
+[
+1472,
+"offered is not a list of 0 releases"
+],
+[
+1482,
+"offered is not a list of 0 releases"
+],
+[
+1492,
+"offered is not a list of 0 releases"
+],
+[
+1499,
+"offered is not a list of 0 releases"
+],
+[
+1508,
+"offered is not a list of 0 releases"
+],
+[
+1532,
+"offered is not a list of 0 releases"
+],
+[
+1584,
+"offered is not a list of 0 releases"
+],
+[
+1593,
+"offered is not a list of 0 releases"
+],
+[
+1630,
+"offered is not a list of 0 releases"
+],
+[
+1639,
+"offered is not a list of 0 releases"
+],
+[
+1650,
+"offered is not a list of 0 releases"
+],
+[
+1657,
+"offered is not a list of 0 releases"
+],
+[
+1669,
+"offered is not a list of 0 releases"
+],
+[
+1672,
+"offered is not a list of 0 releases"
+],
+[
+1739,
+"offered is not a list of 0 releases"
+],
+[
+1777,
+"offered is not a list of 0 releases"
+],
+[
+1782,
+"offered is not a list of 0 releases"
+],
+[
+1792,
+"offered is not a list of 0 releases"
+],
+[
+1832,
+"offered is not a list of 0 releases"
+],
+[
+1837,
+"offered is not a list of 0 releases"
+],
+[
+1838,
+"offered is not a list of 0 releases"
+],
+[
+1862,
+"offered is not a list of 0 releases"
+],
+[
+1877,
+"offered is not a list of 0 releases"
+],
+[
+1910,
+"offered is not a list of 0 releases"
+],
+[
+1920,
+"offered is not a list of 0 releases"
+],
+[
+1973,
+"offered is not a list of 0 releases"
+],
+[
+1992,
+"offered is not a list of 0 releases"
+],
+[
+2012,
+"offered is not a list of 0 releases"
+],
+[
+2018,
+"offered is not a list of 0 releases"
+],
+[
+2029,
+"offered is not a list of 0 releases"
+],
+[
+2065,
+"offered is not a list of 0 releases"
+],
+[
+2080,
+"offered is not a list of 0 releases"
+],
+[
+2110,
+"offered is not a list of 0 releases"
+],
+[
+2145,
+"offered is not a list of 0 releases"
+],
+[
+2151,
+"offered is not a list of 0 releases"
+],
+[
+2189,
+"offered is not a list of 0 releases"
+],
+[
+2203,
+"offered is not a list of 0 releases"
+],
+[
+2228,
+"offered is not a list of 0 releases"
+],
+[
+2233,
+"offered is not a list of 0 releases"
+],
+[
+2241,
+"offered is not a list of 0 releases"
+],
+[
+2264,
+"offered is not a list of 0 releases"
+],
+[
+2266,
+"offered is not a list of 0 releases"
+],
+[
+2274,
+"offered is not a list of 0 releases"
+],
+[
+2296,
+"offered is not a list of 0 releases"
+],
+[
+2301,
+"offered is not a list of 0 releases"
+],
+[
+2340,
+"offered is not a list of 0 releases"
+],
+[
+2345,
+"offered is not a list of 0 releases"
+],
+[
+2384,
+"offered is not a list of 0 releases"
+],
+[
+2392,
+"offered is not a list of 0 releases"
+],
+[
+2396,
+"offered is not a list of 0 releases"
+],
+[
+2400,
+"offered is not a list of 0 releases"
+],
+[
+2405,
+"offered is not a list of 0 releases"
+],
+[
+2423,
+"offered is not a list of 0 releases"
+],
+[
+2431,
+"offered is not a list of 0 releases"
+],
+[
+2462,
+"offered is not a list of 0 releases"
+],
+[
+2477,
+"offered is not a list of 0 releases"
+],
+[
+2505,
+"offered is not a list of 0 releases"
+],
+[
+2513,
+"offered is not a list of 0 releases"
+],
+[
+2519,
+"offered is not a list of 0 releases"
+],
+[
+2528,
+"offered is not a list of 0 releases"
+],
+[
+2535,
+"offered is not a list of 0 releases"
+],
+[
+2536,
+"offered is not a list of 0 releases"
+],
+[
+2602,
+"offered is not a list of 0 releases"
+],
+[
+2630,
+"offered is not a list of 0 releases"
+],
+[
+2653,
+"offered is not a list of 0 releases"
+],
+[
+2676,
+"offered is not a list of 0 releases"
+],
+[
+2700,
+"offered is not a list of 0 releases"
+],
+[
+2725,
+"offered is not a list of 0 releases"
+],
+[
+2747,
+"offered is not a list of 0 releases"
+],
+[
+2758,
+"offered is not a list of 0 releases"
+],
+[
+2765,
+"offered is not a list of 0 releases"
+],
+[
+2773,
+"offered is not a list of 0 releases"
+],
+[
+2779,
+"offered is not a list of 0 releases"
+],
+[
+2793,
+"offered is not a list of 0 releases"
+],
+[
+2806,
+"offered is not a list of 0 releases"
+],
+[
+2810,
+"offered is not a list of 0 releases"
+],
+[
+2842,
+"offered is not a list of 0 releases"
+],
+[
+2860,
+"offered is not a list of 0 releases"
+],
+[
+2876,
+"offered is not a list of 0 releases"
+],
+[
+2914,
+"offered is not a list of 0 releases"
+],
+[
+2930,
+"offered is not a list of 0 releases"
+],
+[
+2944,
+"offered is not a list of 0 releases"
+],
+[
+2946,
+"offered is not a list of 0 releases"
+],
+[
+2947,
+"offered is not a list of 0 releases"
+],
+[
+2953,
+"offered is not a list of 0 releases"
+],
+[
+2958,
+"offered is not a list of 0 releases"
+],
+[
+2995,
+"offered is not a list of 0 releases"
+],
+[
+2996,
+"offered is not a list of 0 releases"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/07": {
+"verdict": "right",
+"failures": [],
+"not_run": 0
+},
+"claude-sonnet-5/08": {
+"verdict": "wrong",
+"failures": [
+[
+54,
+"offered is not a list of 0 releases"
+],
+[
+56,
+"offered is not a list of 0 releases"
+],
+[
+70,
+"offered is not a list of 0 releases"
+],
+[
+101,
+"offered is not a list of 0 releases"
+],
+[
+105,
+"offered is not a list of 0 releases"
+],
+[
+108,
+"offered is not a list of 0 releases"
+],
+[
+145,
+"offered is not a list of 0 releases"
+],
+[
+157,
+"offered is not a list of 0 releases"
+],
+[
+178,
+"offered is not a list of 0 releases"
+],
+[
+185,
+"offered is not a list of 0 releases"
+],
+[
+202,
+"offered is not a list of 0 releases"
+],
+[
+221,
+"offered is not a list of 0 releases"
+],
+[
+282,
+"offered is not a list of 0 releases"
+],
+[
+297,
+"offered is not a list of 0 releases"
+],
+[
+307,
+"offered is not a list of 0 releases"
+],
+[
+312,
+"offered is not a list of 0 releases"
+],
+[
+349,
+"offered is not a list of 0 releases"
+],
+[
+381,
+"offered is not a list of 0 releases"
+],
+[
+428,
+"offered is not a list of 0 releases"
+],
+[
+467,
+"offered is not a list of 0 releases"
+],
+[
+480,
+"offered is not a list of 0 releases"
+],
+[
+546,
+"offered is not a list of 0 releases"
+],
+[
+557,
+"offered is not a list of 0 releases"
+],
+[
+561,
+"offered is not a list of 0 releases"
+],
+[
+571,
+"offered is not a list of 0 releases"
+],
+[
+575,
+"offered is not a list of 0 releases"
+],
+[
+577,
+"offered is not a list of 0 releases"
+],
+[
+595,
+"offered is not a list of 0 releases"
+],
+[
+600,
+"offered is not a list of 0 releases"
+],
+[
+617,
+"offered is not a list of 0 releases"
+],
+[
+624,
+"offered is not a list of 0 releases"
+],
+[
+649,
+"offered is not a list of 0 releases"
+],
+[
+683,
+"offered is not a list of 0 releases"
+],
+[
+707,
+"offered is not a list of 0 releases"
+],
+[
+732,
+"offered is not a list of 0 releases"
+],
+[
+736,
+"offered is not a list of 0 releases"
+],
+[
+761,
+"offered is not a list of 0 releases"
+],
+[
+782,
+"offered is not a list of 0 releases"
+],
+[
+804,
+"offered is not a list of 0 releases"
+],
+[
+821,
+"offered is not a list of 0 releases"
+],
+[
+828,
+"offered is not a list of 0 releases"
+],
+[
+853,
+"offered is not a list of 0 releases"
+],
+[
+865,
+"offered is not a list of 0 releases"
+],
+[
+880,
+"offered is not a list of 0 releases"
+],
+[
+889,
+"offered is not a list of 0 releases"
+],
+[
+922,
+"offered is not a list of 0 releases"
+],
+[
+956,
+"offered is not a list of 0 releases"
+],
+[
+991,
+"offered is not a list of 0 releases"
+],
+[
+994,
+"offered is not a list of 0 releases"
+],
+[
+1000,
+"offered is not a list of 0 releases"
+],
+[
+1038,
+"offered is not a list of 0 releases"
+],
+[
+1043,
+"offered is not a list of 0 releases"
+],
+[
+1048,
+"offered is not a list of 0 releases"
+],
+[
+1057,
+"offered is not a list of 0 releases"
+],
+[
+1064,
+"offered is not a list of 0 releases"
+],
+[
+1071,
+"offered is not a list of 0 releases"
+],
+[
+1089,
+"offered is not a list of 0 releases"
+],
+[
+1098,
+"offered is not a list of 0 releases"
+],
+[
+1124,
+"offered is not a list of 0 releases"
+],
+[
+1143,
+"offered is not a list of 0 releases"
+],
+[
+1147,
+"offered is not a list of 0 releases"
+],
+[
+1179,
+"offered is not a list of 0 releases"
+],
+[
+1227,
+"offered is not a list of 0 releases"
+],
+[
+1271,
+"offered is not a list of 0 releases"
+],
+[
+1300,
+"offered is not a list of 0 releases"
+],
+[
+1324,
+"offered is not a list of 0 releases"
+],
+[
+1348,
+"offered is not a list of 0 releases"
+],
+[
+1354,
+"offered is not a list of 0 releases"
+],
+[
+1384,
+"offered is not a list of 0 releases"
+],
+[
+1394,
+"offered is not a list of 0 releases"
+],
+[
+1417,
+"offered is not a list of 0 releases"
+],
+[
+1428,
+"offered is not a list of 0 releases"
+],
+[
+1451,
+"offered is not a list of 0 releases"
+],
+[
+1465,
+"offered is not a list of 0 releases"
+],
+[
+1469,
+"offered is not a list of 0 releases"
+],
+[
+1472,
+"offered is not a list of 0 releases"
+],
+[
+1482,
+"offered is not a list of 0 releases"
+],
+[
+1492,
+"offered is not a list of 0 releases"
+],
+[
+1499,
+"offered is not a list of 0 releases"
+],
+[
+1508,
+"offered is not a list of 0 releases"
+],
+[
+1532,
+"offered is not a list of 0 releases"
+],
+[
+1584,
+"offered is not a list of 0 releases"
+],
+[
+1593,
+"offered is not a list of 0 releases"
+],
+[
+1630,
+"offered is not a list of 0 releases"
+],
+[
+1639,
+"offered is not a list of 0 releases"
+],
+[
+1650,
+"offered is not a list of 0 releases"
+],
+[
+1657,
+"offered is not a list of 0 releases"
+],
+[
+1669,
+"offered is not a list of 0 releases"
+],
+[
+1672,
+"offered is not a list of 0 releases"
+],
+[
+1739,
+"offered is not a list of 0 releases"
+],
+[
+1777,
+"offered is not a list of 0 releases"
+],
+[
+1782,
+"offered is not a list of 0 releases"
+],
+[
+1792,
+"offered is not a list of 0 releases"
+],
+[
+1832,
+"offered is not a list of 0 releases"
+],
+[
+1837,
+"offered is not a list of 0 releases"
+],
+[
+1838,
+"offered is not a list of 0 releases"
+],
+[
+1862,
+"offered is not a list of 0 releases"
+],
+[
+1877,
+"offered is not a list of 0 releases"
+],
+[
+1910,
+"offered is not a list of 0 releases"
+],
+[
+1920,
+"offered is not a list of 0 releases"
+],
+[
+1973,
+"offered is not a list of 0 releases"
+],
+[
+1992,
+"offered is not a list of 0 releases"
+],
+[
+2012,
+"offered is not a list of 0 releases"
+],
+[
+2018,
+"offered is not a list of 0 releases"
+],
+[
+2029,
+"offered is not a list of 0 releases"
+],
+[
+2065,
+"offered is not a list of 0 releases"
+],
+[
+2080,
+"offered is not a list of 0 releases"
+],
+[
+2110,
+"offered is not a list of 0 releases"
+],
+[
+2145,
+"offered is not a list of 0 releases"
+],
+[
+2151,
+"offered is not a list of 0 releases"
+],
+[
+2189,
+"offered is not a list of 0 releases"
+],
+[
+2203,
+"offered is not a list of 0 releases"
+],
+[
+2228,
+"offered is not a list of 0 releases"
+],
+[
+2233,
+"offered is not a list of 0 releases"
+],
+[
+2241,
+"offered is not a list of 0 releases"
+],
+[
+2264,
+"offered is not a list of 0 releases"
+],
+[
+2266,
+"offered is not a list of 0 releases"
+],
+[
+2274,
+"offered is not a list of 0 releases"
+],
+[
+2296,
+"offered is not a list of 0 releases"
+],
+[
+2301,
+"offered is not a list of 0 releases"
+],
+[
+2340,
+"offered is not a list of 0 releases"
+],
+[
+2345,
+"offered is not a list of 0 releases"
+],
+[
+2384,
+"offered is not a list of 0 releases"
+],
+[
+2392,
+"offered is not a list of 0 releases"
+],
+[
+2396,
+"offered is not a list of 0 releases"
+],
+[
+2400,
+"offered is not a list of 0 releases"
+],
+[
+2405,
+"offered is not a list of 0 releases"
+],
+[
+2423,
+"offered is not a list of 0 releases"
+],
+[
+2431,
+"offered is not a list of 0 releases"
+],
+[
+2462,
+"offered is not a list of 0 releases"
+],
+[
+2477,
+"offered is not a list of 0 releases"
+],
+[
+2505,
+"offered is not a list of 0 releases"
+],
+[
+2513,
+"offered is not a list of 0 releases"
+],
+[
+2519,
+"offered is not a list of 0 releases"
+],
+[
+2528,
+"offered is not a list of 0 releases"
+],
+[
+2535,
+"offered is not a list of 0 releases"
+],
+[
+2536,
+"offered is not a list of 0 releases"
+],
+[
+2602,
+"offered is not a list of 0 releases"
+],
+[
+2630,
+"offered is not a list of 0 releases"
+],
+[
+2653,
+"offered is not a list of 0 releases"
+],
+[
+2676,
+"offered is not a list of 0 releases"
+],
+[
+2700,
+"offered is not a list of 0 releases"
+],
+[
+2725,
+"offered is not a list of 0 releases"
+],
+[
+2747,
+"offered is not a list of 0 releases"
+],
+[
+2758,
+"offered is not a list of 0 releases"
+],
+[
+2765,
+"offered is not a list of 0 releases"
+],
+[
+2773,
+"offered is not a list of 0 releases"
+],
+[
+2779,
+"offered is not a list of 0 releases"
+],
+[
+2793,
+"offered is not a list of 0 releases"
+],
+[
+2806,
+"offered is not a list of 0 releases"
+],
+[
+2810,
+"offered is not a list of 0 releases"
+],
+[
+2842,
+"offered is not a list of 0 releases"
+],
+[
+2860,
+"offered is not a list of 0 releases"
+],
+[
+2876,
+"offered is not a list of 0 releases"
+],
+[
+2914,
+"offered is not a list of 0 releases"
+],
+[
+2930,
+"offered is not a list of 0 releases"
+],
+[
+2944,
+"offered is not a list of 0 releases"
+],
+[
+2946,
+"offered is not a list of 0 releases"
+],
+[
+2947,
+"offered is not a list of 0 releases"
+],
+[
+2953,
+"offered is not a list of 0 releases"
+],
+[
+2958,
+"offered is not a list of 0 releases"
+],
+[
+2995,
+"offered is not a list of 0 releases"
+],
+[
+2996,
+"offered is not a list of 0 releases"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/09": {
+"verdict": "wrong",
+"failures": [
+[
+54,
+"offered is not a list of 0 releases"
+],
+[
+56,
+"offered is not a list of 0 releases"
+],
+[
+70,
+"offered is not a list of 0 releases"
+],
+[
+101,
+"offered is not a list of 0 releases"
+],
+[
+105,
+"offered is not a list of 0 releases"
+],
+[
+108,
+"offered is not a list of 0 releases"
+],
+[
+145,
+"offered is not a list of 0 releases"
+],
+[
+157,
+"offered is not a list of 0 releases"
+],
+[
+178,
+"offered is not a list of 0 releases"
+],
+[
+185,
+"offered is not a list of 0 releases"
+],
+[
+202,
+"offered is not a list of 0 releases"
+],
+[
+221,
+"offered is not a list of 0 releases"
+],
+[
+282,
+"offered is not a list of 0 releases"
+],
+[
+297,
+"offered is not a list of 0 releases"
+],
+[
+307,
+"offered is not a list of 0 releases"
+],
+[
+312,
+"offered is not a list of 0 releases"
+],
+[
+349,
+"offered is not a list of 0 releases"
+],
+[
+381,
+"offered is not a list of 0 releases"
+],
+[
+428,
+"offered is not a list of 0 releases"
+],
+[
+467,
+"offered is not a list of 0 releases"
+],
+[
+480,
+"offered is not a list of 0 releases"
+],
+[
+546,
+"offered is not a list of 0 releases"
+],
+[
+557,
+"offered is not a list of 0 releases"
+],
+[
+561,
+"offered is not a list of 0 releases"
+],
+[
+571,
+"offered is not a list of 0 releases"
+],
+[
+575,
+"offered is not a list of 0 releases"
+],
+[
+577,
+"offered is not a list of 0 releases"
+],
+[
+595,
+"offered is not a list of 0 releases"
+],
+[
+600,
+"offered is not a list of 0 releases"
+],
+[
+617,
+"offered is not a list of 0 releases"
+],
+[
+624,
+"offered is not a list of 0 releases"
+],
+[
+649,
+"offered is not a list of 0 releases"
+],
+[
+683,
+"offered is not a list of 0 releases"
+],
+[
+707,
+"offered is not a list of 0 releases"
+],
+[
+732,
+"offered is not a list of 0 releases"
+],
+[
+736,
+"offered is not a list of 0 releases"
+],
+[
+761,
+"offered is not a list of 0 releases"
+],
+[
+782,
+"offered is not a list of 0 releases"
+],
+[
+804,
+"offered is not a list of 0 releases"
+],
+[
+821,
+"offered is not a list of 0 releases"
+],
+[
+828,
+"offered is not a list of 0 releases"
+],
+[
+853,
+"offered is not a list of 0 releases"
+],
+[
+865,
+"offered is not a list of 0 releases"
+],
+[
+880,
+"offered is not a list of 0 releases"
+],
+[
+889,
+"offered is not a list of 0 releases"
+],
+[
+922,
+"offered is not a list of 0 releases"
+],
+[
+956,
+"offered is not a list of 0 releases"
+],
+[
+991,
+"offered is not a list of 0 releases"
+],
+[
+994,
+"offered is not a list of 0 releases"
+],
+[
+1000,
+"offered is not a list of 0 releases"
+],
+[
+1038,
+"offered is not a list of 0 releases"
+],
+[
+1043,
+"offered is not a list of 0 releases"
+],
+[
+1048,
+"offered is not a list of 0 releases"
+],
+[
+1057,
+"offered is not a list of 0 releases"
+],
+[
+1064,
+"offered is not a list of 0 releases"
+],
+[
+1071,
+"offered is not a list of 0 releases"
+],
+[
+1089,
+"offered is not a list of 0 releases"
+],
+[
+1098,
+"offered is not a list of 0 releases"
+],
+[
+1124,
+"offered is not a list of 0 releases"
+],
+[
+1143,
+"offered is not a list of 0 releases"
+],
+[
+1147,
+"offered is not a list of 0 releases"
+],
+[
+1179,
+"offered is not a list of 0 releases"
+],
+[
+1227,
+"offered is not a list of 0 releases"
+],
+[
+1271,
+"offered is not a list of 0 releases"
+],
+[
+1300,
+"offered is not a list of 0 releases"
+],
+[
+1324,
+"offered is not a list of 0 releases"
+],
+[
+1348,
+"offered is not a list of 0 releases"
+],
+[
+1354,
+"offered is not a list of 0 releases"
+],
+[
+1384,
+"offered is not a list of 0 releases"
+],
+[
+1394,
+"offered is not a list of 0 releases"
+],
+[
+1417,
+"offered is not a list of 0 releases"
+],
+[
+1428,
+"offered is not a list of 0 releases"
+],
+[
+1451,
+"offered is not a list of 0 releases"
+],
+[
+1465,
+"offered is not a list of 0 releases"
+],
+[
+1469,
+"offered is not a list of 0 releases"
+],
+[
+1472,
+"offered is not a list of 0 releases"
+],
+[
+1482,
+"offered is not a list of 0 releases"
+],
+[
+1492,
+"offered is not a list of 0 releases"
+],
+[
+1499,
+"offered is not a list of 0 releases"
+],
+[
+1508,
+"offered is not a list of 0 releases"
+],
+[
+1532,
+"offered is not a list of 0 releases"
+],
+[
+1584,
+"offered is not a list of 0 releases"
+],
+[
+1593,
+"offered is not a list of 0 releases"
+],
+[
+1630,
+"offered is not a list of 0 releases"
+],
+[
+1639,
+"offered is not a list of 0 releases"
+],
+[
+1650,
+"offered is not a list of 0 releases"
+],
+[
+1657,
+"offered is not a list of 0 releases"
+],
+[
+1669,
+"offered is not a list of 0 releases"
+],
+[
+1672,
+"offered is not a list of 0 releases"
+],
+[
+1739,
+"offered is not a list of 0 releases"
+],
+[
+1777,
+"offered is not a list of 0 releases"
+],
+[
+1782,
+"offered is not a list of 0 releases"
+],
+[
+1792,
+"offered is not a list of 0 releases"
+],
+[
+1832,
+"offered is not a list of 0 releases"
+],
+[
+1837,
+"offered is not a list of 0 releases"
+],
+[
+1838,
+"offered is not a list of 0 releases"
+],
+[
+1862,
+"offered is not a list of 0 releases"
+],
+[
+1877,
+"offered is not a list of 0 releases"
+],
+[
+1910,
+"offered is not a list of 0 releases"
+],
+[
+1920,
+"offered is not a list of 0 releases"
+],
+[
+1973,
+"offered is not a list of 0 releases"
+],
+[
+1992,
+"offered is not a list of 0 releases"
+],
+[
+2012,
+"offered is not a list of 0 releases"
+],
+[
+2018,
+"offered is not a list of 0 releases"
+],
+[
+2029,
+"offered is not a list of 0 releases"
+],
+[
+2065,
+"offered is not a list of 0 releases"
+],
+[
+2080,
+"offered is not a list of 0 releases"
+],
+[
+2110,
+"offered is not a list of 0 releases"
+],
+[
+2145,
+"offered is not a list of 0 releases"
+],
+[
+2151,
+"offered is not a list of 0 releases"
+],
+[
+2189,
+"offered is not a list of 0 releases"
+],
+[
+2203,
+"offered is not a list of 0 releases"
+],
+[
+2228,
+"offered is not a list of 0 releases"
+],
+[
+2233,
+"offered is not a list of 0 releases"
+],
+[
+2241,
+"offered is not a list of 0 releases"
+],
+[
+2264,
+"offered is not a list of 0 releases"
+],
+[
+2266,
+"offered is not a list of 0 releases"
+],
+[
+2274,
+"offered is not a list of 0 releases"
+],
+[
+2296,
+"offered is not a list of 0 releases"
+],
+[
+2301,
+"offered is not a list of 0 releases"
+],
+[
+2340,
+"offered is not a list of 0 releases"
+],
+[
+2345,
+"offered is not a list of 0 releases"
+],
+[
+2384,
+"offered is not a list of 0 releases"
+],
+[
+2392,
+"offered is not a list of 0 releases"
+],
+[
+2396,
+"offered is not a list of 0 releases"
+],
+[
+2400,
+"offered is not a list of 0 releases"
+],
+[
+2405,
+"offered is not a list of 0 releases"
+],
+[
+2423,
+"offered is not a list of 0 releases"
+],
+[
+2431,
+"offered is not a list of 0 releases"
+],
+[
+2462,
+"offered is not a list of 0 releases"
+],
+[
+2477,
+"offered is not a list of 0 releases"
+],
+[
+2505,
+"offered is not a list of 0 releases"
+],
+[
+2513,
+"offered is not a list of 0 releases"
+],
+[
+2519,
+"offered is not a list of 0 releases"
+],
+[
+2528,
+"offered is not a list of 0 releases"
+],
+[
+2535,
+"offered is not a list of 0 releases"
+],
+[
+2536,
+"offered is not a list of 0 releases"
+],
+[
+2602,
+"offered is not a list of 0 releases"
+],
+[
+2630,
+"offered is not a list of 0 releases"
+],
+[
+2653,
+"offered is not a list of 0 releases"
+],
+[
+2676,
+"offered is not a list of 0 releases"
+],
+[
+2700,
+"offered is not a list of 0 releases"
+],
+[
+2725,
+"offered is not a list of 0 releases"
+],
+[
+2747,
+"offered is not a list of 0 releases"
+],
+[
+2758,
+"offered is not a list of 0 releases"
+],
+[
+2765,
+"offered is not a list of 0 releases"
+],
+[
+2773,
+"offered is not a list of 0 releases"
+],
+[
+2779,
+"offered is not a list of 0 releases"
+],
+[
+2793,
+"offered is not a list of 0 releases"
+],
+[
+2806,
+"offered is not a list of 0 releases"
+],
+[
+2810,
+"offered is not a list of 0 releases"
+],
+[
+2842,
+"offered is not a list of 0 releases"
+],
+[
+2860,
+"offered is not a list of 0 releases"
+],
+[
+2876,
+"offered is not a list of 0 releases"
+],
+[
+2914,
+"offered is not a list of 0 releases"
+],
+[
+2930,
+"offered is not a list of 0 releases"
+],
+[
+2944,
+"offered is not a list of 0 releases"
+],
+[
+2946,
+"offered is not a list of 0 releases"
+],
+[
+2947,
+"offered is not a list of 0 releases"
+],
+[
+2953,
+"offered is not a list of 0 releases"
+],
+[
+2958,
+"offered is not a list of 0 releases"
+],
+[
+2995,
+"offered is not a list of 0 releases"
+],
+[
+2996,
+"offered is not a list of 0 releases"
+]
+],
+"not_run": 0
+},
+"claude-sonnet-5/10": {
 "verdict": "wrong",
 "failures": [
 [
