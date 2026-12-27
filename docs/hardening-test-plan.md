@@ -121,3 +121,4 @@ it. Scoring the model's mistakes took hours last time and would run overnight.
   their final files are those of their last round. The 24 with bugs used 24 rounds, the 24 without used 27. The blind review struck 12 of 817 properties written
   with set A and 23 of 825 written without (`hardening-3/reviews/`), which changed 7 and 11 graders. On the edge inputs, seeds 1 to 40, no grader rejects a tuning
   solution, before or after the review, so nothing was repaired. Then frozen in `hardening-3/frozen.json`.
+- 2026-12-26: the second set is scored, see `hardening-test-second-set.md`. Nobody looked at a score before all five sets were complete.

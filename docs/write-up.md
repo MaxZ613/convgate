@@ -283,22 +283,31 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
 
 ## Follow-up: did seeing the bugs help?
 
-Added on 2026-12-25, after the study above, to answer two of its open points. Both tests were planned before their scores were seen.
+Added on 2026-12-25 and 26, after the study above, to answer two of its open points. Each test was planned before its scores were seen. The second set
+of authors was added after the first set's result.
 
-**Property checks written with and without the bugs.** These are two new versions of the hardened grader. For each task, one new author wrote
-property checks with set A at hand, and another had the same material but no bugs, so 48 authors in all. Both kinds ran on inputs from the same generator, plus their own changed copies. At 20 inputs, 18.2% of the model's single mistakes got past the
-checks written with bugs, and 14.8% past those written without: 3.4 points more with bugs (95% interval -0.9 to +8.6). On set B it was 15.6% against
-14.8% (+0.8, -3.7 to +5.0). So no benefit from seeing the bugs was detected, and a large one is unlikely in this setup. It doesn't show that seeing them does harm: much of
-the difference comes from one task. At 5 inputs the checks written with bugs did worse (+5.6, +0.5 to +11.5), but that is one of 24 comparisons. Even on set A itself, the bugs that half
-the authors had seen, no benefit was detected (13.6% against 11.2%). No grader rejected a right solution. Details:
-`docs/hardening-test-part-2.md`.
+**Property checks written with and without the bugs.** These are new versions of the hardened grader. For each task, one new author wrote
+property checks with set A at hand, and another had the same material but no bugs. After a first set of 48 authors left the answer open, 48 new ones did
+the same again, so each task has two authors of each kind. All of a task's checks ran on inputs from the same generator, plus their own changed copies.
+
+| Mistakes that get through at 20 inputs | Written with bugs | Without | Difference in points |
+|---|---|---|---|
+| The model's mistakes, each on its own (the main result) | 17.7% | 14.7% | +3.0 (-0.1 to +6.4) |
+| Set B, made up and kept aside | 15.5% | 13.9% | +1.7 (-1.3 to +4.5) |
+| Set A, the bugs that half the authors saw | 13.9% | 11.9% | +2.0 (-0.5 to +4.8) |
+
+By the rule we had fixed in advance, no difference was detected. But a real benefit from seeing the bugs is unlikely in this setup, as the range reaches only
+0.1 points in their favour. If anything, the checks written with bugs were slightly worse: both sets of authors lean that way, and with only 5 inputs the range
+excludes 0 (+5.2, +1.9 to +9.1). That isn't enough to say that seeing bugs does harm. A few tasks carry much of the difference, and it is
+about gone at 200 inputs. No grader rejected a right solution. Details: `docs/hardening-test-part-2.md` and `docs/hardening-test-second-set.md`.
 
 **Inputs, with equal numbers of new ones.** When all 20 inputs of targeted are new, it lets through 5.0% of the single mistakes, against 6.3% for edge
 (-1.3 points, -4.1 to +0.9): again no difference detected. At 5 inputs targeted did better (12.4% against 19.2%), but its inputs are also
 longer, so that can't be put down to seeing the bugs. (The 19.3% for targeted in the earlier table counts changed copies among the 5.) Details: `docs/hardening-test-part-1.md`.
 
-*What it means:* we could not show that studying made-up bugs gave better checks than careful work from the spec and right solutions. The limits above still hold: one model
-wrote everything, with one author per grader, and the mistakes come from one older model.
+*What it means:* we could not show that studying made-up bugs gave better checks than careful work from the spec and right solutions. The authors without bugs were
+asked to work carefully, so this may not hold for checks written in a hurry. And the limits above still hold: one model wrote everything, and the mistakes come from one
+older model.
 
 ## Earlier work
 
@@ -335,6 +344,7 @@ The tables come from saved scores, with no model calls:
     python -m convgate.equal_inputs table            # follow-up: equal numbers of new inputs
     python -m convgate.two table                     # follow-up: checks written with and without the bugs
     python -m convgate.before_review table           # follow-up: the same before the review struck some checks
+    python -m convgate.again table                   # follow-up: the second set of authors, and both sets together
 
 `python -m convgate.score b` (or `c`, `c_own`) scores a set again. The last two need Docker and take hours. The model's replies are in
 `tasks/<task>/attempts/c/`.

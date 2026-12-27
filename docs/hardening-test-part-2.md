@@ -1,7 +1,7 @@
 # Hardening test, part 2: property checks written with and without seeing made-up bugs
 
 2026-12-25. The question, the main result and how to read it were fixed in `hardening-test-plan.md` before any score.
-`python -m convgate.two table` prints the numbers.
+`python -m convgate.two table` prints the numbers. A second set of 48 authors followed: see `hardening-test-second-set.md`.
 
 For each of the 24 tasks, two fresh Claude authors wrote property checks (facts that must hold, such as "the totals must add up", without
 knowing the right answer). One author saw set A, a list of made-up bugs, and got feedback on which of them still got through. The other had

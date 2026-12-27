@@ -7,8 +7,8 @@ solution can get this wrong and still look right. This repo holds a small study 
 graders for each, 328 made-up bugs, and 240 solutions by Claude Haiku 4.5.
 
 **In short:** nearly all of the model's wrong solutions were caught, by simple graders too, probably because each had several mistakes.
-Taken one at a time, its mistakes got past the hardened grader about as often as made-up ones (16.9% and 15.7% at 20 inputs). The full
-story, with its limits, is in [docs/write-up.md](docs/write-up.md).
+Taken one at a time, its mistakes got past the hardened grader about as often as made-up ones (16.9% and 15.7% at 20 inputs). In a
+later test, seeing made-up bugs gave no measurable benefit over careful work from the spec. The full story, with its limits, is in [docs/write-up.md](docs/write-up.md).
 
 Claude, Anthropic's AI model, wrote the tasks, bugs, graders, labels and code. A person set the question, made the main decisions and
 checked a sample of the labels.
