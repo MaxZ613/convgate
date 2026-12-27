@@ -1,0 +1,48 @@
+# Plan: do the same tests miss more of a stronger model's wrong answers?
+
+Status: proposed on 2026-12-26, waiting for the user's yes to step 1. Nothing has been sent.
+
+## The question
+
+[gauge.md](gauge.md) shows that a solution with one mistake gets past the hardened grader far more often than one with three (19.0% against 0.5%). If stronger
+models leave fewer mistakes in each wrong solution, the same tests miss more of their wrong solutions. Do they?
+
+| If yes | If no |
+|---|---|
+| A test checked on an older model's failures must be checked again for newer ones, and strong models' scores are the most inflated | One check lasts, and the count of mistakes matters less in practice |
+
+## The main risk, and how step 1 deals with it
+
+Haiku 5.5 and Sonnet 5.5, both thinking, got 1 of 120 wrong on six of our tasks. Without wrong solutions there is nothing to measure. So step 1 asks
+newer models **without thinking**, on all 24 tasks. That may bring mistakes back, and it is fairer: Haiku 4.5 didn't think either, so age and
+thinking are no longer mixed up.
+
+## Step 1: a cheap screening
+
+| Model, thinking off | Calls | Expected cost |
+|---|---|---|
+| Haiku 5.5 | 120 | about $0.20 |
+| Sonnet 4.6 | 120 | about $4 |
+| Sonnet 5 | 120 | about $3.50 |
+
+- 24 tasks, 5 attempts each, the same prompt and reply limit as for set C. Haiku 4.5's 240 solutions are already there.
+- **About $8 in all, and the script stops at $15.** The estimate takes 1,250 to 1,700 tokens in and 1,700 to 2,500 out per call, near what earlier calls used.
+- Each solution then goes through the truth check in Docker. No grader is run yet.
+
+**Go on** with a model that has at least 20 wrong solutions in at least 6 tasks. **If no model has,** stop and report that. Harder tasks would then be the only way, and
+building them is a separate decision.
+
+## Step 2: only if step 1 finds enough
+
+1. **More attempts,** up to 10 per task, for the models that qualified: at most about $8 more, asked for again.
+2. **Main result:** the share of a model's wrong solutions that pass the frozen hardened grader at 20 inputs, minus Haiku 4.5's share on the same tasks. No labels needed.
+3. **Second result:** mistakes per wrong solution, minus Haiku 4.5's on the same tasks. AI labellers find and repair the mistakes as before, without being told the
+   model, with some of Haiku 4.5's solutions mixed in to see that they count the same way. This is the heavy part, on the user's plan.
+4. A difference counts as detected only if its 95% interval, resampling tasks, excludes 0. We publish whichever way it comes out.
+
+## Limits known in advance
+
+- With 20 to 60 wrong solutions per model, only a large difference will show.
+- Results hold for models with thinking off, which is not how strong models are mostly used.
+- "On the same tasks" favours the tasks that stronger models still fail. These may be the tasks with the subtlest rules, whatever the number of mistakes.
+- Three models of one family. It can't show a general law.
