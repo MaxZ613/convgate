@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:07:23+00:00",
+ "request": {
+  "model": "claude-sonnet-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Survey scales\n\nA questionnaire measures one or more scales, each with several items. This function scores the answer sheets of a survey\nand gives the mean and the variance of every scale.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"lowest\": int, \"highest\": int,\n     \"items\": [{\"scale\": str, \"reversed\": bool}, ...],\n     \"sheets\": [{\"person\": str, \"answers\": [int or null, ...]}, ...],\n     \"max_missing\": int, \"flat_from\": int, \"cuts\": [int, ...]}\n\n| Field | Meaning |\n|---|---|\n| `lowest`, `highest` | the ends of the answer range; every whole number between them is a possible answer too |\n| `items` | the items in the order of the questionnaire |\n| `scale` | the name of the scale the item belongs to |\n| `reversed` | `true` if a high answer to the item stands for a low score |\n| `person` | who filled in the sheet |\n| `answers` | one entry per item, in the order of `items`; `null` if the item was left empty |\n| `max_missing` | the limit on missing answers per scale |\n| `flat_from` | the number of answers from which a sheet can be flat |\n| `cuts` | the limits between bands, lowest first, all different |\n\nThe items of a scale need not stand next to each other. `sheets` is in no particular order and may be empty, and a person\nmay have several sheets. `cuts` may be empty.\n\nSizes: 1 to 40 items, at most 100 sheets, at most 10 cuts, each from 0 to 400. `lowest` is from 0 to 9 and `highest` from\n`lowest + 1` to 10. Answers are from 0 to 99. `max_missing` is from 0 to 40 and `flat_from` from 1 to 40. Names of scales\nand persons have 1 to 12 letters, `a` to `z`.\n\n## Answers\n\nAn answer outside the range from `lowest` to `highest` is a code for a refusal or an unreadable mark. It is missing, just\nlike an empty one. All other answers are valid.\n\nFor a reversed item, the item score is `lowest + highest - answer`. For any other item it is the answer itself.\n\n## One sheet per person\n\nIf a person has several sheets, only the one with the most valid answers is used. If several of them share that number,\nthe one that comes last in `sheets` is used.\n\n## Scores\n\nA person gets a score on every scale on which at most `max_missing` answers are missing and at least one is valid.\n\nEach missing answer in the scale is replaced by the mean of the person's item scores on the valid answers of that scale.\nThe exact score is the sum over all items of the scale, replaced ones included.\n\nThe score shown is the exact score rounded to a whole number, with an exact half rounded up.\n\nThe band of a score is the number of cuts that lie below the score shown.\n\n## Flat sheets\n\nA sheet is flat if it has at least `flat_from` valid answers and they are all the same number as given, before any\nreversing. This looks at all items of the questionnaire together.\n\nPeople with a flat sheet get scores and bands like everyone else, but they are left out of the statistics.\n\n## Statistics\n\nFor each scale, `n` is the number of people who have a score on it and are not left out.\n\nThe mean and the variance are those of the exact scores of these `n` people. The variance is the sum of the squared\ndifferences from the mean, divided by `n - 1`.\n\nBoth are given as fractions `[numerator, denominator]` in lowest terms with a positive denominator, so 3 is `[3, 1]` and 0\nis `[0, 1]`.\n\n## Output\n\n    {\"people\": [{\"person\": str, \"flat\": bool, \"scores\": [{\"score\": int, \"band\": int} or null, ...]}, ...],\n     \"scales\": [{\"scale\": str, \"n\": int, \"mean\": [int, int] or null, \"variance\": [int, int] or null}, ...]}\n\n- `scales` has one entry per scale, in the order in which the scales first appear in `items`.\n- `people` has one entry per person, in the order in which the sheets that are used stand in `sheets`.\n- `scores` has one entry per scale, in the order of `scales`, and `null` where the person has no score.\n- `mean` is `null` if `n` is 0. `variance` is `null` if `n` is 0 or 1.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRoqH1V1tJjG5xcuyUWK",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom fractions import Fraction\n\ndef solve(data):\n    lowest = data[\"lowest\"]\n    highest = data[\"highest\"]\n    items = data[\"items\"]\n    sheets = data[\"sheets\"]\n    max_missing = data[\"max_missing\"]\n    flat_from = data[\"flat_from\"]\n    cuts = data[\"cuts\"]\n\n    # scale order\n    scale_order = []\n    for it in items:\n        if it[\"scale\"] not in scale_order:\n            scale_order.append(it[\"scale\"])\n\n    scale_items = {s: [] for s in scale_order}\n    for idx, it in enumerate(items):\n        scale_items[it[\"scale\"]].append(idx)\n\n    # pick best sheet per person\n    best_sheet = {}  # person -> (valid_count, index_in_sheets, sheet)\n    for i, sh in enumerate(sheets):\n        person = sh[\"person\"]\n        answers = sh[\"answers\"]\n        valid_count = 0\n        for idx, a in enumerate(answers):\n            if a is not None and lowest <= a <= highest:\n                valid_count += 1\n        if person not in best_sheet:\n            best_sheet[person] = (valid_count, i, sh)\n        else:\n            cur = best_sheet[person]\n            if valid_count >= cur[0]:\n                best_sheet[person] = (valid_count, i, sh)\n\n    # order of people: order in which the sheets that are used stand in sheets\n    used_indices = []\n    for person, (vc, i, sh) in best_sheet.items():\n        used_indices.append((i, person))\n    used_indices.sort()\n\n    people_results = []\n    scale_scores = {s: [] for s in scale_order}  # list of exact scores (Fraction) for non-flat people\n\n    for i, person in used_indices:\n        vc, idx, sh = best_sheet[person]\n        answers = sh[\"answers\"]\n\n        # determine valid answers (raw) for flatness check\n        raw_valid = []\n        for idx2, a in enumerate(answers):\n            if a is not None and lowest <= a <= highest:\n                raw_valid.append(a)\n\n        is_flat = False\n        if len(raw_valid) >= flat_from:\n            if len(set(raw_valid)) == 1:\n                is_flat = True\n\n        scores_list = []\n        for s in scale_order:\n            item_idxs = scale_items[s]\n            valid_scores = []\n            n_missing = 0\n            for ii in item_idxs:\n                a = answers[ii] if ii < len(answers) else None\n                if a is not None and lowest <= a <= highest:\n                    it = items[ii]\n                    if it[\"reversed\"]:\n                        sc = lowest + highest - a\n                    else:\n                        sc = a\n                    valid_scores.append(sc)\n                else:\n                    n_missing += 1\n\n            total_items = len(item_idxs)\n            n_valid = len(valid_scores)\n\n            if n_missing <= max_missing and n_valid >= 1:\n                mean_valid = Fraction(sum(valid_scores), n_valid)\n                exact_score = Fraction(sum(valid_scores)) + mean_valid * n_missing\n                # round half up\n                # exact_score is a Fraction\n                floor_val = exact_score.numerator // exact_score.denominator\n                frac_part = exact_score - floor_val\n                if frac_part >= Fraction(1, 2):\n                    rounded = floor_val + 1\n                else:\n                    rounded = floor_val\n                # band\n                band = sum(1 for c in cuts if c < rounded)\n                scores_list.append({\"score\": rounded, \"band\": band})\n                if not is_flat:\n                    scale_scores[s].append(exact_score)\n            else:\n                scores_list.append(None)\n\n        people_results.append({\"person\": person, \"flat\": is_flat, \"scores\": scores_list})\n\n    scales_results = []\n    for s in scale_order:\n        scores = scale_scores[s]\n        n = len(scores)\n        if n == 0:\n            mean_val = None\n            var_val = None\n        else:\n            total = sum(scores, Fraction(0))\n            mean_frac = total / n\n            if n == 1:\n                var_val = None\n            else:\n                sq_sum = sum((x - mean_frac) ** 2 for x in scores)\n                var_frac = sq_sum / (n - 1)\n                var_val = [var_frac.numerator, var_frac.denominator]\n            mean_val = [mean_frac.numerator, mean_frac.denominator]\n        scales_results.append({\"scale\": s, \"n\": n, \"mean\": mean_val, \"variance\": var_val})\n\n    return {\"people\": people_results, \"scales\": scales_results}\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1547,
+   "output_tokens": 1528,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

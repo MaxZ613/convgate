@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:08:59+00:00",
+ "request": {
+  "model": "claude-sonnet-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Top keys per window\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"t\": int, \"key\": str, \"value\": int}, ...],\n     \"start\": int, \"width\": int, \"count\": int, \"k\": int}\n\n- `width`, `count` and `k` are at least 1.\n- `events` is in no particular order and may be empty.\n- `t`, `start` and `value` may be negative.\n- Sizes: at most 100 events, `count` at most 50, `width` at most 3600, and every integer and every sum is below 2^53 in size.\n\n## Output\n\nA list of `count` lists. List `i` (from 0) covers the window `[start + i*width, start + (i+1)*width)`: the start is\nincluded, the end is excluded.\n\nList `i` holds up to `k` pairs `[key, total]`, where `total` is the sum of `value` over that key's events in the window.\nIt holds the keys with the largest totals, largest first.\n\n- A key with no event in the window is left out.\n- A key whose total is 0 or negative counts like any other key.\n- A window with no events gives `[]`.\n- Events outside every window are ignored.\n- Keys with equal totals may come in any order. When a tie crosses the cut at `k`, any of the tied keys may be kept.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRoxzG99tvrpRpFBhj2c",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\ndef solve(data):\n    events = data[\"events\"]\n    start = data[\"start\"]\n    width = data[\"width\"]\n    count = data[\"count\"]\n    k = data[\"k\"]\n    \n    windows = [dict() for _ in range(count)]\n    \n    end = start + count * width\n    \n    for ev in events:\n        t = ev[\"t\"]\n        if t < start or t >= end:\n            continue\n        idx = (t - start) // width\n        key = ev[\"key\"]\n        value = ev[\"value\"]\n        d = windows[idx]\n        d[key] = d.get(key, 0) + value\n    \n    result = []\n    for d in windows:\n        items = sorted(d.items(), key=lambda x: -x[1])\n        top = items[:k]\n        result.append([[key, total] for key, total in top])\n    \n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 551,
+   "output_tokens": 258,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

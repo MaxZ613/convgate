@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:07:41+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Daily scores against the days before\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\", \"lookback\": int}\n\n- `at` is a local time followed by its offset from UTC: `YYYY-MM-DDTHH:MM:SS`, then `Z`, `+HH:MM` or `-HH:MM`. The UTC\n  time is the local time minus the offset. `Z` is an offset of 0.\n- `events` is in no particular order and may be empty. Several events may have the same `at`, and each one counts.\n- `value` may be 0 or negative.\n- `first_day` is not after `last_day`.\n- Sizes: at most 100 events, at most 100 days from `first_day` to `last_day` (both counted), `lookback` from 2 to 60, and\n  every `value` from -100 to 100. Every date in the input is a real calendar date in the years 2000 to 2099, times run\n  from `00:00:00` to `23:59:59`, and offsets are whole minutes, none below `-12:00` or above `+14:00`.\n\n## Output\n\nA list with one entry per calendar day from `first_day` to `last_day`, both included, in date order. Each entry is a\nnumber or `null`.\n\nDays are calendar days in UTC. An event belongs to the day that holds its UTC time. A day's total is the sum of `value`\nover its events. A day has a total only if it has at least one event; that total may be 0.\n\nThe baseline of day `d` is the list of totals of the `lookback` calendar days just before `d`. `d` itself is not one of\nthem. Days with no events are left out of the baseline: they do not count as 0, and no earlier day takes their place.\nEvents before `first_day` count towards baselines like any others.\n\nThe entry for day `d` is\n\n    (total of d - mean of the baseline) / standard deviation of the baseline\n\nwhere the standard deviation is the sample standard deviation, with `n - 1` in the denominator for a baseline of `n`\ntotals.\n\nThe entry is `null` if `d` has no events, if its baseline has fewer than 2 totals, or if all totals in its baseline are\nequal, which makes the standard deviation 0.\n\nEntries need not be rounded in any particular way. An entry is accepted if it differs from the exact value by at most\n`1e-6 * max(1, |exact value|)`. `2` and `2.0` are the same number.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRosBaroA3YhysEoCo89",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom datetime import datetime, timedelta, date\nimport math\n\n\ndef _utc_date(at):\n    # at: \"YYYY-MM-DDTHH:MM:SS\" followed by Z or +HH:MM / -HH:MM\n    if at.endswith(\"Z\"):\n        local_str = at[:-1]\n        offset_min = 0\n    else:\n        local_str = at[:-6]\n        sign_char = at[-6]\n        hh = int(at[-5:-3])\n        mm = int(at[-2:])\n        off = hh * 60 + mm\n        offset_min = off if sign_char == \"+\" else -off\n    local_dt = datetime.strptime(local_str, \"%Y-%m-%dT%H:%M:%S\")\n    utc_dt = local_dt - timedelta(minutes=offset_min)\n    return utc_dt.date()\n\n\ndef solve(data):\n    events = data[\"events\"]\n    first = date.fromisoformat(data[\"first_day\"])\n    last = date.fromisoformat(data[\"last_day\"])\n    lookback = int(data[\"lookback\"])\n\n    totals = {}\n    for ev in events:\n        d = _utc_date(ev[\"at\"])\n        totals[d] = totals.get(d, 0) + int(ev[\"value\"])\n\n    # Start early enough to cover baselines of events before first_day.\n    # Events before first_day are already in totals; we only need the\n    # day range from first - lookback to last for baseline lookups.\n    result = []\n    total_days = (last - first).days + 1\n    for i in range(total_days):\n        d = first + timedelta(days=i)\n        if d not in totals:\n            result.append(None)\n            continue\n        base = []\n        for k in range(lookback, 0, -1):\n            prev = d - timedelta(days=k)\n            if prev in totals:\n                base.append(totals[prev])\n        n = len(base)\n        if n < 2:\n            result.append(None)\n            continue\n        mean = sum(base) / n\n        var = sum((x - mean) ** 2 for x in base) / (n - 1)\n        if var == 0:\n            result.append(None)\n            continue\n        sd = math.sqrt(var)\n        result.append((totals[d] - mean) / sd)\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 940,
+   "output_tokens": 722,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

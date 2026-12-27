@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T07:10:32+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Bus timetable\n\nThe departure board of a bus stop shows the buses that leave there in the next while. It is worked out from the\ntimetable, the calendars that say on which days trips run, and the latest updates from the drivers.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"calendars\": [{\"id\": str, \"weekdays\": [str, ...], \"from\": \"YYYY-MM-DD\", \"to\": \"YYYY-MM-DD\"}, ...],\n     \"exceptions\": [{\"calendar\": str, \"day\": \"YYYY-MM-DD\", \"runs\": bool}, ...],\n     \"holidays\": [\"YYYY-MM-DD\", ...],\n     \"trips\": [{\"id\": str, \"line\": int, \"calendar\": str, \"first\": \"HH:MM\", \"last\": \"HH:MM\", \"every\": int}, ...],\n     \"updates\": [{\"trip\": str, \"day\": \"YYYY-MM-DD\", \"delay\": int or null}, ...],\n     \"now\": \"YYYY-MM-DD HH:MM\", \"within\": int, \"per_line\": int}\n\n| Field | Meaning |\n|---|---|\n| `weekdays` | the weekdays of the calendar, from `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`; no repeats, may be empty |\n| `from`, `to` | the period of the calendar; `to` is not before `from` |\n| `runs` | whether the calendar runs on that day |\n| `line` | the line number of the trip |\n| `first`, `last` | service times, see below; `last` is not before `first` |\n| `every` | minutes between two departures of the trip |\n| `delay` | minutes the trip is late, negative if it is early, `null` if it is cancelled |\n| `within` | how many minutes the board looks ahead |\n| `per_line` | how many departures the board shows per line |\n\nAll lists are in no particular order and may be empty. Calendar ids and trip ids are made of the letters `a` to `z`, with 1\nto 8 letters, and each is unique. Every `calendar` and `trip` that is referred to exists. There is at most one exception\nper calendar and day, and at most one update per trip and day. No holiday is listed twice.\n\nSizes: at most 20 calendars, 100 exceptions, 50 holidays, 50 trips and 100 updates. `line` runs from 1 to 999, `every`\nfrom 5 to 1440, `delay` from -60 to 600, `within` from 1 to 1440 and `per_line` from 1 to 20. All days are real calendar\ndates in the years 2000 to 2099, and `now` lies in the years 2001 to 2098. All times are local, and every day has 24\nhours.\n\n## Service days\n\nA trip belongs to the service day on which its calendar runs. Service times count from the start of that day and go on past\nmidnight, from `00:00` to `29:59`: on the service day 2024-05-03, `25:10` is ten past one in the night of 2024-05-04.\n\nA calendar runs on its weekdays, from the day `from` to the day `to`, both included. A holiday counts as a Sunday, whatever\nweekday it falls on. An exception decides for its calendar and day alone, before weekdays, holidays and the period are\nlooked at.\n\n## Departures\n\nOn each service day on which its calendar runs, a trip departs at `first` and then again every `every` minutes. Its final\ndeparture is the latest one that is not after `last`.\n\nThese are the planned departures. An update applies to all departures of its trip on the service day `day`. A departure\nwith a delay is expected that many minutes after its planned time. Drivers who are early wait at the stop, so an early\ndeparture is expected at its planned time, as is one without an update.\n\n## The board\n\nA departure is on the board if its expected time is later than `now` and at most `within` minutes after `now`. A cancelled\ndeparture has no expected time, and its planned time is used instead.\n\nThe board is in order of planned time. Departures planned for the same moment are ordered by line number, lowest first,\nthen by trip id in alphabetical order, then by service day, earliest first.\n\nOf each line, the board keeps the first `per_line` departures in this order that are not cancelled. Cancelled departures\nare all kept and don't use up any of the `per_line`.\n\n## Output\n\nA list with one entry per departure on the board, in the order of the board:\n\n    {\"line\": int, \"trip\": str, \"day\": \"YYYY-MM-DD\", \"planned\": \"HH:MM\", \"expected\": \"HH:MM\" or null}\n\n- `day` is the service day of the departure.\n- `planned` and `expected` are times of day as on a clock, from `00:00` to `23:59`.\n- `expected` is `null` for a cancelled departure.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRp5gevSyjMSiqvJTjeg",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom datetime import date, timedelta\n\nWD = [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\", \"sat\", \"sun\"]\n\n\ndef _parse_date(s):\n    y, m, d = s.split(\"-\")\n    return date(int(y), int(m), int(d))\n\n\ndef _parse_hm(s):\n    h, m = s.split(\":\")\n    return int(h) * 60 + int(m)\n\n\ndef solve(data):\n    calendars = {c[\"id\"]: c for c in data.get(\"calendars\", [])}\n    exceptions = {}\n    for e in data.get(\"exceptions\", []):\n        exceptions[(e[\"calendar\"], _parse_date(e[\"day\"]))] = e[\"runs\"]\n    holidays = set(_parse_date(h) for h in data.get(\"holidays\", []))\n    updates = {}\n    for u in data.get(\"updates\", []):\n        updates[(u[\"trip\"], _parse_date(u[\"day\"]))] = u[\"delay\"]\n\n    now_s = data[\"now\"]\n    nd, nt = now_s.split(\" \")\n    now_date = _parse_date(nd)\n    now_min = now_date.toordinal() * 1440 + _parse_hm(nt)\n    within = data[\"within\"]\n    per_line = data[\"per_line\"]\n\n    def runs(cal_id, day):\n        key = (cal_id, day)\n        if key in exceptions:\n            return exceptions[key]\n        c = calendars[cal_id]\n        if day < _parse_date(c[\"from\"]) or day > _parse_date(c[\"to\"]):\n            return False\n        if day in holidays:\n            return \"sun\" in c[\"weekdays\"]\n        return WD[day.weekday()] in c[\"weekdays\"]\n\n    # Candidate service days: from now minus 1 day (for times past midnight) to now + 1 day\n    # Absolute minute values: day.toordinal()*1440 + service minute\n    lo = now_date.toordinal() - 2\n    hi = now_date.toordinal() + 2\n    departures = []\n    for trip in data.get(\"trips\", []):\n        cal_id = trip[\"calendar\"]\n        first = _parse_hm(trip[\"first\"])\n        last = _parse_hm(trip[\"last\"])\n        every = trip[\"every\"]\n        for od in range(lo, hi + 1):\n            day = date.fromordinal(od)\n            if not runs(cal_id, day):\n                continue\n            delay = updates.get((trip[\"id\"], day), 0)\n            cancelled = (trip[\"id\"], day) in updates and updates[(trip[\"id\"], day)] is None\n            t = first\n            while t <= last:\n                planned_abs = od * 1440 + t\n                if cancelled:\n                    expected_abs = planned_abs\n                else:\n                    d = delay if delay is not None else 0\n                    expected_abs = planned_abs + max(d, 0)\n                departures.append({\n                    \"line\": trip[\"line\"],\n                    \"trip\": trip[\"id\"],\n                    \"day\": day,\n                    \"planned_abs\": planned_abs,\n                    \"expected_abs\": expected_abs,\n                    \"cancelled\": cancelled,\n                    \"planned_t\": t,\n                    \"expected_t\": (expected_abs - od * 1440),\n                })\n                t += every\n\n    # Filter for board window: expected later than now and within `within` minutes\n    cand = []\n    for dep in departures:\n        if dep[\"cancelled\"]:\n            ref = dep[\"planned_abs\"]\n        else:\n            ref = dep[\"expected_abs\"]\n        if now_min < ref <= now_min + within:\n            cand.append(dep)\n\n    cand.sort(key=lambda x: (x[\"planned_abs\"], x[\"line\"], x[\"trip\"], x[\"day\"]))\n\n    count = {}\n    result = []\n    for dep in cand:\n        line = dep[\"line\"]\n        if dep[\"cancelled\"]:\n            pass\n        else:\n            c = count.get(line, 0)\n            if c >= per_line:\n                continue\n            count[line] = c + 1\n        planned_str = \"%02d:%02d\" % (dep[\"planned_t\"] // 60 % 24, dep[\"planned_t\"] % 60)\n        if dep[\"cancelled\"]:\n            expected_str = None\n        else:\n            et = dep[\"expected_t\"]\n            expected_str = \"%02d:%02d\" % ((et // 60) % 24, et % 60)\n        result.append({\n            \"line\": line,\n            \"trip\": dep[\"trip\"],\n            \"day\": dep[\"day\"].isoformat(),\n            \"planned\": planned_str,\n            \"expected\": expected_str,\n        })\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1685,
+   "output_tokens": 1477,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}
