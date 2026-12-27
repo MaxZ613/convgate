@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T04:26:44+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Invoice run\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\nAn invoice run turns a batch of draft invoices into final amounts: discounts, a minimum charge, tax and totals.\n\n## Input\n\n    {\"customers\": [{\"id\": str, \"discount\": int}, ...],\n     \"tiers\": [{\"up_to\": int or null, \"discount\": int}, ...],\n     \"tax_rates\": {tax class: int, ...},\n     \"minimum\": {\"amount\": int, \"tax_class\": str},\n     \"invoices\": [{\"id\": str, \"customer\": str, \"issued\": \"YYYY-MM-DD\",\n                   \"lines\": [{\"product\": str, \"quantity\": int, \"unit_price\": int, \"tax_class\": str}, ...]}, ...]}\n\n- All money is in whole cents. All discounts and tax rates are in basis points: 10000 is 100 %.\n- `customers` holds each customer once. `discount` is the customer's own discount.\n- `tiers` is the volume discount table, in increasing order of `up_to`. The last tier always has `up_to` null, which means\n  it has no upper bound, and no other tier has. The table has at least one tier.\n- `invoices` may be empty. Invoice ids are unique, and `customer` is the id of a customer in `customers`.\n- An invoice has at least one line. `quantity` is never 0. A line with a negative quantity is a credit line: it takes back\n  goods from an earlier invoice. `unit_price` is 0 or more.\n- Lines of one invoice may name the same product several times, also with different prices or tax classes.\n- Every tax class named in a line or in `minimum` is a key of `tax_rates`.\n- Sizes: at most 20 customers, 6 tiers, 6 tax classes, 40 invoices and 12 lines per invoice. Quantities are from -10000 to\n  10000, prices at most 1000000, `up_to` from 1 to 10000, `minimum.amount` from 0 to 1000000, discounts from 0 to 10000\n  and tax rates from 0 to 10000. Dates are real calendar dates in the years 2000 to 2099. Ids, products and tax\n  classes are made of lowercase letters `a` to `z` and digits, with at least one character.\n\n## Line amounts\n\nA line's gross amount is `quantity * unit_price`. It is negative for a credit line.\n\n### Volume discount\n\nThe volume of a product on an invoice is the sum of `quantity` over the lines of that invoice that name the product,\ncredit lines left out. Each line that is not a credit line gets the discount of the tier its product's volume falls in, on\nits whole gross amount. A tier covers the volumes above the `up_to` of the tier before it, up to and including its own\n`up_to`.\n\nCredit lines get no volume discount.\n\n### Customer discount\n\nThe customer's own discount applies to every line, credit lines included. It is worked out on what is left of the line's\ngross amount after the volume discount.\n\n### Rounding\n\nThe volume discount and the customer discount of a line are each rounded to a whole cent as soon as they are worked out.\nBoth round to the nearest cent, and an exact half goes to the even cent.\n\nThe net amount of a line is its gross amount minus its two rounded discounts.\n\n## Minimum charge\n\nThe subtotal of an invoice is the sum of the net amounts of its lines. If it is below `minimum.amount`, the invoice gets a\ntop-up equal to the difference. The top-up is a net amount in the tax class `minimum.tax_class`, and no discount applies to\nit. In all other cases the top-up is 0.\n\nAn invoice that has only credit lines gets no top-up.\n\n## Tax\n\nTax is worked out per invoice and tax class. The taxable amount of a class is the sum of the net amounts of the invoice's\nlines in that class, plus the top-up if it belongs to that class. It may be negative, and so may the tax.\n\nThe tax of a class is its taxable amount times its rate, rounded once to the nearest cent. An exact half goes away from\nzero, for negative amounts as well.\n\n## Output\n\nA list with one object per invoice:\n\n    {\"id\": str, \"top_up\": int, \"net\": int, \"taxes\": [[tax class, tax], ...], \"total\": int}\n\n- `net` is the subtotal plus the top-up.\n- `taxes` has one pair for each tax class that has at least one line on the invoice, and one for `minimum.tax_class` if the\n  top-up is above 0. A class appears once, also when its tax is 0. The pairs are in alphabetical order of the tax class,\n  digits before letters.\n- `total` is `net` plus all the taxes.\n\nThe invoices are grouped by customer, in the order of `customers`. A customer's invoices are listed by `issued`, newest\nfirst, and invoices issued on the same day keep the order they have in the input.\n\nAll amounts are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRbbDDEyfHNftf1JQihf",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom decimal import Decimal, ROUND_HALF_EVEN, ROUND_HALF_UP\nfrom datetime import date\n\n\ndef _round_half_even_div(num, den):\n    # num/den rounded to nearest integer, exact half to even\n    q = Decimal(num) / Decimal(den)\n    return int(q.quantize(Decimal(1), rounding=ROUND_HALF_EVEN))\n\n\ndef _round_half_away(num, den):\n    # num/den rounded to nearest integer, exact half away from zero\n    q = Decimal(num) / Decimal(den)\n    return int(q.quantize(Decimal(1), rounding=ROUND_HALF_UP)) if q >= 0 else -int(\n        (-q).quantize(Decimal(1), rounding=ROUND_HALF_UP)\n    )\n\n\ndef _tier_discount(tiers, volume):\n    # tiers in increasing up_to order, last has up_to None\n    lower = 0  # exclusive lower bound\n    for t in tiers:\n        up = t[\"up_to\"]\n        if up is None or volume <= up:\n            return t[\"discount\"]\n        lower = up\n    return 0\n\n\ndef solve(data):\n    customers = data[\"customers\"]\n    tiers = data[\"tiers\"]\n    tax_rates = data[\"tax_rates\"]\n    minimum = data[\"minimum\"]\n    invoices = data[\"invoices\"]\n\n    cust_discount = {c[\"id\"]: c[\"discount\"] for c in customers}\n    cust_order = [c[\"id\"] for c in customers]\n\n    results_by_invoice = {}\n    invoice_meta = {}\n\n    for inv in invoices:\n        lines = inv[\"lines\"]\n        # volume per product, credit lines excluded\n        volume = {}\n        for ln in lines:\n            if ln[\"quantity\"] > 0:\n                volume[ln[\"product\"]] = volume.get(ln[\"product\"], 0) + ln[\"quantity\"]\n\n        net_lines = []  # (tax_class, net)\n        subtotal = 0\n        for ln in lines:\n            q = ln[\"quantity\"]\n            p = ln[\"unit_price\"]\n            gross = q * p\n            if q > 0:\n                vd_rate = _tier_discount(tiers, volume[ln[\"product\"]])\n                vol_disc = _round_half_even_div(gross * vd_rate, 10000)\n            else:\n                vol_disc = 0\n            after_vol = gross - vol_disc\n            cd_rate = cust_discount[inv[\"customer\"]]\n            cust_disc = _round_half_even_div(after_vol * cd_rate, 10000)\n            net = gross - vol_disc - cust_disc\n            net_lines.append((ln[\"tax_class\"], net))\n            subtotal += net\n\n        has_positive = any(ln[\"quantity\"] > 0 for ln in lines)\n        top_up = 0\n        if has_positive and subtotal < minimum[\"amount\"]:\n            top_up = minimum[\"amount\"] - subtotal\n\n        net_total = subtotal + top_up\n\n        taxable = {}\n        present = set()\n        for tc, net in net_lines:\n            present.add(tc)\n            taxable[tc] = taxable.get(tc, 0) + net\n        if top_up > 0:\n            present.add(minimum[\"tax_class\"])\n            taxable[minimum[\"tax_class\"]] = taxable.get(minimum[\"tax_class\"], 0) + top_up\n\n        taxes = []\n        tax_sum = 0\n        for tc in sorted(present):\n            amt = taxable.get(tc, 0)\n            tax = _round_half_away(amt * tax_rates[tc], 10000)\n            taxes.append([tc, tax])\n            tax_sum += tax\n\n        total = net_total + tax_sum\n        results_by_invoice[inv[\"id\"]] = {\n            \"id\": inv[\"id\"],\n            \"top_up\": int(top_up),\n            \"net\": int(net_total),\n            \"taxes\": taxes,\n            \"total\": int(total),\n        }\n        invoice_meta[inv[\"id\"]] = (inv[\"customer\"], inv[\"issued\"])\n\n    output = []\n    for cid in cust_order:\n        mine = [iid for iid, (cust, _) in invoice_meta.items() if cust == cid]\n        # newest first; stable sort keeps input order for same-day invoices\n        mine.sort(key=lambda iid: date.fromisoformat(invoice_meta[iid][1]), reverse=True)\n        for iid in mine:\n            output.append(results_by_invoice[iid])\n    return output\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1709,
+   "output_tokens": 1482,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

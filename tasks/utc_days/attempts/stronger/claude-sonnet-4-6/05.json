@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-27T04:38:37+00:00",
+ "request": {
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Totals per UTC day\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\"}\n\n- `at` is `YYYY-MM-DDTHH:MM:SS` followed by `Z` or by an offset, `+HH:MM` or `-HH:MM`. The time runs from `00:00:00` to\n  `23:59:59`.\n- The date and time in `at` are local time, which is UTC plus the offset. `Z`, `+00:00` and `-00:00` all mean an offset\n  of zero.\n- `+HH:MM` is an offset of HH hours and MM minutes, and `-HH:MM` is minus that. An offset is at most 14 hours in either\n  direction, and its minutes run from 00 to 59.\n- `events` is in no particular order and may be empty.\n- `first_day` is never after `last_day`.\n- `value` may be negative.\n- Dates are in the Gregorian calendar, and every date in the input is from 1900-01-01 to 2100-12-31.\n- Sizes: at most 100 events, at most 400 days in the output, and every value and every sum is below 2^53 in size.\n\n## Output\n\nA list of pairs `[day, total]`, one for every calendar day from `first_day` to `last_day`, both included, in date order.\n`day` is written `YYYY-MM-DD`. `total` is the sum of `value` over all events on that day.\n\n- An event belongs to its calendar day in UTC, and `first_day` and `last_day` are days in UTC.\n- A day with no events is listed with total 0.\n- Events on other days are ignored.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRcVTPj6mo9ouDJBAHYj",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\ndef solve(data):\n    from datetime import datetime, timezone, timedelta\n    \n    events = data[\"events\"]\n    first_day = data[\"first_day\"]\n    last_day = data[\"last_day\"]\n    \n    # Parse first_day and last_day\n    from datetime import date\n    \n    def parse_date(s):\n        y, m, d = s.split('-')\n        return date(int(y), int(m), int(d))\n    \n    fd = parse_date(first_day)\n    ld = parse_date(last_day)\n    \n    # Build dict of day -> total\n    totals = {}\n    cur = fd\n    while cur <= ld:\n        totals[cur.isoformat()] = 0\n        cur += timedelta(days=1)\n    \n    # Parse each event's UTC day\n    for event in events:\n        at = event[\"at\"]\n        value = event[\"value\"]\n        \n        # Parse the datetime string\n        # Format: YYYY-MM-DDTHH:MM:SS followed by Z or +HH:MM or -HH:MM\n        if at.endswith('Z'):\n            dt_str = at[:-1]\n            offset_minutes = 0\n        else:\n            # Find the offset: last +/- that's not part of the date/time\n            # The offset starts after the seconds part (position 19)\n            dt_str = at[:19]\n            offset_str = at[19:]\n            sign = 1 if offset_str[0] == '+' else -1\n            oh, om = offset_str[1:].split(':')\n            offset_minutes = sign * (int(oh) * 60 + int(om))\n        \n        # Parse local datetime\n        year = int(dt_str[0:4])\n        month = int(dt_str[5:7])\n        day = int(dt_str[8:10])\n        hour = int(dt_str[11:13])\n        minute = int(dt_str[14:16])\n        second = int(dt_str[17:19])\n        \n        # Convert to UTC\n        # UTC = local - offset\n        local_dt = datetime(year, month, day, hour, minute, second)\n        utc_dt = local_dt - timedelta(minutes=offset_minutes)\n        \n        utc_day = utc_dt.date().isoformat()\n        \n        if utc_day in totals:\n            totals[utc_day] += value\n    \n    # Build result list in order\n    result = []\n    cur = fd\n    while cur <= ld:\n        key = cur.isoformat()\n        result.append([key, totals[key]])\n        cur += timedelta(days=1)\n    \n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-4-6",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 594,
+   "output_tokens": 684,
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T04:38:41+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Version pick\n\nThe updater of a package manager looks at the releases of one package and picks the one to install. Version numbers follow\nthe package manager's own scheme, described here in full.\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"releases\": [{\"version\": str, \"build\": int, \"released\": \"YYYY-MM-DD\", \"withdrawn\": bool}, ...],\n     \"limits\": [{\"kind\": \"from\" or \"below\" or \"upto\" or \"not\", \"version\": str}, ...],\n     \"current\": str or null, \"today\": \"YYYY-MM-DD\", \"wait\": int}\n\n| Field | Meaning |\n|---|---|\n| `build` | the build number of the release |\n| `released` | the day the release came out; never after `today` |\n| `withdrawn` | `true` if the maker has withdrawn the release |\n| `limits` | what the user asks of the version |\n| `current` | the version that is installed, or `null` if there is none |\n| `wait` | how many days a release has to wait before it is offered |\n\n`releases` and `limits` are in no particular order and may be empty. A kind of limit may occur several times. `current`\nneed not be among the releases. Equal versions, as defined below, never have the same `build`.\n\nSizes: at most 100 releases and 10 limits, `build` from 1 to 10000, `wait` from 0 to 365. Days are real calendar dates in\nthe years 2000 to 2099.\n\n## Versions\n\nA version is a number, which may be followed by `-` and a stage: `3`, `2.10`, `1.4.0.2`, `2.0-rc`, `2.0-beta3`.\n\nThe number has 1 to 4 parts separated by dots. Each part is a whole number from 0 to 999 without leading zeros. Parts that\nare not written count as 0.\n\nThe stage is `preview`, `beta`, `rc` or `fix`, which may be followed directly by a counter from 1 to 99 without leading\nzeros. A stage without a counter has the counter 1.\n\nVersions are ordered by their number, part by part from the left, each part compared as a whole number. Versions with the\nsame number are ordered by stage: `preview` is lowest, then `beta`, then `rc`, then a version without a stage, then `fix`.\nVersions with the same number and stage are ordered by the counter.\n\nTwo versions are equal if neither is lower than the other, however they are written.\n\nA version with the stage `preview`, `beta` or `rc` is unfinished. All others are finished.\n\n## Limits\n\nA release has to meet all limits. With `V` for the version of the limit:\n\n- `from`: the release is `V` or higher.\n- `below`: the release is lower than `V`. If `V` has no stage, unfinished versions with the same number as `V` don't meet the\n  limit either.\n- `upto`: the release's number, cut to as many parts as are written in `V`, is `V` or lower. The parts cut off and the stage\n  of the release don't matter. `V` never has a stage here.\n- `not`: the release is not equal to `V`.\n\n## Releases on offer\n\nA release is on offer if it meets all limits and none of the following rules it out:\n\n- An unfinished release is ruled out, unless one of the `from` limits has an unfinished version with the same\n  number as the release.\n- A withdrawn release is ruled out, unless its version is equal to `current`.\n- A release is ruled out until more than `wait` days have passed from `released` to `today`. Releases with the\n  stage `fix` don't have to wait.\n\n## The pick\n\nThe pick is made among the releases on offer whose version is not lower than `current`. If `current` is `null`, all\nreleases on offer take part.\n\nThe first part of a version's number is its line. If `current` is not `null`, the pick comes from the lowest line that has a\nrelease taking part. If `current` is `null`, it comes from the highest such line.\n\nWithin that line, the highest version is picked. Of releases with equal versions, the one with the highest `build` is picked.\n\n## Output\n\n    {\"offered\": [{\"version\": str, \"build\": int}, ...], \"pick\": {\"version\": str, \"build\": int} or null}\n\n- `offered` lists all releases on offer, those lower than `current` included, highest version first. Releases with equal\n  versions are listed by `build`, lowest first.\n- `pick` is `null` if no release takes part.\n- `version` is written as in `releases`.\n\nObjects have exactly the keys shown. Numbers are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRcVzJ6HCon42fpbwamW",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nimport re\nfrom datetime import date\n\n_STAGE_RANK = {\"preview\": 0, \"beta\": 1, \"rc\": 2, \"\": 3, \"fix\": 4}\n_VER_RE = re.compile(r\"^(\\d+(?:\\.\\d+){0,3})(?:-(preview|beta|rc|fix)(\\d{0,2}))?$\")\n\n\ndef _parse(s):\n    m = _VER_RE.match(s)\n    if not m:\n        raise ValueError(\"bad version: \" + s)\n    nums = [int(p) for p in m.group(1).split(\".\")]\n    while len(nums) < 4:\n        nums.append(0)\n    stage = m.group(2) or \"\"\n    if stage == \"\":\n        counter = 0\n    else:\n        counter = int(m.group(3)) if m.group(3) else 1\n    key = (tuple(nums), _STAGE_RANK[stage], counter)\n    unfinished = stage in (\"preview\", \"beta\", \"rc\")\n    return key, unfinished, tuple(nums), len(m.group(1).split(\".\"))\n\n\nclass _V:\n    __slots__ = (\"key\", \"unfinished\", \"nums\", \"nparts\", \"raw\")\n\n    def __init__(self, s):\n        self.raw = s\n        self.key, self.unfinished, self.nums, self.nparts = _parse(s)\n\n\ndef _cmp(a, b):\n    if a.key < b.key:\n        return -1\n    if a.key > b.key:\n        return 1\n    return 0\n\n\ndef solve(data):\n    releases = data.get(\"releases\", [])\n    limits = data.get(\"limits\", [])\n    current_s = data.get(\"current\")\n    today = date.fromisoformat(data[\"today\"])\n    wait = data.get(\"wait\", 0)\n\n    cur = _V(current_s) if current_s is not None else None\n\n    lim = []\n    for L in limits:\n        lim.append((L[\"kind\"], _V(L[\"version\"])))\n\n    from_limits = [v for k, v in lim if k == \"from\"]\n\n    offered = []\n    for r in releases:\n        v = _V(r[\"version\"])\n        build = r[\"build\"]\n        ok = True\n        for kind, lv in lim:\n            c = _cmp(v, lv)\n            if kind == \"from\":\n                if c < 0:\n                    ok = False\n            elif kind == \"below\":\n                if c >= 0:\n                    ok = False\n                elif lv.key[1] == 3 and lv.key[2] == 0:\n                    # V has no stage: unfinished versions with same number not allowed\n                    if v.unfinished and v.nums == lv.nums:\n                        ok = False\n            elif kind == \"upto\":\n                n = lv.nparts\n                if v.nums[:n] > lv.nums[:n]:\n                    ok = False\n            elif kind == \"not\":\n                if c == 0:\n                    ok = False\n            if not ok:\n                break\n        if not ok:\n            continue\n\n        if v.unfinished:\n            allowed = any(\n                fv.unfinished and fv.nums == v.nums and fv.key[1] == v.key[1] or\n                (fv.unfinished and fv.nums == v.nums)\n                for fv in from_limits\n            )\n            if not allowed:\n                continue\n\n        if r[\"withdrawn\"]:\n            if cur is None or _cmp(v, cur) != 0:\n                continue\n\n        stage = v.key[1]\n        if stage != _STAGE_RANK[\"fix\"]:\n            rel = date.fromisoformat(r[\"released\"])\n            if (today - rel).days <= wait:\n                continue\n\n        offered.append((v, build))\n\n    offered.sort(key=lambda t: (t[0].key, t[1]), reverse=True)\n\n    # ascending sort for build tie-break within equal versions: lowest build first\n    offered_sorted = sorted(offered, key=lambda t: t[0].key, reverse=True)\n    # rebuild with equal versions ordered by build ascending\n    groups = {}\n    order = []\n    for v, b in offered_sorted:\n        if v.key not in groups:\n            groups[v.key] = []\n            order.append(v.key)\n        groups[v.key].append((v, b))\n    final = []\n    for k in order:\n        grp = sorted(groups[k], key=lambda t: t[1])\n        final.extend(grp)\n\n    out_offered = [{\"version\": v.raw, \"build\": b} for v, b in final]\n\n    takers = []\n    for v, b in final:\n        if cur is None or _cmp(v, cur) >= 0:\n            takers.append((v, b))\n\n    pick = None\n    if takers:\n        lines = {}\n        for v, b in takers:\n            lines.setdefault(v.nums[0], []).append((v, b))\n        if cur is not None:\n            line = min(lines.keys())\n        else:\n            line = max(lines.keys())\n        cands = lines[line]\n        best = None\n        for v, b in cands:\n            if best is None:\n                best = (v, b)\n            else:\n                c = _cmp(v, best[0])\n                if c > 0 or (c == 0 and b > best[1]):\n                    best = (v, b)\n        pick = {\"version\": best[0].raw, \"build\": best[1]}\n\n    return {\"offered\": out_offered, \"pick\": pick}\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1556,
+   "output_tokens": 1696,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

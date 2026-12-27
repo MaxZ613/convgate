@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T04:18:32+00:00",
+ "request": {
+  "model": "claude-haiku-5-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Weekly cohorts and their retention\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\nThe function builds the retention report of an app: users are grouped into cohorts by the week they started, and for each\ncohort the report says how many of its users came back on given days.\n\n## Input\n\n    {\"observed_until\": str,\n     \"activity_types\": [str, ...], \"closing_types\": [str, ...],\n     \"days\": [int, ...],\n     \"users\": [{\"id\": str, \"utc_offset\": str}, ...],\n     \"events\": [{\"user\": str, \"type\": str, \"at\": str}, ...]}\n\n- `observed_until` and `at` are times written `YYYY-MM-DDTHH:MM:SS` followed by an offset, `+HH:MM` or `-HH:MM`. The UTC\n  time is the time written minus the offset. The offset is that of the machine that wrote the time, and it may differ from\n  one event of a user to the next.\n- `utc_offset` is the user's own offset from UTC, written `+HH:MM` or `-HH:MM`. It never changes.\n- `events` is in no particular order and may be empty. Each event belongs to a user in `users`, whose ids are all different.\n  A user may have no events.\n- `activity_types` and `closing_types` have no type in common, and no repeats. Either may be empty. An event's type may be\n  in neither of them.\n- `days` holds different numbers in increasing order.\n- Several events may be equal in every field, and each one counts as an event of its own.\n- Sizes: at most 200 users and 1000 events, 1 to 20 entries in `days`, each from 0 to 100, and at most 10 types in each list.\n  The times in one input, `observed_until` among them, are at most 400 days apart. All times written are real ones in the\n  years 2001 to 2098, with a time of day from `00:00:00` to `23:59:59`, and offsets are from `-12:00` to `+14:00`.\n\n## Observation\n\nA user is observed until `observed_until`, or until the user's earliest event with a type in `closing_types` if that is\nearlier. This moment is the end of the user's observation. Events at the end of observation or after it are ignored.\n\n## Activity\n\nThe user's activity consists of the events that are not ignored and have a type in `activity_types`. Events of all other types\nare not activity.\n\nThe earliest activity event is the user's start. If several activity events share the earliest time, one of them is the start\nand the others are not. Every activity event except the start is a return.\n\nA user without activity is in no cohort and appears nowhere in the report.\n\n## Cohorts\n\nA user's cohort is the calendar week that holds the user's start, on a calendar in the user's own offset. Weeks run from\nSunday to Saturday, and a cohort is named by the date of its Sunday.\n\n## Day N\n\nDay N of a user is a period of exactly 24 hours that begins N times 24 hours after the time of the user's start. The moment\nit begins is part of it and the moment it ends is not. Day 0 begins at the start itself.\n\nA user is observed on day N if the whole of day N lies before the end of the user's observation; a day that ends at the very\nmoment observation ends still does. The user is retained on day N if the user is observed on day N and has at least one\nreturn in it.\n\n## Output\n\nA list of cohorts in date order. It runs from the earliest cohort that has a user to the latest one, and includes every week\nbetween them, also those without users. If no user is in a cohort, the list is empty. Each entry is\n\n    {\"week\": \"YYYY-MM-DD\", \"users\": int,\n     \"retention\": [{\"day\": int, \"observed\": int, \"retained\": int, \"rate\": int or null}, ...]}\n\n- `week` is the Sunday that names the cohort.\n- `users` is the number of users in the cohort, however long they were observed.\n- `retention` has one entry for each number in `days`, in the same order. `day` is that number.\n- `observed` is the number of the cohort's users who are observed on that day, and `retained` the number who are retained\n  on it.\n- `rate` is `retained` divided by `observed` in basis points, which are hundredths of a percent, rounded down to a whole\n  number. It is `null` if `observed` is 0.\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRaxvCoMGzEChipEmzLz",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom datetime import datetime, timedelta, timezone\n\n\ndef _parse_dt(s):\n    # \"YYYY-MM-DDTHH:MM:SS+HH:MM\" -> aware datetime\n    return datetime.fromisoformat(s)\n\n\ndef _parse_offset(s):\n    sign = 1 if s[0] == \"+\" else -1\n    hh, mm = s[1:].split(\":\")\n    return timezone(sign * timedelta(hours=int(hh), minutes=int(mm)))\n\n\ndef solve(data):\n    observed_until = _parse_dt(data[\"observed_until\"])\n    activity_types = set(data.get(\"activity_types\", []))\n    closing_types = set(data.get(\"closing_types\", []))\n    days = list(data.get(\"days\", []))\n    users = data.get(\"users\", [])\n    events = data.get(\"events\", [])\n\n    # Group events per user\n    per_user = {u[\"id\"]: [] for u in users}\n    for ev in events:\n        if ev[\"user\"] in per_user:\n            per_user[ev[\"user\"]].append(ev)\n\n    # Compute per-user info\n    user_info = {}\n    for u in users:\n        uid = u[\"id\"]\n        tz_user = _parse_offset(u[\"utc_offset\"])\n        evs = per_user[uid]\n        parsed = [(_parse_dt(e[\"at\"]).astimezone(timezone.utc), e[\"type\"]) for e in evs]\n\n        # Closing: earliest closing-type event (UTC)\n        end = observed_until.astimezone(timezone.utc)\n        closing_times = [t for t, ty in parsed if ty in closing_types]\n        if closing_times:\n            c = min(closing_times)\n            if c < end:\n                end = c\n\n        # Activity events strictly before end\n        acts = sorted(t for t, ty in parsed if ty in activity_types and t < end)\n        if not acts:\n            continue\n        start = acts[0]\n        returns = acts[1:]  # every activity event except the start (ties handled by index)\n        user_info[uid] = {\n            \"tz\": tz_user,\n            \"start\": start,\n            \"end\": end,\n            \"returns\": returns,\n        }\n\n    # Build cohort buckets\n    def week_sunday(local_dt):\n        # local_dt is aware in user's tz; date of Sunday starting the week\n        d = local_dt.date()\n        # Python weekday(): Monday=0 ... Sunday=6\n        offset_to_sunday = (d.weekday() + 1) % 7\n        return d - timedelta(days=offset_to_sunday)\n\n    cohort_users = {}\n    for uid, info in user_info.items():\n        local_start = info[\"start\"].astimezone(info[\"tz\"])\n        wk = week_sunday(local_start)\n        cohort_users.setdefault(wk, []).append(uid)\n\n    if not cohort_users:\n        return []\n\n    first = min(cohort_users)\n    last = max(cohort_users)\n\n    out = []\n    wk = first\n    while wk <= last:\n        uids = cohort_users.get(wk, [])\n        retention = []\n        # Precompute per-user data for this cohort\n        stats = {d: [0, 0] for d in days}  # [observed, retained]\n        for uid in uids:\n            info = user_info[uid]\n            start = info[\"start\"]\n            end = info[\"end\"]\n            returns = info[\"returns\"]\n            for d in days:\n                day_begin = start + timedelta(hours=24 * d)\n                day_end = day_begin + timedelta(hours=24)\n                if day_end <= end:\n                    stats[d][0] += 1\n                    if any(day_begin <= r < day_end for r in returns):\n                        stats[d][1] += 1\n        for d in days:\n            obs, ret = stats[d]\n            rate = (ret * 10000) // obs if obs > 0 else None\n            retention.append({\"day\": d, \"observed\": obs, \"retained\": ret, \"rate\": rate})\n        out.append({\n            \"week\": wk.isoformat(),\n            \"users\": len(uids),\n            \"retention\": retention,\n        })\n        wk = wk + timedelta(days=7)\n    return out\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1471,
+   "output_tokens": 1339,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}

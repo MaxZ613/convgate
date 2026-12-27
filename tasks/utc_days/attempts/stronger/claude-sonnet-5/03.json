@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-27T04:30:01+00:00",
+ "request": {
+  "model": "claude-sonnet-5",
+  "max_tokens": 16000,
+  "messages": [
+   {
+    "role": "user",
+    "content": "# Totals per UTC day\n\nWrite a Python function `solve(data)`. `data` is a decoded JSON object and the return value must be a JSON value.\n\nUse Python 3.13 and its standard library only. `solve` is called many times in one process, and each call must be\nindependent of the others. A call may take at most 5 seconds. The process has 512 MB of memory and can't write\nfiles.\n\n## Input\n\n    {\"events\": [{\"at\": str, \"value\": int}, ...],\n     \"first_day\": \"YYYY-MM-DD\", \"last_day\": \"YYYY-MM-DD\"}\n\n- `at` is `YYYY-MM-DDTHH:MM:SS` followed by `Z` or by an offset, `+HH:MM` or `-HH:MM`. The time runs from `00:00:00` to\n  `23:59:59`.\n- The date and time in `at` are local time, which is UTC plus the offset. `Z`, `+00:00` and `-00:00` all mean an offset\n  of zero.\n- `+HH:MM` is an offset of HH hours and MM minutes, and `-HH:MM` is minus that. An offset is at most 14 hours in either\n  direction, and its minutes run from 00 to 59.\n- `events` is in no particular order and may be empty.\n- `first_day` is never after `last_day`.\n- `value` may be negative.\n- Dates are in the Gregorian calendar, and every date in the input is from 1900-01-01 to 2100-12-31.\n- Sizes: at most 100 events, at most 400 days in the output, and every value and every sum is below 2^53 in size.\n\n## Output\n\nA list of pairs `[day, total]`, one for every calendar day from `first_day` to `last_day`, both included, in date order.\n`day` is written `YYYY-MM-DD`. `total` is the sum of `value` over all events on that day.\n\n- An event belongs to its calendar day in UTC, and `first_day` and `last_day` are days in UTC.\n- A day with no events is listed with total 0.\n- Events on other days are ignored.\n\nTotals are integers (`1`, not `1.0`).\n\nReply with the complete solution in one Python code block. It must define `solve`."
+   }
+  ],
+  "thinking": {
+   "type": "disabled"
+  },
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "reply": {
+  "id": "msg_011CiRbqgZRzLTgm1PQQSNkZ",
+  "container": null,
+  "content": [
+   {
+    "text": "```python\nfrom datetime import datetime, timedelta, timezone\n\ndef solve(data):\n    events = data[\"events\"]\n    first_day = data[\"first_day\"]\n    last_day = data[\"last_day\"]\n\n    def parse_date(s):\n        y, m, d = map(int, s.split(\"-\"))\n        return datetime(y, m, d, tzinfo=timezone.utc)\n\n    first_dt = parse_date(first_day)\n    last_dt = parse_date(last_day)\n\n    totals = {}\n    cur = first_dt\n    while cur <= last_dt:\n        totals[cur.strftime(\"%Y-%m-%d\")] = 0\n        cur += timedelta(days=1)\n\n    for event in events:\n        at = event[\"at\"]\n        value = event[\"value\"]\n\n        if at.endswith(\"Z\"):\n            offset_sign = 1\n            offset_hours = 0\n            offset_minutes = 0\n            main_part = at[:-1]\n        else:\n            sign_char = at[-6]\n            offset_sign = 1 if sign_char == \"+\" else -1\n            offset_hours = int(at[-5:-3])\n            offset_minutes = int(at[-2:])\n            main_part = at[:-6]\n\n        year = int(main_part[0:4])\n        month = int(main_part[5:7])\n        day = int(main_part[8:10])\n        hour = int(main_part[11:13])\n        minute = int(main_part[14:16])\n        second = int(main_part[17:19])\n\n        local_dt = datetime(year, month, day, hour, minute, second, tzinfo=timezone.utc)\n        offset = timedelta(hours=offset_hours, minutes=offset_minutes) * offset_sign\n        utc_dt = local_dt - offset\n\n        day_key = utc_dt.strftime(\"%Y-%m-%d\")\n        if day_key in totals:\n            totals[day_key] += value\n\n    result = []\n    cur = first_dt\n    while cur <= last_dt:\n        key = cur.strftime(\"%Y-%m-%d\")\n        result.append([key, totals[key]])\n        cur += timedelta(days=1)\n\n    return result\n```",
+    "type": "text"
+   }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 714,
+   "output_tokens": 689,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ }
+}
