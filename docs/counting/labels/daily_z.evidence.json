@@ -1,0 +1,30 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "d7cf820a4b46117a9f615019e8a13052a3d735ef39e414be5adf65433a407447",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "earlier_days_fill_empty_ones",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "563a507b3ffbda51d401aaae53e3659bdda2ea941e79e023f0bb9d313093c831",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "earlier_days_fill_empty_ones",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

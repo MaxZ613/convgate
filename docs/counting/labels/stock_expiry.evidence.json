@@ -1,0 +1,112 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "49f6b4b7ce203044743f38e641683a7989ad9d6aeb49c0b036b3635ae717620b",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "orders_after_count_handled",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "f9ae924b27625044b76b16839dd459cbffc28e8ab66beff784d38de98968acae",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "orders_after_count_handled",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "966871c455035777fd8a3a7df979a6a2f61abca7df383d09774105e252e970a7",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "orders_after_count_handled",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3a5b2888095af838df1c11e38ba3cdeaa800747d64e8853c4b98463ec74916f3",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "orders_after_count_handled",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "801db9a886ebb813892650d90093ec4da5cf2d8c5305ad484fe1518c66cb3dda",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "orders_after_count_handled",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2a2f386663af61ca36645c552d2b9efaf2509002948e435212384b7758b1387f",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "turned_down_order_takes_stock",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "1ac5990bf3b18f6d1ab1bfdc021f81e879d4c673d1aa8f1c3eeed7919150ff7a",
+  "mistakes": [
+   {
+    "alone": 171,
+    "breaks": 0,
+    "bug": "needs_missing_library",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "fewest_left_ignored_without_expiry",
+    "only": 2
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "batches_not_yet_received_counted",
+    "only": 27
+   }
+  ],
+  "not_run": 0
+ }
+}

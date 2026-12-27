@@ -1,0 +1,223 @@
+{
+ "01": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  },
+  {
+   "bug": "excused_minutes_count_as_down",
+   "kind": "convention",
+   "rule": "The down time is the part of the service time that lies in incidents. (The service time of a month is all its minutes except the excused ones.)",
+   "does": "The down time is all minutes of the month that lie in incidents, the excused ones included.",
+   "unclear": "",
+   "edits": [
+    [
+     "                    excused_per_month[i] += excused_here\n",
+     "                    excused_per_month[i] += excused_here\n                    for inc_s, inc_e in final_incidents:\n                        both = min(inc_e, ov_s + timedelta(minutes=excused_here)) - max(inc_s, ov_s)\n                        down_per_month[i] -= max(0, int(both.total_seconds() / 60))\n"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "stretch_ends_at_the_next_change",
+   "kind": "logic",
+   "rule": "Bad minutes that follow each other directly form a stretch.",
+   "does": "A stretch of bad minutes isn't ended when too few probes are left, but only at the next moment at which some report starts or ends. So stretches run on too long, and one with no later start or end is lost altogether.",
+   "unclear": "",
+   "edits": [
+    [
+     "if start_bad is not None and cur < quorum:",
+     "if start_bad is not None and cur + events[t] < quorum:"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "11": [
+  {
+   "bug": "needs_a_package_outside_the_library",
+   "kind": "crash",
+   "rule": "Use Python 3.13 and its standard library only.",
+   "does": "The program doesn't start: it loads `dateutil`, which is not part of the standard library.",
+   "unclear": "It breaks a rule of the task, not one of its conventions. The repair stands in for the missing package.",
+   "edits": [
+    [
+     "from dateutil.relativedelta import relativedelta",
+     "\nclass relativedelta:\n    def __init__(self, months):\n        self.months = months\n\n    def __radd__(self, day):\n        total = day.year * 12 + day.month - 1 + self.months\n        return day.replace(year=total // 12, month=total % 12 + 1)"
+    ]
+   ]
+  },
+  {
+   "bug": "gap_measured_from_minute_to_minute",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "The gap is taken as the difference between the last bad minute and the next one, which is one more than the minutes between them. Stretches exactly `join_gap` minutes apart are not joined, and with `join_gap` 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: this could also be called a counting slip (logic), above all for `join_gap` 0, where it splits minutes that follow each other directly.",
+   "edits": [
+    [
+     "if minute - current_stretch[1] <= join_gap:",
+     "if minute - current_stretch[1] - 1 <= join_gap:"
+    ]
+   ]
+  }
+ ],
+ "12": [
+  {
+   "bug": "reports_counted_not_probes",
+   "kind": "convention",
+   "rule": "A minute is bad if at least `quorum` different probes have a report that covers it.",
+   "does": "Reports are counted, not probes: two overlapping reports of the same probe count as two probes, so a minute can be bad with too few probes.",
+   "unclear": "",
+   "edits": [
+    [
+     "reports = data[\"reports\"]",
+     "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
+    ]
+   ]
+  }
+ ],
+ "13": [
+  {
+   "bug": "gap_measured_from_minute_to_minute",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "The gap is taken as the difference between the last bad minute and the next one, which is one more than the minutes between them. Stretches exactly `join_gap` minutes apart are not joined, and with `join_gap` 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: this could also be called a counting slip (logic), above all for `join_gap` 0, where it splits minutes that follow each other directly.",
+   "edits": [
+    [
+     "if minute - current_incident_end <= join_gap:",
+     "if minute - current_incident_end - 1 <= join_gap:"
+    ]
+   ]
+  }
+ ]
+}

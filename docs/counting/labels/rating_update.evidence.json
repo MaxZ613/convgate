@@ -1,0 +1,130 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ae8271e4950deb84b804a0cab873574e416996f36bd9cff3b0d2ff107bf25784",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 4,
+    "bug": "decay_grows_each_period",
+    "only": 55
+   },
+   {
+    "alone": 24,
+    "breaks": 0,
+    "bug": "floor_raises_low_ratings",
+    "only": 66
+   },
+   {
+    "alone": 92,
+    "breaks": 8,
+    "bug": "absence_counted_one_short",
+    "only": 170
+   },
+   {
+    "alone": 6,
+    "breaks": 4,
+    "bug": "first_absence_restarted",
+    "only": 37
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "7da09a0a11f514d3b7ddf49008f01cf25e28f0356913a4af1e76dd34feaa2e1a",
+  "mistakes": [
+   {
+    "alone": 26,
+    "breaks": 0,
+    "bug": "decay_grows_each_period",
+    "only": 45
+   },
+   {
+    "alone": 38,
+    "breaks": 0,
+    "bug": "floor_raises_low_ratings",
+    "only": 62
+   },
+   {
+    "alone": 108,
+    "breaks": 0,
+    "bug": "draw_worth_as_a_loss",
+    "only": 125
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "4299401870663bea3c922d6e0d2543f15886ce7f5e2478f89a52a7f68cb0eca5",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "draw_worth_as_a_loss",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "9abcd630417d4e72b1608d2f2a78b9bc316118e66fc67c308be8dadb40fd1da9",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "top_player_by_rating_not_peak",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "3bcc948639617036c932d0503e60c2e8cc1515443d41a89433f708b80db90f23",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "top_player_by_rating_not_peak",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "256884d115b28015c5d460468dc384c240390ba6d12b95dc9e564114724eca4d",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "collected_games_not_reported",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "85aa591bfa935f759a16706be976e79dd2485c66ebae8f241c96077c11de78ad",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "top_player_by_rating_not_peak",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

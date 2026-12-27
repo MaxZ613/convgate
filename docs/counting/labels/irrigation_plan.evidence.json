@@ -1,0 +1,274 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "4986754de7fc1f760b38d1bc01d7e7c682695bc33dce4b23b2cab04f684272b0",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "due_day_deleted_after_watering",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "2c9527673ce7a39a9dad8e97e31ccbe12a069dbcf87d8a91bd4c980430ba2918",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "e93033a0eaa90654eb500396c3f94f3461c686be824cd55c3e7f86414864afba",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "19e2036d278effacac8331e7d7cf126f40a4bf77acac48698f0bfde6abb73b3d",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "due_since_stays_first_due",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "66bbe8bb6d7dac335d5114841bc5fe89a7241f422f089217cb6f47103a870172",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8c77e00749394d3252f71658835f3184267940d517e584ef35a73fe420332f3f",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "due_since_stays_first_due",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "5a2c4eeff2866aeebe5a11659f7e959198c39d073ac8e28f31e3b14565a5436b",
+  "mistakes": [
+   {
+    "alone": 12,
+    "breaks": 0,
+    "bug": "delay_counts_off_days",
+    "only": 24
+   },
+   {
+    "alone": 8,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 16
+   },
+   {
+    "alone": 39,
+    "breaks": 0,
+    "bug": "skip_does_not_restart_rain_sum",
+    "only": 74
+   },
+   {
+    "alone": 99,
+    "breaks": 0,
+    "bug": "starts_after_previous_run_ends",
+    "only": 133
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "87615811e2774e794961071c5c12423d045837bdcf75c28b88647fd0ec764aec",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "d2107febbb9a701677ff3c91b55523de5dcaac5f80036e3a1b5edb6c22ae6c62",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "b9b679abecdc8af55a9ca21ad1227fdd8ca294c6fc535b4ca0146119992ea484",
+  "mistakes": [
+   {
+    "alone": 5,
+    "breaks": 1,
+    "bug": "delay_counts_off_days",
+    "only": 20
+   },
+   {
+    "alone": 3,
+    "breaks": 1,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 13
+   },
+   {
+    "alone": 3,
+    "breaks": 0,
+    "bug": "rain_during_delay_ignored",
+    "only": 21
+   },
+   {
+    "alone": 54,
+    "breaks": 0,
+    "bug": "ordered_by_last_watered",
+    "only": 136
+   },
+   {
+    "alone": 31,
+    "breaks": 0,
+    "bug": "starts_after_previous_run_ends",
+    "only": 119
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "waits_until_all_overlapping_end",
+    "only": 38
+   }
+  ],
+  "not_run": 0
+ },
+ "11": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "580733ee8e61c715d6500c2a95c26927af16f89f000be9e1ff8e2f601b79f296",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "12": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "5b7befc782227be3fd8c2c18bbe93eec28ef7c7156cba1df5da65e415e4f3938",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "13": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "f2f77b1b45457f7fb6b9dd6e5e2bdce44c3e6a69473741a58a1f1f0f259ccff5",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "skipped_in_placing_order",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "14": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "02ddb43a030331db9f5a808a212d38a88d811cfb2e6ee9c98573d71097938c03",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "due_since_stays_first_due",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "15": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "7160fa6bab0845edab434cae3543c8b8d002416b426e695822dbd8641a3cb27f",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ },
+ "16": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "19a8dd32b30c938d419ef1ef31de58a6a8c53519dcb08cf752ec406f7ce8f67a",
+  "mistakes": [
+   {
+    "alone": 155,
+    "breaks": 0,
+    "bug": "off_day_rain_starts_no_delay",
+    "only": 155
+   }
+  ],
+  "not_run": 0
+ }
+}

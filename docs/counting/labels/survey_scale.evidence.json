@@ -1,0 +1,174 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "661926977dc14714a30632648f2092d2a4ab231c291bad2b8abcdf577440dcc5",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "cedaed9cb83231d822892e0409f588a4b4c17ec6bcc00fe86c0b35d57d584be7",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "4aee10bc4468613a9880a04f5177f735f5d59fc6b378b279cd097ae24a3e7903",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "baf0d706bc488e40901db0f714ce104417863b071c1277f1d499ae305f445738",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "7e0b543caa9d59467efc51d636c89e27b46dc84d27b731fd45869d064d4ee9a0",
+  "mistakes": [
+   {
+    "alone": 37,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 60
+   },
+   {
+    "alone": 140,
+    "breaks": 0,
+    "bug": "exact_score_as_float",
+    "only": 163
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "1602fd2e5ee49425bf354ab937afd6b8ab8e1a6d9375b6942753fbd6b67833de",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ce3e41669d1305082d0ac30bb1251ee1d3389e1f58c101f3cb870df1ecdb0e19",
+  "mistakes": [
+   {
+    "alone": 10,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 50
+   },
+   {
+    "alone": 23,
+    "breaks": 0,
+    "bug": "exact_score_as_float",
+    "only": 134
+   },
+   {
+    "alone": 35,
+    "breaks": 0,
+    "bug": "variance_n_times_too_big",
+    "only": 167
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "4f5beea1dd41cdf3e73ec4cc6a6988ef8ed30a2319ec900a618b25f239692169",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "09": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ad657b04ae0db6eb5ed9a7ba147aa2ecdff14338635fa36253faf977510f2ccd",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "10": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "bde45e5c3a6bd979a247cec3958edb99e04d5edfa9bf1820e48257c3fe9262a9",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "11": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "92bee272b5016e62cc4f1af1f324c75d5430b91e0a91785aad3875ef434cd910",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "people_in_order_of_first_sheet",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

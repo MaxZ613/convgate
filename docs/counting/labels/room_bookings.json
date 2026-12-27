@@ -1,0 +1,377 @@
+{
+ "01": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. It runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "ws = week_start + timedelta(weeks=k * every)",
+     "ws = week_start + timedelta(weeks=k * every)\n            if ws > first + timedelta(days=1000):\n                break"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  }
+ ],
+ "02": [
+  {
+   "bug": "monthly_ends_after_second_month",
+   "does": "A slip in the test that should end the search far after the period makes it end at the first month after the start that has the day. A monthly series therefore has at most two dates.",
+   "edits": [
+    [
+     "if d if day_of_month <= last_day else date(yy, mm, last_day) > far_future",
+     "if (d if day_of_month <= last_day else date(yy, mm, last_day)) > far_future"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "A monthly series has a date on the day of the month of `first`, in the month of `first` and in every `every`-th month after that one.",
+   "unclear": ""
+  }
+ ],
+ "03": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. It takes longer than 5 seconds, or runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "week_start = base_week + timedelta(weeks=w*every)",
+     "week_start = base_week + timedelta(weeks=w*every)\n            if week_start > first + timedelta(days=1000):\n                break"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  }
+ ],
+ "04": [
+  {
+   "bug": "day_ignored_in_clash",
+   "does": "Only the times of day are compared, not the days. So bookings on different days clash if their times of day do, and a booking that runs past midnight doesn't clash with one on the next morning.",
+   "edits": [
+    [
+     "        start = b[\"start\"]\n        end = b[\"end\"]\n",
+     "        start = b[\"date\"].toordinal() * 1440 + b[\"start\"]\n        end = start - b[\"start\"] + b[\"end\"]\n"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "Two bookings of the same room clash if they overlap or if there are fewer than `gap` minutes between the end of one and the start of the other.",
+   "unclear": "Could be called a convention, as it can be told as another rule (bookings clash by time of day alone). It is logic here because the code keeps the day of each booking and plainly forgot to use it."
+  },
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. For monthly series it runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "if month_idx > 15000:",
+     "if month_idx * every > 34:"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  }
+ ],
+ "05": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. For monthly series it runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "            d = monthly_date(first, every, k)\n",
+     "            if k * every > 34:\n                break\n            d = monthly_date(first, every, k)\n"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  }
+ ],
+ "06": [
+  {
+   "bug": "rooms_in_order_of_input",
+   "does": "Entries with the same date and start are ordered by the place of their room in `rooms`, not by the alphabet.",
+   "edits": [
+    [
+     "room_order.index(t[0][\"room\"])",
+     "t[0][\"room\"]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The list is ordered by `date` and then `start`, earliest first, then by `room` in alphabetical order.",
+   "unclear": ""
+  },
+  {
+   "bug": "ties_in_order_of_series",
+   "does": "Entries with the same date, start and room are listed by the place of their series and then by series date, not in the order in which they were considered (priority first, bookings not moved before moved ones).",
+   "edits": [
+    [
+     "for idx, b in enumerate(bookings):",
+     "for idx, b in enumerate(bookings[i] for i in order):"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Entries that are equal in all three are in the order in which they were considered.",
+   "unclear": ""
+  }
+ ],
+ "07": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. It runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "wk_start = monday0 + timedelta(weeks=week * every)",
+     "wk_start = monday0 + timedelta(weeks=week * every)\n            if wk_start > first + timedelta(days=1000):\n                break"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  },
+  {
+   "bug": "ties_in_order_of_series",
+   "does": "Entries with the same date, start and room are listed by the place of their series and then by series date, not in the order in which they were considered (priority first, bookings not moved before moved ones).",
+   "edits": [
+    [
+     "    bookings.sort(key=lambda b: (b[\"date\"], b[\"start_min\"], b[\"room\"]))",
+     "    bookings = [bookings[i] for i in order]\n    bookings.sort(key=lambda b: (b[\"date\"], b[\"start_min\"], b[\"room\"]))"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Entries that are equal in all three are in the order in which they were considered.",
+   "unclear": ""
+  }
+ ],
+ "08": [
+  {
+   "bug": "endless_series_ends_at_once",
+   "does": "A series with neither `times` nor `stop` gets only the dates of its first week or its first month, instead of going on without end.",
+   "edits": [
+    [
+     "if upper is None and times is None:\n                    break  # shouldn't happen",
+     "if upper is None and times is None and week_start > first + timedelta(days=1000):\n                    break  # shouldn't happen"
+    ],
+    [
+     "if upper is None and times is None:\n                    break\n",
+     "if upper is None and times is None and month_idx * every > 34:\n                    break\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "Could be called logic: a comment in the code says that such a series shouldn't occur by the spec, so it is a guard against an endless loop. But that is a misreading of what two `null`s mean."
+  }
+ ],
+ "09": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. It runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "wk_monday = monday0 + timedelta(weeks=every * k)",
+     "wk_monday = monday0 + timedelta(weeks=every * k)\n            if wk_monday > first + timedelta(days=1000):\n                break"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  }
+ ],
+ "10": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. It runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "                if stop and current_week + timedelta(days=7) >= stop:",
+     "                if current_week > first + timedelta(days=1000):\n                    break\n                if stop and current_week + timedelta(days=7) >= stop:"
+    ],
+    [
+     "                if stop and current >= stop:",
+     "                if current > first + timedelta(days=1000):\n                    break\n                if stop and current >= stop:"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  },
+  {
+   "bug": "month_without_day_crashes",
+   "does": "The code steps from month to month with the day kept, so it stops with an error when it steps to a month that doesn't have that day.",
+   "edits": [
+    [
+     "current = current.replace(year=year, month=month)",
+     "current = current.replace(year=year, month=month, day=1)"
+    ],
+    [
+     "if candidate >= first:",
+     "if candidate >= first and not (stop and candidate >= stop):"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "In a month that has no such day, the series has no date.",
+   "unclear": "The code means to leave such months out, but the error comes one step before that place."
+  },
+  {
+   "bug": "moved_start_kept_for_later_dates",
+   "does": "After a moved booking, the later bookings of the series that are not moved start at the new time of the moved one, as the start of the series is overwritten.",
+   "edits": [
+    [
+     "            original_date = date\n",
+     "            original_date = date\n            start_time = series[\"start\"]\n"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "All bookings that are not moved start at `start`.",
+   "unclear": ""
+  }
+ ],
+ "11": [
+  {
+   "bug": "dates_after_period_lost",
+   "does": "Series dates that lie after the period are left out before the moves are looked at, so a booking that is moved from after the period back into it is missing.",
+   "edits": [
+    [
+     "_series_dates(s, p_from, p_to)",
+     "_series_dates(s, p_from, _d(s[\"first\"]) + timedelta(days=1000))"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": ""
+  }
+ ],
+ "12": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. It runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "wk_start = monday + timedelta(weeks=k * every)",
+     "wk_start = monday + timedelta(weeks=k * every)\n            if wk_start > first + timedelta(days=1000):\n                return result"
+    ],
+    [
+     "if idx > 100000:",
+     "if idx * every > 34:"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  },
+  {
+   "bug": "ties_in_order_of_series",
+   "does": "Entries with the same date, start and room are listed by the place of their series and then by series date, not in the order in which they were considered (priority first, bookings not moved before moved ones).",
+   "edits": [
+    [
+     "            i,\n            {",
+     "            order.index(i),\n            {"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Entries that are equal in all three are in the order in which they were considered.",
+   "unclear": ""
+  }
+ ],
+ "13": [
+  {
+   "bug": "returns_text_of_the_list",
+   "does": "The answer is returned as one piece of text that holds the list in JSON, not as the list itself.",
+   "edits": [
+    [
+     "return json.dumps(result)",
+     "return result"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`data` is a decoded JSON object and the return value must be a JSON value. ... A list with one entry for each booking that was considered.",
+   "unclear": "Could be called a convention: \"must be a JSON value\" was read as \"must be JSON text\". It is a crash here because the output has the wrong shape for every input."
+  },
+  {
+   "bug": "month_without_day_jumps_to_january",
+   "does": "At a month that doesn't have the day, the code goes on with January of the next year instead of the next month of the series. Months in between are lost, and later dates can fall in wrong months.",
+   "edits": [
+    [
+     "                    current_year += 1\n                    current_month = 1\n",
+     "                    current_year += (current_month + every - 1) // 12\n                    current_month = (current_month + every - 1) % 12 + 1\n"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "In a month that has no such day, the series has no date. [The series has dates] in the month of `first` and in every `every`-th month after that one.",
+   "unclear": ""
+  },
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. For monthly series with long steps it runs past the year 9999 and then never ends.",
+   "edits": [
+    [
+     "while count < (times_limit or 10000):\n                try:",
+     "while count < (times_limit or 10000) and current_year <= first_date.year + 3:\n                try:"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  }
+ ],
+ "14": [
+  {
+   "bug": "endless_series_never_cut_off",
+   "does": "For a series with neither `times` nor `stop`, the code goes on making dates thousands of years past the period instead of stopping after it. For monthly series it runs past the year 9999 and stops with an error.",
+   "edits": [
+    [
+     "if i > 20000:",
+     "if i * every > 34:"
+    ]
+   ],
+   "kind": "crash",
+   "rule": "`stop` ... `times` ... Either can be `null`, which means there is no such end.",
+   "unclear": "The code reads the rule rightly and only fails to stop, so it is a crash and no convention. The same bug shows as an error or as running out of time, by how the code looks and how often the series repeats."
+  }
+ ],
+ "15": [
+  {
+   "bug": "day_ignored_in_clash",
+   "does": "Only the times of day are compared, not the days. So bookings on different days clash if their times of day do, and a booking that runs past midnight doesn't clash with one on the next morning.",
+   "edits": [
+    [
+     "        start = b[\"start\"]\n        end = b[\"end\"]\n",
+     "        start = b[\"date\"].toordinal() * 1440 + b[\"start\"]\n        end = start - b[\"start\"] + b[\"end\"]\n"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "Two bookings of the same room clash if they overlap or if there are fewer than `gap` minutes between the end of one and the start of the other.",
+   "unclear": "Could be called a convention, as it can be told as another rule (bookings clash by time of day alone). It is logic here because the code keeps the day of each booking and plainly forgot to use it."
+  }
+ ],
+ "16": [
+  {
+   "bug": "dates_after_period_lost",
+   "does": "Series dates that lie after the period are left out before the moves are looked at, so a booking that is moved from after the period back into it is missing.",
+   "edits": [
+    [
+     "_series_dates(ser, p_from, p_to)",
+     "_series_dates(ser, p_from, _parse_date(ser[\"first\"]) + timedelta(days=1000))"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": "Here it happens only to series with neither `times` nor `stop`."
+  }
+ ],
+ "17": [
+  {
+   "bug": "skipped_and_moved_still_held",
+   "does": "A date that is in both is held at its new day and time.",
+   "edits": [
+    [
+     "            if d in moves:\n",
+     "            if d in moves and d not in skip:\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "A date that is in `skip` and in `moves` is skipped.",
+   "unclear": ""
+  }
+ ]
+}

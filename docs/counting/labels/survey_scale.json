@@ -1,0 +1,214 @@
+{
+ "01": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def band_of(score):",
+     "    person_order.sort(key=lambda p: best[p][1])\n\n    def band_of(score):"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def band_of(score_rounded):",
+     "    person_order.sort(key=lambda p: best[p][1])\n\n    def band_of(score_rounded):"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def band_of(score):",
+     "    person_order.sort(key=lambda p: chosen[p][1])\n\n    def band_of(score):"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def item_score(idx, a):",
+     "    person_order.sort(key=lambda p: best[p][1])\n\n    def item_score(idx, a):"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    # Build scale info\n",
+     "    person_sheets = dict(sorted(person_sheets.items(), key=lambda pair: pair[1][0]))\n\n    # Build scale info\n"
+    ]
+   ]
+  },
+  {
+   "bug": "exact_score_as_float",
+   "kind": "convention",
+   "rule": "Each missing answer is replaced by the mean of the person's item scores, the exact score is the sum, and mean and variance are fractions of the exact scores.",
+   "does": "The mean that replaces a missing answer is a rounded decimal number (a float) instead of a fraction. Making a fraction out of the sum of such scores then raises an exception.",
+   "unclear": "The kind: what shows is an exception, so it could be called a crash; it is labelled convention because it comes from not keeping the score exact, and keeping it exact is what repairs it.",
+   "edits": [
+    [
+     "mean_valid = sum(scale_answers) / len(scale_answers)",
+     "mean_valid = Fraction(sum(scale_answers), len(scale_answers))"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def band_of(score):",
+     "    person_order.sort(key=lambda p: best[p][1])\n\n    def band_of(score):"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "        sheet_order.append(person)\n",
+     "        sheet_order.append((best_sheet[0], person))\n    sheet_order = [person for _, person in sorted(sheet_order)]\n"
+    ]
+   ]
+  },
+  {
+   "bug": "exact_score_as_float",
+   "kind": "convention",
+   "rule": "Each missing answer is replaced by the mean of the person's item scores, the exact score is the sum, and mean and variance are fractions of the exact scores.",
+   "does": "The mean that replaces a missing answer is a rounded decimal number (a float) instead of a fraction. Bringing a fraction of such scores to lowest terms then raises an exception.",
+   "unclear": "The kind: what shows is an exception, so it could be called a crash; it is labelled convention because it comes from not keeping the score exact, and keeping it exact is what repairs it.",
+   "edits": [
+    [
+     "from math import gcd\n",
+     "from math import gcd\nfrom fractions import Fraction\n"
+    ],
+    [
+     "mean_valid = sum(valid) / len(valid)",
+     "mean_valid = Fraction(sum(valid), len(valid))"
+    ],
+    [
+     "    if num == 0:\n",
+     "    num, den = (Fraction(num) / den).as_integer_ratio()\n    if num == 0:\n"
+    ]
+   ]
+  },
+  {
+   "bug": "variance_n_times_too_big",
+   "kind": "logic",
+   "rule": "The variance is the sum of the squared differences from the mean, divided by n - 1.",
+   "does": "To stay in whole numbers the code multiplies every difference by n, so the squares are n * n times too big, but it divides by n only once. The variance comes out n times too big.",
+   "unclear": "",
+   "edits": [
+    [
+     "variance_den = n * (n - 1)",
+     "variance_den = n * n * (n - 1)"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def band_of(score):",
+     "    person_order.sort(key=lambda p: chosen[p][1])\n\n    def band_of(score):"
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def item_score(idx, a):",
+     "    person_order.sort(key=lambda p: best[p][1])\n\n    def item_score(idx, a):"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def band_of(score):",
+     "    person_order.sort(key=lambda p: best[p][1])\n\n    def band_of(score):"
+    ]
+   ]
+  }
+ ],
+ "11": [
+  {
+   "bug": "people_in_order_of_first_sheet",
+   "kind": "convention",
+   "rule": "people has one entry per person, in the order in which the sheets that are used stand in sheets.",
+   "does": "People are listed in the order in which their first sheet stands in sheets, even if a later sheet is the one used.",
+   "unclear": "",
+   "edits": [
+    [
+     "    def band_of(score):",
+     "    person_order.sort(key=lambda p: best[p][1])\n\n    def band_of(score):"
+    ]
+   ]
+  }
+ ]
+}

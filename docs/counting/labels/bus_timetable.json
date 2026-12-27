@@ -1,0 +1,175 @@
+{
+ "01": [
+  {
+   "bug": "minutes_added_to_a_plain_date",
+   "does": "minutes are added to a date that has no time of day, so the program stops with an error as soon as any trip runs on one of the days looked at",
+   "edits": [
+    [
+     "service_day_time = service_day + timedelta(",
+     "service_day_time = datetime.combine(service_day, datetime.min.time()) + timedelta("
+    ],
+    [
+     "expected_dt = service_day + timedelta(",
+     "expected_dt = datetime.combine(service_day, datetime.min.time()) + timedelta("
+    ]
+   ],
+   "kind": "crash",
+   "rule": "On each service day on which its calendar runs, a trip departs at first and then again every every minutes.",
+   "unclear": ""
+  },
+  {
+   "bug": "cancelled_taken_as_no_update",
+   "does": "an update without a delay is treated as if there were no update: a cancelled departure is shown as on time and uses up a place of its line",
+   "edits": [
+    [
+     "                    if delay is None:\n",
+     "                    if (trip_id, str(service_day)) not in updates:\n"
+    ],
+    [
+     "                    elif delay is not None:\n",
+     "                    else:\n"
+    ],
+    [
+     "'is_cancelled': delay is not None and not isinstance(delay, int)",
+     "'is_cancelled': expected_time is None"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "delay: minutes the trip is late, negative if it is early, null if it is cancelled. expected is null for a cancelled departure; cancelled departures are all kept and don't use up any of the per_line.",
+   "unclear": "kind: the code has a branch for cancelled departures that can never be reached, so it may be a slip (logic)"
+  },
+  {
+   "bug": "board_window_by_planned_time",
+   "does": "the planned time decides whether a departure is on the board, so a late bus that is still to come is missing and one that comes after the end of the board is shown",
+   "edits": [
+    [
+     "                elif actual_date > now_date:\n",
+     "                else:\n"
+    ],
+    [
+     "0 < minutes_from_now <= within:",
+     "0 < minutes_from_now + max(0, updates.get((trip_id, str(service_day))) or 0) <= within:"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "A departure is on the board if its expected time is later than now and at most within minutes after now.",
+   "unclear": ""
+  },
+  {
+   "bug": "sorted_by_time_of_day",
+   "does": "the board is sorted by the time on the clock without the date, so departures after midnight come before those of the evening",
+   "edits": [
+    [
+     "'planned_mins': actual_minutes,",
+     "'planned_mins': minutes_from_now,"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The board is in order of planned time.",
+   "unclear": ""
+  }
+ ],
+ "02": [
+  {
+   "bug": "next_day_not_shifted",
+   "does": "departures of tomorrow's service day are compared with now, and sorted, as if they were today's: the 24 hours between the two days are never added",
+   "edits": [
+    [
+     "planned_minutes = current_min\n",
+     "planned_minutes = current_min + day_offset * 1440\n"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "Service times count from the start of that day: on the service day 2024-05-03, 25:10 is ten past one in the night of 2024-05-04.",
+   "unclear": ""
+  },
+  {
+   "bug": "previous_service_day_left_out",
+   "does": "only the service days of today and tomorrow are looked at, so departures of yesterday's service day that run or are expected after midnight are missing",
+   "edits": [
+    [
+     "for day_offset in range(2):",
+     "for day_offset in range(-1, 2):"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Service times count from the start of that day and go on past midnight, from 00:00 to 29:59.",
+   "unclear": "it only shows once the missing 24 hours between days are repaired too"
+  },
+  {
+   "bug": "early_departure_expected_early",
+   "does": "a departure with a negative delay is expected that many minutes before its planned time",
+   "edits": [
+    [
+     "expected_minutes = planned_minutes + delay",
+     "expected_minutes = planned_minutes + max(delay, 0)"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time.",
+   "unclear": ""
+  },
+  {
+   "bug": "holiday_ignores_period",
+   "does": "on a holiday a calendar with Sundays runs even if the day lies outside its period",
+   "edits": [
+    [
+     "        if day_str in holidays:\n",
+     "        if day_str in holidays and cal['from'] <= day_str <= cal['to']:\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "A calendar runs on its weekdays, from the day from to the day to, both included. A holiday counts as a Sunday.",
+   "unclear": ""
+  }
+ ],
+ "03": [
+  {
+   "bug": "exception_far_outside_period_ignored",
+   "does": "a day that lies more than one day before or after the calendar's period is left out before the exceptions are looked at, so an exception that lets the calendar run there has no effect",
+   "edits": [
+    [
+     "            if day < cal[\"from_d\"] - timedelta(days=1) or day > cal[\"to_d\"] + timedelta(days=1):",
+     "            if (cal[\"id\"], day) not in exc and (day < cal[\"from_d\"] - timedelta(days=1) or day > cal[\"to_d\"] + timedelta(days=1)):"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "An exception decides for its calendar and day alone, before weekdays, holidays and the period are looked at.",
+   "unclear": "kind: elsewhere the code puts exceptions first, as the spec says; this is a shortcut meant to save work that cuts too much, so it may be logic"
+  }
+ ],
+ "04": [
+  {
+   "bug": "early_departure_expected_early",
+   "does": "a departure with a negative delay is expected that many minutes before its planned time",
+   "edits": [
+    [
+     "expected_abs = planned_abs + delay",
+     "expected_abs = planned_abs + max(delay, 0)"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Drivers who are early wait at the stop, so an early departure is expected at its planned time.",
+   "unclear": ""
+  }
+ ],
+ "05": [
+  {
+   "bug": "nothing_runs_on_holidays",
+   "does": "no calendar runs on a holiday, unless an exception says so; calendars that run on Sundays are left out too",
+   "edits": [
+    [
+     "        if day in holidays:\n            return False\n",
+     ""
+    ],
+    [
+     "return WD[day.weekday()] in cal[\"weekdays\"]",
+     "return (\"sun\" if day in holidays else WD[day.weekday()]) in cal[\"weekdays\"]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "A holiday counts as a Sunday, whatever weekday it falls on.",
+   "unclear": ""
+  }
+ ]
+}

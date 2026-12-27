@@ -1,0 +1,148 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "82dde204f44a60bb797af84ec31df7161609b2d88168c188c734a993824e68bd",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "passed_over_go_to_back",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "02": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "32a00e8932e527c65a740a818551775b359b260f4c71a46bd776a2d70f399da3",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "passed_over_go_to_back",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "03": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "a0fd08d8ef265d481caac052b8d6eb3d49ef5a22c35d49baf41a490a977fd806",
+  "mistakes": [
+   {
+    "alone": 108,
+    "breaks": 2,
+    "bug": "last_day_of_turn_not_checked",
+    "only": 139
+   },
+   {
+    "alone": 62,
+    "breaks": 1,
+    "bug": "passed_over_go_to_back",
+    "only": 94
+   }
+  ],
+  "not_run": 0
+ },
+ "04": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "896380f87b6842d454732b3913e94621fbe33d7794ed078d1cab6f3969a8a1c0",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "last_day_of_turn_not_checked",
+    "only": 43
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "cover_takes_whole_turn",
+    "only": 52
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "decimal_error_rounded_up",
+    "only": 1
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "vacant_start_left_out",
+    "only": 13
+   },
+   {
+    "alone": 111,
+    "breaks": 0,
+    "bug": "times_written_with_seconds",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "05": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "5cb78123da6bc00def30cafe07d085426f969740668e7c4faf2d820c0a2d7914",
+  "mistakes": [
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "last_day_of_turn_not_checked",
+    "only": 99
+   },
+   {
+    "alone": 0,
+    "breaks": 2753,
+    "bug": "checks_every_minute_too_slow",
+    "only": 5
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "weekend_by_start_of_hour",
+    "only": 92
+   },
+   {
+    "alone": 125,
+    "breaks": 9,
+    "bug": "times_written_with_seconds",
+    "only": 400
+   }
+  ],
+  "not_run": 0
+ },
+ "06": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "95109ca7e9da477c0c6751e9b136445c0df7f196bd92cc7b67ac054f3ac550d1",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "fraction_of_a_float",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ },
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "ed02b09debcc0f3e691f4ea5aa0fb08c11cfc38f82575a7b4e74674f0aa93599",
+  "mistakes": [
+   {
+    "alone": 200,
+    "breaks": 0,
+    "bug": "passed_over_go_to_back",
+    "only": 200
+   }
+  ],
+  "not_run": 0
+ }
+}

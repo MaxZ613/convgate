@@ -1,0 +1,150 @@
+{
+ "01": [
+  {
+   "bug": "below_lets_in_unfinished_of_same_number",
+   "kind": "convention",
+   "rule": "below: the release is lower than V. If V has no stage, unfinished versions with the same number as V don't meet the limit either.",
+   "does": "A `below` limit without a stage lets in unfinished versions of the same number: 2.0-rc passes `below 2.0`, because every lower version is accepted before the exception is looked at.",
+   "unclear": "The kind: the code does contain a check for the exception, but it only runs after every lower version has been accepted, so it never has any effect. That could also be called logic.",
+   "edits": [
+    [
+     "        if vless(release_version, V):\n            return True",
+     "        if vless(release_version, V):\n            return not (parse_version(V)[1] is None and is_unfinished(release_version) and parse_version(release_version)[0] == parse_version(V)[0])"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "sort_negates_a_tuple",
+   "kind": "crash",
+   "rule": "offered lists all releases on offer, highest version first.",
+   "does": "The program stops with an error as soon as at least one release is on offer: to sort from high to low it puts a minus sign before a whole version key, which only works for a single number.",
+   "unclear": "",
+   "edits": [
+    [
+     "offered_sorted.sort(key=lambda it: (-_key_rank_index(it[0]), it[1][\"build\"]))",
+     "offered_sorted.sort(key=lambda it: it[1][\"build\"])\n    offered_sorted.sort(key=lambda it: _key_rank_index(it[0]), reverse=True)"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "below_lets_in_unfinished_of_same_number",
+   "kind": "convention",
+   "rule": "below: the release is lower than V. If V has no stage, unfinished versions with the same number as V don't meet the limit either.",
+   "does": "A `below` limit without a stage lets in unfinished versions of the same number: 2.0-rc passes `below 2.0`, because every lower version is accepted before the exception is looked at.",
+   "unclear": "The kind: the code does contain a check for the exception, but it only runs after every lower version has been accepted, so it never has any effect. That could also be called logic.",
+   "edits": [
+    [
+     "        if version_lt(rel_pv, v_pv):\n            return True",
+     "        if version_lt(rel_pv, v_pv):\n            return not (v_pv[1] is None and is_unfinished(rel_pv) and rel_pv[0] == v_pv[0])"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "equal_versions_highest_build_first",
+   "kind": "convention",
+   "rule": "Releases with equal versions are listed by build, lowest first.",
+   "does": "In `offered`, releases with equal versions are listed with the highest build first.",
+   "unclear": "",
+   "edits": [
+    [
+     "offered.sort(key=lambda x: (version_key(x[0]), x[1]), reverse=True)",
+     "offered.sort(key=lambda x: (version_key(x[0]), -x[1]), reverse=True)"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "below_lets_in_unfinished_of_same_number",
+   "kind": "convention",
+   "rule": "below: the release is lower than V. If V has no stage, unfinished versions with the same number as V don't meet the limit either.",
+   "does": "A `below` limit without a stage lets in unfinished versions of the same number: 2.0-rc passes `below 2.0`, because every lower version is accepted before the exception is looked at.",
+   "unclear": "The kind: the code does contain a check for the exception, but it only runs after every lower version has been accepted, so it never has any effect. That could also be called logic.",
+   "edits": [
+    [
+     "        if c < 0:\n            return True",
+     "        if c < 0:\n            return not (parse_version(V)[1] is None and is_unfinished(release_version) and same_number(release_version, V))"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "below_lets_in_unfinished_of_same_number",
+   "kind": "convention",
+   "rule": "below: the release is lower than V. If V has no stage, unfinished versions with the same number as V don't meet the limit either.",
+   "does": "A `below` limit without a stage lets in unfinished versions of the same number: 2.0-rc passes `below 2.0`, because every lower version is accepted before the exception is looked at.",
+   "unclear": "The kind: the code does contain a check for the exception, but it only runs after every lower version has been accepted, so it never has any effect. That could also be called logic.",
+   "edits": [
+    [
+     "    if c < 0:\n        return True",
+     "    if c < 0:\n        return not (lv['stage'] is None and is_unfinished(rv) and rv['parts'] == lv['parts'])"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "equal_versions_highest_build_first",
+   "kind": "convention",
+   "rule": "Releases with equal versions are listed by build, lowest first.",
+   "does": "In `offered`, releases with equal versions are listed with the highest build first.",
+   "unclear": "",
+   "edits": [
+    [
+     "offered.sort(key=lambda r: (version_key(parse_version(r[\"version\"])), r[\"build\"]), reverse=True)",
+     "offered.sort(key=lambda r: (version_key(parse_version(r[\"version\"])), -r[\"build\"]), reverse=True)"
+    ]
+   ]
+  },
+  {
+   "bug": "upto_ignores_written_zeros_at_the_end",
+   "kind": "convention",
+   "rule": "upto: the release's number, cut to as many parts as are written in V, is V or lower.",
+   "does": "Zeros written at the end of V are not counted as written parts: `upto 2.0` is treated as `upto 2`, so 2.5 is let in.",
+   "unclear": "",
+   "edits": [
+    [
+     "rel_cmp = rel_parts[:count]",
+     "count = limit[\"version\"].count(\".\") + 1\n            rel_cmp = rel_parts[:count]"
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "below_lets_in_unfinished_of_same_number",
+   "kind": "convention",
+   "rule": "below: the release is lower than V. If V has no stage, unfinished versions with the same number as V don't meet the limit either.",
+   "does": "A `below` limit without a stage lets in unfinished versions of the same number: 2.0-rc passes `below 2.0`, because every lower version is accepted before the exception is looked at.",
+   "unclear": "The kind: the code does contain a check for the exception, but it only runs after every lower version has been accepted, so it never has any effect. That could also be called logic.",
+   "edits": [
+    [
+     "        if is_lower(rel_ver, V):\n            return True",
+     "        if is_lower(rel_ver, V):\n            return not (V[1] is None and is_unfinished(rel_ver) and rel_ver[0] == V[0])"
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "below_lets_in_unfinished_of_same_number",
+   "kind": "convention",
+   "rule": "below: the release is lower than V. If V has no stage, unfinished versions with the same number as V don't meet the limit either.",
+   "does": "A `below` limit without a stage lets in unfinished versions of the same number: 2.0-rc passes `below 2.0`, because every lower version is accepted before the exception is looked at.",
+   "unclear": "The kind: the code does contain a check for the exception, but it only runs after every lower version has been accepted, so it never has any effect. That could also be called logic.",
+   "edits": [
+    [
+     "        if version_lower(rel_parsed, v_parsed):\n            return True",
+     "        if version_lower(rel_parsed, v_parsed):\n            return not (v_parsed[1] is None and is_unfinished(rel_parsed) and rel_parsed[0] == v_parsed[0])"
+    ]
+   ]
+  }
+ ]
+}

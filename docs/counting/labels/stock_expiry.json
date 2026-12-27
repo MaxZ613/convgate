@@ -1,0 +1,137 @@
+{
+ "01": [
+  {
+   "bug": "orders_after_count_handled",
+   "kind": "convention",
+   "rule": "Orders dated `count_on` or later are not handled at all.",
+   "does": "orders dated on or after the day of the count are handled like the others and take units from stock",
+   "unclear": "",
+   "edits": [
+    [
+     "        odate = _parse_date(o[\"date\"])",
+     "        odate = _parse_date(o[\"date\"])\n        if odate >= count_on:\n            continue"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "orders_after_count_handled",
+   "kind": "convention",
+   "rule": "Orders dated `count_on` or later are not handled at all.",
+   "does": "orders dated on or after the day of the count are handled like the others and take units from stock",
+   "unclear": "",
+   "edits": [
+    [
+     "        day = _parse_day(o[\"date\"])",
+     "        day = _parse_day(o[\"date\"])\n        if day >= count_on:\n            continue"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "orders_after_count_handled",
+   "kind": "convention",
+   "rule": "Orders dated `count_on` or later are not handled at all.",
+   "does": "orders dated on or after the day of the count are handled like the others and take units from stock",
+   "unclear": "",
+   "edits": [
+    [
+     "        day = _parse_day(o[\"date\"])",
+     "        day = _parse_day(o[\"date\"])\n        if day >= count_on:\n            continue"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "orders_after_count_handled",
+   "kind": "convention",
+   "rule": "Orders dated `count_on` or later are not handled at all.",
+   "does": "orders dated on or after the day of the count are handled like the others and take units from stock",
+   "unclear": "",
+   "edits": [
+    [
+     "        day = _parse_day(o[\"date\"])",
+     "        day = _parse_day(o[\"date\"])\n        if day >= count_on:\n            continue"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "orders_after_count_handled",
+   "kind": "convention",
+   "rule": "Orders dated `count_on` or later are not handled at all.",
+   "does": "orders dated on or after the day of the count are handled like the others and take units from stock",
+   "unclear": "",
+   "edits": [
+    [
+     "        odate = _d(o[\"date\"])",
+     "        odate = _d(o[\"date\"])\n        if odate >= count_on:\n            continue"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "turned_down_order_takes_stock",
+   "kind": "convention",
+   "rule": "An order for more units than all these batches hold together is turned down. It takes nothing from stock.",
+   "does": "an order that is too large is reported as turned down, but still uses up all the batches it could have used",
+   "unclear": "The kind: the code or its comments aim at the right rule, so this could also be called a logic slip. What it does can be told as another rule for a stated convention, so it is labelled convention.",
+   "edits": [
+    [
+     "            # Order turned down\n",
+     "            # Order turned down\n            for item in taken:\n                batch_state[item[\"id\"]][\"units_left\"] += item[\"units\"]\n"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "needs_missing_library",
+   "kind": "crash",
+   "rule": "Use Python 3.13 and its standard library only.",
+   "does": "imports dateutil, which is not in the standard library, so it doesn't start",
+   "unclear": "",
+   "edits": [
+    [
+     "from dateutil.relativedelta import relativedelta\n",
+     ""
+    ],
+    [
+     "next_month = datetime(year, month, 1) + relativedelta(months=1)",
+     "next_month = (datetime(year, month, 1) + timedelta(days=32)).replace(day=1)"
+    ]
+   ]
+  },
+  {
+   "bug": "fewest_left_ignored_without_expiry",
+   "kind": "convention",
+   "rule": "Among batches with the same last day, and among those that don't expire, the one with the fewest units left at that moment comes first",
+   "does": "batches that don't expire are used in the order listed, whatever units they have left",
+   "unclear": "",
+   "edits": [
+    [
+     "return (1, 0, batch[\"original_index\"])",
+     "return (1, 0, batch[\"units\"], batch[\"original_index\"])"
+    ]
+   ]
+  },
+  {
+   "bug": "batches_not_yet_received_counted",
+   "kind": "convention",
+   "rule": "It covers the batches received before that day.",
+   "does": "the stock count includes batches that arrive on the day of the count or later",
+   "unclear": "",
+   "edits": [
+    [
+     "\n        if batch[\"units\"] <= 0:",
+     "\n        if batch[\"received\"] >= count_date or batch[\"units\"] <= 0:"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "01": [
+  {
+   "bug": "gap_ports_count_for_default",
+   "does": "the closed ports in a gap inside a joined range are counted for the default (number 0) as well, although only open ports count",
+   "edits": [
+    [
+     "                        prev[\"ports\"].extend(gap_range := list(range(gap_start, gap_end + 1)))\n",
+     ""
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The rule given for a range is the one that decides the most open ports in it. Open ports that no rule decides count for the default, which has the number 0.",
+   "unclear": ""
+  }
+ ],
+ "02": [
+  {
+   "bug": "closed_gap_ports_counted_as_open",
+   "does": "the closed ports in the gaps inside a joined range are added to the number of open ports",
+   "edits": [
+    [
+     "open_count += (seg[1] - seg[0] + 1)",
+     "open_count += sum(is_open[seg[0]:seg[1] + 1])"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "open is the number of open ports of the protocol. Closed ports inside a listed range don't count.",
+   "unclear": ""
+  }
+ ],
+ "03": [
+  {
+   "bug": "switched_off_rule_passes_no_protocol",
+   "does": "a rule without a protocol takes that of the last switched-on rule before it that names one; rules that are switched off are passed over",
+   "edits": [
+    [
+     "        if rules[i][\"enabled\"]:\n            p = rules[i][\"protocol\"]",
+     "        if True:\n            p = rules[i][\"protocol\"]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "If protocol is null, the rule is for the same protocol as the rule listed just before it, whether or not that rule is switched on.",
+   "unclear": ""
+  },
+  {
+   "bug": "equal_rule_mistaken_for_first",
+   "does": "to find where a rule stands in the list, the code searches for the first rule that looks the same; if two rules are equal, the second takes its protocol from the rule before the first one",
+   "edits": [
+    [
+     "            # Look back to find the protocol\n            rule_protocol = get_previous_protocol(rules, rules.index(rule), protocol)",
+     "            # Look back to find the protocol\n            rule_protocol = get_previous_protocol(rules, rule_idx - 1, protocol)"
+    ],
+    [
+     "get_previous_protocol(rules, rules.index(rule), protocol)",
+     "get_previous_protocol(rules, rule_idx - 1, protocol)"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "If protocol is null, the rule is for the same protocol as the rule listed just before it.",
+   "unclear": "the same search is also what makes the solution run over the 5 seconds with many rules (5 timeouts in the truth check); it is counted once, not also as a crash"
+  },
+  {
+   "bug": "final_leaves_the_port_loop",
+   "does": "at a final rule the code stops going through the ports of that rule instead of going through the rules: the rule takes effect on its first port only, and later rules are still read",
+   "edits": [
+    [
+     "    port_info = {}  # port",
+     "    done = set()\n    port_info = {}  # port"
+    ],
+    [
+     "        for port in range(from_port, to_port + 1):\n            if rule[\"action\"] == \"reset\":",
+     "        for port in range(from_port, to_port + 1):\n            if port in done:\n                continue\n            if rule[\"action\"] == \"reset\":"
+    ],
+    [
+     "            if rule.get(\"final\", False):\n                break\n        \n",
+     "            if rule.get(\"final\", False):\n                done.add(port)\n        \n"
+    ]
+   ],
+   "kind": "logic",
+   "rule": "After a rule with final set to true that applies to the port, no further rules are read for that port.",
+   "unclear": "whether this is one mistake or two: one misplaced stop has two effects (the rule covers only its first port; later rules still count). The kind could be argued as convention, 'final is not honoured'"
+  },
+  {
+   "bug": "range_rule_is_highest_number",
+   "does": "the rule with the highest number in the range is given, however few ports it decides",
+   "edits": [
+    [
+     "    return {\"open\": len(open_ports), \"ranges\": ranges}",
+     "    for r in ranges:\n        counts = {}\n        for p in range(r[\"from\"], r[\"to\"] + 1):\n            if port_info[p][\"open\"]:\n                counts[port_info[p][\"rule\"]] = counts.get(port_info[p][\"rule\"], 0) + 1\n        r[\"rule\"] = max(counts, key=lambda n: (counts[n], n))\n    return {\"open\": len(open_ports), \"ranges\": ranges}"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The rule given for a range is the one that decides the most open ports in it. If several rules decide equally many, it is the one with the highest number.",
+   "unclear": ""
+  }
+ ],
+ "04": [
+  {
+   "bug": "gap_ports_count_for_default",
+   "does": "the closed ports in a gap inside a joined range are counted for the default (number 0) as well, although only open ports count",
+   "edits": [
+    [
+     "                    m[3][0] = m[3].get(0, 0) + (gap_hi - gap_lo + 1)\n",
+     ""
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The rule given for a range is the one that decides the most open ports in it. Open ports that no rule decides count for the default, which has the number 0.",
+   "unclear": ""
+  }
+ ],
+ "05": [
+  {
+   "bug": "gap_closed_by_rule_is_joined",
+   "does": "a short gap is joined also if a rule closed ports in it",
+   "edits": [
+    [
+     "                    decided_by_rule[port] = True\n                else:\n                    is_open[port] = False\n",
+     "                    decided_by_rule[port] = True\n                else:\n                    decided_by_rule[port] = True\n                    is_open[port] = False\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Two ranges are listed as one if there are at most max_gap ports between them, all of them closed by default and none by a rule.",
+   "unclear": "kind: the code has a check for ports decided by a rule, but never marks the ports that a rule closed, so it may be a slip (logic) rather than another rule for gaps"
+  }
+ ],
+ "06": [
+  {
+   "bug": "gap_ports_count_for_default",
+   "does": "the closed ports in a gap inside a joined range are counted for the default (number 0) as well, although only open ports count",
+   "edits": [
+    [
+     "a[\"parts\"] + [(0, gap_len)] + b[\"parts\"]",
+     "a[\"parts\"] + b[\"parts\"]"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The rule given for a range is the one that decides the most open ports in it. Open ports that no rule decides count for the default, which has the number 0.",
+   "unclear": ""
+  },
+  {
+   "bug": "reset_port_counts_as_ruled",
+   "does": "a closed port that any rule applied to counts as closed by a rule, even if a reset has cancelled that, so its gap is not joined",
+   "edits": [
+    [
+     "                    any_decided = True\n",
+     "                    any_decided = r[\"action\"] != \"reset\"\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "A reset rule cancels everything the rules read before it have done for the port. The port is then as if none of them had applied. (Gaps are joined if all their ports are closed by default and none by a rule.)",
+   "unclear": ""
+  }
+ ],
+ "07": [
+  {
+   "bug": "any_is_for_neither_protocol",
+   "does": "a rule whose protocol is written as any is used for neither TCP nor UDP; only a missing protocol that goes back to the first rule is taken as both",
+   "edits": [
+    [
+     "        if rule_proto is None:  # any\n",
+     "        if rule_proto is None or rule_proto == \"any\":\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "any stands for both TCP and UDP.",
+   "unclear": "kind: the author wanted 'any' to mean both, as a comment in the code says, but only tests for the missing value, so it may be a slip (logic)"
+  }
+ ],
+ "08": [
+  {
+   "bug": "gap_closed_by_rule_is_joined",
+   "does": "a short gap is joined also if a rule closed ports in it",
+   "edits": [
+    [
+     "                    decided_by_rule[port] = True\n                else:\n                    is_open[port] = False\n",
+     "                    decided_by_rule[port] = True\n                else:\n                    decided_by_rule[port] = True\n                    is_open[port] = False\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Two ranges are listed as one if there are at most max_gap ports between them, all of them closed by default and none by a rule.",
+   "unclear": "kind: the code has a check for ports decided by a rule, but never marks the ports that a rule closed, so it may be a slip (logic) rather than another rule for gaps"
+  }
+ ],
+ "09": [
+  {
+   "bug": "gap_ports_count_for_default",
+   "does": "the closed ports in a gap inside a joined range are counted for the default (number 0) as well, although only open ports count",
+   "edits": [
+    [
+     "                            new_counts[0] = new_counts.get(0, 0) + gap_len\n",
+     ""
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The rule given for a range is the one that decides the most open ports in it. Open ports that no rule decides count for the default, which has the number 0.",
+   "unclear": ""
+  },
+  {
+   "bug": "reset_port_counts_as_ruled",
+   "does": "a closed port that any rule applied to counts as closed by a rule, even if a reset has cancelled that, so its gap is not joined",
+   "edits": [
+    [
+     "decided_by_rule[port] = True\n",
+     "decided_by_rule[port] = action != \"reset\"\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "A reset rule cancels everything the rules read before it have done for the port. The port is then as if none of them had applied. (Gaps are joined if all their ports are closed by default and none by a rule.)",
+   "unclear": ""
+  }
+ ],
+ "10": [
+  {
+   "bug": "gap_measured_one_too_long",
+   "does": "it compares the distance between the port numbers with max_gap, which is one more than the number of ports between them; a gap of exactly max_gap ports is not joined, and with max_gap 0 even neighbouring ports are listed one by one",
+   "edits": [
+    [
+     "if port - current_range[\"to\"] <= max_gap:",
+     "if port - current_range[\"to\"] - 1 <= max_gap:"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "If there are at most max_gap ports between two ranges with the same limit, the two are listed as one range. Neighbouring open ports with the same limit form one range.",
+   "unclear": ""
+  },
+  {
+   "bug": "gap_closed_by_rule_is_joined",
+   "does": "a short gap is joined also if a rule closed ports in it",
+   "edits": [
+    [
+     "        port_state = {}  # port",
+     "        ruled = set()\n        port_state = {}  # port"
+    ],
+    [
+     "                port_state[port] = (True, limit, rule_num)\n",
+     "                port_state[port] = (True, limit, rule_num)\n            elif rule_num:\n                ruled.add(port)\n"
+    ],
+    [
+     "if gap_port in port_state:",
+     "if gap_port in port_state or gap_port in ruled:"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "Two ranges are listed as one if there are at most max_gap ports between them, all of them closed by default and none by a rule.",
+   "unclear": "kind: a comment in the code says that the gap must be closed by default and not by a rule, but the check only looks for open ports, so it may be a slip (logic)"
+  },
+  {
+   "bug": "closed_gap_ports_counted_as_open",
+   "does": "the closed ports in the gaps inside a joined range are added to the number of open ports",
+   "edits": [
+    [
+     "                            for gap_port in range(current_range[\"to\"] + 1, port):\n                                current_range[\"port_count\"] += 1\n",
+     ""
+    ]
+   ],
+   "kind": "convention",
+   "rule": "open is the number of open ports of the protocol. Closed ports inside a listed range don't count.",
+   "unclear": ""
+  }
+ ]
+}

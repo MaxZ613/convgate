@@ -1,0 +1,105 @@
+{
+ "01": [
+  {
+   "bug": "interval_includes_start_not_end",
+   "kind": "convention",
+   "rule": "An interval includes the second at which it ends and excludes the second at which it begins.",
+   "does": "An interval includes the second at which it begins and excludes the second at which it ends, so a reading on a boundary goes into the next interval.",
+   "unclear": "",
+   "edits": [
+    [
+     "offset = t - start\n",
+     "offset = t - start - 1\n"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "gap_at_the_end_not_filled",
+   "kind": "convention",
+   "rule": "An interval without remaining readings is filled: it takes the value of the interval just before it. At most `max_fill` intervals in a row are filled.",
+   "does": "Empty intervals are filled only if a later interval has readings; those after the last interval with readings get no value.",
+   "unclear": "",
+   "edits": [
+    [
+     "# No more intervals with values, stop filling\n                break",
+     "# No more intervals with values: the gap runs to the end\n                next_with_value = count"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "interval_includes_start_not_end",
+   "kind": "convention",
+   "rule": "An interval includes the second at which it ends and excludes the second at which it begins.",
+   "does": "An interval includes the second at which it begins and excludes the second at which it ends, so a reading on a boundary goes into the next interval.",
+   "unclear": "",
+   "edits": [
+    [
+     "offset = t - start\n",
+     "offset = t - start - 1\n"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "filled_interval_restarts_the_fill_count",
+   "kind": "logic",
+   "rule": "At most `max_fill` intervals in a row are filled.",
+   "does": "The count of filled intervals never grows: to find how long the gap is, the code looks back for the last interval with a value, and an interval it has just filled counts as one. So a gap is filled to its end, however long.",
+   "unclear": "The kind: the result can also be told as a rule (there is no limit on filling), which would make it convention.",
+   "edits": [
+    [
+     "while j >= 0 and intervals_data[j][\"value\"] is None:",
+     "while j >= 0 and not intervals_data[j][\"readings\"]:"
+    ]
+   ]
+  },
+  {
+   "bug": "fills_one_interval_too_many",
+   "kind": "convention",
+   "rule": "At most `max_fill` intervals in a row are filled.",
+   "does": "The interval being filled is not counted itself, so `max_fill` + 1 intervals are filled; with `max_fill` 0 one is still filled.",
+   "unclear": "The kind: this could also be called a counting slip (logic). While the other mistake is there, it only shows when `max_fill` is 0.",
+   "edits": [
+    [
+     "fill_count = i - j - 1",
+     "fill_count = i - j"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "reading_on_a_boundary_is_dropped",
+   "kind": "convention",
+   "rule": "An interval includes the second at which it ends and excludes the second at which it begins.",
+   "does": "A reading exactly on the second where an interval begins or ends goes into no interval: neither bound counts.",
+   "unclear": "The kind: the code states the right rule in a comment and checks it, but looks up the interval by the opposite rule and then drops the reading, so it could be called logic. It is related to interval_includes_start_not_end, but the outcome is another.",
+   "edits": [
+    [
+     "offset = t - start\n",
+     "offset = t - start - 1\n"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "interval_includes_start_not_end",
+   "kind": "convention",
+   "rule": "An interval includes the second at which it ends and excludes the second at which it begins.",
+   "does": "An interval includes the second at which it begins and excludes the second at which it ends, so a reading on a boundary goes into the next interval.",
+   "unclear": "",
+   "edits": [
+    [
+     "offset = t - start\n",
+     "offset = t - start - 1\n"
+    ]
+   ]
+  }
+ ]
+}

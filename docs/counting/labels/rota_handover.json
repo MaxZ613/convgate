@@ -1,0 +1,239 @@
+{
+ "01": [
+  {
+   "bug": "passed_over_go_to_back",
+   "kind": "convention",
+   "rule": "Everybody else keeps their place, including those who were passed over.",
+   "does": "people who were passed over move to the back of the queue too, just ahead of the person who gets the turn",
+   "unclear": "The kind: the code or its comments aim at the right rule, so this could also be called a logic slip. What it does can be told as another rule for a stated convention, so it is labelled convention.",
+   "edits": [
+    [
+     "            for _ in range(chosen_idx):\n                queue.append(queue.popleft())\n            queue.popleft()",
+     "            del queue[chosen_idx]"
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "passed_over_go_to_back",
+   "kind": "convention",
+   "rule": "Everybody else keeps their place, including those who were passed over.",
+   "does": "people who were passed over move to the back of the queue too, just ahead of the person who gets the turn",
+   "unclear": "The kind: the code or its comments aim at the right rule, so this could also be called a logic slip. What it does can be told as another rule for a stated convention, so it is labelled convention.",
+   "edits": [
+    [
+     "            for _ in range(chosen_idx):\n                queue.append(queue.popleft())\n            queue.popleft()",
+     "            del queue[chosen_idx]"
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "passed_over_go_to_back",
+   "kind": "convention",
+   "rule": "Everybody else keeps their place, including those who were passed over.",
+   "does": "people who were passed over move to the back of the queue too, just ahead of the person who gets the turn",
+   "unclear": "The kind: the code or its comments aim at the right rule, so this could also be called a logic slip. What it does can be told as another rule for a stated convention, so it is labelled convention.",
+   "edits": [
+    [
+     "            for _ in range(chosen_pos):\n                queue.append(queue.popleft())\n            queue.popleft()",
+     "            del queue[chosen_pos]"
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "last_day_of_turn_not_checked",
+   "kind": "convention",
+   "rule": "a person is free for a turn if no part of the turn falls on one of their days off",
+   "does": "a day off on the date on which the turn ends is overlooked, although the turn runs into that day",
+   "unclear": "",
+   "edits": [
+    [
+     "(cur == end_date and False)",
+     "(cur == end_date and e.time() > datetime.min.time())"
+    ]
+   ]
+  },
+  {
+   "bug": "passed_over_go_to_back",
+   "kind": "convention",
+   "rule": "Everybody else keeps their place, including those who were passed over.",
+   "does": "people who were passed over move to the back of the queue too, just ahead of the person who gets the turn",
+   "unclear": "The kind: the code or its comments aim at the right rule, so this could also be called a logic slip. What it does can be told as another rule for a stated convention, so it is labelled convention.",
+   "edits": [
+    [
+     "        for _ in range(n):\n            cand = queue[0]\n            queue.rotate(-1)",
+     "        for cand in list(queue):"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "last_day_of_turn_not_checked",
+   "kind": "convention",
+   "rule": "a person is free for a turn if no part of the turn falls on one of their days off",
+   "does": "a day off on the date on which the turn ends is overlooked, although the turn runs into that day",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    is_free",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    is_free"
+    ],
+    [
+     "while current_date < turn_end.date():\n                if (person, current_date) in days_off_set:\n                    return",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:\n                if (person, current_date) in days_off_set:\n                    return"
+    ]
+   ]
+  },
+  {
+   "bug": "cover_takes_whole_turn",
+   "kind": "convention",
+   "rule": "During a cover its person is on call instead of whoever has the turn",
+   "does": "a cover that touches a turn takes over the whole turn (as far as it is reported), not only the time of the cover",
+   "unclear": "",
+   "edits": [
+    [
+     "    current_start = None\n    \n    for turn_num in range(1, turns + 1):",
+     "    current_start = None\n    \n    cuts = sorted({datetime.min, datetime.max, *(t for s, e, _ in cover_intervals for t in (s, e))})\n    for turn_num, cut in [(n, c) for n in range(1, turns + 1) for c in zip(cuts, cuts[1:])]:"
+    ],
+    [
+     "max(turn_start, report_start)",
+     "max(turn_start, report_start, cut[0])"
+    ],
+    [
+     "min(turn_end, report_end)",
+     "min(turn_end, report_end, cut[1])"
+    ]
+   ]
+  },
+  {
+   "bug": "decimal_error_rounded_up",
+   "kind": "logic",
+   "rule": "The points of each stretch are rounded up to a whole number",
+   "does": "the hours are added up as decimal numbers with tiny errors, so that exactly 192 hours can become 192.00000000000003 and give 193 points",
+   "unclear": "",
+   "edits": [
+    [
+     "ceil(total_hours)",
+     "ceil(round(total_hours, 6))"
+    ]
+   ]
+  },
+  {
+   "bug": "vacant_start_left_out",
+   "kind": "logic",
+   "rule": "`stretches` covers the whole reported time, earliest first. `person` is `null` if nobody is on call.",
+   "does": "if nobody is on call when the reported time starts, that first stretch is missing from the output",
+   "unclear": "The kind: 'nobody' also serves as the starting value of the loop, so the first vacant stretch isn't noticed. That is a slip, but it also touches what a missing person means.",
+   "edits": [
+    [
+     "if on_call_person != current_person:",
+     "if current_start is None or on_call_person != current_person:"
+    ]
+   ]
+  },
+  {
+   "bug": "times_written_with_seconds",
+   "kind": "crash",
+   "rule": "\"start\": \"YYYY-MM-DDTHH:MM\", \"end\": \"YYYY-MM-DDTHH:MM\"",
+   "does": "the times in the output are written with seconds, such as 2079-01-03T23:59:00",
+   "unclear": "The kind: the output has a wrong shape, so it is labelled crash; one could also call the way a time is written a stated convention.",
+   "edits": [
+    [
+     "\"start\": start.isoformat()",
+     "\"start\": start.isoformat(timespec=\"minutes\")"
+    ],
+    [
+     "\"end\": end.isoformat()",
+     "\"end\": end.isoformat(timespec=\"minutes\")"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "last_day_of_turn_not_checked",
+   "kind": "convention",
+   "rule": "a person is free for a turn if no part of the turn falls on one of their days off",
+   "does": "a day off on the date on which the turn ends is overlooked, although the turn runs into that day",
+   "unclear": "",
+   "edits": [
+    [
+     "while current_date < turn_end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < turn_end:"
+    ],
+    [
+     "while current_date < end.date():",
+     "while datetime.combine(current_date, datetime.min.time()) < end:"
+    ]
+   ]
+  },
+  {
+   "bug": "checks_every_minute_too_slow",
+   "kind": "crash",
+   "rule": "A call may take at most 5 seconds.",
+   "does": "goes through the reported time minute by minute and searches all turns each time, which takes too long for a long report",
+   "unclear": "",
+   "edits": [
+    [
+     "    current = report_start\n",
+     "    current = report_start\n    changes = {report_end}\n    for cover_start, cover_end, _ in cover_intervals:\n        changes |= {cover_start, cover_end}\n    for n in range(turns):\n        changes.add(first_day.replace(hour=handover.hour, minute=handover.minute) + timedelta(days=n * turn_days))\n"
+    ],
+    [
+     "current += timedelta(minutes=1)",
+     "current = min(t for t in changes if t > current)"
+    ]
+   ]
+  },
+  {
+   "bug": "weekend_by_start_of_hour",
+   "kind": "convention",
+   "rule": "Time that falls on a Saturday or a Sunday, by the calendar date, is counted twice.",
+   "does": "each hour, counted from the start of the stretch, is weighted by the day on which that hour begins, also if it runs past midnight",
+   "unclear": "",
+   "edits": [
+    [
+     "            if next_hour > end:",
+     "            midnight = current.replace(hour=0, minute=0) + timedelta(days=1)\n            next_hour = min(next_hour, midnight)\n            if next_hour > end:"
+    ],
+    [
+     "ceil(hours)",
+     "ceil(round(hours, 6))"
+    ]
+   ]
+  },
+  {
+   "bug": "times_written_with_seconds",
+   "kind": "crash",
+   "rule": "\"start\": \"YYYY-MM-DDTHH:MM\", \"end\": \"YYYY-MM-DDTHH:MM\"",
+   "does": "the times in the output are written with seconds, such as 2079-01-03T23:59:00",
+   "unclear": "The kind: the output has a wrong shape, so it is labelled crash; one could also call the way a time is written a stated convention.",
+   "edits": [
+    [
+     "\"stretches\": stretches,",
+     "\"stretches\": [{**s, \"start\": s[\"start\"][:16], \"end\": s[\"end\"][:16]} for s in stretches],"
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "fraction_of_a_float",
+   "kind": "crash",
+   "rule": "A person earns one point for each hour of a stretch.",
+   "does": "builds an exact fraction from a decimal number in a way Python refuses, so every call ends in an error",
+   "unclear": "",
+   "edits": [
+    [
+     "Fraction((seg_end - cur).total_seconds(), 1)",
+     "Fraction(int((seg_end - cur).total_seconds()), 1)"
+    ]
+   ]
+  }
+ ]
+}

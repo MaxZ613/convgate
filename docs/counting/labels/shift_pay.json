@@ -1,0 +1,299 @@
+{
+ "01": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "d[\"pay\"].quantize(",
+     "(d[\"pay\"] / 60).quantize("
+    ]
+   ]
+  }
+ ],
+ "02": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "pay_total.quantize(",
+     "(pay_total / 60).quantize("
+    ]
+   ]
+  }
+ ],
+ "03": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(employees[emp_id]) / Decimal(60)",
+     "Decimal(employees[emp_id])"
+    ],
+    [
+     "pay.quantize(",
+     "(pay / 60).quantize("
+    ]
+   ]
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "Pay is rounded once to whole cents. An amount exactly halfway between two cents is rounded up.",
+   "does": "The pay is rounded to hundredths of a cent, and then everything after the whole cents is cut off, so it is nearly always rounded down.",
+   "unclear": "The kind: the code rounds half up, but at the wrong digit (as if the amount were in dollars), so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ]
+  }
+ ],
+ "04": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "rate_dec / Decimal(60)",
+     "rate_dec"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ]
+  },
+  {
+   "bug": "employees_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "Entries of the same week are ordered by employee, compared character by character, with digits before letters and a shorter id before a longer one that begins with it.",
+   "does": "All shorter ids come before all longer ones, whatever their characters.",
+   "unclear": "",
+   "edits": [
+    [
+     "(entry[\"week\"], len(emp), char_keys, emp)",
+     "(entry[\"week\"], char_keys, emp)"
+    ]
+   ]
+  }
+ ],
+ "05": [
+  {
+   "bug": "night_ignored_on_holidays",
+   "kind": "convention",
+   "rule": "When more than one of these applies to a minute, the minute earns only the highest of the percentages that apply.",
+   "does": "A minute on a holiday always earns the holiday percentage, even at night when the night percentage is higher.",
+   "unclear": "",
+   "edits": [
+    [
+     "pct_candidates = [hol_pct]",
+     "pct_candidates = [hol_pct] + ([night_pct] if is_night else [])"
+    ],
+    [
+     "            if is_hol:\n                pct = max(0, hol_pct)\n",
+     ""
+    ]
+   ]
+  }
+ ],
+ "06": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ]
+  }
+ ],
+ "07": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ]
+  }
+ ],
+ "08": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ]
+  }
+ ],
+ "09": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate_cents_per_hour) / Decimal(60)",
+     "Decimal(rate_cents_per_hour)"
+    ],
+    [
+     "pay_cents.quantize(",
+     "(pay_cents / 60).quantize("
+    ]
+   ]
+  },
+  {
+   "bug": "pay_cut_to_whole_cents",
+   "kind": "convention",
+   "rule": "Pay is rounded once to whole cents. An amount exactly halfway between two cents is rounded up.",
+   "does": "The pay is rounded to hundredths of a cent, and then everything after the whole cents is cut off, so it is nearly always rounded down.",
+   "unclear": "The kind: the code rounds half up, but at the wrong digit (as if the amount were in dollars), so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal('0.01')",
+     "Decimal('1')"
+    ]
+   ]
+  },
+  {
+   "bug": "employees_ordered_by_length_first",
+   "kind": "convention",
+   "rule": "Entries of the same week are ordered by employee, compared character by character, with digits before letters and a shorter id before a longer one that begins with it.",
+   "does": "All shorter ids come before all longer ones, whatever their characters.",
+   "unclear": "",
+   "edits": [
+    [
+     "(x[\"week\"], len(x[\"employee\"]), x[\"employee\"])",
+     "(x[\"week\"], x[\"employee\"])"
+    ]
+   ]
+  },
+  {
+   "bug": "break_per_week_part",
+   "kind": "convention",
+   "rule": "A shift that is longer than break_after minutes, measured from start to end, includes one unpaid break. The break is the last break_minutes minutes of the shift.",
+   "does": "A shift that runs over the start of a week is cut in two first, and each part is treated as a shift of its own: its own length decides about a break, and the break is at the end of that part.",
+   "unclear": "",
+   "edits": [
+    [
+     "        end_site = end_utc + utc_offset\n",
+     "        end_site = end_utc + utc_offset\n        if end_site - start_site > timedelta(minutes=break_after):\n            end_site -= timedelta(minutes=break_minutes)\n"
+    ],
+    [
+     "if total_minutes > break_after:",
+     "if False:"
+    ]
+   ]
+  }
+ ],
+ "10": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "wd[\"pay\"].quantize(",
+     "(wd[\"pay\"] / 60).quantize("
+    ]
+   ]
+  }
+ ],
+ "11": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "rate_dec / Decimal(60)",
+     "rate_dec"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ]
+  }
+ ],
+ "12": [
+  {
+   "bug": "pay_not_added_up_exactly",
+   "kind": "convention",
+   "rule": "An employee's pay for a week is added up exactly and then rounded once to whole cents.",
+   "does": "The pay of one minute (rate / 60) is first cut to 28 digits, and the week is the sum of these slightly wrong amounts. A week that ends exactly on half a cent can come out a hair lower and is then rounded down.",
+   "unclear": "The kind: the code means to round only at the end, as the spec says; the early rounding is a side effect of Decimal, so it could also be called logic.",
+   "edits": [
+    [
+     "Decimal(rate) / Decimal(60)",
+     "Decimal(rate)"
+    ],
+    [
+     "total_pay.quantize(",
+     "(total_pay / 60).quantize("
+    ]
+   ]
+  }
+ ]
+}
