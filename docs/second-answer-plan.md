@@ -1,6 +1,6 @@
 # Plan: can a second AI answer check the first?
 
-*2026-12-27. Draft, not approved. Nothing has been run. To be fixed before any two answers are compared.*
+*2026-12-27. Approved by the user and fixed before any two answers were compared.*
 
 When nobody has the right answer, a common check is to ask an AI again and compare the two answers. If they differ, at least one is wrong. If both hold
 the same mistake, the check says nothing. We ask:
