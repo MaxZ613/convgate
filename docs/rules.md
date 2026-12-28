@@ -159,3 +159,6 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   mistakes the inputs can't show (tax classes in invoice_run 05 and 08, 28-digit decimals in grade_book, build 999 in version_pick 03, and a
   few more in `docs/labelling/`). All are in solutions that already count as wrong, so no verdict changes, but these mistakes are in
   no table. The extension has not been made.
+- 2026-12-28, open deviation, found while comparing answers with each other: the truth inputs miss a mistake in `room_bookings`. They never move a booking
+  into the period from more than about 5 days after it, so `claude-haiku-5-5/09` and `claude-sonnet-5/09` count as right though they lose such bookings.
+  `second-answer.md` gives its main result with both labels. The truth inputs have not been extended, and the results on the newer models not recomputed.

@@ -2,6 +2,7 @@
 
 python -m convgate.second_answer collect [task ...] [--jobs N] [--size 200]   runs every answer once, in Docker; carries on where it stopped
 python -m convgate.second_answer table                                        the results, from the saved lines alone
+python -m convgate.second_answer pack                                         after collect: the lines as the .xz files that git keeps
 
 `collect --redo "<task> <model> <answer>"`, named as the table names it, runs an answer again. Never run two collects for one task at the same time.
 With --trial both use the hand-written solutions, dealt out to three pretended models, and keep their lines in data/.
@@ -14,13 +15,14 @@ import argparse
 import base64
 import hashlib
 import json
+import lzma
 import os
 import subprocess
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from fractions import Fraction
-from itertools import takewhile
+from itertools import combinations, takewhile
 from statistics import fmean
 
 from convgate import again, runner, score
@@ -35,6 +37,9 @@ MODELS = {"Haiku 5.5": "claude-haiku-5-5/", "Sonnet 5": "claude-sonnet-5/", "Hai
 MAIN = ("Haiku 5.5", "Sonnet 5")  # each of them has the other as "the other model"
 OUT, TRIAL_OUT = score.RESULTS / "second_answer", score.ROOT / "data" / "second_answer_trial"
 SUSPECTS = ("shift_pay", "room_bookings")  # named by the plan
+# The truth check calls these right, but they stop working out a series' dates too soon after the period, and so lose a booking that is moved
+# back into it from a later date. The truth inputs only move dates from up to about 5 days after it. Found when this table was first made.
+MISLABELLED = (("room_bookings", "Haiku 5.5", "09"), ("room_bookings", "Sonnet 5", "09"))
 SLOW_START = tuple(f"does not load: {why}" for why in (runner.TIMED_OUT, runner.DIED))
 DIGEST = 6  # characters of 6 bits
 
@@ -153,11 +158,25 @@ def run_one(task, path, size, seeds=SCORING_SEEDS):
     return {"size": size, "naive_rejects": rejected, "trouble": score.trouble(hits), "reasons": sorted({hit[1][:100] for hit in hits if hit})} | found
 
 
+def packed(path):
+    return path.with_name(path.name + ".xz")
+
+
+def pack(out):
+    """The files that git keeps: 5 MB in place of 53. A file that isn't packed counts before its packed one."""
+    for path in sorted(out.glob("*.jsonl")):
+        packed(path).write_bytes(lzma.compress(path.read_bytes(), preset=9))
+
+
 def saved_lines(path):
-    """{(model, answer): line}. An unfinished last line, left by a run that was killed, doesn't count."""
-    if not path.exists():
+    """{(model, answer): line}. An unfinished last line, left by a run that was killed, doesn't count. Without the file, reads the packed one."""
+    if path.exists():
+        text = path.read_text(encoding="utf-8")
+    elif packed(path).exists():
+        text = lzma.decompress(packed(path).read_bytes()).decode()
+    else:
         return {}
-    whole = takewhile(lambda line: line.endswith("\n"), path.read_text(encoding="utf-8").splitlines(keepends=True))
+    whole = takewhile(lambda line: line.endswith("\n"), text.splitlines(keepends=True))
     return {(line["model"], line["answer"]): line for line in map(json.loads, whole)}
 
 
@@ -350,6 +369,41 @@ def verdict(other, same):
     return ("detected" if interval else "not detected") + (f", and fragile: {'; '.join(fragile)}" if fragile else "")
 
 
+def beyond_the_plan(checks, miss):
+    """How often a checker is wrong itself, the misses of candidates that pass the examples, how much the three tasks with the largest gaps
+    matter, whether the answers called right agree, and the main numbers with MISLABELLED as wrong."""
+    text = ["\n## 6. Not in the plan\n", "| Candidates | Wrong checkers, same model | Wrong checkers, other model |", "|---|---|---|"]
+    for title, is_wrong in (("wrong", True), ("right", False)):
+        shares = []
+        for kind in ("same", "other"):
+            found = {}
+            for one in checks.candidates(is_wrong):
+                found.setdefault(one[0], []).append(fmean(checks.wrong[key] for key in checks.checkers(one, kind)))
+            shares.append(cell({task: fmean(each) for task, each in found.items()}))
+        text.append(f"| {title} | {' | '.join(shares)} |")
+    passing = [one for one in checks.candidates(True) if not checks.lines[one]["naive_rejects"]]
+    if passing:
+        shares = {kind: checks.rate(passing, kind) for kind in ("same", "other", None)}
+        text.append(f"\n- Wrong candidates that pass the examples ({len(passing)} in {len(shares['same'])} tasks): misses {cell(shares['same'])} with the same model, "
+                    f"{cell(shares['other'])} with the other, {cell(shares[None])} with the hardened tests; other minus same: {contrast(shares['other'], shares['same'])}")
+    largest = sorted(miss["same"], key=lambda task: (miss["other"][task] - miss["same"][task], task))[:3]
+    if rest := without(miss["same"], *largest):
+        text.append(f"- Main result without the three tasks with the largest gaps ({', '.join(largest)}): {contrast(without(miss['other'], *largest), rest)}")
+    right, differ = [key for key in checks.lines if not checks.wrong[key]], Counter()
+    for one, other in combinations(right, 2):
+        if one[0] == other[0] and any(place is not None for place in checks.places(one, other)):
+            differ[one[0]] += 1
+    text.append(f"- Pairs of answers called right, of all three models, that differ on some input: {', '.join(f'{task} {n}' for task, n in sorted(differ.items())) or 'none'}")
+    if set(MISLABELLED) <= set(right):
+        new = Checks(checks.lines, {**checks.wrong, **dict.fromkeys(MISLABELLED, True)})
+        bad, good = new.candidates(True), new.candidates(False)
+        rates = {kind: (new.rate(bad, kind), flagged(new.rate(good, kind))) for kind in ("same", "other", None)}
+        text.append(f"- With {' and '.join(map(' '.join, MISLABELLED))} counted as wrong ({len(bad)} wrong, {len(good)} right): other minus same model: "
+                    + "; ".join(f"{name} {contrast(rates['other'][n], rates['same'][n])}" for n, name in enumerate(("misses", "false alarms")))
+                    + f". Hardened tests: misses {cell(rates[None][0])}, false alarms {cell(rates[None][1])}")
+    return text
+
+
 def report(lines, wrong, old=None):
     explained, others = changed_scores(lines, old or {})
     if others:
@@ -428,6 +482,8 @@ def report(lines, wrong, old=None):
     text += ["\n| Task | Wrong candidates | Misses, same model | Misses, other model |", "|---|---|---|---|"]
     text += [f"| {task} | {sum(one[0] == task for one in bad)} | {miss['same'][task]:.1%} | {miss['other'][task]:.1%} |" for task in sorted(miss["same"])]
 
+    text += beyond_the_plan(checks, miss)
+
     odd = [f"{' '.join(key)} (error on {sum(place is not None for place in lines[key]['errors'])} seeds, hardened tests on "
            f"{sum(place is not None for place in lines[key]['hardened'])}; {json.dumps(lines[key]['reasons'])})"
            for key in lines if not wrong[key] and any(place is not None for place in lines[key]["hardened"] + lines[key]["errors"])]
@@ -444,16 +500,16 @@ def report(lines, wrong, old=None):
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m convgate.second_answer")
-    parser.add_argument("action", choices=["collect", "table"])
+    parser.add_argument("action", choices=["collect", "pack", "table"])
     parser.add_argument("tasks", nargs="*", help="collect only these")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--size", type=int, choices=SIZES, default=SIZES[-1])
     parser.add_argument("--redo", action="append", default=[], metavar="ANSWER", help="as the table names it, such as 'utc_days Sonnet 5 03'")
     parser.add_argument("--trial", action="store_true", help="the hand-written solutions in place of a model's")
     args = parser.parse_args()
-    if not set(args.tasks) <= set(names()) or (args.tasks and args.action == "table"):
+    if not set(args.tasks) <= set(names()) or (args.tasks and args.action != "collect"):
         parser.error("tasks are for collect, and must exist")
-    if args.redo and args.action == "table":
+    if args.redo and args.action != "collect":
         parser.error("--redo is for collect")
     answers, out = (trial_answers(), TRIAL_OUT) if args.trial else (real_answers(), OUT)
     if args.action == "collect":
@@ -463,6 +519,8 @@ def main():
         if len(redo) != len(set(args.redo)):
             parser.error("--redo names an answer that isn't there")
         return collect(chosen, out, args.jobs, args.size, redo=redo)
+    if args.action == "pack":
+        return pack(out)
     old = saved_scores(args.trial)
     sys.stdout.reconfigure(encoding="utf-8")
     if args.trial:

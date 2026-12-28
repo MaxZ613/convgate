@@ -14,7 +14,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [stronger-models.md](stronger-models.md) | do the same tests miss more of a newer model's wrong solutions? |
 | [how-many-tasks.md](how-many-tasks.md) | how many new tasks would settle that? A planning estimate |
 | [mistakes-per-solution.md](mistakes-per-solution.md) | how many mistakes a newer model's wrong solutions hold, and whether that is why more of them pass |
-| [second-answer-plan.md](second-answer-plan.md) | plan: can a second AI answer check the first? |
+| [second-answer.md](second-answer.md) | can a second AI answer check the first, and is a different model a better checker? |
 | [related-work.md](related-work.md) | earlier papers, and how closely each was read |
 | [next-steps.md](next-steps.md) | questions this study leaves open, and what an answer would show |
 
@@ -31,6 +31,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [gauge-plan.md](gauge-plan.md) | the method of that exploration |
 | [stronger-models-plan.md](stronger-models-plan.md) | the plan of the comparison with newer models |
 | [count-plan.md](count-plan.md) | the plan for counting the newer models' mistakes |
+| [second-answer-plan.md](second-answer-plan.md) | the plan for checking one AI answer with another |
 | [sealed.md](sealed.md) | fingerprints of scores that stayed unopened until a person had checked the labels |
 
 ## The working record

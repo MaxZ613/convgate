@@ -4,6 +4,9 @@
 grader was run. The checks under "How fragile it is" were thought of afterwards. 600 new calls to three models, $12.08. A fresh AI reviewer
 recomputed the main numbers with its own code and got the same.*
 
+*Added 2026-12-28: one `room_bookings` solution of each newer model that counts as right here is wrong, see [second-answer.md](second-answer.md). The numbers below
+are not recomputed.*
+
 ## In short
 
 1. **On our tasks, yes, but the evidence is fragile.** Our hardened grader (20 inputs) passes 17.2% of Haiku 5.5's wrong solutions, against 0.8% of

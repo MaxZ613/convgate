@@ -232,6 +232,17 @@ def test_collect_resumes_and_replaces_an_unfinished_line(tasks, tmp_path, monkey
         s.read(paths, out, {})
 
 
+def test_packed_lines_are_read_only_without_the_file_itself(tmp_path):
+    file = tmp_path / "t.jsonl"
+    old, new = ({(A, "1"): {"model": A, "answer": "1", "size": size}} for size in (5, 20))
+    s.write_lines(file, old)
+    s.pack(tmp_path)
+    s.write_lines(file, new)
+    assert s.saved_lines(file) == new
+    file.unlink()
+    assert s.saved_lines(file) == old and s.saved_lines(tmp_path / "u.jsonl") == {}
+
+
 def test_nothing_runs_if_a_grader_changed(monkeypatch):
     def refuse():
         raise SystemExit("changed")
@@ -369,6 +380,24 @@ def test_every_table_holds_the_right_numbers():
     assert f"| {C} | {A} | 8, 8, 24 | {point(33.3)} | 8, 8, 24 | {point(33.3)} |" in text
     assert f"| {B} | hardened tests | 8, 16, - | {point(50.0)} | 8, 8, - | {point(100)} |" in text
     assert "t0 Sonnet 5 b1 (error on 0 seeds, hardened tests on 2; [])" in text and "Sonnet 5 b2 (" not in text
+
+
+def test_the_part_beyond_the_plan(monkeypatch):
+    """Worked out by hand from many(). Relabelled in t0, A's 3 is a wrong answer that agrees with all of B's and none of A's."""
+    lines, wrong = many()
+    text = s.report(lines, wrong)
+    assert "| wrong | 50.0% (50.0% to 50.0%) | 0 (at most 31% of tasks) |" in text
+    assert "| right | 33.3% (33.3% to 33.3%) | 44.4% (44.4% to 44.4%) |" in text
+    assert "pass the examples (16 in 8 tasks): misses 50.0%" in text and "largest gaps (t0, t1, t2): -50.0 points" in text
+    lines["t0", A, "1"]["naive_rejects"] = True
+    assert "pass the examples (15 in 8 tasks)" in s.report(lines, wrong)
+    lines["t0", A, "1"]["naive_rejects"] = False
+    assert "differ on some input: none" in text and "counted as wrong" not in text  # the two named answers aren't here
+    lines["t1", C, "2"] = line("z")  # called right, and differs from A's 3 and both of B's
+    monkeypatch.setattr(s, "MISLABELLED", (("t0", A, "3"),))
+    text = s.report(lines, wrong)
+    assert "differ on some input: t1 3" in text
+    assert "t0 Haiku 5.5 3 counted as wrong (17 wrong, 23 right): other minus same model: misses -43.8 points" in text
 
 
 def test_a_right_answer_that_the_examples_reject_stops_the_table():
