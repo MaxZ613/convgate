@@ -37,9 +37,10 @@ MODELS = {"Haiku 5.5": "claude-haiku-5-5/", "Sonnet 5": "claude-sonnet-5/", "Hai
 MAIN = ("Haiku 5.5", "Sonnet 5")  # each of them has the other as "the other model"
 OUT, TRIAL_OUT = score.RESULTS / "second_answer", score.ROOT / "data" / "second_answer_trial"
 SUSPECTS = ("shift_pay", "room_bookings")  # named by the plan
-# The truth check calls these right, but they stop working out a series' dates too soon after the period, and so lose a booking that is moved
-# back into it from a later date. The truth inputs only move dates from up to about 5 days after it. Found when this table was first made.
-MISLABELLED = (("room_bookings", "Haiku 5.5", "09"), ("room_bookings", "Sonnet 5", "09"))
+# The truth check first called these right, but they stop working out a series' dates too soon after the period, and so lose a booking that is
+# moved back into it from a later date. The first truth inputs only moved dates from up to about 5 days after it. Found when this table was first
+# made; the truth inputs were then extended (docs/rules.md, 2026-12-28), and the answers now count as wrong.
+RELABELLED = (("room_bookings", "Haiku 5.5", "09"), ("room_bookings", "Sonnet 5", "09"))
 SLOW_START = tuple(f"does not load: {why}" for why in (runner.TIMED_OUT, runner.DIED))
 DIGEST = 6  # characters of 6 bits
 
@@ -371,7 +372,7 @@ def verdict(other, same):
 
 def beyond_the_plan(checks, miss):
     """How often a checker is wrong itself, the misses of candidates that pass the examples, how much the three tasks with the largest gaps
-    matter, whether the answers called right agree, and the main numbers with MISLABELLED as wrong."""
+    matter, whether the answers called right agree, and the main numbers with the first labels."""
     text = ["\n## 6. Not in the plan\n", "| Candidates | Wrong checkers, same model | Wrong checkers, other model |", "|---|---|---|"]
     for title, is_wrong in (("wrong", True), ("right", False)):
         shares = []
@@ -394,11 +395,11 @@ def beyond_the_plan(checks, miss):
         if one[0] == other[0] and any(place is not None for place in checks.places(one, other)):
             differ[one[0]] += 1
     text.append(f"- Pairs of answers called right, of all three models, that differ on some input: {', '.join(f'{task} {n}' for task, n in sorted(differ.items())) or 'none'}")
-    if set(MISLABELLED) <= set(right):
-        new = Checks(checks.lines, {**checks.wrong, **dict.fromkeys(MISLABELLED, True)})
-        bad, good = new.candidates(True), new.candidates(False)
-        rates = {kind: (new.rate(bad, kind), flagged(new.rate(good, kind))) for kind in ("same", "other", None)}
-        text.append(f"- With {' and '.join(map(' '.join, MISLABELLED))} counted as wrong ({len(bad)} wrong, {len(good)} right): other minus same model: "
+    if all(checks.wrong.get(key) for key in RELABELLED):
+        first = Checks(checks.lines, {**checks.wrong, **dict.fromkeys(RELABELLED, False)})
+        bad, good = first.candidates(True), first.candidates(False)
+        rates = {kind: (first.rate(bad, kind), flagged(first.rate(good, kind))) for kind in ("same", "other", None)}
+        text.append(f"- With {' and '.join(map(' '.join, RELABELLED))} counted as right, as at first ({len(bad)} wrong, {len(good)} right): other minus same model: "
                     + "; ".join(f"{name} {contrast(rates['other'][n], rates['same'][n])}" for n, name in enumerate(("misses", "false alarms")))
                     + f". Hardened tests: misses {cell(rates[None][0])}, false alarms {cell(rates[None][1])}")
     return text

@@ -162,3 +162,12 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-28, open deviation, found while comparing answers with each other: the truth inputs miss a mistake in `room_bookings`. They never move a booking
   into the period from more than about 5 days after it, so `claude-haiku-5-5/09` and `claude-sonnet-5/09` count as right though they lose such bookings.
   `second-answer.md` gives its main result with both labels. The truth inputs have not been extended, and the results on the newer models not recomputed.
+- 2026-12-28, approved by the user, written before any new verdict was seen: the `room_bookings` deviation above is closed as section 4 asks.
+  - **Inputs.** `truth/inputs.py` gets `generate_more`: 300 inputs whose moves go from and to anywhere within 450 days of the period, with steps of up to 12.
+    They come after the old inputs, which stay as they were. Only the truth check, the labels and their evidence use them; no grader changes.
+  - **Fewer inputs.** This task used only the first 300 of its 3,000 inputs, as some solutions are slow. A solution that passes those now has to pass all 3,000 as well.
+  - **Rerun on every solution of the task:** the correct ones, sets A and B, set C, and all three newer models. A solution once called wrong stays wrong, as the old inputs are still there.
+  - **Mistakes.** Every labelled solution of the task, repaired, is run on the new inputs. What still fails has a mistake the old inputs couldn't show, and it is labelled. This holds for
+    Haiku 4.5's solutions too, so that no model is counted more strictly than another. New labels are made by Claude, who knows which model wrote what this time.
+  - **Results.** The comparison of what passes, the count of mistakes, the simulation and the second-answer results are recomputed with the same scripts, and each report gives the numbers before
+    and after. The live posts are not touched without the user.

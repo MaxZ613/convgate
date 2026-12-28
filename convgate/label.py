@@ -20,7 +20,7 @@ from pathlib import Path
 
 from convgate.set_c import FEWER_INPUTS
 from convgate.task import TASKS, Task
-from convgate.truth import Truth
+from convgate.truth import N, Truth
 
 ROOT = TASKS.parent
 LABELS = ROOT / "labels"
@@ -53,8 +53,8 @@ class Runs:
     """Runs versions of one task's attempts on some of the truth inputs."""
 
     def __init__(self, name, box):
-        self.truth, self.box = Truth(Task(TASKS / name)), box
-        self.everything = range(FEWER_INPUTS.get(name, len(self.truth.inputs)))
+        self.truth, self.box = Truth(Task(TASKS / name), n=FEWER_INPUTS.get(name, N)), box
+        self.everything = range(len(self.truth.inputs))
         self.made = 0
 
     def failing(self, source, indexes):
@@ -97,16 +97,17 @@ def evidence(runs, source, mistakes, failed):
             "made_from": hashlib.sha256((source + json.dumps(mistakes)).encode()).hexdigest()}
 
 
-def main(name, only):
-    labels = json.loads((LABELS / f"{name}.json").read_text(encoding="utf-8"))
-    saved = json.loads((FAILURES / f"{name}.json").read_text(encoding="utf-8"))
-    out = LABELS / f"{name}.evidence.json"
+def main(name, only, folder=LABELS, places=None, saved=None):
+    """`places`: {attempt: its file}, and `saved`: {attempt: its verdict}, if they aren't those of set C."""
+    labels = json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))
+    saved = saved or json.loads((FAILURES / f"{name}.json").read_text(encoding="utf-8"))
+    out = folder / f"{name}.evidence.json"
     done = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     with tempfile.TemporaryDirectory(prefix="convgate-") as box, ThreadPoolExecutor(CONTAINERS) as pool:
         runs, running = Runs(name, Path(box)), {}
         for attempt in only or sorted(labels):
             done.pop(attempt, None)  # no old evidence for a changed label
-            source = (TASKS / name / "attempts" / "c" / f"{attempt}.py").read_text(encoding="utf-8")
+            source = (places[attempt] if places else TASKS / name / "attempts" / "c" / f"{attempt}.py").read_text(encoding="utf-8")
             if wrong := problem(labels[attempt]):
                 print(f"{attempt}: {wrong}")
                 continue

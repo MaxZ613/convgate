@@ -392,12 +392,15 @@ def test_the_part_beyond_the_plan(monkeypatch):
     lines["t0", A, "1"]["naive_rejects"] = True
     assert "pass the examples (15 in 8 tasks)" in s.report(lines, wrong)
     lines["t0", A, "1"]["naive_rejects"] = False
-    assert "differ on some input: none" in text and "counted as wrong" not in text  # the two named answers aren't here
+    assert "differ on some input: none" in text and "as at first" not in text  # the two named answers aren't here
     lines["t1", C, "2"] = line("z")  # called right, and differs from A's 3 and both of B's
-    monkeypatch.setattr(s, "MISLABELLED", (("t0", A, "3"),))
+    assert "differ on some input: t1 3" in s.report(lines, wrong)
+    monkeypatch.setattr(s, "RELABELLED", (("t0", A, "3"),))
+    assert "as at first" not in s.report(lines, wrong)  # it still counts as right
+    wrong["t0", A, "3"] = True
     text = s.report(lines, wrong)
-    assert "differ on some input: t1 3" in text
-    assert "t0 Haiku 5.5 3 counted as wrong (17 wrong, 23 right): other minus same model: misses -43.8 points" in text
+    assert "**Misses: detected.** -43.8 points" in text
+    assert "t0 Haiku 5.5 3 counted as right, as at first (16 wrong, 24 right): other minus same model: misses -50.0 points" in text
 
 
 def test_a_right_answer_that_the_examples_reject_stops_the_table():

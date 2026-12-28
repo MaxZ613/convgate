@@ -4,7 +4,7 @@ Step 1 (attempts 1 to 5, three models) is done. `plan` and `collect` are now abo
 
 python -m convgate.stronger plan      what would be sent, and what it can cost. Sends nothing
 python -m convgate.stronger collect   makes the paid calls that have no saved reply yet; never spends more than CAP on step 2
-python -m convgate.stronger check     runs the saved attempts, in Docker, through the truth check, and applies the plan's rule to step 1
+python -m convgate.stronger check [task ...]   runs the saved attempts, in Docker, through the truth check, and applies the plan's rule to step 1
 """
 import json
 import sys
@@ -13,7 +13,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from convgate import pilot
 from convgate.score import RESULTS, require_frozen
-from convgate.set_c import FEWER_INPUTS, names, verdict
+from convgate.set_c import FEWER_INPUTS, checked, names
 from convgate.task import TASKS, Task
 from convgate.truth import N, Truth
 
@@ -89,14 +89,14 @@ def enough(wrong):
     return sum(wrong.values()) >= ENOUGH_WRONG and sum(count > 0 for count in wrong.values()) >= ENOUGH_TASKS
 
 
-def check():
+def check(only=()):
     OUT.mkdir(parents=True, exist_ok=True)
     kinds, wrong, first = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
     with ThreadPoolExecutor(CONTAINERS) as pool:
-        for name in names():
+        for name in only or names():
             truth = Truth(Task(TASKS / name), n=FEWER_INPUTS.get(name, N))
             paths = sorted((TASKS / name / "attempts" / "stronger").glob("*/*.json"))
-            found = {f"{path.parent.name}/{path.stem}": one for path, one in zip(paths, pool.map(lambda path: verdict(truth, path), paths))}
+            found = {f"{path.parent.name}/{path.stem}": one for path, one in zip(paths, pool.map(lambda path: checked(name, truth, path), paths))}
             for key, one in found.items():
                 model, number = key.split("/")
                 kinds[model][one["verdict"]] += 1
@@ -105,13 +105,15 @@ def check():
             (OUT / f"{name}.json").write_text(json.dumps(found, indent=0) + "\n", encoding="utf-8", newline="\n")
             print(f"{name:<16} wrong: " + ", ".join(f"{model} {wrong[model][name]}" for model in PRICE), flush=True)
     for model in PRICE:
+        if only:  # the rule needs all tasks
+            break
         tasks = sum(count > 0 for count in wrong[model].values())
         print(f"{model}: {dict(kinds[model])}, wrong in {tasks} tasks; step 1 alone: {'go on' if enough(first[model]) else 'too few'}")
 
 
-def main(action):
+def main(action, only=()):
     if action == "check":
-        return check()
+        return check(only)
     everything = jobs(2)
     if action == "plan":
         todo = [sent for sent, path in everything if not path.exists()]
@@ -129,6 +131,6 @@ def main(action):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("plan", "collect", "check"):
+    if sys.argv[1:] not in (["plan"], ["collect"]) and not (sys.argv[1:2] == ["check"] and set(sys.argv[2:]) <= set(names())):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:])

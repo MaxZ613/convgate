@@ -16,7 +16,7 @@ from convgate.truth import N, Truth
 
 MODEL, ATTEMPTS = pilot.OLDER, 10
 CONTAINERS = 6  # at once, for the check
-# Some solutions take a second per input. All 10 were wrong on the full 3,000, so the failures of the first ones are enough.
+# Some solutions take a second per input, and the failures of the first ones are enough. What passes them must pass all (`checked`).
 FEWER_INPUTS = {"room_bookings": 300}
 
 
@@ -38,6 +38,12 @@ def verdict(truth, path):
     return {"verdict": "wrong" if failures else "right", "failures": [[f.index, f.reason[:300]] for f in failures], "not_run": not_run}
 
 
+def checked(name, truth, path):
+    """The verdict; for a task with fewer inputs, only a solution that is right on all N counts as right."""
+    one = verdict(truth, path)
+    return verdict(Truth(Task(TASKS / name)), path) if one["verdict"] == "right" and name in FEWER_INPUTS else one
+
+
 def check(only):
     """Prints each verdict, and saves which truth inputs fail in results/c_truth/<task>.json."""
     out = RESULTS / "c_truth"
@@ -48,7 +54,7 @@ def check(only):
         for name in only or names():
             truth = Truth(Task(TASKS / name), n=FEWER_INPUTS.get(name, N))
             paths = sorted((TASKS / name / "attempts" / "c").glob("*.json"))
-            running[name] = {path.stem: pool.submit(verdict, truth, path) for path in paths}
+            running[name] = {path.stem: pool.submit(checked, name, truth, path) for path in paths}
         for name, attempts in running.items():
             found = {attempt: future.result() for attempt, future in attempts.items()}
             for attempt, one in found.items():

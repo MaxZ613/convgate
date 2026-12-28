@@ -8,6 +8,7 @@ from convgate.task import load_module
 
 SEED = 20261224
 N = 3000
+MORE = 300  # inputs from a task's `generate_more`, if it has one: what was added after the first results (docs/rules.md)
 
 
 class ReferencesDisagree(Exception):
@@ -28,8 +29,11 @@ class Truth:
         self.first = task.checker
         self.second = load_module(folder / "second_reference.py")
         rng = random.Random(seed)
-        generate = load_module(folder / "inputs.py").generate
-        self.inputs = [generate(rng) for _ in range(n)]
+        source = load_module(folder / "inputs.py")
+        self.inputs = [source.generate(rng) for _ in range(n)]
+        if hasattr(source, "generate_more"):  # after the others, so that those and their numbers stay as they were
+            rng = random.Random(seed + 1)
+            self.inputs += [source.generate_more(rng) for _ in range(MORE)]
         for index, data in enumerate(self.inputs):
             for reference in (self.first.reference, self.second.reference):
                 reason = self._judge(index, data, reference(data))

@@ -27,6 +27,23 @@
    "kind": "logic",
    "rule": "A monthly series has a date on the day of the month of `first`, in the month of `first` and in every `every`-th month after that one.",
    "unclear": ""
+  },
+  {
+   "bug": "dates_after_period_lost",
+   "does": "Series dates are worked out only up to the end of the period or a little past it, so a booking that is moved from a later date back into the period is missing.",
+   "edits": [
+    [
+     "            # extend a bit beyond to be safe, but also respect times count",
+     "            far_future = first + timedelta(days=1000)"
+    ],
+    [
+     "            max_months_needed = 2500",
+     "            max_months_needed = 2500\n            far_future = first + timedelta(days=1000)"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": "It goes on for 400 days after the period or `stop`, so only bookings moved by more than that are lost. The spec allows moves of up to 1000 days."
   }
  ],
  "03": [
@@ -113,6 +130,23 @@
    "kind": "convention",
    "rule": "Entries that are equal in all three are in the order in which they were considered.",
    "unclear": ""
+  },
+  {
+   "bug": "dates_after_period_lost",
+   "does": "Series dates are worked out only up to the end of the period or a little past it, so a booking that is moved from a later date back into the period is missing.",
+   "edits": [
+    [
+     "limit_date = period_to",
+     "limit_date = first + timedelta(days=1000)"
+    ],
+    [
+     "if first_of_month > period_to + timedelta(days=1):",
+     "if first_of_month > first + timedelta(days=1000):"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": "Weekly series stop 7 days after the period, monthly ones with the month after it."
   }
  ],
  "07": [
@@ -372,6 +406,44 @@
    "kind": "convention",
    "rule": "A date that is in `skip` and in `moves` is skipped.",
    "unclear": ""
+  }
+ ],
+ "18": [
+  {
+   "bug": "dates_after_period_lost",
+   "does": "Series dates are worked out only up to the end of the period or a little past it, so a booking that is moved from a later date back into the period is missing.",
+   "edits": [
+    [
+     "if wk_monday > to:",
+     "if wk_monday > first + timedelta(days=1000):"
+    ],
+    [
+     "if date(yy, mm, 1) > to and times is None:",
+     "if date(yy, mm, 1) > first + timedelta(days=1000) and times is None:"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": "Weekly series stop with the week after the period, monthly ones with the month after it, unless `times` is given."
+  }
+ ],
+ "19": [
+  {
+   "bug": "dates_after_period_lost",
+   "does": "Series dates are worked out only up to the end of the period or a little past it, so a booking that is moved from a later date back into the period is missing.",
+   "edits": [
+    [
+     "# extend a bit beyond for safety but stop should cut off",
+     "max_bound = first + timedelta(days=1000)"
+    ],
+    [
+     "            month_idx = 0\n",
+     "            month_idx = 0\n            max_bound = first + timedelta(days=1000)\n"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": "Weekly series stop with the first week after the period and after `stop`, or up to 60 days later if `times` isn't reached, monthly ones about 65 days after. Comments in the code show that the author saw the case and thought the margin was enough."
   }
  ]
 }
