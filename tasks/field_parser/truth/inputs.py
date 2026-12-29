@@ -111,3 +111,51 @@ def _long(rng):
     if rng.random() < 0.05:
         return ["k += " + "a," * 1000 + "\\"] * 9 if rng.random() < 0.5 else ["k = a", "k += b"] * 1300
     return [_line(rng) for _ in range(rng.randint(20, 60))]
+
+
+# For the gaps of docs/truth-gaps.md. Nothing above uses what follows.
+
+WITH_OPERATOR = ["a += b", "+= b", "a+=b", "+=", '"x += y"', '"+="', "a +=", "p+=q", "m += 1", '"m += a, b"', "k += c", "+=+=", "a = b += c"]
+CLOSING = ['"', '"a', 'a"', '"a" b', 'a "b"', '"a"b"', '"""', '"a, b', '"x" "y"']  # what makes the line an error, as its last item
+
+
+def _plus_in_value(rng):
+    """Fields with `+=` inside the value: the first `=` ends the key, whatever comes later. Often the key has items already, so that
+    it shows whether the line sets or adds."""
+    lines = []
+    for _ in range(rng.choice([1, 1, 2, 3, 8])):
+        key = rng.choice(["k", "K", "m", "m.1"])
+        if rng.random() < 0.6:
+            lines.append(f"{key} {rng.choice(['=', '=', '+='])} {rng.choice(['old', 'a, b', '1'])}")
+        items = [rng.choice(ITEMS) for _ in range(rng.choice([0, 0, 1, 2]))]
+        items.insert(rng.randint(0, len(items)), rng.choice(WITH_OPERATOR))
+        operator = rng.choice(["=", "=", "=", "+="])
+        lines.append(f"{_pad(rng)}{key}{_pad(rng)}{operator}{_pad(rng)}{rng.choice([', ', ',']).join(items)}{_comment(rng, 0.1)}")
+        lines += [_line(rng) for _ in range(rng.choice([0, 0, 1, 2]))]
+    return {"text": _allowed("\n".join(lines))}
+
+
+def _long_error(rng):
+    """A line with 40 items or more, up to the size limit, and an error at its end. Some items are only spaces, so a pattern that
+    allows spaces before and after an optional item can read the line in many ways, and tries them all before it gives up."""
+    count = rng.choice([40, 60, 100, 300, 1000, 3000])
+    items = rng.choice([[""], ["", "a"], ["", "a b", "word"], ["", '"a"', '"b, c"', '""'], ["", "a", '"b c"', "x y z"]])
+    pad = rng.choice([" ", " ", "  "])
+    count = min(count, 18_000 // max(len(pad + item + pad + ",") for item in items))
+    blank = set(rng.sample(range(count), count // 3))
+    value = ",".join(pad + ("" if n in blank else rng.choice(items)) + pad for n in range(count))
+    line = f"{rng.choice(['k', 'Key', 'm.1'])} {rng.choice(['=', '+='])} "
+    line += value + "," + pad + rng.choice(CLOSING)
+    if rng.random() < 0.3:
+        place = rng.randint(4, len(line) - 1)
+        line = line[:place] + "\\\n" + line[place:]
+    before, after = ([_line(rng) for _ in range(rng.randint(0, 4))] for _ in range(2))
+    return {"text": _allowed("\n".join([*before, "k = first", line, "m = last", *after]))}
+
+
+def _allowed(text):
+    """The text with a space after every line that ends in two backslashes."""
+    return "\n".join(line + " " if line.endswith("\\\\") else line for line in text.split("\n"))
+
+
+GAPS = [("plus_in_value", 150, _plus_in_value), ("long_error", 20, _long_error)]

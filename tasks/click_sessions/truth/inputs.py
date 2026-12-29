@@ -90,3 +90,56 @@ def _extreme(rng):
     ]
     return _input(rng, events, rng.choice([1, 60, 30_000, 1_000_000]), rng.choice([1, 3600, 1_000_000]),
                   rng.choice([0, 10, 1_000_000]))
+
+
+# For the gap of docs/truth-gaps.md. Nothing above uses what follows.
+
+def _same_start(rng):
+    """Two to four sessions of one user that start in the same second, ended by a `leave` or by another source. In about half of the
+    inputs their other fields are surely not in rising order. Sometimes other users start then too."""
+    idle, repeat = rng.randint(2, 10), rng.choice([0, 0, 1, 3])
+    events, time = [], rng.choice([0, 1000, LAST - 1000])
+    for _ in range(rng.choice([1, 1, 2, 5])):
+        for user in rng.sample(["ana", "ben", "ana-2"], rng.choice([1, 1, 2])):
+            events += _burst(rng, user, time, idle, falling=rng.random() < 0.5)
+        time += rng.choice([idle, idle + 5, 50])
+    for _ in range(rng.choice([0, 0, 2, 6, 20])):
+        events.append(_event(time + rng.randint(0, 40), _kind(rng), rng.choice(["ana", "ben", None]), rng.choice(["x", "y"]),
+                             rng.choice([None, None, "ad", "mail"]), rng.choice("de")))
+    mixed = rng.sample(events, len(events))  # any order, but events of the same second stay in theirs
+    waiting = {}
+    for event in reversed(events):
+        waiting.setdefault(event["time"], []).append(event)
+    return {"events": [waiting[event["time"]].pop() for event in mixed],
+            "idle": idle, "max_length": rng.randint(5, 40), "repeat": repeat}
+
+
+def _burst(rng, user, time, idle, falling):
+    """Events of one user at `time` that make several sessions, and now and then some more for the last one."""
+    while True:
+        plan = []  # (clicks, source, whether a leave ends it)
+        for _ in range(rng.choice([2, 2, 3, 4])):
+            source = rng.choice([None, "ad", "mail", "news"])
+            if plan and (None in (source, plan[-1][1]) or source == plan[-1][1]):
+                plan[-1] = (*plan[-1][:2], True)  # without another source, only a leave can end the one before
+            plan.append((rng.randint(1, 3), source, rng.random() < 0.3))
+        order = [(clicks, source or "") for clicks, source, _ in plan]
+        if not falling or order != sorted(order):
+            break
+    events, page = [], 0
+    device = "d-" + user
+    for clicks, source, leave in plan:
+        for n in range(clicks):  # always another page, so that no click counts as repeated
+            events.append(_event(time, "click", user, f"p{page}", source if n == 0 or rng.random() < 0.5 else None, device))
+            page += 1
+        if leave:
+            events.append(_event(time, "leave", user, device=device))
+    if rng.random() < 0.3:
+        events += [_event(time + rng.randint(1, idle), "click", user, "end", None, device)]
+    for event in events[:-1]:
+        if rng.random() < 0.15:  # belongs to the user all the same: the next event on the device is one of the user's
+            event["user"] = None
+    return events
+
+
+GAPS = [("same_start", 150, _same_start)]

@@ -97,3 +97,71 @@ def _extreme(rng):
         rules.append(_rule(rng, first, last, rng.choice(["open", "open", "close", "reset"]),
                            rng.choice([None, 1, 1_000_000]), final=rng.random() < 0.03))
     return {"rules": rules, "default": rng.choice(["open", "close"]), "max_gap": rng.choice([0, 100, 5000, LAST])}
+
+
+# For the gap of docs/truth-gaps.md. Nothing above uses what follows.
+
+def _pieces(rng):
+    """A range in which one rule (or the default) decides the most ports in separate pieces, and another one the longest single stretch."""
+    while True:
+        size, scale = rng.choice([5, 7, 9, 12, 20, 40]), rng.choice([1, 1, 1, 2, 10, 1000])
+        by_default = rng.random() < 0.25  # the wide one below the others is the default, not a rule
+        spans = []  # (first, last, action) of the rules on top of it, each one stronger than those before
+        for _ in range(rng.randint(1, 2 + size // 4)):
+            first = rng.randrange(size)
+            last = min(size - 1, first + rng.randint(0, size // 2))
+            spans.append((first, last, "reset" if rng.random() < 0.15 else "open"))
+        final_first = not by_default and rng.random() < 0.3  # the stronger ones are read first and are final
+        numbers = [len(spans) - n if final_first else n + 1 + (not by_default) for n in range(len(spans))]
+        wide = 0 if by_default else len(spans) + 1 if final_first else 1
+        decides = [wide] * size
+        for number, (first, last, action) in zip(numbers, spans):
+            decides[first : last + 1] = [number if action == "open" else 0 if by_default else None] * (last + 1 - first)
+        if _most(decides) != _longest(decides):
+            break
+    limit = None if by_default else rng.choice([None, None, 5, 10])
+    base = rng.choice([1000, 5000, LAST + 1 - size * scale]) if scale > 1 else rng.choice([80, 1000, LAST + 1 - size])
+    protocol = rng.choice(["tcp", "udp", "any", "any"])
+    fixed = {"protocol": protocol, "enabled": True}
+    rules = []
+    for first, last, action in spans:
+        own = limit if final_first or limit is None else rng.choice([None, limit, limit + 1])  # the lowest is always `limit`
+        rules.append(_rule(rng, base + first * scale, base + (last + 1) * scale - 1, action, own, final=final_first, **fixed))
+    if by_default:
+        ends = [(1, base - 1), (base + size * scale, LAST)]
+        rules = [_rule(rng, *end, "close", final=False, **fixed) for end in ends if end[0] <= end[1]] + rules
+    else:
+        rules.insert(0, _rule(rng, base, base + size * scale - 1, "open", limit, final=False, **fixed))
+    if final_first:
+        rules.reverse()
+    if limit is not None and not final_first:  # a reset cancels the limit of the wide rule, so a rule after it needs its own
+        for rule in rules:
+            if rule["action"] == "open":
+                rule["limit"] = limit
+    for _ in range(rng.choice([0, 0, 1, 3, 8])):  # rules for a few ports far below, or switched off
+        first = rng.randint(1, 60)
+        extra = _rule(rng, first, first + rng.randint(0, 4), rng.choice(["open", "open", "close"]), rng.choice([None, 5]))
+        rules.insert(rng.randint(0, len(rules)), extra | {"protocol": rng.choice(["tcp", "udp", "any"])})
+    for before, rule in reversed(list(zip(rules, rules[1:]))):
+        if before["protocol"] == rule["protocol"] and rng.random() < 0.3:
+            rule["protocol"] = None
+    gap = max(map(len, "".join("x" if n is None else " " for n in decides).split()), default=0) * scale
+    return {"rules": rules, "default": "open" if by_default else "close", "max_gap": min(LAST, gap + rng.choice([0, 0, 1, 3]))}
+
+
+def _most(decides):
+    """The number that decides the most places, the highest one of several."""
+    return max((decides.count(number), number) for number in decides if number is not None)[1]
+
+
+def _longest(decides):
+    """The number with the longest stretch of places without another one, the highest one of several."""
+    best, length = (0, 0), 0
+    for n, number in enumerate(decides):
+        length = length + 1 if n and decides[n - 1] == number else 1
+        if number is not None:
+            best = max(best, (length, number))
+    return best[1]
+
+
+GAPS = [("separate_pieces", 150, _pieces)]
