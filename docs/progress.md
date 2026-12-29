@@ -2,8 +2,8 @@
 
 ```progress
 stage: 5
-step: Fix the labels of room_bookings and recompute
-state: done
+step: Check the other tasks for gaps in the truth inputs
+state: review
 updated: 2026-12-28
 ```
 
