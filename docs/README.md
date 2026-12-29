@@ -43,5 +43,5 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | `kinds/` | the kinds of mistake each task invites, and which went to set A or set B |
 | `labelling/` | the proposed labels for the model's mistakes, and their reviews |
 | `hardening/`, `hardening-2/`, `hardening-3/` | first graders and the two follow-up sets: rounds, reviews, and fingerprints of the frozen files |
-| `website/` | the first version of the web post, and an earlier draft of it; `write-up.md` is newer |
+| `website/` | the first version of the web post, and an earlier draft of it (`write-up.md` is newer); the follow-up post, and a proposed correction to it |
 | `progress.md` | the current stage, read by a dashboard |
