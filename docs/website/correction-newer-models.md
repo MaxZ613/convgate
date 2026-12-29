@@ -1,6 +1,6 @@
 # Correction to the live post: newer models
 
-*Proposed 2026-12-29. It replaces the version of 2026-12-28, which was never put on the site. Nothing here is on the website yet. The page: https://maxzhou.net/notes/newer-models-fewer-mistakes. The full corrected text is [post-newer-models.md](post-newer-models.md).*
+*Live since 2026-12-29, in both posts, and checked against the pages. It replaced the version of 2026-12-28, which was never put on the site. The page: https://maxzhou.net/notes/newer-models-fewer-mistakes. The full corrected text is [post-newer-models.md](post-newer-models.md).*
 
 12 changes, in the order of the page, and one in the first post (at the end). Everything else stays.
 
