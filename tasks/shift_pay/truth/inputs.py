@@ -1,5 +1,8 @@
 """Truth inputs: mostly small and close to the boundaries. No grader sees them."""
 from datetime import datetime, timedelta
+from decimal import Decimal
+from itertools import groupby
+from math import floor, gcd
 
 FIRST, LAST = datetime(2000, 1, 1), datetime(2099, 12, 31, 23, 59)  # what an input may hold
 OFFSETS = [0, 0, 60, 330, 345, 600, 840, -30, -60, -210, -300, -480, -720]
@@ -176,3 +179,93 @@ def _large(rng):
     data = _build(rng, [plan], rules, _some_days(rng, sunday, 0.3))
     data["employees"][0]["rate"] = rng.randint(19000, 20000)
     return data
+
+
+# For the gap of docs/truth-gaps.md, after the inputs of `generate`.
+# The pay of a week in cents, added up from its pieces [(minutes, percent), ...] in ways that are not exact.
+INEXACT = [
+    lambda pieces, rate: sum(minutes * rate * (100 + percent) / 6000 for minutes, percent in pieces),
+    lambda pieces, rate: sum(minutes * (rate / 60) * (1 + percent / 100) for minutes, percent in pieces),
+    lambda pieces, rate: sum(minutes * rate / 60 for minutes, _ in pieces) + sum(minutes * rate / 60 * percent / 100 for minutes, percent in pieces),
+    lambda pieces, rate: sum(Decimal(minutes * rate * (100 + percent)) / 6000 for minutes, percent in pieces),
+    lambda pieces, rate: sum(Decimal(rate) / 60 * minutes * (100 + percent) / 100 for minutes, percent in pieces),
+]
+
+
+def _half_from_pieces(rng):
+    """A week that ends on exactly half a cent, though at least two of its pieces (a stretch of one shift with one percentage) are neither whole nor
+    half cents. In half of the inputs one of the INEXACT ways ends below the half; the others are any such weeks."""
+    wrong = rng.choices(INEXACT, [2, 1, 1, 2, 1])[0] if rng.random() < 0.5 else None  # those with weight 2 are rarely wrong by chance
+    while True:
+        data = rng.choice([_few_short_shifts, _few_short_shifts, _busy_weeks])(rng)
+        weeks = _pieces(data)
+        if not weeks:
+            continue
+        (name, _), pieces = rng.choice(sorted(weeks.items()))
+        weight = sum(minutes * (100 + percent) for minutes, percent in pieces)
+        step = 6000 // gcd(weight, 6000)
+        if step % 2:
+            continue  # no rate brings this week to half a cent
+        # The rates that do are the odd multiples of step / 2.
+        rates = range(step // 2, 20001, step)
+        for rate in rng.sample(rates, min(len(rates), 300)):
+            if sum(rate * minutes * (100 + percent) % 3000 != 0 for minutes, percent in pieces) < 2:
+                continue
+            if wrong is None or _half_up(wrong(pieces, rate)) != (weight * rate + 3000) // 6000:
+                next(employee for employee in data["employees"] if employee["id"] == name)["rate"] = rate
+                return data
+
+
+def _half_up(value):
+    return floor(value + (Decimal("0.5") if isinstance(value, Decimal) else 0.5))
+
+
+def _few_short_shifts(rng):
+    """One employee, two to four shifts by day, all with the same percentage or with overtime from some point on: easy to read."""
+    sunday = _sunday(rng)
+    rules = _rules(rng, break_after=rng.choice([480, 1440]), weekly_limit=rng.choice([0, 60, 10080, 10080]))
+    plan = [(sunday + timedelta(days=day, hours=rng.randint(6, 14)), rng.choice([10 * rng.randint(1, 30), rng.randint(1, 300)]))
+            for day in rng.sample(range(7), rng.randint(2, 4))]
+    return _build(rng, [plan], rules)
+
+
+def _busy_weeks(rng):
+    """Up to three employees over one or two weeks, with breaks, nights, overtime and holidays."""
+    sunday = _sunday(rng)
+    plans = []
+    for _ in range(rng.randint(1, 3)):
+        plan, at = [], sunday + timedelta(minutes=rng.randint(-1500, 1500))
+        for _ in range(rng.randint(2, 8)):
+            length = rng.choice([30 * rng.randint(1, 24), rng.randint(1, 720)])
+            plan.append((at, length))
+            at += timedelta(minutes=length + rng.randint(0, 1200))
+        plans.append(plan)
+    return _build(rng, plans, _rules(rng), _some_days(rng, sunday, 0.3))
+
+
+def _pieces(data):
+    """{(employee, week): [(minutes, percent), ...]}, a piece being a stretch of one shift with one percentage. Goes minute by minute."""
+    rules, zone = data["rules"], data["site"]["utc_offset"]
+    sunday = datetime(1999, 12, 26) - timedelta(minutes=int(zone[0] + "1") * (int(zone[1:3]) * 60 + int(zone[4:])))  # as a UTC time
+    holidays = {(datetime.fromisoformat(day) - datetime(1999, 12, 26)).days for day in data["site"]["holidays"]}
+    used, weeks = {}, {}
+    for shift in sorted(data["shifts"], key=lambda shift: shift["start"]):
+        start, end = (int((datetime.fromisoformat(shift[side][:-1]) - sunday).total_seconds()) // 60 for side in ("start", "end"))
+        end -= rules["break_minutes"] if end - start > rules["break_after"] else 0
+        minutes = []
+        for at in range(start, end):
+            week = shift["employee"], at // 10080
+            percent = 0 if 360 <= at % 1440 < 1320 else rules["night_percent"]
+            if at // 1440 in holidays:
+                percent = max(percent, rules["holiday_percent"])
+            else:
+                used[week] = used.get(week, 0) + 1
+                if used[week] > rules["weekly_limit"]:
+                    percent = max(percent, rules["overtime_percent"])
+            minutes.append((week, percent))
+        for (week, percent), group in groupby(minutes):
+            weeks.setdefault(week, []).append((len(list(group)), percent))
+    return weeks
+
+
+GAPS = [("half_from_pieces", 150, _half_from_pieces)]

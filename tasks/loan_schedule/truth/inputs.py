@@ -1,6 +1,9 @@
 """Truth inputs: mostly small and close to the boundaries. No grader sees them."""
 from calendar import monthrange
 from datetime import date, timedelta
+from decimal import Decimal
+from fractions import Fraction
+from math import gcd
 
 DAY = timedelta(days=1)
 FIRST, LAST = date(2000, 1, 1), date(2099, 12, 31)  # the dates an input may hold
@@ -129,3 +132,64 @@ def _large(rng):
     extras = [(_near_a_payment(rng), rng.randint(1, 30000000)) for _ in range(rng.randint(10, 20))]
     return _input(rng, first, 1 if first.year == 2099 else count, every=every, start=start,
                   principal=rng.randint(900000000, 1000000000), rate=rng.randint(2000, 3000), extras=extras)
+
+
+# For the gap of docs/truth-gaps.md, after the inputs of `generate`.
+# Interest worked out in ways that are not exact: floats in several orders, and a decimal that is cut off after 28 digits.
+INEXACT = [
+    lambda balance, rate, days: balance * (rate / 10000) * (days / 360),
+    lambda balance, rate, days: balance * (rate / 10000) * days / 360,
+    lambda balance, rate, days: balance * (rate / 10000 / 360) * days,
+    lambda balance, rate, days: balance * rate / 10000 * days / 360,
+    lambda balance, rate, days: balance * (Decimal(rate) / 10000) * (Decimal(days) / 360),
+]
+
+
+def _inexact_halves(rng):
+    """One payment, the first or a later one, whose interest is exactly half a cent, at any rate and for any number of days. In half of the inputs
+    one of the INEXACT ways gets that payment wrong; the others have any exact half."""
+    wrong = rng.choice(INEXACT) if rng.random() < 0.5 else None
+    while True:
+        count = rng.choice([1, 1, 2, 3, rng.randint(4, 12), rng.randint(13, 60)])
+        rate = rng.choice([25 * rng.randint(1, 120), 25 * rng.randint(1, 120), 5 * rng.randint(1, 600), rng.randint(1, 3000)])
+        first_due = _first_due(rng)
+        start = _month_later(first_due, -rng.randint(1, 3), first_due.day) if rng.random() < 0.6 else first_due - rng.randint(20, 200) * DAY
+        holidays = {first_due + rng.randint(-2, 3) * DAY for _ in range(rng.choice([0, 0, 2]))}
+        data = _input(rng, first_due, count, start=start, rate=rate, holidays=holidays)
+        dues = [start] + [_month_later(first_due, data["every"] * n, first_due.day) for n in range(data["count"])]
+        n = rng.choice([1, rng.randint(1, data["count"])])
+        days = _days(dues[n - 1], dues[n])
+        step = 3600000 // gcd(rate * days, 3600000)
+        if step % 2:
+            continue  # this rate and these days never give an exact half
+        # The balances that give one are the odd multiples of step / 2.
+        top = rng.choice([10 ** 5, 10 ** 6, 10 ** 7, 10 ** 9])
+        for _ in range(200):
+            balance = step // 2 * (2 * rng.randint(0, top // step) + 1)
+            if wrong is None or round(wrong(balance, rate, days)) != round(Fraction(balance * rate * days, 3600000)):
+                break
+        else:
+            continue
+        # The principal of which `balance` is left when payment n comes.
+        part, rest = divmod(balance, data["count"] - n + 1)
+        data["principal"] = part * data["count"] + rest
+        extras = []
+        if n == 1 and rng.random() < 0.3:  # an extra payment before the first one brings the balance there
+            extras.append((start + rng.randint(1, 3) * DAY, rng.randint(1, 20000)))
+            data["principal"] = balance + extras[0][1]
+        for due in rng.sample(dues[n + 1:], min(len(dues) - n - 1, rng.choice([0, 0, 1, 3]))):  # later ones change nothing before it
+            extras.append((due + rng.randint(-3, 3) * DAY, rng.randint(1, max(1, part))))
+        data["extras"] = [{"date": min(when, LAST).isoformat(), "amount": amount} for when, amount in extras]
+        rng.shuffle(data["extras"])
+        if 10000 <= data["principal"] <= 10 ** 9:
+            return data
+
+
+def _days(one, two):
+    """Interest days between two dates."""
+    from_day = 30 if (one + DAY).day == 1 else one.day
+    to_day = 30 if two.day == 31 and from_day == 30 else two.day
+    return 360 * (two.year - one.year) + 30 * (two.month - one.month) + to_day - from_day
+
+
+GAPS = [("inexact_halves", 150, _inexact_halves)]
