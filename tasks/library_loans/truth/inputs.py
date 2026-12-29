@@ -101,3 +101,53 @@ def _extreme(rng):
     begin = rng.randint(0, span - 40)
     return _input(rng, first, span, loans, kinds, grace=rng.choice([0, 10]),
                   closed_dates=_texts(first, range(begin, begin + 40)), open_dates=[])
+
+
+# For the gap of docs/truth-gaps.md. Nothing above uses what follows.
+
+def _after_today(rng):
+    """Closed and open dates after `today`, where a due date or a check-in falls on them."""
+    span, ahead = rng.choice([5, 12, 30, 90]), rng.choice([10, 25, 60, 120])
+    first = min(_first(rng, span), LAST - timedelta(days=span + 250))
+    today = first + timedelta(days=span)
+    kinds = _kinds(rng, longest=rng.choice([8, 20, 100]))
+    weekdays = rng.sample(range(1, 8), rng.choice([0, 1, 2, 2, 2, 3, 6]))
+    closed, opened = set(), set()
+
+    def close(day, days):
+        """No open day from `day` on, for `days` days."""
+        for n in range(days):
+            if (day + timedelta(days=n)).isoweekday() not in weekdays:
+                closed.add(day + timedelta(days=n))
+
+    loans = [_loan(rng, first, span, kinds, ["a", "ab", "b"], out=0.4) for _ in range(rng.choice([1, 1, 2, 4, 15]))]
+    if rng.random() < 0.5:  # a late return on one of the last days, with the library closed from then until after `today`
+        back = rng.choice([0, 0, 1, 2])
+        for loan in rng.sample(loans, rng.randint(1, len(loans))):
+            borrowed = first + timedelta(days=rng.randint(0, span // 4))
+            loan |= {"borrowed": borrowed.isoformat(), "requests": [], "reserved": None, "returned": (today - timedelta(days=back)).isoformat()}
+            kinds[loan["kind"]]["days"] = rng.randint(1, 1 + span // 4)
+        close(today - timedelta(days=back), back + 1 + rng.randint(1, 5))
+    ends = []  # last days of loan periods and renewal periods after `today`
+    for loan in loans:
+        kind = kinds[loan["kind"]]
+        ends.append(date.fromisoformat(loan["borrowed"]) + timedelta(days=kind["days"] - 1))
+        ends += [date.fromisoformat(request) + timedelta(days=kind["renewal_days"] - 1) for request in loan["requests"]]
+    ends = sorted({day for day in ends if day > today})
+    if not ends and not any(day > today for day in closed):
+        return _after_today(rng)
+    for day in rng.sample(ends, min(len(ends), 4)):
+        if day.isoweekday() in weekdays and rng.random() < 0.75:
+            opened.add(day + timedelta(days=rng.choice([0, 0, 0, 1])))
+        else:
+            close(day, rng.choice([1, 1, 2, 3, 6]))
+    for n in rng.sample(range(-span, ahead), rng.choice([0, 2, 5])):
+        rng.choice([closed, opened]).add(today + timedelta(days=n))
+    closed = rng.sample(sorted(closed), min(len(closed), 40))
+    opened = rng.sample(sorted(opened - set(closed)), min(len(opened - set(closed)), 40))
+    return {"today": today.isoformat(), "grace": rng.choice([0, 0, 0, 1, 3]), "closed_weekdays": weekdays,
+            "closed_dates": [day.isoformat() for day in closed], "open_dates": [day.isoformat() for day in opened],
+            "kinds": kinds, "loans": loans}
+
+
+GAPS = [("after_today", 150, _after_today)]

@@ -158,7 +158,7 @@ Some details also matter for how far to trust the numbers:
 
 - The single mistakes are partly made up: they are the model's code with Claude's repairs.
 - Two Claude reviewers agreed with each other on 252 of the 259 bugs they sorted; splitting three of them and merging one afterwards gave the 261 here. I answered five questions covering 67 of the 261 bugs, with Claude's proposals in view, and changed one.
-- "Wrong" means wrong on the 3,000 truth inputs. A few known mistakes never show on them. All are in solutions that count as wrong anyway, but they are in no table. Our own rules asked for more inputs in that case, and we haven't added them.
+- "Wrong" means wrong on the 3,000 truth inputs. A few known mistakes never show on them. All are in solutions that count as wrong anyway, but they are in no table. Our own rules asked for more inputs in that case. We added them later, in December 2026, for 15 of the 24 tasks: no solution of this model changed from right to wrong, and a few of the known mistakes still don't show.
 - Hardening was done twice, because the first time the authors also used bugs of their own. The second time, 15 of the 24 tasks got one or two rounds more than our stopping rule allowed.
 - Some made-up bugs in set B are related to bugs in set A, which makes B easier than bugs of a truly new sort.
 - Some properties add a small case whose answer the spec states directly, which is close to a worked example.

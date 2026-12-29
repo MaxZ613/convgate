@@ -2,9 +2,9 @@
 
 ```progress
 stage: 5
-step: Fix the labels of room_bookings and recompute
+step: Fix the 19 gaps in the truth inputs and rerun the answers
 state: done
-updated: 2026-12-28
+updated: 2026-12-29
 ```
 
 Stage 0 (setup and planning) is done. The stages are in `build-plan.md`.

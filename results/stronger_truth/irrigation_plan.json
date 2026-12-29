@@ -4655,6 +4655,10 @@
 [
 2970,
 "day 6: skipped is not ['lawn', 'b', 'a', 'd', 'e']"
+],
+[
+3042,
+"day 4: skipped is not ['lawn', 'f', 'a', 'b']"
 ]
 ],
 "not_run": 0
@@ -8829,6 +8833,18 @@
 [
 2998,
 "day 4: a run is not {'zone': 'e', 'start': 320, 'end': 330}"
+],
+[
+3049,
+"day 1: a run is not {'zone': 'beds', 'start': 253, 'end': 272}"
+],
+[
+3073,
+"day 6: a run is not {'zone': 'f', 'start': 628, 'end': 637}"
+],
+[
+3079,
+"day 5: a run is not {'zone': 'beds', 'start': 360, 'end': 382}"
 ]
 ],
 "not_run": 0
@@ -11987,6 +12003,18 @@
 [
 2998,
 "day 4: a run is not {'zone': 'e', 'start': 320, 'end': 330}"
+],
+[
+3049,
+"day 1: a run is not {'zone': 'beds', 'start': 253, 'end': 272}"
+],
+[
+3073,
+"day 6: a run is not {'zone': 'f', 'start': 628, 'end': 637}"
+],
+[
+3079,
+"day 5: a run is not {'zone': 'beds', 'start': 360, 'end': 382}"
 ]
 ],
 "not_run": 0
@@ -20751,6 +20779,354 @@
 [
 2998,
 "KeyError: 'b'"
+],
+[
+3001,
+"KeyError: 'g'"
+],
+[
+3003,
+"KeyError: 'c'"
+],
+[
+3005,
+"KeyError: 'e'"
+],
+[
+3006,
+"KeyError: 'f'"
+],
+[
+3007,
+"KeyError: 'f'"
+],
+[
+3009,
+"KeyError: 'h'"
+],
+[
+3010,
+"KeyError: 'f'"
+],
+[
+3011,
+"KeyError: 'c'"
+],
+[
+3013,
+"KeyError: 'lawn'"
+],
+[
+3014,
+"KeyError: 'a'"
+],
+[
+3016,
+"KeyError: 'beds'"
+],
+[
+3017,
+"KeyError: 'f'"
+],
+[
+3020,
+"KeyError: 'f'"
+],
+[
+3021,
+"KeyError: 'a'"
+],
+[
+3022,
+"KeyError: 'd'"
+],
+[
+3023,
+"KeyError: 'f'"
+],
+[
+3024,
+"KeyError: 'h'"
+],
+[
+3026,
+"KeyError: 'e'"
+],
+[
+3028,
+"KeyError: 'lawn'"
+],
+[
+3029,
+"KeyError: 'e'"
+],
+[
+3030,
+"KeyError: 'h'"
+],
+[
+3033,
+"KeyError: 'e'"
+],
+[
+3034,
+"KeyError: 'b'"
+],
+[
+3038,
+"KeyError: 'b'"
+],
+[
+3039,
+"KeyError: 'a'"
+],
+[
+3040,
+"KeyError: 'h'"
+],
+[
+3042,
+"KeyError: 'g'"
+],
+[
+3043,
+"KeyError: 'f'"
+],
+[
+3044,
+"KeyError: 'h'"
+],
+[
+3045,
+"KeyError: 'c'"
+],
+[
+3046,
+"KeyError: 'beds'"
+],
+[
+3047,
+"KeyError: 'd'"
+],
+[
+3049,
+"KeyError: 'd'"
+],
+[
+3051,
+"KeyError: 'e'"
+],
+[
+3052,
+"KeyError: 'c'"
+],
+[
+3053,
+"KeyError: 'g'"
+],
+[
+3055,
+"KeyError: 'g'"
+],
+[
+3057,
+"KeyError: 'g'"
+],
+[
+3060,
+"KeyError: 'beds'"
+],
+[
+3061,
+"KeyError: 'd'"
+],
+[
+3065,
+"KeyError: 'h'"
+],
+[
+3066,
+"KeyError: 'e'"
+],
+[
+3067,
+"KeyError: 'a'"
+],
+[
+3068,
+"KeyError: 'h'"
+],
+[
+3072,
+"KeyError: 'a'"
+],
+[
+3073,
+"KeyError: 'a'"
+],
+[
+3077,
+"KeyError: 'c'"
+],
+[
+3078,
+"KeyError: 'd'"
+],
+[
+3079,
+"KeyError: 'f'"
+],
+[
+3083,
+"KeyError: 'd'"
+],
+[
+3084,
+"KeyError: 'beds'"
+],
+[
+3086,
+"KeyError: 'h'"
+],
+[
+3087,
+"KeyError: 'a'"
+],
+[
+3088,
+"KeyError: 'a'"
+],
+[
+3093,
+"KeyError: 'beds'"
+],
+[
+3096,
+"KeyError: 'f'"
+],
+[
+3097,
+"KeyError: 'lawn'"
+],
+[
+3098,
+"KeyError: 'b'"
+],
+[
+3099,
+"KeyError: 'lawn'"
+],
+[
+3102,
+"KeyError: 'f'"
+],
+[
+3104,
+"KeyError: 'h'"
+],
+[
+3107,
+"KeyError: 'f'"
+],
+[
+3109,
+"KeyError: 'e'"
+],
+[
+3110,
+"KeyError: 'lawn'"
+],
+[
+3111,
+"KeyError: 'd'"
+],
+[
+3112,
+"KeyError: 'e'"
+],
+[
+3113,
+"KeyError: 'h'"
+],
+[
+3115,
+"KeyError: 'g'"
+],
+[
+3117,
+"KeyError: 'b'"
+],
+[
+3120,
+"KeyError: 'h'"
+],
+[
+3122,
+"KeyError: 'g'"
+],
+[
+3125,
+"KeyError: 'lawn'"
+],
+[
+3127,
+"KeyError: 'c'"
+],
+[
+3128,
+"KeyError: 'h'"
+],
+[
+3129,
+"KeyError: 'd'"
+],
+[
+3130,
+"KeyError: 'g'"
+],
+[
+3131,
+"KeyError: 'h'"
+],
+[
+3132,
+"KeyError: 'c'"
+],
+[
+3136,
+"KeyError: 'e'"
+],
+[
+3137,
+"KeyError: 'g'"
+],
+[
+3138,
+"KeyError: 'f'"
+],
+[
+3139,
+"KeyError: 'd'"
+],
+[
+3142,
+"KeyError: 'f'"
+],
+[
+3143,
+"KeyError: 'g'"
+],
+[
+3145,
+"KeyError: 'beds'"
+],
+[
+3146,
+"KeyError: 'beds'"
+],
+[
+3147,
+"KeyError: 'beds'"
 ]
 ],
 "not_run": 0
@@ -25401,6 +25777,114 @@
 [
 2998,
 "day 4: a run is not {'zone': 'b', 'start': 300, 'end': 320}"
+],
+[
+3003,
+"day 5: put_off is not ['c']"
+],
+[
+3011,
+"day 3: put_off is not ['beds', 'b', 'a', 'c']"
+],
+[
+3017,
+"day 10: a run is not {'zone': 'b', 'start': 360, 'end': 864}"
+],
+[
+3022,
+"day 3: put_off is not ['beds', 'd']"
+],
+[
+3023,
+"day 2: put_off is not ['f', 'h']"
+],
+[
+3034,
+"day 5: a run is not {'zone': 'e', 'start': 360, 'end': 393}"
+],
+[
+3042,
+"day 5: put_off is not ['d', 'a']"
+],
+[
+3043,
+"day 4: a run is not {'zone': 'h', 'start': 300, 'end': 355}"
+],
+[
+3045,
+"day 2: put_off is not ['h', 'f']"
+],
+[
+3057,
+"day 3: a run is not {'zone': 'g', 'start': 300, 'end': 487}"
+],
+[
+3065,
+"day 4: put_off is not ['a', 'h']"
+],
+[
+3066,
+"day 4: a run is not {'zone': 'g', 'start': 360, 'end': 612}"
+],
+[
+3067,
+"day 3: put_off is not ['a']"
+],
+[
+3068,
+"day 7: a run is not {'zone': 'f', 'start': 0, 'end': 385}"
+],
+[
+3073,
+"day 6: put_off is not ['c']"
+],
+[
+3079,
+"day 5: put_off is not ['f']"
+],
+[
+3083,
+"day 7: a run is not {'zone': 'd', 'start': 300, 'end': 332}"
+],
+[
+3084,
+"day 3: put_off is not ['beds', 'lawn']"
+],
+[
+3096,
+"day 3: put_off is not ['h', 'f']"
+],
+[
+3097,
+"day 4: a run is not {'zone': 'e', 'start': 300, 'end': 402}"
+],
+[
+3107,
+"day 6: put_off is not ['g', 'f', 'c']"
+],
+[
+3120,
+"day 2: a run is not {'zone': 'f', 'start': 0, 'end': 119}"
+],
+[
+3127,
+"day 2: put_off is not ['h', 'd', 'c']"
+],
+[
+3128,
+"day 4: a run is not {'zone': 'g', 'start': 300, 'end': 327}"
+],
+[
+3142,
+"day 7: a run is not {'zone': 'b', 'start': 360, 'end': 558}"
+],
+[
+3143,
+"day 4: put_off is not ['h', 'beds']"
+],
+[
+3147,
+"day 2: a run is not {'zone': 'e', 'start': 300, 'end': 543}"
 ]
 ],
 "not_run": 0
@@ -30051,6 +30535,114 @@
 [
 2998,
 "day 4: a run is not {'zone': 'b', 'start': 300, 'end': 320}"
+],
+[
+3003,
+"day 5: put_off is not ['c']"
+],
+[
+3011,
+"day 3: put_off is not ['beds', 'b', 'a', 'c']"
+],
+[
+3017,
+"day 10: a run is not {'zone': 'b', 'start': 360, 'end': 864}"
+],
+[
+3022,
+"day 3: put_off is not ['beds', 'd']"
+],
+[
+3023,
+"day 2: put_off is not ['f', 'h']"
+],
+[
+3034,
+"day 5: a run is not {'zone': 'e', 'start': 360, 'end': 393}"
+],
+[
+3042,
+"day 5: put_off is not ['d', 'a']"
+],
+[
+3043,
+"day 4: a run is not {'zone': 'h', 'start': 300, 'end': 355}"
+],
+[
+3045,
+"day 2: put_off is not ['h', 'f']"
+],
+[
+3057,
+"day 3: a run is not {'zone': 'g', 'start': 300, 'end': 487}"
+],
+[
+3065,
+"day 4: put_off is not ['a', 'h']"
+],
+[
+3066,
+"day 4: a run is not {'zone': 'g', 'start': 360, 'end': 612}"
+],
+[
+3067,
+"day 3: put_off is not ['a']"
+],
+[
+3068,
+"day 7: a run is not {'zone': 'f', 'start': 0, 'end': 385}"
+],
+[
+3073,
+"day 6: put_off is not ['c']"
+],
+[
+3079,
+"day 5: put_off is not ['f']"
+],
+[
+3083,
+"day 7: a run is not {'zone': 'd', 'start': 300, 'end': 332}"
+],
+[
+3084,
+"day 3: put_off is not ['beds', 'lawn']"
+],
+[
+3096,
+"day 3: put_off is not ['h', 'f']"
+],
+[
+3097,
+"day 4: a run is not {'zone': 'e', 'start': 300, 'end': 402}"
+],
+[
+3107,
+"day 6: put_off is not ['g', 'f', 'c']"
+],
+[
+3120,
+"day 2: a run is not {'zone': 'f', 'start': 0, 'end': 119}"
+],
+[
+3127,
+"day 2: put_off is not ['h', 'd', 'c']"
+],
+[
+3128,
+"day 4: a run is not {'zone': 'g', 'start': 300, 'end': 327}"
+],
+[
+3142,
+"day 7: a run is not {'zone': 'b', 'start': 360, 'end': 558}"
+],
+[
+3143,
+"day 4: put_off is not ['h', 'beds']"
+],
+[
+3147,
+"day 2: a run is not {'zone': 'e', 'start': 300, 'end': 543}"
 ]
 ],
 "not_run": 0
@@ -34711,6 +35303,114 @@
 [
 2998,
 "day 4: a run is not {'zone': 'b', 'start': 300, 'end': 320}"
+],
+[
+3003,
+"day 5: put_off is not ['c']"
+],
+[
+3011,
+"day 3: put_off is not ['beds', 'b', 'a', 'c']"
+],
+[
+3017,
+"day 10: a run is not {'zone': 'b', 'start': 360, 'end': 864}"
+],
+[
+3022,
+"day 3: put_off is not ['beds', 'd']"
+],
+[
+3023,
+"day 2: put_off is not ['f', 'h']"
+],
+[
+3034,
+"day 5: a run is not {'zone': 'e', 'start': 360, 'end': 393}"
+],
+[
+3042,
+"day 5: put_off is not ['d', 'a']"
+],
+[
+3043,
+"day 4: a run is not {'zone': 'h', 'start': 300, 'end': 355}"
+],
+[
+3045,
+"day 2: put_off is not ['h', 'f']"
+],
+[
+3057,
+"day 3: a run is not {'zone': 'g', 'start': 300, 'end': 487}"
+],
+[
+3065,
+"day 4: put_off is not ['a', 'h']"
+],
+[
+3066,
+"day 4: a run is not {'zone': 'g', 'start': 360, 'end': 612}"
+],
+[
+3067,
+"day 3: put_off is not ['a']"
+],
+[
+3068,
+"day 7: a run is not {'zone': 'f', 'start': 0, 'end': 385}"
+],
+[
+3073,
+"day 6: put_off is not ['c']"
+],
+[
+3079,
+"day 5: put_off is not ['f']"
+],
+[
+3083,
+"day 7: a run is not {'zone': 'd', 'start': 300, 'end': 332}"
+],
+[
+3084,
+"day 3: put_off is not ['beds', 'lawn']"
+],
+[
+3096,
+"day 3: put_off is not ['h', 'f']"
+],
+[
+3097,
+"day 4: a run is not {'zone': 'e', 'start': 300, 'end': 402}"
+],
+[
+3107,
+"day 6: put_off is not ['g', 'f', 'c']"
+],
+[
+3120,
+"day 2: a run is not {'zone': 'f', 'start': 0, 'end': 119}"
+],
+[
+3127,
+"day 2: put_off is not ['h', 'd', 'c']"
+],
+[
+3128,
+"day 4: a run is not {'zone': 'g', 'start': 300, 'end': 327}"
+],
+[
+3142,
+"day 7: a run is not {'zone': 'b', 'start': 360, 'end': 558}"
+],
+[
+3143,
+"day 4: put_off is not ['h', 'beds']"
+],
+[
+3147,
+"day 2: a run is not {'zone': 'e', 'start': 300, 'end': 543}"
 ]
 ],
 "not_run": 0

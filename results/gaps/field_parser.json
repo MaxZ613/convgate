@@ -1,0 +1,352 @@
+{
+"c/01": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 75,
+"not_run": 0
+}
+},
+"c/02": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 72,
+"not_run": 0
+}
+},
+"c/03": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 109,
+"not_run": 0
+}
+},
+"c/04": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 77,
+"not_run": 0
+}
+},
+"c/05": {
+"long_error": {
+"fails": 11,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 86,
+"not_run": 0
+}
+},
+"c/06": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 80,
+"not_run": 0
+}
+},
+"c/07": {
+"long_error": {
+"fails": 6,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 55,
+"not_run": 0
+}
+},
+"c/08": {
+"long_error": {
+"fails": 12,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 84,
+"not_run": 0
+}
+},
+"c/09": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 78,
+"not_run": 0
+}
+},
+"c/10": {
+"long_error": {
+"fails": 15,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 68,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/01": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/02": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/03": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/04": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/06": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/07": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/08": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/09": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/10": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 6,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/01": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/02": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/03": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/04": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/05": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/01": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/02": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/03": {
+"long_error": {
+"fails": 6,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 83,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/04": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 149,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/05": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/06": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/07": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/08": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/09": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/10": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+}
+}

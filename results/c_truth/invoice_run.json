@@ -10293,6 +10293,526 @@
 [
 2999,
 "invoice 0: wrong net, should be 302"
+],
+[
+3000,
+"invoice 1: wrong net, should be 1169"
+],
+[
+3001,
+"invoice 0: wrong net, should be 830"
+],
+[
+3002,
+"invoice 0: wrong net, should be 5990"
+],
+[
+3003,
+"invoice 1: wrong net, should be 4417"
+],
+[
+3004,
+"invoice 0: wrong taxes, should be [['a7', -29]]"
+],
+[
+3006,
+"invoice 0: wrong net, should be 8188"
+],
+[
+3007,
+"invoice 0: wrong taxes, should be [['a7', 979]]"
+],
+[
+3010,
+"invoice 0: wrong net, should be 2097"
+],
+[
+3011,
+"invoice 0: wrong net, should be 6287787595"
+],
+[
+3012,
+"invoice 0: wrong taxes, should be [['reduced', 2993], ['zero', 8]]"
+],
+[
+3013,
+"invoice 0: wrong net, should be 3270"
+],
+[
+3014,
+"invoice 0: wrong net, should be 7306"
+],
+[
+3015,
+"invoice 0: wrong net, should be 199978"
+],
+[
+3016,
+"invoice 0: wrong taxes, should be [['a7', 1901]]"
+],
+[
+3017,
+"invoice 0: wrong taxes, should be [['zero', 43]]"
+],
+[
+3018,
+"invoice 0: wrong net, should be 11206"
+],
+[
+3019,
+"invoice 1: wrong taxes, should be [['7a', 502], ['zero', 1992]]"
+],
+[
+3020,
+"invoice 0: wrong top_up, should be 5290"
+],
+[
+3021,
+"invoice 1: wrong net, should be 5040"
+],
+[
+3023,
+"invoice 0: wrong taxes, should be [['a7', 405960107], ['reduced', 121986228], ['standard', 378860347]]"
+],
+[
+3024,
+"invoice 0: wrong taxes, should be [['a7', 361]]"
+],
+[
+3025,
+"invoice 1: wrong net, should be 1954"
+],
+[
+3026,
+"invoice 0: wrong net, should be 5079044211"
+],
+[
+3027,
+"invoice 0: wrong net, should be 26508"
+],
+[
+3028,
+"invoice 0: wrong net, should be 14924"
+],
+[
+3029,
+"invoice 0: wrong net, should be 12479"
+],
+[
+3030,
+"invoice 0: wrong taxes, should be [['standard', 1571], ['zero', 407]]"
+],
+[
+3031,
+"invoice 1: wrong net, should be 7216"
+],
+[
+3032,
+"invoice 0: wrong taxes, should be [['books', 452]]"
+],
+[
+3033,
+"invoice 0: wrong net, should be 830"
+],
+[
+3034,
+"invoice 0: wrong net, should be 6906"
+],
+[
+3035,
+"invoice 0: wrong taxes, should be [['7a', 1964]]"
+],
+[
+3036,
+"invoice 0: wrong taxes, should be [['a7', -452], ['reduced', 1735]]"
+],
+[
+3038,
+"invoice 0: wrong net, should be 632458228"
+],
+[
+3039,
+"invoice 0: wrong taxes, should be [['7a', 312]]"
+],
+[
+3040,
+"invoice 0: wrong net, should be 6428"
+],
+[
+3041,
+"invoice 0: wrong net, should be 901"
+],
+[
+3042,
+"invoice 0: wrong taxes, should be [['7a', 1735151054], ['standard', 233749734]]"
+],
+[
+3044,
+"invoice 1: wrong taxes, should be [['books', 182210], ['zero', 12338]]"
+],
+[
+3045,
+"invoice 0: wrong net, should be 392733"
+],
+[
+3046,
+"invoice 0: wrong taxes, should be [['a7', 32]]"
+],
+[
+3047,
+"invoice 1: wrong net, should be 6582"
+],
+[
+3048,
+"invoice 0: wrong taxes, should be [['a7', 179], ['books', -144]]"
+],
+[
+3049,
+"invoice 0: wrong taxes, should be [['reduced', 509], ['standard', 942]]"
+],
+[
+3050,
+"invoice 0: wrong taxes, should be [['a7', 242]]"
+],
+[
+3052,
+"invoice 1: wrong top_up, should be 443"
+],
+[
+3053,
+"invoice 0: wrong taxes, should be [['books', 1831]]"
+],
+[
+3054,
+"invoice 1: wrong net, should be 3268"
+],
+[
+3055,
+"invoice 0: wrong net, should be 12279"
+],
+[
+3056,
+"invoice 0: wrong net, should be 7715"
+],
+[
+3057,
+"invoice 1: wrong net, should be 246"
+],
+[
+3058,
+"invoice 1: wrong net, should be 5174"
+],
+[
+3059,
+"invoice 0: wrong taxes, should be [['a7', 270171403], ['standard', 539094566], ['zero', 1493379131]]"
+],
+[
+3060,
+"invoice 0: wrong taxes, should be [['reduced', 4811]]"
+],
+[
+3061,
+"invoice 0: wrong taxes, should be [['7a', 59898530], ['a7', 289615957]]"
+],
+[
+3064,
+"invoice 0: wrong net, should be 3295"
+],
+[
+3065,
+"invoice 1: wrong taxes, should be [['zero', 998]]"
+],
+[
+3066,
+"invoice 0: wrong top_up, should be 2724"
+],
+[
+3067,
+"invoice 0: wrong net, should be 8159"
+],
+[
+3068,
+"invoice 0: wrong net, should be 13377290907"
+],
+[
+3069,
+"invoice 0: wrong net, should be 73170"
+],
+[
+3070,
+"invoice 0: wrong net, should be 18574052197"
+],
+[
+3071,
+"invoice 0: wrong taxes, should be [['7a', 963]]"
+],
+[
+3072,
+"invoice 1: wrong net, should be 6934"
+],
+[
+3073,
+"invoice 0: wrong taxes, should be [['a7', 242]]"
+],
+[
+3074,
+"invoice 0: wrong taxes, should be [['7a', -3257662807], ['books', 22231822], ['reduced', 1457995962], ['standard', 797182117]]"
+],
+[
+3075,
+"invoice 0: wrong net, should be 2354151586"
+],
+[
+3076,
+"invoice 0: wrong taxes, should be [['reduced', 2063]]"
+],
+[
+3077,
+"invoice 0: wrong top_up, should be 51"
+],
+[
+3078,
+"invoice 0: wrong net, should be 128750"
+],
+[
+3080,
+"invoice 0: wrong taxes, should be [['7a', -2660], ['a7', 1622], ['books', 107890], ['reduced', 17228], ['standard', 29853], ['zero', 48438]]"
+],
+[
+3083,
+"invoice 0: wrong net, should be 18192819238"
+],
+[
+3084,
+"invoice 0: wrong net, should be 2538"
+],
+[
+3086,
+"invoice 0: wrong taxes, should be [['books', -655], ['zero', 11609]]"
+],
+[
+3087,
+"invoice 0: wrong top_up, should be 129"
+],
+[
+3088,
+"invoice 0: wrong net, should be 105523"
+],
+[
+3090,
+"invoice 0: wrong net, should be 1304"
+],
+[
+3091,
+"invoice 0: wrong taxes, should be [['7a', 452], ['standard', 1793]]"
+],
+[
+3092,
+"invoice 0: wrong taxes, should be [['reduced', 487]]"
+],
+[
+3093,
+"invoice 0: wrong net, should be 49"
+],
+[
+3094,
+"invoice 0: wrong net, should be 705810482"
+],
+[
+3095,
+"invoice 0: wrong top_up, should be 1396839374"
+],
+[
+3096,
+"invoice 0: wrong net, should be 6219"
+],
+[
+3097,
+"invoice 0: wrong taxes, should be [['books', 276], ['reduced', 3896]]"
+],
+[
+3099,
+"invoice 0: wrong taxes, should be [['books', 1997]]"
+],
+[
+3100,
+"invoice 1: wrong taxes, should be [['7a', 473], ['zero', -1492]]"
+],
+[
+3102,
+"invoice 0: wrong net, should be 8514"
+],
+[
+3103,
+"invoice 2: wrong net, should be 1082"
+],
+[
+3104,
+"invoice 0: wrong taxes, should be [['7a', 171958], ['books', 71842], ['reduced', 14503], ['zero', 44391]]"
+],
+[
+3105,
+"invoice 0: wrong net, should be 1555442"
+],
+[
+3106,
+"invoice 0: wrong taxes, should be [['books', 311], ['standard', 200]]"
+],
+[
+3107,
+"invoice 0: wrong net, should be 9508"
+],
+[
+3108,
+"invoice 0: wrong net, should be 3139"
+],
+[
+3110,
+"invoice 0: wrong net, should be 4208"
+],
+[
+3111,
+"invoice 0: wrong net, should be 6038"
+],
+[
+3112,
+"invoice 1: wrong net, should be 694"
+],
+[
+3114,
+"invoice 0: wrong taxes, should be [['7a', 1188], ['books', 848]]"
+],
+[
+3115,
+"invoice 0: wrong taxes, should be [['standard', 1943]]"
+],
+[
+3116,
+"invoice 0: wrong taxes, should be [['a7', 46], ['reduced', 152]]"
+],
+[
+3118,
+"invoice 0: wrong net, should be 7973712329"
+],
+[
+3120,
+"invoice 0: wrong net, should be 3302"
+],
+[
+3121,
+"invoice 0: wrong net, should be 17566"
+],
+[
+3122,
+"invoice 0: wrong taxes, should be [['books', 998]]"
+],
+[
+3123,
+"invoice 0: wrong taxes, should be [['standard', 634]]"
+],
+[
+3124,
+"invoice 1: wrong net, should be 13554"
+],
+[
+3125,
+"invoice 0: wrong net, should be 10136"
+],
+[
+3126,
+"invoice 0: wrong taxes, should be [['a7', 503]]"
+],
+[
+3127,
+"invoice 0: wrong net, should be 886"
+],
+[
+3128,
+"invoice 0: wrong taxes, should be [['7a', -2841564525], ['a7', 1103400313], ['reduced', -118861528]]"
+],
+[
+3129,
+"invoice 0: wrong taxes, should be [['a7', 1410920827], ['reduced', 545241217], ['standard', 1521006959]]"
+],
+[
+3130,
+"invoice 0: wrong taxes, should be [['7a', 5163], ['zero', -480]]"
+],
+[
+3131,
+"invoice 0: wrong taxes, should be [['standard', 498], ['zero', 590]]"
+],
+[
+3132,
+"invoice 0: wrong net, should be 3736"
+],
+[
+3133,
+"invoice 0: wrong net, should be 10370"
+],
+[
+3134,
+"invoice 0: wrong taxes, should be [['books', 32]]"
+],
+[
+3135,
+"invoice 1: wrong net, should be 8307"
+],
+[
+3136,
+"invoice 0: wrong taxes, should be [['a7', -652], ['reduced', 116]]"
+],
+[
+3137,
+"invoice 0: wrong net, should be 2473"
+],
+[
+3138,
+"invoice 0: wrong net, should be 5085"
+],
+[
+3139,
+"invoice 0: wrong net, should be -7926"
+],
+[
+3140,
+"invoice 0: wrong net, should be 4927914405"
+],
+[
+3141,
+"invoice 0: wrong net, should be 15302655177"
+],
+[
+3142,
+"invoice 0: wrong net, should be 117173"
+],
+[
+3143,
+"invoice 0: wrong taxes, should be [['7a', -114004655], ['books', 273598953], ['reduced', 310961042], ['standard', -104753212]]"
+],
+[
+3144,
+"invoice 0: wrong taxes, should be [['7a', 914], ['zero', 46]]"
+],
+[
+3145,
+"invoice 0: wrong taxes, should be [['books', 907]]"
+],
+[
+3146,
+"invoice 0: wrong taxes, should be [['a7', 4257], ['reduced', -7475]]"
+],
+[
+3147,
+"invoice 0: wrong taxes, should be [['a7', 434], ['books', 376], ['reduced', 69], ['zero', 197]]"
+],
+[
+3148,
+"invoice 1: wrong taxes, should be [['a7', 1019]]"
+],
+[
+3149,
+"invoice 1: wrong net, should be 11811"
 ]
 ],
 "not_run": 0
@@ -20471,6 +20991,526 @@
 [
 2999,
 "invoice 0: wrong net, should be 302"
+],
+[
+3000,
+"invoice 1: wrong net, should be 1169"
+],
+[
+3001,
+"invoice 0: wrong net, should be 830"
+],
+[
+3002,
+"invoice 0: wrong net, should be 5990"
+],
+[
+3003,
+"invoice 1: wrong net, should be 4417"
+],
+[
+3004,
+"invoice 0: wrong taxes, should be [['a7', -29]]"
+],
+[
+3006,
+"invoice 0: wrong net, should be 8188"
+],
+[
+3007,
+"invoice 0: wrong taxes, should be [['a7', 979]]"
+],
+[
+3010,
+"invoice 0: wrong net, should be 2097"
+],
+[
+3011,
+"invoice 0: wrong net, should be 6287787595"
+],
+[
+3012,
+"invoice 0: wrong taxes, should be [['reduced', 2993], ['zero', 8]]"
+],
+[
+3013,
+"invoice 0: wrong net, should be 3270"
+],
+[
+3014,
+"invoice 0: wrong net, should be 7306"
+],
+[
+3015,
+"invoice 0: wrong net, should be 199978"
+],
+[
+3016,
+"invoice 0: wrong taxes, should be [['a7', 1901]]"
+],
+[
+3017,
+"invoice 0: wrong taxes, should be [['zero', 43]]"
+],
+[
+3018,
+"invoice 0: wrong net, should be 11206"
+],
+[
+3019,
+"invoice 1: wrong taxes, should be [['7a', 502], ['zero', 1992]]"
+],
+[
+3020,
+"invoice 0: wrong top_up, should be 5290"
+],
+[
+3021,
+"invoice 1: wrong net, should be 5040"
+],
+[
+3023,
+"invoice 0: wrong taxes, should be [['a7', 405960107], ['reduced', 121986228], ['standard', 378860347]]"
+],
+[
+3024,
+"invoice 0: wrong taxes, should be [['a7', 361]]"
+],
+[
+3025,
+"invoice 1: wrong net, should be 1954"
+],
+[
+3026,
+"invoice 0: wrong net, should be 5079044211"
+],
+[
+3027,
+"invoice 0: wrong net, should be 26508"
+],
+[
+3028,
+"invoice 0: wrong net, should be 14924"
+],
+[
+3029,
+"invoice 0: wrong net, should be 12479"
+],
+[
+3030,
+"invoice 0: wrong taxes, should be [['standard', 1571], ['zero', 407]]"
+],
+[
+3031,
+"invoice 1: wrong net, should be 7216"
+],
+[
+3032,
+"invoice 0: wrong taxes, should be [['books', 452]]"
+],
+[
+3033,
+"invoice 0: wrong net, should be 830"
+],
+[
+3034,
+"invoice 0: wrong net, should be 6906"
+],
+[
+3035,
+"invoice 0: wrong taxes, should be [['7a', 1964]]"
+],
+[
+3036,
+"invoice 0: wrong taxes, should be [['a7', -452], ['reduced', 1735]]"
+],
+[
+3038,
+"invoice 0: wrong net, should be 632458228"
+],
+[
+3039,
+"invoice 0: wrong taxes, should be [['7a', 312]]"
+],
+[
+3040,
+"invoice 0: wrong net, should be 6428"
+],
+[
+3041,
+"invoice 0: wrong net, should be 901"
+],
+[
+3042,
+"invoice 0: wrong taxes, should be [['7a', 1735151054], ['standard', 233749734]]"
+],
+[
+3044,
+"invoice 1: wrong taxes, should be [['books', 182210], ['zero', 12338]]"
+],
+[
+3045,
+"invoice 0: wrong net, should be 392733"
+],
+[
+3046,
+"invoice 0: wrong taxes, should be [['a7', 32]]"
+],
+[
+3047,
+"invoice 1: wrong net, should be 6582"
+],
+[
+3048,
+"invoice 0: wrong taxes, should be [['a7', 179], ['books', -144]]"
+],
+[
+3049,
+"invoice 0: wrong taxes, should be [['reduced', 509], ['standard', 942]]"
+],
+[
+3050,
+"invoice 0: wrong taxes, should be [['a7', 242]]"
+],
+[
+3052,
+"invoice 1: wrong top_up, should be 443"
+],
+[
+3053,
+"invoice 0: wrong taxes, should be [['books', 1831]]"
+],
+[
+3054,
+"invoice 1: wrong net, should be 3268"
+],
+[
+3055,
+"invoice 0: wrong net, should be 12279"
+],
+[
+3056,
+"invoice 0: wrong net, should be 7715"
+],
+[
+3057,
+"invoice 1: wrong net, should be 246"
+],
+[
+3058,
+"invoice 1: wrong net, should be 5174"
+],
+[
+3059,
+"invoice 0: wrong taxes, should be [['a7', 270171403], ['standard', 539094566], ['zero', 1493379131]]"
+],
+[
+3060,
+"invoice 0: wrong taxes, should be [['reduced', 4811]]"
+],
+[
+3061,
+"invoice 0: wrong taxes, should be [['7a', 59898530], ['a7', 289615957]]"
+],
+[
+3064,
+"invoice 0: wrong net, should be 3295"
+],
+[
+3065,
+"invoice 1: wrong taxes, should be [['zero', 998]]"
+],
+[
+3066,
+"invoice 0: wrong top_up, should be 2724"
+],
+[
+3067,
+"invoice 0: wrong net, should be 8159"
+],
+[
+3068,
+"invoice 0: wrong net, should be 13377290907"
+],
+[
+3069,
+"invoice 0: wrong net, should be 73170"
+],
+[
+3070,
+"invoice 0: wrong net, should be 18574052197"
+],
+[
+3071,
+"invoice 0: wrong taxes, should be [['7a', 963]]"
+],
+[
+3072,
+"invoice 1: wrong net, should be 6934"
+],
+[
+3073,
+"invoice 0: wrong taxes, should be [['a7', 242]]"
+],
+[
+3074,
+"invoice 0: wrong taxes, should be [['7a', -3257662807], ['books', 22231822], ['reduced', 1457995962], ['standard', 797182117]]"
+],
+[
+3075,
+"invoice 0: wrong net, should be 2354151586"
+],
+[
+3076,
+"invoice 0: wrong taxes, should be [['reduced', 2063]]"
+],
+[
+3077,
+"invoice 0: wrong top_up, should be 51"
+],
+[
+3078,
+"invoice 0: wrong net, should be 128750"
+],
+[
+3080,
+"invoice 0: wrong taxes, should be [['7a', -2660], ['a7', 1622], ['books', 107890], ['reduced', 17228], ['standard', 29853], ['zero', 48438]]"
+],
+[
+3083,
+"invoice 0: wrong net, should be 18192819238"
+],
+[
+3084,
+"invoice 0: wrong net, should be 2538"
+],
+[
+3086,
+"invoice 0: wrong taxes, should be [['books', -655], ['zero', 11609]]"
+],
+[
+3087,
+"invoice 0: wrong top_up, should be 129"
+],
+[
+3088,
+"invoice 0: wrong net, should be 105523"
+],
+[
+3090,
+"invoice 0: wrong net, should be 1304"
+],
+[
+3091,
+"invoice 0: wrong taxes, should be [['7a', 452], ['standard', 1793]]"
+],
+[
+3092,
+"invoice 0: wrong taxes, should be [['reduced', 487]]"
+],
+[
+3093,
+"invoice 0: wrong net, should be 49"
+],
+[
+3094,
+"invoice 0: wrong net, should be 705810482"
+],
+[
+3095,
+"invoice 0: wrong top_up, should be 1396839374"
+],
+[
+3096,
+"invoice 0: wrong net, should be 6219"
+],
+[
+3097,
+"invoice 0: wrong taxes, should be [['books', 276], ['reduced', 3896]]"
+],
+[
+3099,
+"invoice 0: wrong taxes, should be [['books', 1997]]"
+],
+[
+3100,
+"invoice 1: wrong taxes, should be [['7a', 473], ['zero', -1492]]"
+],
+[
+3102,
+"invoice 0: wrong net, should be 8514"
+],
+[
+3103,
+"invoice 2: wrong net, should be 1082"
+],
+[
+3104,
+"invoice 0: wrong taxes, should be [['7a', 171958], ['books', 71842], ['reduced', 14503], ['zero', 44391]]"
+],
+[
+3105,
+"invoice 0: wrong net, should be 1555442"
+],
+[
+3106,
+"invoice 0: wrong taxes, should be [['books', 311], ['standard', 200]]"
+],
+[
+3107,
+"invoice 0: wrong net, should be 9508"
+],
+[
+3108,
+"invoice 0: wrong net, should be 3139"
+],
+[
+3110,
+"invoice 0: wrong net, should be 4208"
+],
+[
+3111,
+"invoice 0: wrong net, should be 6038"
+],
+[
+3112,
+"invoice 1: wrong net, should be 694"
+],
+[
+3114,
+"invoice 0: wrong taxes, should be [['7a', 1188], ['books', 848]]"
+],
+[
+3115,
+"invoice 0: wrong taxes, should be [['standard', 1943]]"
+],
+[
+3116,
+"invoice 0: wrong taxes, should be [['a7', 46], ['reduced', 152]]"
+],
+[
+3118,
+"invoice 0: wrong net, should be 7973712329"
+],
+[
+3120,
+"invoice 0: wrong net, should be 3302"
+],
+[
+3121,
+"invoice 0: wrong net, should be 17566"
+],
+[
+3122,
+"invoice 0: wrong taxes, should be [['books', 998]]"
+],
+[
+3123,
+"invoice 0: wrong taxes, should be [['standard', 634]]"
+],
+[
+3124,
+"invoice 1: wrong net, should be 13554"
+],
+[
+3125,
+"invoice 0: wrong net, should be 10136"
+],
+[
+3126,
+"invoice 0: wrong taxes, should be [['a7', 503]]"
+],
+[
+3127,
+"invoice 0: wrong net, should be 886"
+],
+[
+3128,
+"invoice 0: wrong taxes, should be [['7a', -2841564525], ['a7', 1103400313], ['reduced', -118861528]]"
+],
+[
+3129,
+"invoice 0: wrong taxes, should be [['a7', 1410920827], ['reduced', 545241217], ['standard', 1521006959]]"
+],
+[
+3130,
+"invoice 0: wrong taxes, should be [['7a', 5163], ['zero', -480]]"
+],
+[
+3131,
+"invoice 0: wrong taxes, should be [['standard', 498], ['zero', 590]]"
+],
+[
+3132,
+"invoice 0: wrong net, should be 3736"
+],
+[
+3133,
+"invoice 0: wrong net, should be 10370"
+],
+[
+3134,
+"invoice 0: wrong taxes, should be [['books', 32]]"
+],
+[
+3135,
+"invoice 1: wrong net, should be 8307"
+],
+[
+3136,
+"invoice 0: wrong taxes, should be [['a7', -652], ['reduced', 116]]"
+],
+[
+3137,
+"invoice 0: wrong net, should be 2473"
+],
+[
+3138,
+"invoice 0: wrong net, should be 5085"
+],
+[
+3139,
+"invoice 0: wrong net, should be -7926"
+],
+[
+3140,
+"invoice 0: wrong net, should be 4927914405"
+],
+[
+3141,
+"invoice 0: wrong net, should be 15302655177"
+],
+[
+3142,
+"invoice 0: wrong net, should be 117173"
+],
+[
+3143,
+"invoice 0: wrong taxes, should be [['7a', -114004655], ['books', 273598953], ['reduced', 310961042], ['standard', -104753212]]"
+],
+[
+3144,
+"invoice 0: wrong taxes, should be [['7a', 914], ['zero', 46]]"
+],
+[
+3145,
+"invoice 0: wrong taxes, should be [['books', 907]]"
+],
+[
+3146,
+"invoice 0: wrong taxes, should be [['a7', 4257], ['reduced', -7475]]"
+],
+[
+3147,
+"invoice 0: wrong taxes, should be [['a7', 434], ['books', 376], ['reduced', 69], ['zero', 197]]"
+],
+[
+3148,
+"invoice 1: wrong taxes, should be [['a7', 1019]]"
+],
+[
+3149,
+"invoice 1: wrong net, should be 11811"
 ]
 ],
 "not_run": 0
@@ -31798,6 +32838,606 @@
 [
 2999,
 "TypeError: bad operand type for unary -: 'str'"
+],
+[
+3000,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3001,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3002,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3003,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3004,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3005,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3006,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3007,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3008,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3009,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3010,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3011,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3012,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3013,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3014,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3015,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3016,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3017,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3018,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3019,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3020,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3021,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3022,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3023,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3024,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3025,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3026,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3027,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3028,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3029,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3030,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3031,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3032,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3033,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3034,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3035,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3036,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3037,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3038,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3039,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3040,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3041,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3042,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3043,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3044,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3045,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3046,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3047,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3048,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3049,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3050,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3051,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3052,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3053,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3054,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3055,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3056,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3057,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3058,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3059,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3060,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3061,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3062,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3063,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3064,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3065,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3066,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3067,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3068,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3069,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3070,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3071,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3072,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3073,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3074,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3075,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3076,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3077,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3078,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3079,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3080,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3081,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3082,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3083,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3084,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3085,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3086,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3087,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3088,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3089,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3090,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3091,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3092,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3093,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3094,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3095,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3096,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3097,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3098,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3099,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3100,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3101,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3102,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3103,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3104,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3105,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3106,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3107,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3108,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3109,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3110,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3111,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3112,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3113,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3114,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3115,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3116,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3117,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3118,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3119,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3120,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3121,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3122,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3123,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3124,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3125,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3126,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3127,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3128,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3129,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3130,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3131,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3132,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3133,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3134,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3135,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3136,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3137,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3138,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3139,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3140,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3141,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3142,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3143,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3144,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3145,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3146,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3147,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3148,
+"TypeError: bad operand type for unary -: 'str'"
+],
+[
+3149,
+"TypeError: bad operand type for unary -: 'str'"
 ]
 ],
 "not_run": 0
@@ -41976,6 +43616,526 @@
 [
 2999,
 "invoice 0: wrong net, should be 302"
+],
+[
+3000,
+"invoice 1: wrong net, should be 1169"
+],
+[
+3001,
+"invoice 0: wrong net, should be 830"
+],
+[
+3002,
+"invoice 0: wrong net, should be 5990"
+],
+[
+3003,
+"invoice 1: wrong net, should be 4417"
+],
+[
+3004,
+"invoice 0: wrong taxes, should be [['a7', -29]]"
+],
+[
+3006,
+"invoice 0: wrong net, should be 8188"
+],
+[
+3007,
+"invoice 0: wrong taxes, should be [['a7', 979]]"
+],
+[
+3010,
+"invoice 0: wrong net, should be 2097"
+],
+[
+3011,
+"invoice 0: wrong net, should be 6287787595"
+],
+[
+3012,
+"invoice 0: wrong taxes, should be [['reduced', 2993], ['zero', 8]]"
+],
+[
+3013,
+"invoice 0: wrong net, should be 3270"
+],
+[
+3014,
+"invoice 0: wrong net, should be 7306"
+],
+[
+3015,
+"invoice 0: wrong net, should be 199978"
+],
+[
+3016,
+"invoice 0: wrong taxes, should be [['a7', 1901]]"
+],
+[
+3017,
+"invoice 0: wrong taxes, should be [['zero', 43]]"
+],
+[
+3018,
+"invoice 0: wrong net, should be 11206"
+],
+[
+3019,
+"invoice 1: wrong taxes, should be [['7a', 502], ['zero', 1992]]"
+],
+[
+3020,
+"invoice 0: wrong top_up, should be 5290"
+],
+[
+3021,
+"invoice 1: wrong net, should be 5040"
+],
+[
+3023,
+"invoice 0: wrong taxes, should be [['a7', 405960107], ['reduced', 121986228], ['standard', 378860347]]"
+],
+[
+3024,
+"invoice 0: wrong taxes, should be [['a7', 361]]"
+],
+[
+3025,
+"invoice 1: wrong net, should be 1954"
+],
+[
+3026,
+"invoice 0: wrong net, should be 5079044211"
+],
+[
+3027,
+"invoice 0: wrong net, should be 26508"
+],
+[
+3028,
+"invoice 0: wrong net, should be 14924"
+],
+[
+3029,
+"invoice 0: wrong net, should be 12479"
+],
+[
+3030,
+"invoice 0: wrong taxes, should be [['standard', 1571], ['zero', 407]]"
+],
+[
+3031,
+"invoice 1: wrong net, should be 7216"
+],
+[
+3032,
+"invoice 0: wrong taxes, should be [['books', 452]]"
+],
+[
+3033,
+"invoice 0: wrong net, should be 830"
+],
+[
+3034,
+"invoice 0: wrong net, should be 6906"
+],
+[
+3035,
+"invoice 0: wrong taxes, should be [['7a', 1964]]"
+],
+[
+3036,
+"invoice 0: wrong taxes, should be [['a7', -452], ['reduced', 1735]]"
+],
+[
+3038,
+"invoice 0: wrong net, should be 632458228"
+],
+[
+3039,
+"invoice 0: wrong taxes, should be [['7a', 312]]"
+],
+[
+3040,
+"invoice 0: wrong net, should be 6428"
+],
+[
+3041,
+"invoice 0: wrong net, should be 901"
+],
+[
+3042,
+"invoice 0: wrong taxes, should be [['7a', 1735151054], ['standard', 233749734]]"
+],
+[
+3044,
+"invoice 1: wrong taxes, should be [['books', 182210], ['zero', 12338]]"
+],
+[
+3045,
+"invoice 0: wrong net, should be 392733"
+],
+[
+3046,
+"invoice 0: wrong taxes, should be [['a7', 32]]"
+],
+[
+3047,
+"invoice 1: wrong net, should be 6582"
+],
+[
+3048,
+"invoice 0: wrong taxes, should be [['a7', 179], ['books', -144]]"
+],
+[
+3049,
+"invoice 0: wrong taxes, should be [['reduced', 509], ['standard', 942]]"
+],
+[
+3050,
+"invoice 0: wrong taxes, should be [['a7', 242]]"
+],
+[
+3052,
+"invoice 1: wrong top_up, should be 443"
+],
+[
+3053,
+"invoice 0: wrong taxes, should be [['books', 1831]]"
+],
+[
+3054,
+"invoice 1: wrong net, should be 3268"
+],
+[
+3055,
+"invoice 0: wrong net, should be 12279"
+],
+[
+3056,
+"invoice 0: wrong net, should be 7715"
+],
+[
+3057,
+"invoice 1: wrong net, should be 246"
+],
+[
+3058,
+"invoice 1: wrong net, should be 5174"
+],
+[
+3059,
+"invoice 0: wrong taxes, should be [['a7', 270171403], ['standard', 539094566], ['zero', 1493379131]]"
+],
+[
+3060,
+"invoice 0: wrong taxes, should be [['reduced', 4811]]"
+],
+[
+3061,
+"invoice 0: wrong taxes, should be [['7a', 59898530], ['a7', 289615957]]"
+],
+[
+3064,
+"invoice 0: wrong net, should be 3295"
+],
+[
+3065,
+"invoice 1: wrong taxes, should be [['zero', 998]]"
+],
+[
+3066,
+"invoice 0: wrong top_up, should be 2724"
+],
+[
+3067,
+"invoice 0: wrong net, should be 8159"
+],
+[
+3068,
+"invoice 0: wrong net, should be 13377290907"
+],
+[
+3069,
+"invoice 0: wrong net, should be 73170"
+],
+[
+3070,
+"invoice 0: wrong net, should be 18574052197"
+],
+[
+3071,
+"invoice 0: wrong taxes, should be [['7a', 963]]"
+],
+[
+3072,
+"invoice 1: wrong net, should be 6934"
+],
+[
+3073,
+"invoice 0: wrong taxes, should be [['a7', 242]]"
+],
+[
+3074,
+"invoice 0: wrong taxes, should be [['7a', -3257662807], ['books', 22231822], ['reduced', 1457995962], ['standard', 797182117]]"
+],
+[
+3075,
+"invoice 0: wrong net, should be 2354151586"
+],
+[
+3076,
+"invoice 0: wrong taxes, should be [['reduced', 2063]]"
+],
+[
+3077,
+"invoice 0: wrong top_up, should be 51"
+],
+[
+3078,
+"invoice 0: wrong net, should be 128750"
+],
+[
+3080,
+"invoice 0: wrong taxes, should be [['7a', -2660], ['a7', 1622], ['books', 107890], ['reduced', 17228], ['standard', 29853], ['zero', 48438]]"
+],
+[
+3083,
+"invoice 0: wrong net, should be 18192819238"
+],
+[
+3084,
+"invoice 0: wrong net, should be 2538"
+],
+[
+3086,
+"invoice 0: wrong taxes, should be [['books', -655], ['zero', 11609]]"
+],
+[
+3087,
+"invoice 0: wrong top_up, should be 129"
+],
+[
+3088,
+"invoice 0: wrong net, should be 105523"
+],
+[
+3090,
+"invoice 0: wrong net, should be 1304"
+],
+[
+3091,
+"invoice 0: wrong taxes, should be [['7a', 452], ['standard', 1793]]"
+],
+[
+3092,
+"invoice 0: wrong taxes, should be [['reduced', 487]]"
+],
+[
+3093,
+"invoice 0: wrong net, should be 49"
+],
+[
+3094,
+"invoice 0: wrong net, should be 705810482"
+],
+[
+3095,
+"invoice 0: wrong top_up, should be 1396839374"
+],
+[
+3096,
+"invoice 0: wrong net, should be 6219"
+],
+[
+3097,
+"invoice 0: wrong taxes, should be [['books', 276], ['reduced', 3896]]"
+],
+[
+3099,
+"invoice 0: wrong taxes, should be [['books', 1997]]"
+],
+[
+3100,
+"invoice 1: wrong taxes, should be [['7a', 473], ['zero', -1492]]"
+],
+[
+3102,
+"invoice 0: wrong net, should be 8514"
+],
+[
+3103,
+"invoice 2: wrong net, should be 1082"
+],
+[
+3104,
+"invoice 0: wrong taxes, should be [['7a', 171958], ['books', 71842], ['reduced', 14503], ['zero', 44391]]"
+],
+[
+3105,
+"invoice 0: wrong net, should be 1555442"
+],
+[
+3106,
+"invoice 0: wrong taxes, should be [['books', 311], ['standard', 200]]"
+],
+[
+3107,
+"invoice 0: wrong net, should be 9508"
+],
+[
+3108,
+"invoice 0: wrong net, should be 3139"
+],
+[
+3110,
+"invoice 0: wrong net, should be 4208"
+],
+[
+3111,
+"invoice 0: wrong net, should be 6038"
+],
+[
+3112,
+"invoice 1: wrong net, should be 694"
+],
+[
+3114,
+"invoice 0: wrong taxes, should be [['7a', 1188], ['books', 848]]"
+],
+[
+3115,
+"invoice 0: wrong taxes, should be [['standard', 1943]]"
+],
+[
+3116,
+"invoice 0: wrong taxes, should be [['a7', 46], ['reduced', 152]]"
+],
+[
+3118,
+"invoice 0: wrong net, should be 7973712329"
+],
+[
+3120,
+"invoice 0: wrong net, should be 3302"
+],
+[
+3121,
+"invoice 0: wrong net, should be 17566"
+],
+[
+3122,
+"invoice 0: wrong taxes, should be [['books', 998]]"
+],
+[
+3123,
+"invoice 0: wrong taxes, should be [['standard', 634]]"
+],
+[
+3124,
+"invoice 1: wrong net, should be 13554"
+],
+[
+3125,
+"invoice 0: wrong net, should be 10136"
+],
+[
+3126,
+"invoice 0: wrong taxes, should be [['a7', 503]]"
+],
+[
+3127,
+"invoice 0: wrong net, should be 886"
+],
+[
+3128,
+"invoice 0: wrong taxes, should be [['7a', -2841564525], ['a7', 1103400313], ['reduced', -118861528]]"
+],
+[
+3129,
+"invoice 0: wrong taxes, should be [['a7', 1410920827], ['reduced', 545241217], ['standard', 1521006959]]"
+],
+[
+3130,
+"invoice 0: wrong taxes, should be [['7a', 5163], ['zero', -480]]"
+],
+[
+3131,
+"invoice 0: wrong taxes, should be [['standard', 498], ['zero', 590]]"
+],
+[
+3132,
+"invoice 0: wrong net, should be 3736"
+],
+[
+3133,
+"invoice 0: wrong net, should be 10370"
+],
+[
+3134,
+"invoice 0: wrong taxes, should be [['books', 32]]"
+],
+[
+3135,
+"invoice 1: wrong net, should be 8307"
+],
+[
+3136,
+"invoice 0: wrong taxes, should be [['a7', -652], ['reduced', 116]]"
+],
+[
+3137,
+"invoice 0: wrong net, should be 2473"
+],
+[
+3138,
+"invoice 0: wrong net, should be 5085"
+],
+[
+3139,
+"invoice 0: wrong net, should be -7926"
+],
+[
+3140,
+"invoice 0: wrong net, should be 4927914405"
+],
+[
+3141,
+"invoice 0: wrong net, should be 15302655177"
+],
+[
+3142,
+"invoice 0: wrong net, should be 117173"
+],
+[
+3143,
+"invoice 0: wrong taxes, should be [['7a', -114004655], ['books', 273598953], ['reduced', 310961042], ['standard', -104753212]]"
+],
+[
+3144,
+"invoice 0: wrong taxes, should be [['7a', 914], ['zero', 46]]"
+],
+[
+3145,
+"invoice 0: wrong taxes, should be [['books', 907]]"
+],
+[
+3146,
+"invoice 0: wrong taxes, should be [['a7', 4257], ['reduced', -7475]]"
+],
+[
+3147,
+"invoice 0: wrong taxes, should be [['a7', 434], ['books', 376], ['reduced', 69], ['zero', 197]]"
+],
+[
+3148,
+"invoice 1: wrong taxes, should be [['a7', 1019]]"
+],
+[
+3149,
+"invoice 1: wrong net, should be 11811"
 ]
 ],
 "not_run": 0
@@ -53298,6 +55458,606 @@
 [
 2999,
 "invoice 0: wrong net, should be 302"
+],
+[
+3000,
+"invoice 0: wrong net, should be 3048"
+],
+[
+3001,
+"invoice 0: wrong net, should be 830"
+],
+[
+3002,
+"invoice 0: wrong net, should be 5990"
+],
+[
+3003,
+"invoice 0: wrong net, should be 2066"
+],
+[
+3004,
+"invoice 0: wrong net, should be -475"
+],
+[
+3005,
+"invoice 0: wrong net, should be 11395"
+],
+[
+3006,
+"invoice 0: wrong net, should be 8188"
+],
+[
+3007,
+"invoice 0: wrong net, should be 2060"
+],
+[
+3008,
+"invoice 0: wrong net, should be 7942"
+],
+[
+3009,
+"invoice 0: wrong net, should be 1774"
+],
+[
+3010,
+"invoice 0: wrong net, should be 2097"
+],
+[
+3011,
+"invoice 0: wrong net, should be 6287787595"
+],
+[
+3012,
+"invoice 0: wrong net, should be 7985"
+],
+[
+3013,
+"invoice 0: wrong net, should be 3270"
+],
+[
+3014,
+"invoice 0: wrong net, should be 7306"
+],
+[
+3015,
+"invoice 0: wrong net, should be 199978"
+],
+[
+3016,
+"invoice 0: wrong net, should be 10860"
+],
+[
+3017,
+"invoice 0: wrong net, should be 1428"
+],
+[
+3018,
+"invoice 0: wrong net, should be 11206"
+],
+[
+3019,
+"invoice 0: wrong net, should be 7035"
+],
+[
+3020,
+"invoice 0: wrong top_up, should be 5290"
+],
+[
+3021,
+"invoice 0: wrong top_up, should be 1606"
+],
+[
+3022,
+"invoice 0: wrong net, should be 1144"
+],
+[
+3023,
+"invoice 0: wrong net, should be 8616228015"
+],
+[
+3024,
+"invoice 0: wrong net, should be 2062"
+],
+[
+3025,
+"invoice 0: wrong net, should be 11698"
+],
+[
+3026,
+"invoice 0: wrong net, should be 5079044211"
+],
+[
+3027,
+"invoice 0: wrong net, should be 26508"
+],
+[
+3028,
+"invoice 0: wrong net, should be 14924"
+],
+[
+3029,
+"invoice 0: wrong net, should be 12479"
+],
+[
+3030,
+"invoice 0: wrong net, should be 14796"
+],
+[
+3031,
+"invoice 0: wrong net, should be 55"
+],
+[
+3032,
+"invoice 0: wrong net, should be 2580"
+],
+[
+3033,
+"invoice 0: wrong net, should be 830"
+],
+[
+3034,
+"invoice 0: wrong net, should be 6906"
+],
+[
+3035,
+"invoice 0: wrong net, should be 11220"
+],
+[
+3036,
+"invoice 0: wrong top_up, should be 6988"
+],
+[
+3037,
+"invoice 0: wrong net, should be 7792"
+],
+[
+3038,
+"invoice 0: wrong net, should be 632458228"
+],
+[
+3039,
+"invoice 0: wrong net, should be 3560"
+],
+[
+3040,
+"invoice 0: wrong net, should be 6428"
+],
+[
+3041,
+"invoice 0: wrong net, should be 901"
+],
+[
+3042,
+"invoice 0: wrong net, should be 5012743912"
+],
+[
+3043,
+"invoice 0: wrong net, should be 6925"
+],
+[
+3044,
+"invoice 0: wrong net, should be 399014"
+],
+[
+3045,
+"invoice 0: wrong net, should be 392733"
+],
+[
+3046,
+"invoice 0: wrong net, should be 150"
+],
+[
+3047,
+"invoice 0: wrong net, should be 2664"
+],
+[
+3048,
+"invoice 0: wrong top_up, should be 1830"
+],
+[
+3049,
+"invoice 0: wrong net, should be 11194"
+],
+[
+3050,
+"invoice 0: wrong net, should be 1380"
+],
+[
+3051,
+"invoice 0: wrong net, should be 2416"
+],
+[
+3052,
+"invoice 0: wrong top_up, should be 694"
+],
+[
+3053,
+"invoice 0: wrong net, should be 10460"
+],
+[
+3054,
+"invoice 0: wrong net, should be 3751"
+],
+[
+3055,
+"invoice 0: wrong net, should be 12279"
+],
+[
+3056,
+"invoice 0: wrong net, should be 7715"
+],
+[
+3057,
+"invoice 0: wrong net, should be 234"
+],
+[
+3058,
+"invoice 0: wrong top_up, should be 2303"
+],
+[
+3059,
+"invoice 0: wrong net, should be 20110602704"
+],
+[
+3060,
+"invoice 0: wrong net, should be 5345"
+],
+[
+3061,
+"invoice 0: wrong net, should be 4863413602"
+],
+[
+3062,
+"invoice 0: wrong top_up, should be 2982"
+],
+[
+3063,
+"invoice 0: wrong net, should be 7199"
+],
+[
+3064,
+"invoice 0: wrong net, should be 3295"
+],
+[
+3065,
+"invoice 0: wrong net, should be 13401"
+],
+[
+3066,
+"invoice 0: wrong top_up, should be 2724"
+],
+[
+3067,
+"invoice 0: wrong net, should be 8159"
+],
+[
+3068,
+"invoice 0: wrong net, should be 13377290907"
+],
+[
+3069,
+"invoice 0: wrong net, should be 73170"
+],
+[
+3070,
+"invoice 0: wrong net, should be 18574052197"
+],
+[
+3071,
+"invoice 0: wrong net, should be 5500"
+],
+[
+3072,
+"invoice 0: wrong net, should be 6808"
+],
+[
+3073,
+"invoice 0: wrong net, should be 2760"
+],
+[
+3074,
+"invoice 0: wrong net, should be 3200259806"
+],
+[
+3075,
+"invoice 0: wrong net, should be 2354151586"
+],
+[
+3076,
+"invoice 0: wrong net, should be 11787"
+],
+[
+3077,
+"invoice 0: wrong top_up, should be 51"
+],
+[
+3078,
+"invoice 0: wrong net, should be 128750"
+],
+[
+3079,
+"invoice 0: wrong net, should be 14506"
+],
+[
+3080,
+"invoice 0: wrong net, should be 397360"
+],
+[
+3081,
+"invoice 0: wrong net, should be 5009"
+],
+[
+3082,
+"invoice 0: wrong net, should be 1325"
+],
+[
+3083,
+"invoice 0: wrong net, should be 18192819238"
+],
+[
+3084,
+"invoice 0: wrong net, should be 2538"
+],
+[
+3085,
+"invoice 0: wrong net, should be 5493"
+],
+[
+3086,
+"invoice 0: wrong net, should be 10955"
+],
+[
+3087,
+"invoice 0: wrong top_up, should be 129"
+],
+[
+3088,
+"invoice 0: wrong net, should be 105523"
+],
+[
+3089,
+"invoice 0: wrong net, should be 2372"
+],
+[
+3090,
+"invoice 0: wrong net, should be 1304"
+],
+[
+3091,
+"invoice 0: wrong net, should be 10593"
+],
+[
+3092,
+"invoice 0: wrong net, should be 5560"
+],
+[
+3093,
+"invoice 0: wrong net, should be 49"
+],
+[
+3094,
+"invoice 0: wrong net, should be 705810482"
+],
+[
+3095,
+"invoice 0: wrong top_up, should be 1396839374"
+],
+[
+3096,
+"invoice 0: wrong net, should be 6219"
+],
+[
+3097,
+"invoice 0: wrong net, should be 15272"
+],
+[
+3098,
+"invoice 0: wrong top_up, should be 291"
+],
+[
+3099,
+"invoice 0: wrong net, should be 11409"
+],
+[
+3100,
+"invoice 0: wrong net, should be 1478"
+],
+[
+3101,
+"invoice 0: wrong net, should be 829"
+],
+[
+3102,
+"invoice 0: wrong net, should be 8514"
+],
+[
+3103,
+"invoice 0: wrong net, should be 686"
+],
+[
+3104,
+"invoice 0: wrong net, should be 956308"
+],
+[
+3105,
+"invoice 0: wrong net, should be 1555442"
+],
+[
+3106,
+"invoice 0: wrong net, should be 4538"
+],
+[
+3107,
+"invoice 0: wrong net, should be 9508"
+],
+[
+3108,
+"invoice 0: wrong net, should be 3139"
+],
+[
+3109,
+"invoice 0: wrong net, should be 8690"
+],
+[
+3110,
+"invoice 0: wrong net, should be 4208"
+],
+[
+3111,
+"invoice 0: wrong net, should be 6038"
+],
+[
+3112,
+"invoice 0: wrong net, should be 6770"
+],
+[
+3113,
+"invoice 0: wrong net, should be 5428"
+],
+[
+3114,
+"invoice 0: wrong net, should be 8658"
+],
+[
+3115,
+"invoice 0: wrong net, should be 11100"
+],
+[
+3116,
+"invoice 0: wrong net, should be 3059"
+],
+[
+3117,
+"invoice 0: wrong top_up, should be 259"
+],
+[
+3118,
+"invoice 0: wrong net, should be 7973712329"
+],
+[
+3119,
+"invoice 0: wrong net, should be 9012"
+],
+[
+3120,
+"invoice 0: wrong net, should be 3302"
+],
+[
+3121,
+"invoice 0: wrong net, should be 17566"
+],
+[
+3122,
+"invoice 0: wrong net, should be 5700"
+],
+[
+3123,
+"invoice 0: wrong net, should be 3620"
+],
+[
+3124,
+"invoice 0: wrong net, should be 6062"
+],
+[
+3125,
+"invoice 0: wrong net, should be 10136"
+],
+[
+3126,
+"invoice 0: wrong net, should be 1000"
+],
+[
+3127,
+"invoice 0: wrong net, should be 886"
+],
+[
+3128,
+"invoice 0: wrong net, should be 528357753"
+],
+[
+3129,
+"invoice 0: wrong net, should be 18143297814"
+],
+[
+3130,
+"invoice 0: wrong top_up, should be 494"
+],
+[
+3131,
+"invoice 0: wrong net, should be 5214"
+],
+[
+3132,
+"invoice 0: wrong net, should be 3736"
+],
+[
+3133,
+"invoice 0: wrong net, should be 10370"
+],
+[
+3134,
+"invoice 0: wrong net, should be 180"
+],
+[
+3135,
+"invoice 0: wrong net, should be 9779"
+],
+[
+3136,
+"invoice 0: wrong net, should be 16"
+],
+[
+3137,
+"invoice 0: wrong net, should be 2473"
+],
+[
+3138,
+"invoice 0: wrong net, should be 5085"
+],
+[
+3139,
+"invoice 0: wrong net, should be -7926"
+],
+[
+3140,
+"invoice 0: wrong net, should be 4927914405"
+],
+[
+3141,
+"invoice 0: wrong net, should be 15302655177"
+],
+[
+3142,
+"invoice 0: wrong net, should be 117173"
+],
+[
+3143,
+"invoice 0: wrong top_up, should be 3763190865"
+],
+[
+3144,
+"invoice 0: wrong net, should be 15032"
+],
+[
+3145,
+"invoice 0: wrong net, should be 5180"
+],
+[
+3146,
+"invoice 0: wrong top_up, should be 5505"
+],
+[
+3147,
+"invoice 0: wrong net, should be 3229"
+],
+[
+3148,
+"invoice 0: wrong top_up, should be 2374"
+],
+[
+3149,
+"invoice 0: wrong net, should be 5906"
 ]
 ],
 "not_run": 0
@@ -64620,6 +67380,606 @@
 [
 2999,
 "invoice 0: wrong net, should be 302"
+],
+[
+3000,
+"invoice 0: wrong net, should be 3048"
+],
+[
+3001,
+"invoice 0: wrong net, should be 830"
+],
+[
+3002,
+"invoice 0: wrong net, should be 5990"
+],
+[
+3003,
+"invoice 0: wrong net, should be 2066"
+],
+[
+3004,
+"invoice 0: wrong net, should be -475"
+],
+[
+3005,
+"invoice 0: wrong net, should be 11395"
+],
+[
+3006,
+"invoice 0: wrong net, should be 8188"
+],
+[
+3007,
+"invoice 0: wrong net, should be 2060"
+],
+[
+3008,
+"invoice 0: wrong net, should be 7942"
+],
+[
+3009,
+"invoice 0: wrong net, should be 1774"
+],
+[
+3010,
+"invoice 0: wrong net, should be 2097"
+],
+[
+3011,
+"invoice 0: wrong net, should be 6287787595"
+],
+[
+3012,
+"invoice 0: wrong net, should be 7985"
+],
+[
+3013,
+"invoice 0: wrong net, should be 3270"
+],
+[
+3014,
+"invoice 0: wrong net, should be 7306"
+],
+[
+3015,
+"invoice 0: wrong net, should be 199978"
+],
+[
+3016,
+"invoice 0: wrong net, should be 10860"
+],
+[
+3017,
+"invoice 0: wrong net, should be 1428"
+],
+[
+3018,
+"invoice 0: wrong net, should be 11206"
+],
+[
+3019,
+"invoice 0: wrong net, should be 7035"
+],
+[
+3020,
+"invoice 0: wrong top_up, should be 5290"
+],
+[
+3021,
+"invoice 0: wrong top_up, should be 1606"
+],
+[
+3022,
+"invoice 0: wrong net, should be 1144"
+],
+[
+3023,
+"invoice 0: wrong net, should be 8616228015"
+],
+[
+3024,
+"invoice 0: wrong net, should be 2062"
+],
+[
+3025,
+"invoice 0: wrong net, should be 11698"
+],
+[
+3026,
+"invoice 0: wrong net, should be 5079044211"
+],
+[
+3027,
+"invoice 0: wrong net, should be 26508"
+],
+[
+3028,
+"invoice 0: wrong net, should be 14924"
+],
+[
+3029,
+"invoice 0: wrong net, should be 12479"
+],
+[
+3030,
+"invoice 0: wrong net, should be 14796"
+],
+[
+3031,
+"invoice 0: wrong net, should be 55"
+],
+[
+3032,
+"invoice 0: wrong net, should be 2580"
+],
+[
+3033,
+"invoice 0: wrong net, should be 830"
+],
+[
+3034,
+"invoice 0: wrong net, should be 6906"
+],
+[
+3035,
+"invoice 0: wrong net, should be 11220"
+],
+[
+3036,
+"invoice 0: wrong top_up, should be 6988"
+],
+[
+3037,
+"invoice 0: wrong net, should be 7792"
+],
+[
+3038,
+"invoice 0: wrong net, should be 632458228"
+],
+[
+3039,
+"invoice 0: wrong net, should be 3560"
+],
+[
+3040,
+"invoice 0: wrong net, should be 6428"
+],
+[
+3041,
+"invoice 0: wrong net, should be 901"
+],
+[
+3042,
+"invoice 0: wrong net, should be 5012743912"
+],
+[
+3043,
+"invoice 0: wrong net, should be 6925"
+],
+[
+3044,
+"invoice 0: wrong net, should be 399014"
+],
+[
+3045,
+"invoice 0: wrong net, should be 392733"
+],
+[
+3046,
+"invoice 0: wrong net, should be 150"
+],
+[
+3047,
+"invoice 0: wrong net, should be 2664"
+],
+[
+3048,
+"invoice 0: wrong top_up, should be 1830"
+],
+[
+3049,
+"invoice 0: wrong net, should be 11194"
+],
+[
+3050,
+"invoice 0: wrong net, should be 1380"
+],
+[
+3051,
+"invoice 0: wrong net, should be 2416"
+],
+[
+3052,
+"invoice 0: wrong top_up, should be 694"
+],
+[
+3053,
+"invoice 0: wrong net, should be 10460"
+],
+[
+3054,
+"invoice 0: wrong net, should be 3751"
+],
+[
+3055,
+"invoice 0: wrong net, should be 12279"
+],
+[
+3056,
+"invoice 0: wrong net, should be 7715"
+],
+[
+3057,
+"invoice 0: wrong net, should be 234"
+],
+[
+3058,
+"invoice 0: wrong top_up, should be 2303"
+],
+[
+3059,
+"invoice 0: wrong net, should be 20110602704"
+],
+[
+3060,
+"invoice 0: wrong net, should be 5345"
+],
+[
+3061,
+"invoice 0: wrong net, should be 4863413602"
+],
+[
+3062,
+"invoice 0: wrong top_up, should be 2982"
+],
+[
+3063,
+"invoice 0: wrong net, should be 7199"
+],
+[
+3064,
+"invoice 0: wrong net, should be 3295"
+],
+[
+3065,
+"invoice 0: wrong net, should be 13401"
+],
+[
+3066,
+"invoice 0: wrong top_up, should be 2724"
+],
+[
+3067,
+"invoice 0: wrong net, should be 8159"
+],
+[
+3068,
+"invoice 0: wrong net, should be 13377290907"
+],
+[
+3069,
+"invoice 0: wrong net, should be 73170"
+],
+[
+3070,
+"invoice 0: wrong net, should be 18574052197"
+],
+[
+3071,
+"invoice 0: wrong net, should be 5500"
+],
+[
+3072,
+"invoice 0: wrong net, should be 6808"
+],
+[
+3073,
+"invoice 0: wrong net, should be 2760"
+],
+[
+3074,
+"invoice 0: wrong net, should be 3200259806"
+],
+[
+3075,
+"invoice 0: wrong net, should be 2354151586"
+],
+[
+3076,
+"invoice 0: wrong net, should be 11787"
+],
+[
+3077,
+"invoice 0: wrong top_up, should be 51"
+],
+[
+3078,
+"invoice 0: wrong net, should be 128750"
+],
+[
+3079,
+"invoice 0: wrong net, should be 14506"
+],
+[
+3080,
+"invoice 0: wrong net, should be 397360"
+],
+[
+3081,
+"invoice 0: wrong net, should be 5009"
+],
+[
+3082,
+"invoice 0: wrong net, should be 1325"
+],
+[
+3083,
+"invoice 0: wrong net, should be 18192819238"
+],
+[
+3084,
+"invoice 0: wrong net, should be 2538"
+],
+[
+3085,
+"invoice 0: wrong net, should be 5493"
+],
+[
+3086,
+"invoice 0: wrong net, should be 10955"
+],
+[
+3087,
+"invoice 0: wrong top_up, should be 129"
+],
+[
+3088,
+"invoice 0: wrong net, should be 105523"
+],
+[
+3089,
+"invoice 0: wrong net, should be 2372"
+],
+[
+3090,
+"invoice 0: wrong net, should be 1304"
+],
+[
+3091,
+"invoice 0: wrong net, should be 10593"
+],
+[
+3092,
+"invoice 0: wrong net, should be 5560"
+],
+[
+3093,
+"invoice 0: wrong net, should be 49"
+],
+[
+3094,
+"invoice 0: wrong net, should be 705810482"
+],
+[
+3095,
+"invoice 0: wrong top_up, should be 1396839374"
+],
+[
+3096,
+"invoice 0: wrong net, should be 6219"
+],
+[
+3097,
+"invoice 0: wrong net, should be 15272"
+],
+[
+3098,
+"invoice 0: wrong top_up, should be 291"
+],
+[
+3099,
+"invoice 0: wrong net, should be 11409"
+],
+[
+3100,
+"invoice 0: wrong net, should be 1478"
+],
+[
+3101,
+"invoice 0: wrong net, should be 829"
+],
+[
+3102,
+"invoice 0: wrong net, should be 8514"
+],
+[
+3103,
+"invoice 0: wrong net, should be 686"
+],
+[
+3104,
+"invoice 0: wrong net, should be 956308"
+],
+[
+3105,
+"invoice 0: wrong net, should be 1555442"
+],
+[
+3106,
+"invoice 0: wrong net, should be 4538"
+],
+[
+3107,
+"invoice 0: wrong net, should be 9508"
+],
+[
+3108,
+"invoice 0: wrong net, should be 3139"
+],
+[
+3109,
+"invoice 0: wrong net, should be 8690"
+],
+[
+3110,
+"invoice 0: wrong net, should be 4208"
+],
+[
+3111,
+"invoice 0: wrong net, should be 6038"
+],
+[
+3112,
+"invoice 0: wrong net, should be 6770"
+],
+[
+3113,
+"invoice 0: wrong net, should be 5428"
+],
+[
+3114,
+"invoice 0: wrong net, should be 8658"
+],
+[
+3115,
+"invoice 0: wrong net, should be 11100"
+],
+[
+3116,
+"invoice 0: wrong net, should be 3059"
+],
+[
+3117,
+"invoice 0: wrong top_up, should be 259"
+],
+[
+3118,
+"invoice 0: wrong net, should be 7973712329"
+],
+[
+3119,
+"invoice 0: wrong net, should be 9012"
+],
+[
+3120,
+"invoice 0: wrong net, should be 3302"
+],
+[
+3121,
+"invoice 0: wrong net, should be 17566"
+],
+[
+3122,
+"invoice 0: wrong net, should be 5700"
+],
+[
+3123,
+"invoice 0: wrong net, should be 3620"
+],
+[
+3124,
+"invoice 0: wrong net, should be 6062"
+],
+[
+3125,
+"invoice 0: wrong net, should be 10136"
+],
+[
+3126,
+"invoice 0: wrong net, should be 1000"
+],
+[
+3127,
+"invoice 0: wrong net, should be 886"
+],
+[
+3128,
+"invoice 0: wrong net, should be 528357753"
+],
+[
+3129,
+"invoice 0: wrong net, should be 18143297814"
+],
+[
+3130,
+"invoice 0: wrong top_up, should be 494"
+],
+[
+3131,
+"invoice 0: wrong net, should be 5214"
+],
+[
+3132,
+"invoice 0: wrong net, should be 3736"
+],
+[
+3133,
+"invoice 0: wrong net, should be 10370"
+],
+[
+3134,
+"invoice 0: wrong net, should be 180"
+],
+[
+3135,
+"invoice 0: wrong net, should be 9779"
+],
+[
+3136,
+"invoice 0: wrong net, should be 16"
+],
+[
+3137,
+"invoice 0: wrong net, should be 2473"
+],
+[
+3138,
+"invoice 0: wrong net, should be 5085"
+],
+[
+3139,
+"invoice 0: wrong net, should be -7926"
+],
+[
+3140,
+"invoice 0: wrong net, should be 4927914405"
+],
+[
+3141,
+"invoice 0: wrong net, should be 15302655177"
+],
+[
+3142,
+"invoice 0: wrong net, should be 117173"
+],
+[
+3143,
+"invoice 0: wrong top_up, should be 3763190865"
+],
+[
+3144,
+"invoice 0: wrong net, should be 15032"
+],
+[
+3145,
+"invoice 0: wrong net, should be 5180"
+],
+[
+3146,
+"invoice 0: wrong top_up, should be 5505"
+],
+[
+3147,
+"invoice 0: wrong net, should be 3229"
+],
+[
+3148,
+"invoice 0: wrong top_up, should be 2374"
+],
+[
+3149,
+"invoice 0: wrong net, should be 5906"
 ]
 ],
 "not_run": 0
@@ -75942,6 +79302,606 @@
 [
 2999,
 "invoice 0: wrong net, should be 302"
+],
+[
+3000,
+"invoice 0: wrong net, should be 3048"
+],
+[
+3001,
+"invoice 0: wrong net, should be 830"
+],
+[
+3002,
+"invoice 0: wrong net, should be 5990"
+],
+[
+3003,
+"invoice 0: wrong net, should be 2066"
+],
+[
+3004,
+"invoice 0: wrong net, should be -475"
+],
+[
+3005,
+"invoice 0: wrong net, should be 11395"
+],
+[
+3006,
+"invoice 0: wrong net, should be 8188"
+],
+[
+3007,
+"invoice 0: wrong net, should be 2060"
+],
+[
+3008,
+"invoice 0: wrong net, should be 7942"
+],
+[
+3009,
+"invoice 0: wrong net, should be 1774"
+],
+[
+3010,
+"invoice 0: wrong net, should be 2097"
+],
+[
+3011,
+"invoice 0: wrong net, should be 6287787595"
+],
+[
+3012,
+"invoice 0: wrong net, should be 7985"
+],
+[
+3013,
+"invoice 0: wrong net, should be 3270"
+],
+[
+3014,
+"invoice 0: wrong net, should be 7306"
+],
+[
+3015,
+"invoice 0: wrong net, should be 199978"
+],
+[
+3016,
+"invoice 0: wrong net, should be 10860"
+],
+[
+3017,
+"invoice 0: wrong net, should be 1428"
+],
+[
+3018,
+"invoice 0: wrong net, should be 11206"
+],
+[
+3019,
+"invoice 0: wrong net, should be 7035"
+],
+[
+3020,
+"invoice 0: wrong top_up, should be 5290"
+],
+[
+3021,
+"invoice 0: wrong top_up, should be 1606"
+],
+[
+3022,
+"invoice 0: wrong net, should be 1144"
+],
+[
+3023,
+"invoice 0: wrong net, should be 8616228015"
+],
+[
+3024,
+"invoice 0: wrong net, should be 2062"
+],
+[
+3025,
+"invoice 0: wrong net, should be 11698"
+],
+[
+3026,
+"invoice 0: wrong net, should be 5079044211"
+],
+[
+3027,
+"invoice 0: wrong net, should be 26508"
+],
+[
+3028,
+"invoice 0: wrong net, should be 14924"
+],
+[
+3029,
+"invoice 0: wrong net, should be 12479"
+],
+[
+3030,
+"invoice 0: wrong net, should be 14796"
+],
+[
+3031,
+"invoice 0: wrong net, should be 55"
+],
+[
+3032,
+"invoice 0: wrong net, should be 2580"
+],
+[
+3033,
+"invoice 0: wrong net, should be 830"
+],
+[
+3034,
+"invoice 0: wrong net, should be 6906"
+],
+[
+3035,
+"invoice 0: wrong net, should be 11220"
+],
+[
+3036,
+"invoice 0: wrong top_up, should be 6988"
+],
+[
+3037,
+"invoice 0: wrong net, should be 7792"
+],
+[
+3038,
+"invoice 0: wrong net, should be 632458228"
+],
+[
+3039,
+"invoice 0: wrong net, should be 3560"
+],
+[
+3040,
+"invoice 0: wrong net, should be 6428"
+],
+[
+3041,
+"invoice 0: wrong net, should be 901"
+],
+[
+3042,
+"invoice 0: wrong net, should be 5012743912"
+],
+[
+3043,
+"invoice 0: wrong net, should be 6925"
+],
+[
+3044,
+"invoice 0: wrong net, should be 399014"
+],
+[
+3045,
+"invoice 0: wrong net, should be 392733"
+],
+[
+3046,
+"invoice 0: wrong net, should be 150"
+],
+[
+3047,
+"invoice 0: wrong net, should be 2664"
+],
+[
+3048,
+"invoice 0: wrong top_up, should be 1830"
+],
+[
+3049,
+"invoice 0: wrong net, should be 11194"
+],
+[
+3050,
+"invoice 0: wrong net, should be 1380"
+],
+[
+3051,
+"invoice 0: wrong net, should be 2416"
+],
+[
+3052,
+"invoice 0: wrong top_up, should be 694"
+],
+[
+3053,
+"invoice 0: wrong net, should be 10460"
+],
+[
+3054,
+"invoice 0: wrong net, should be 3751"
+],
+[
+3055,
+"invoice 0: wrong net, should be 12279"
+],
+[
+3056,
+"invoice 0: wrong net, should be 7715"
+],
+[
+3057,
+"invoice 0: wrong net, should be 234"
+],
+[
+3058,
+"invoice 0: wrong top_up, should be 2303"
+],
+[
+3059,
+"invoice 0: wrong net, should be 20110602704"
+],
+[
+3060,
+"invoice 0: wrong net, should be 5345"
+],
+[
+3061,
+"invoice 0: wrong net, should be 4863413602"
+],
+[
+3062,
+"invoice 0: wrong top_up, should be 2982"
+],
+[
+3063,
+"invoice 0: wrong net, should be 7199"
+],
+[
+3064,
+"invoice 0: wrong net, should be 3295"
+],
+[
+3065,
+"invoice 0: wrong net, should be 13401"
+],
+[
+3066,
+"invoice 0: wrong top_up, should be 2724"
+],
+[
+3067,
+"invoice 0: wrong net, should be 8159"
+],
+[
+3068,
+"invoice 0: wrong net, should be 13377290907"
+],
+[
+3069,
+"invoice 0: wrong net, should be 73170"
+],
+[
+3070,
+"invoice 0: wrong net, should be 18574052197"
+],
+[
+3071,
+"invoice 0: wrong net, should be 5500"
+],
+[
+3072,
+"invoice 0: wrong net, should be 6808"
+],
+[
+3073,
+"invoice 0: wrong net, should be 2760"
+],
+[
+3074,
+"invoice 0: wrong net, should be 3200259806"
+],
+[
+3075,
+"invoice 0: wrong net, should be 2354151586"
+],
+[
+3076,
+"invoice 0: wrong net, should be 11787"
+],
+[
+3077,
+"invoice 0: wrong top_up, should be 51"
+],
+[
+3078,
+"invoice 0: wrong net, should be 128750"
+],
+[
+3079,
+"invoice 0: wrong net, should be 14506"
+],
+[
+3080,
+"invoice 0: wrong net, should be 397360"
+],
+[
+3081,
+"invoice 0: wrong net, should be 5009"
+],
+[
+3082,
+"invoice 0: wrong net, should be 1325"
+],
+[
+3083,
+"invoice 0: wrong net, should be 18192819238"
+],
+[
+3084,
+"invoice 0: wrong net, should be 2538"
+],
+[
+3085,
+"invoice 0: wrong net, should be 5493"
+],
+[
+3086,
+"invoice 0: wrong net, should be 10955"
+],
+[
+3087,
+"invoice 0: wrong top_up, should be 129"
+],
+[
+3088,
+"invoice 0: wrong net, should be 105523"
+],
+[
+3089,
+"invoice 0: wrong net, should be 2372"
+],
+[
+3090,
+"invoice 0: wrong net, should be 1304"
+],
+[
+3091,
+"invoice 0: wrong net, should be 10593"
+],
+[
+3092,
+"invoice 0: wrong net, should be 5560"
+],
+[
+3093,
+"invoice 0: wrong net, should be 49"
+],
+[
+3094,
+"invoice 0: wrong net, should be 705810482"
+],
+[
+3095,
+"invoice 0: wrong top_up, should be 1396839374"
+],
+[
+3096,
+"invoice 0: wrong net, should be 6219"
+],
+[
+3097,
+"invoice 0: wrong net, should be 15272"
+],
+[
+3098,
+"invoice 0: wrong top_up, should be 291"
+],
+[
+3099,
+"invoice 0: wrong net, should be 11409"
+],
+[
+3100,
+"invoice 0: wrong net, should be 1478"
+],
+[
+3101,
+"invoice 0: wrong net, should be 829"
+],
+[
+3102,
+"invoice 0: wrong net, should be 8514"
+],
+[
+3103,
+"invoice 0: wrong net, should be 686"
+],
+[
+3104,
+"invoice 0: wrong net, should be 956308"
+],
+[
+3105,
+"invoice 0: wrong net, should be 1555442"
+],
+[
+3106,
+"invoice 0: wrong net, should be 4538"
+],
+[
+3107,
+"invoice 0: wrong net, should be 9508"
+],
+[
+3108,
+"invoice 0: wrong net, should be 3139"
+],
+[
+3109,
+"invoice 0: wrong net, should be 8690"
+],
+[
+3110,
+"invoice 0: wrong net, should be 4208"
+],
+[
+3111,
+"invoice 0: wrong net, should be 6038"
+],
+[
+3112,
+"invoice 0: wrong net, should be 6770"
+],
+[
+3113,
+"invoice 0: wrong net, should be 5428"
+],
+[
+3114,
+"invoice 0: wrong net, should be 8658"
+],
+[
+3115,
+"invoice 0: wrong net, should be 11100"
+],
+[
+3116,
+"invoice 0: wrong net, should be 3059"
+],
+[
+3117,
+"invoice 0: wrong top_up, should be 259"
+],
+[
+3118,
+"invoice 0: wrong net, should be 7973712329"
+],
+[
+3119,
+"invoice 0: wrong net, should be 9012"
+],
+[
+3120,
+"invoice 0: wrong net, should be 3302"
+],
+[
+3121,
+"invoice 0: wrong net, should be 17566"
+],
+[
+3122,
+"invoice 0: wrong net, should be 5700"
+],
+[
+3123,
+"invoice 0: wrong net, should be 3620"
+],
+[
+3124,
+"invoice 0: wrong net, should be 6062"
+],
+[
+3125,
+"invoice 0: wrong net, should be 10136"
+],
+[
+3126,
+"invoice 0: wrong net, should be 1000"
+],
+[
+3127,
+"invoice 0: wrong net, should be 886"
+],
+[
+3128,
+"invoice 0: wrong net, should be 528357753"
+],
+[
+3129,
+"invoice 0: wrong net, should be 18143297814"
+],
+[
+3130,
+"invoice 0: wrong top_up, should be 494"
+],
+[
+3131,
+"invoice 0: wrong net, should be 5214"
+],
+[
+3132,
+"invoice 0: wrong net, should be 3736"
+],
+[
+3133,
+"invoice 0: wrong net, should be 10370"
+],
+[
+3134,
+"invoice 0: wrong net, should be 180"
+],
+[
+3135,
+"invoice 0: wrong net, should be 9779"
+],
+[
+3136,
+"invoice 0: wrong net, should be 16"
+],
+[
+3137,
+"invoice 0: wrong net, should be 2473"
+],
+[
+3138,
+"invoice 0: wrong net, should be 5085"
+],
+[
+3139,
+"invoice 0: wrong net, should be -7926"
+],
+[
+3140,
+"invoice 0: wrong net, should be 4927914405"
+],
+[
+3141,
+"invoice 0: wrong net, should be 15302655177"
+],
+[
+3142,
+"invoice 0: wrong net, should be 117173"
+],
+[
+3143,
+"invoice 0: wrong top_up, should be 3763190865"
+],
+[
+3144,
+"invoice 0: wrong net, should be 15032"
+],
+[
+3145,
+"invoice 0: wrong net, should be 5180"
+],
+[
+3146,
+"invoice 0: wrong top_up, should be 5505"
+],
+[
+3147,
+"invoice 0: wrong net, should be 3229"
+],
+[
+3148,
+"invoice 0: wrong top_up, should be 2374"
+],
+[
+3149,
+"invoice 0: wrong net, should be 5906"
 ]
 ],
 "not_run": 0
@@ -87269,6 +91229,606 @@
 [
 2999,
 "invoice 0: wrong net, should be 302"
+],
+[
+3000,
+"invoice 0: wrong net, should be 3048"
+],
+[
+3001,
+"invoice 0: wrong net, should be 830"
+],
+[
+3002,
+"invoice 0: wrong net, should be 5990"
+],
+[
+3003,
+"invoice 0: wrong net, should be 2066"
+],
+[
+3004,
+"invoice 0: wrong net, should be -475"
+],
+[
+3005,
+"invoice 0: wrong net, should be 11395"
+],
+[
+3006,
+"invoice 0: wrong net, should be 8188"
+],
+[
+3007,
+"invoice 0: wrong net, should be 2060"
+],
+[
+3008,
+"invoice 0: wrong net, should be 7942"
+],
+[
+3009,
+"invoice 0: wrong net, should be 1774"
+],
+[
+3010,
+"invoice 0: wrong net, should be 2097"
+],
+[
+3011,
+"invoice 0: wrong net, should be 6287787595"
+],
+[
+3012,
+"invoice 0: wrong net, should be 7985"
+],
+[
+3013,
+"invoice 0: wrong net, should be 3270"
+],
+[
+3014,
+"invoice 0: wrong net, should be 7306"
+],
+[
+3015,
+"invoice 0: wrong net, should be 199978"
+],
+[
+3016,
+"invoice 0: wrong net, should be 10860"
+],
+[
+3017,
+"invoice 0: wrong net, should be 1428"
+],
+[
+3018,
+"invoice 0: wrong net, should be 11206"
+],
+[
+3019,
+"invoice 0: wrong net, should be 7035"
+],
+[
+3020,
+"invoice 0: wrong top_up, should be 5290"
+],
+[
+3021,
+"invoice 0: wrong top_up, should be 1606"
+],
+[
+3022,
+"invoice 0: wrong net, should be 1144"
+],
+[
+3023,
+"invoice 0: wrong net, should be 8616228015"
+],
+[
+3024,
+"invoice 0: wrong net, should be 2062"
+],
+[
+3025,
+"invoice 0: wrong net, should be 11698"
+],
+[
+3026,
+"invoice 0: wrong net, should be 5079044211"
+],
+[
+3027,
+"invoice 0: wrong net, should be 26508"
+],
+[
+3028,
+"invoice 0: wrong net, should be 14924"
+],
+[
+3029,
+"invoice 0: wrong net, should be 12479"
+],
+[
+3030,
+"invoice 0: wrong net, should be 14796"
+],
+[
+3031,
+"invoice 0: wrong net, should be 55"
+],
+[
+3032,
+"invoice 0: wrong net, should be 2580"
+],
+[
+3033,
+"invoice 0: wrong net, should be 830"
+],
+[
+3034,
+"invoice 0: wrong net, should be 6906"
+],
+[
+3035,
+"invoice 0: wrong net, should be 11220"
+],
+[
+3036,
+"invoice 0: wrong top_up, should be 6988"
+],
+[
+3037,
+"invoice 0: wrong net, should be 7792"
+],
+[
+3038,
+"invoice 0: wrong net, should be 632458228"
+],
+[
+3039,
+"invoice 0: wrong net, should be 3560"
+],
+[
+3040,
+"invoice 0: wrong net, should be 6428"
+],
+[
+3041,
+"invoice 0: wrong net, should be 901"
+],
+[
+3042,
+"invoice 0: wrong net, should be 5012743912"
+],
+[
+3043,
+"invoice 0: wrong net, should be 6925"
+],
+[
+3044,
+"invoice 0: wrong net, should be 399014"
+],
+[
+3045,
+"invoice 0: wrong net, should be 392733"
+],
+[
+3046,
+"invoice 0: wrong net, should be 150"
+],
+[
+3047,
+"invoice 0: wrong net, should be 2664"
+],
+[
+3048,
+"invoice 0: wrong top_up, should be 1830"
+],
+[
+3049,
+"invoice 0: wrong net, should be 11194"
+],
+[
+3050,
+"invoice 0: wrong net, should be 1380"
+],
+[
+3051,
+"invoice 0: wrong net, should be 2416"
+],
+[
+3052,
+"invoice 0: wrong top_up, should be 694"
+],
+[
+3053,
+"invoice 0: wrong net, should be 10460"
+],
+[
+3054,
+"invoice 0: wrong net, should be 3751"
+],
+[
+3055,
+"invoice 0: wrong net, should be 12279"
+],
+[
+3056,
+"invoice 0: wrong net, should be 7715"
+],
+[
+3057,
+"invoice 0: wrong net, should be 234"
+],
+[
+3058,
+"invoice 0: wrong top_up, should be 2303"
+],
+[
+3059,
+"invoice 0: wrong net, should be 20110602704"
+],
+[
+3060,
+"invoice 0: wrong net, should be 5345"
+],
+[
+3061,
+"invoice 0: wrong net, should be 4863413602"
+],
+[
+3062,
+"invoice 0: wrong top_up, should be 2982"
+],
+[
+3063,
+"invoice 0: wrong net, should be 7199"
+],
+[
+3064,
+"invoice 0: wrong net, should be 3295"
+],
+[
+3065,
+"invoice 0: wrong net, should be 13401"
+],
+[
+3066,
+"invoice 0: wrong top_up, should be 2724"
+],
+[
+3067,
+"invoice 0: wrong net, should be 8159"
+],
+[
+3068,
+"invoice 0: wrong net, should be 13377290907"
+],
+[
+3069,
+"invoice 0: wrong net, should be 73170"
+],
+[
+3070,
+"invoice 0: wrong net, should be 18574052197"
+],
+[
+3071,
+"invoice 0: wrong net, should be 5500"
+],
+[
+3072,
+"invoice 0: wrong net, should be 6808"
+],
+[
+3073,
+"invoice 0: wrong net, should be 2760"
+],
+[
+3074,
+"invoice 0: wrong net, should be 3200259806"
+],
+[
+3075,
+"invoice 0: wrong net, should be 2354151586"
+],
+[
+3076,
+"invoice 0: wrong net, should be 11787"
+],
+[
+3077,
+"invoice 0: wrong top_up, should be 51"
+],
+[
+3078,
+"invoice 0: wrong net, should be 128750"
+],
+[
+3079,
+"invoice 0: wrong net, should be 14506"
+],
+[
+3080,
+"invoice 0: wrong net, should be 397360"
+],
+[
+3081,
+"invoice 0: wrong net, should be 5009"
+],
+[
+3082,
+"invoice 0: wrong net, should be 1325"
+],
+[
+3083,
+"invoice 0: wrong net, should be 18192819238"
+],
+[
+3084,
+"invoice 0: wrong net, should be 2538"
+],
+[
+3085,
+"invoice 0: wrong net, should be 5493"
+],
+[
+3086,
+"invoice 0: wrong net, should be 10955"
+],
+[
+3087,
+"invoice 0: wrong top_up, should be 129"
+],
+[
+3088,
+"invoice 0: wrong net, should be 105523"
+],
+[
+3089,
+"invoice 0: wrong net, should be 2372"
+],
+[
+3090,
+"invoice 0: wrong net, should be 1304"
+],
+[
+3091,
+"invoice 0: wrong net, should be 10593"
+],
+[
+3092,
+"invoice 0: wrong net, should be 5560"
+],
+[
+3093,
+"invoice 0: wrong net, should be 49"
+],
+[
+3094,
+"invoice 0: wrong net, should be 705810482"
+],
+[
+3095,
+"invoice 0: wrong top_up, should be 1396839374"
+],
+[
+3096,
+"invoice 0: wrong net, should be 6219"
+],
+[
+3097,
+"invoice 0: wrong net, should be 15272"
+],
+[
+3098,
+"invoice 0: wrong top_up, should be 291"
+],
+[
+3099,
+"invoice 0: wrong net, should be 11409"
+],
+[
+3100,
+"invoice 0: wrong net, should be 1478"
+],
+[
+3101,
+"invoice 0: wrong net, should be 829"
+],
+[
+3102,
+"invoice 0: wrong net, should be 8514"
+],
+[
+3103,
+"invoice 0: wrong net, should be 686"
+],
+[
+3104,
+"invoice 0: wrong net, should be 956308"
+],
+[
+3105,
+"invoice 0: wrong net, should be 1555442"
+],
+[
+3106,
+"invoice 0: wrong net, should be 4538"
+],
+[
+3107,
+"invoice 0: wrong net, should be 9508"
+],
+[
+3108,
+"invoice 0: wrong net, should be 3139"
+],
+[
+3109,
+"invoice 0: wrong net, should be 8690"
+],
+[
+3110,
+"invoice 0: wrong net, should be 4208"
+],
+[
+3111,
+"invoice 0: wrong net, should be 6038"
+],
+[
+3112,
+"invoice 0: wrong net, should be 6770"
+],
+[
+3113,
+"invoice 0: wrong net, should be 5428"
+],
+[
+3114,
+"invoice 0: wrong net, should be 8658"
+],
+[
+3115,
+"invoice 0: wrong net, should be 11100"
+],
+[
+3116,
+"invoice 0: wrong net, should be 3059"
+],
+[
+3117,
+"invoice 0: wrong top_up, should be 259"
+],
+[
+3118,
+"invoice 0: wrong net, should be 7973712329"
+],
+[
+3119,
+"invoice 0: wrong net, should be 9012"
+],
+[
+3120,
+"invoice 0: wrong net, should be 3302"
+],
+[
+3121,
+"invoice 0: wrong net, should be 17566"
+],
+[
+3122,
+"invoice 0: wrong net, should be 5700"
+],
+[
+3123,
+"invoice 0: wrong net, should be 3620"
+],
+[
+3124,
+"invoice 0: wrong net, should be 6062"
+],
+[
+3125,
+"invoice 0: wrong net, should be 10136"
+],
+[
+3126,
+"invoice 0: wrong net, should be 1000"
+],
+[
+3127,
+"invoice 0: wrong net, should be 886"
+],
+[
+3128,
+"invoice 0: wrong net, should be 528357753"
+],
+[
+3129,
+"invoice 0: wrong net, should be 18143297814"
+],
+[
+3130,
+"invoice 0: wrong top_up, should be 494"
+],
+[
+3131,
+"invoice 0: wrong net, should be 5214"
+],
+[
+3132,
+"invoice 0: wrong net, should be 3736"
+],
+[
+3133,
+"invoice 0: wrong net, should be 10370"
+],
+[
+3134,
+"invoice 0: wrong net, should be 180"
+],
+[
+3135,
+"invoice 0: wrong net, should be 9779"
+],
+[
+3136,
+"invoice 0: wrong net, should be 16"
+],
+[
+3137,
+"invoice 0: wrong net, should be 2473"
+],
+[
+3138,
+"invoice 0: wrong net, should be 5085"
+],
+[
+3139,
+"invoice 0: wrong net, should be -7926"
+],
+[
+3140,
+"invoice 0: wrong net, should be 4927914405"
+],
+[
+3141,
+"invoice 0: wrong net, should be 15302655177"
+],
+[
+3142,
+"invoice 0: wrong net, should be 117173"
+],
+[
+3143,
+"invoice 0: wrong top_up, should be 3763190865"
+],
+[
+3144,
+"invoice 0: wrong net, should be 15032"
+],
+[
+3145,
+"invoice 0: wrong net, should be 5180"
+],
+[
+3146,
+"invoice 0: wrong top_up, should be 5505"
+],
+[
+3147,
+"invoice 0: wrong net, should be 3229"
+],
+[
+3148,
+"invoice 0: wrong top_up, should be 2374"
+],
+[
+3149,
+"invoice 0: wrong net, should be 5906"
 ]
 ],
 "not_run": 0

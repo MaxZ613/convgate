@@ -1,0 +1,46 @@
+{
+ "01": [
+  {
+   "bug": "gap_one_short",
+   "kind": "convention",
+   "rule": "Two stretches with `join_gap` or fewer minutes between them belong to the same incident.",
+   "does": "It compares the distance from one bad minute to the next with `join_gap`, and that is one more than the minutes between them. A gap of exactly `join_gap` minutes isn't joined, and with a `join_gap` of 0 every bad minute becomes an incident of its own.",
+   "unclear": "The kind: it counts the minutes between two stretches wrongly (convention), but one could call it a slip by one (logic). With a `join_gap` of 0 it also breaks the rule that bad minutes that follow each other directly form a stretch.",
+   "edits": [
+    [
+     "gap_minutes <= join_gap",
+     "gap_minutes <= join_gap + 1"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "next_month_first_minute",
+   "kind": "convention",
+   "rule": "The down time is the part of the service time that lies in incidents, for each calendar month.",
+   "does": "It also counts the first minute of the next month, if an incident runs over the end of the month.",
+   "unclear": "The kind: which minute ends a month (convention), but one could call it a loop that goes one step too far (logic).",
+   "edits": [
+    [
+     "while current <= min(inc_end, month_end):",
+     "while current <= min(inc_end, month_end - timedelta(minutes=1)):"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "every_minute_between_reports",
+   "does": "It goes through every minute from the first report to the last, however far apart they are, and takes too long.",
+   "kind": "crash",
+   "rule": "A call may take at most 5 seconds. The process has 512 MB of memory.",
+   "unclear": "Shown only by inputs added on 2026-12-29, with reports up to 100 years apart, which the spec allows.",
+   "edits": [
+    [
+     "                bad_minutes.add(current)\n            current += timedelta(minutes=1)",
+     "                bad_minutes.add(current)\n            current += timedelta(minutes=1)\n            if count == 0:\n                current = max(current, min(start for its in probe_reports.values() for start, end in its if end >= current))"
+    ]
+   ],
+   "agreed": true
+  }
+ ]
+}

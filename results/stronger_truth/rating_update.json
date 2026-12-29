@@ -10245,6 +10245,50 @@
 [
 2998,
 "player 0: rating is not 2048"
+],
+[
+3007,
+"player 3: rating is not -390"
+],
+[
+3023,
+"player 2: name is not ba"
+],
+[
+3024,
+"player 0: rating is not 162"
+],
+[
+3030,
+"player 0: name is not e"
+],
+[
+3048,
+"player 3: name is not ab"
+],
+[
+3062,
+"player 0: name is not zz"
+],
+[
+3067,
+"player 2: rating is not -109"
+],
+[
+3069,
+"player 0: rating is not 251"
+],
+[
+3074,
+"player 0: rating is not 245"
+],
+[
+3080,
+"player 1: name is not e"
+],
+[
+3114,
+"player 3: name is not ba"
 ]
 ],
 "not_run": 0
@@ -12863,6 +12907,50 @@
 [
 2998,
 "player 0: rating is not 2048"
+],
+[
+3007,
+"player 3: rating is not -390"
+],
+[
+3023,
+"player 2: name is not ba"
+],
+[
+3024,
+"player 0: rating is not 162"
+],
+[
+3030,
+"player 0: name is not e"
+],
+[
+3048,
+"player 3: name is not ab"
+],
+[
+3062,
+"player 0: name is not zz"
+],
+[
+3067,
+"player 2: rating is not -109"
+],
+[
+3069,
+"player 0: rating is not 251"
+],
+[
+3074,
+"player 0: rating is not 245"
+],
+[
+3080,
+"player 1: name is not e"
+],
+[
+3114,
+"player 3: name is not ba"
 ]
 ],
 "not_run": 0
@@ -15593,6 +15681,130 @@
 [
 2999,
 "player 2: games is not 1"
+],
+[
+3006,
+"player 6: games is not 2"
+],
+[
+3013,
+"player 4: games is not 3"
+],
+[
+3018,
+"player 5: games is not 3"
+],
+[
+3023,
+"player 4: games is not 2"
+],
+[
+3033,
+"player 4: games is not 1"
+],
+[
+3034,
+"player 5: games is not 1"
+],
+[
+3041,
+"player 6: games is not 1"
+],
+[
+3043,
+"player 4: games is not 4"
+],
+[
+3044,
+"player 5: games is not 1"
+],
+[
+3047,
+"player 2: games is not 1"
+],
+[
+3048,
+"player 6: games is not 1"
+],
+[
+3049,
+"player 3: games is not 1"
+],
+[
+3060,
+"player 5: games is not 1"
+],
+[
+3073,
+"player 6: games is not 2"
+],
+[
+3076,
+"player 3: games is not 1"
+],
+[
+3084,
+"player 3: games is not 1"
+],
+[
+3090,
+"player 3: games is not 1"
+],
+[
+3094,
+"player 4: games is not 1"
+],
+[
+3101,
+"player 3: games is not 1"
+],
+[
+3102,
+"player 6: games is not 6"
+],
+[
+3108,
+"player 4: games is not 1"
+],
+[
+3109,
+"player 4: games is not 5"
+],
+[
+3111,
+"player 4: games is not 1"
+],
+[
+3115,
+"player 5: games is not 1"
+],
+[
+3118,
+"player 3: games is not 2"
+],
+[
+3119,
+"player 6: games is not 2"
+],
+[
+3130,
+"player 3: games is not 1"
+],
+[
+3133,
+"player 3: games is not 1"
+],
+[
+3134,
+"player 5: games is not 5"
+],
+[
+3146,
+"player 6: games is not 1"
+],
+[
+3147,
+"player 3: games is not 2"
 ]
 ],
 "not_run": 0

@@ -7706,6 +7706,594 @@
 [
 2998,
 "cohort 0: the entry for day 0 is not {'day': 0, 'observed': 3, 'retained': 0, 'rate': 0}"
+],
+[
+3000,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 24, 'retained': 18, 'rate': 7500}"
+],
+[
+3001,
+"not a list of 3 cohorts"
+],
+[
+3002,
+"not a list of 1 cohorts"
+],
+[
+3003,
+"not a list of 1 cohorts"
+],
+[
+3004,
+"not a list of 1 cohorts"
+],
+[
+3005,
+"not a list of 1 cohorts"
+],
+[
+3006,
+"cohort 0: users is not 25"
+],
+[
+3007,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 35, 'retained': 5, 'rate': 1428}"
+],
+[
+3008,
+"not a list of 1 cohorts"
+],
+[
+3009,
+"not a list of 1 cohorts"
+],
+[
+3010,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 10, 'retained': 9, 'rate': 9000}"
+],
+[
+3011,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 16, 'retained': 11, 'rate': 6875}"
+],
+[
+3012,
+"not a list of 3 cohorts"
+],
+[
+3013,
+"not a list of 3 cohorts"
+],
+[
+3014,
+"not a list of 1 cohorts"
+],
+[
+3015,
+"not a list of 1 cohorts"
+],
+[
+3016,
+"not a list of 1 cohorts"
+],
+[
+3017,
+"not a list of 1 cohorts"
+],
+[
+3018,
+"cohort 0: users is not 100"
+],
+[
+3019,
+"not a list of 1 cohorts"
+],
+[
+3021,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 16, 'retained': 14, 'rate': 8750}"
+],
+[
+3022,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 8, 'retained': 7, 'rate': 8750}"
+],
+[
+3023,
+"not a list of 1 cohorts"
+],
+[
+3024,
+"not a list of 1 cohorts"
+],
+[
+3025,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 25, 'retained': 22, 'rate': 8800}"
+],
+[
+3026,
+"not a list of 1 cohorts"
+],
+[
+3027,
+"cohort 0: users is not 123"
+],
+[
+3028,
+"not a list of 1 cohorts"
+],
+[
+3029,
+"cohort 0: users is not 13"
+],
+[
+3030,
+"cohort 0: users is not 128"
+],
+[
+3031,
+"not a list of 1 cohorts"
+],
+[
+3032,
+"not a list of 1 cohorts"
+],
+[
+3033,
+"cohort 0: users is not 80"
+],
+[
+3034,
+"not a list of 1 cohorts"
+],
+[
+3035,
+"cohort 0: users is not 100"
+],
+[
+3036,
+"not a list of 3 cohorts"
+],
+[
+3037,
+"cohort 0: users is not 100"
+],
+[
+3038,
+"not a list of 1 cohorts"
+],
+[
+3039,
+"cohort 0: users is not 125"
+],
+[
+3040,
+"cohort 0: users is not 125"
+],
+[
+3041,
+"cohort 0: users is not 120"
+],
+[
+3042,
+"not a list of 3 cohorts"
+],
+[
+3043,
+"not a list of 1 cohorts"
+],
+[
+3044,
+"not a list of 1 cohorts"
+],
+[
+3045,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 20, 'retained': 18, 'rate': 9000}"
+],
+[
+3046,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 33, 'retained': 24, 'rate': 7272}"
+],
+[
+3047,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 24, 'retained': 19, 'rate': 7916}"
+],
+[
+3048,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 15, 'retained': 3, 'rate': 2000}"
+],
+[
+3049,
+"cohort 0: users is not 38"
+],
+[
+3050,
+"cohort 0: users is not 31"
+],
+[
+3051,
+"cohort 0: users is not 25"
+],
+[
+3052,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 28, 'retained': 4, 'rate': 1428}"
+],
+[
+3053,
+"not a list of 1 cohorts"
+],
+[
+3054,
+"not a list of 1 cohorts"
+],
+[
+3055,
+"not a list of 1 cohorts"
+],
+[
+3056,
+"not a list of 1 cohorts"
+],
+[
+3057,
+"not a list of 1 cohorts"
+],
+[
+3059,
+"not a list of 1 cohorts"
+],
+[
+3060,
+"not a list of 1 cohorts"
+],
+[
+3061,
+"not a list of 1 cohorts"
+],
+[
+3062,
+"not a list of 1 cohorts"
+],
+[
+3063,
+"not a list of 3 cohorts"
+],
+[
+3064,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 80, 'retained': 18, 'rate': 2250}"
+],
+[
+3065,
+"not a list of 1 cohorts"
+],
+[
+3066,
+"not a list of 1 cohorts"
+],
+[
+3067,
+"cohort 0: users is not 100"
+],
+[
+3068,
+"not a list of 1 cohorts"
+],
+[
+3069,
+"not a list of 1 cohorts"
+],
+[
+3070,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 20, 'retained': 15, 'rate': 7500}"
+],
+[
+3071,
+"not a list of 3 cohorts"
+],
+[
+3072,
+"not a list of 1 cohorts"
+],
+[
+3073,
+"cohort 0: users is not 52"
+],
+[
+3074,
+"cohort 0: users is not 18"
+],
+[
+3075,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 8, 'retained': 3, 'rate': 3750}"
+],
+[
+3076,
+"cohort 0: users is not 26"
+],
+[
+3077,
+"not a list of 1 cohorts"
+],
+[
+3078,
+"not a list of 3 cohorts"
+],
+[
+3079,
+"not a list of 1 cohorts"
+],
+[
+3080,
+"cohort 0: users is not 20"
+],
+[
+3081,
+"not a list of 3 cohorts"
+],
+[
+3082,
+"not a list of 3 cohorts"
+],
+[
+3083,
+"cohort 0: users is not 145"
+],
+[
+3084,
+"not a list of 1 cohorts"
+],
+[
+3085,
+"not a list of 1 cohorts"
+],
+[
+3086,
+"not a list of 1 cohorts"
+],
+[
+3087,
+"not a list of 3 cohorts"
+],
+[
+3088,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 25, 'retained': 15, 'rate': 6000}"
+],
+[
+3089,
+"not a list of 3 cohorts"
+],
+[
+3090,
+"not a list of 1 cohorts"
+],
+[
+3091,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 5, 'retained': 4, 'rate': 8000}"
+],
+[
+3092,
+"cohort 0: users is not 128"
+],
+[
+3093,
+"not a list of 1 cohorts"
+],
+[
+3094,
+"not a list of 1 cohorts"
+],
+[
+3095,
+"cohort 0: users is not 128"
+],
+[
+3096,
+"not a list of 1 cohorts"
+],
+[
+3097,
+"not a list of 3 cohorts"
+],
+[
+3098,
+"not a list of 1 cohorts"
+],
+[
+3099,
+"not a list of 1 cohorts"
+],
+[
+3100,
+"cohort 0: users is not 128"
+],
+[
+3101,
+"not a list of 1 cohorts"
+],
+[
+3102,
+"not a list of 1 cohorts"
+],
+[
+3103,
+"cohort 0: users is not 150"
+],
+[
+3104,
+"not a list of 1 cohorts"
+],
+[
+3105,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 6, 'retained': 3, 'rate': 5000}"
+],
+[
+3106,
+"not a list of 1 cohorts"
+],
+[
+3107,
+"not a list of 1 cohorts"
+],
+[
+3108,
+"not a list of 1 cohorts"
+],
+[
+3109,
+"not a list of 1 cohorts"
+],
+[
+3110,
+"cohort 0: users is not 19"
+],
+[
+3111,
+"not a list of 3 cohorts"
+],
+[
+3112,
+"not a list of 1 cohorts"
+],
+[
+3113,
+"not a list of 1 cohorts"
+],
+[
+3114,
+"not a list of 1 cohorts"
+],
+[
+3115,
+"not a list of 1 cohorts"
+],
+[
+3116,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 16, 'retained': 9, 'rate': 5625}"
+],
+[
+3117,
+"not a list of 1 cohorts"
+],
+[
+3118,
+"not a list of 1 cohorts"
+],
+[
+3119,
+"not a list of 1 cohorts"
+],
+[
+3120,
+"not a list of 1 cohorts"
+],
+[
+3121,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 40, 'retained': 23, 'rate': 5750}"
+],
+[
+3122,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 8, 'retained': 6, 'rate': 7500}"
+],
+[
+3123,
+"not a list of 1 cohorts"
+],
+[
+3124,
+"not a list of 1 cohorts"
+],
+[
+3125,
+"cohort 0: users is not 125"
+],
+[
+3126,
+"not a list of 1 cohorts"
+],
+[
+3127,
+"cohort 0: users is not 125"
+],
+[
+3128,
+"not a list of 1 cohorts"
+],
+[
+3129,
+"not a list of 1 cohorts"
+],
+[
+3130,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 43, 'retained': 8, 'rate': 1860}"
+],
+[
+3131,
+"not a list of 1 cohorts"
+],
+[
+3132,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 11, 'rate': 6875}"
+],
+[
+3133,
+"not a list of 1 cohorts"
+],
+[
+3134,
+"not a list of 1 cohorts"
+],
+[
+3135,
+"not a list of 1 cohorts"
+],
+[
+3136,
+"not a list of 3 cohorts"
+],
+[
+3137,
+"not a list of 1 cohorts"
+],
+[
+3138,
+"not a list of 1 cohorts"
+],
+[
+3139,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 24, 'retained': 6, 'rate': 2500}"
+],
+[
+3140,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 5, 'rate': 3125}"
+],
+[
+3141,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 5, 'retained': 4, 'rate': 8000}"
+],
+[
+3142,
+"cohort 0: users is not 145"
+],
+[
+3143,
+"not a list of 3 cohorts"
+],
+[
+3144,
+"not a list of 1 cohorts"
+],
+[
+3145,
+"not a list of 1 cohorts"
+],
+[
+3146,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 10, 'retained': 8, 'rate': 8000}"
+],
+[
+3148,
+"not a list of 3 cohorts"
+],
+[
+3149,
+"not a list of 1 cohorts"
 ]
 ],
 "not_run": 0
@@ -9527,6 +10115,226 @@
 [
 2997,
 "not a list of 19 cohorts"
+],
+[
+3001,
+"not a list of 3 cohorts"
+],
+[
+3006,
+"not a list of 3 cohorts"
+],
+[
+3007,
+"not a list of 3 cohorts"
+],
+[
+3012,
+"not a list of 3 cohorts"
+],
+[
+3013,
+"not a list of 3 cohorts"
+],
+[
+3018,
+"not a list of 3 cohorts"
+],
+[
+3020,
+"not a list of 3 cohorts"
+],
+[
+3025,
+"not a list of 3 cohorts"
+],
+[
+3027,
+"not a list of 3 cohorts"
+],
+[
+3029,
+"not a list of 3 cohorts"
+],
+[
+3030,
+"not a list of 3 cohorts"
+],
+[
+3033,
+"not a list of 3 cohorts"
+],
+[
+3035,
+"not a list of 3 cohorts"
+],
+[
+3036,
+"not a list of 3 cohorts"
+],
+[
+3037,
+"not a list of 3 cohorts"
+],
+[
+3039,
+"not a list of 3 cohorts"
+],
+[
+3040,
+"not a list of 3 cohorts"
+],
+[
+3041,
+"not a list of 3 cohorts"
+],
+[
+3042,
+"not a list of 3 cohorts"
+],
+[
+3049,
+"not a list of 3 cohorts"
+],
+[
+3050,
+"not a list of 3 cohorts"
+],
+[
+3051,
+"not a list of 3 cohorts"
+],
+[
+3058,
+"not a list of 3 cohorts"
+],
+[
+3063,
+"not a list of 3 cohorts"
+],
+[
+3067,
+"not a list of 3 cohorts"
+],
+[
+3071,
+"not a list of 3 cohorts"
+],
+[
+3073,
+"not a list of 3 cohorts"
+],
+[
+3074,
+"not a list of 3 cohorts"
+],
+[
+3076,
+"not a list of 3 cohorts"
+],
+[
+3078,
+"not a list of 3 cohorts"
+],
+[
+3080,
+"not a list of 3 cohorts"
+],
+[
+3081,
+"not a list of 3 cohorts"
+],
+[
+3082,
+"not a list of 3 cohorts"
+],
+[
+3083,
+"not a list of 3 cohorts"
+],
+[
+3087,
+"not a list of 3 cohorts"
+],
+[
+3088,
+"not a list of 3 cohorts"
+],
+[
+3089,
+"not a list of 3 cohorts"
+],
+[
+3092,
+"not a list of 3 cohorts"
+],
+[
+3095,
+"not a list of 3 cohorts"
+],
+[
+3097,
+"not a list of 3 cohorts"
+],
+[
+3100,
+"not a list of 3 cohorts"
+],
+[
+3103,
+"not a list of 3 cohorts"
+],
+[
+3110,
+"not a list of 3 cohorts"
+],
+[
+3111,
+"not a list of 3 cohorts"
+],
+[
+3121,
+"not a list of 3 cohorts"
+],
+[
+3125,
+"not a list of 3 cohorts"
+],
+[
+3127,
+"not a list of 3 cohorts"
+],
+[
+3132,
+"not a list of 3 cohorts"
+],
+[
+3136,
+"not a list of 3 cohorts"
+],
+[
+3139,
+"not a list of 3 cohorts"
+],
+[
+3141,
+"not a list of 3 cohorts"
+],
+[
+3142,
+"not a list of 3 cohorts"
+],
+[
+3143,
+"not a list of 3 cohorts"
+],
+[
+3146,
+"not a list of 3 cohorts"
+],
+[
+3148,
+"not a list of 3 cohorts"
 ]
 ],
 "not_run": 0
@@ -17397,6 +18205,606 @@
 [
 2998,
 "cohort 0: the entry for day 0 is not {'day': 0, 'observed': 3, 'retained': 0, 'rate': 0}"
+],
+[
+3000,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 24, 'retained': 18, 'rate': 7500}"
+],
+[
+3001,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 82, 'rate': 6560}"
+],
+[
+3002,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 75, 'retained': 51, 'rate': 6800}"
+],
+[
+3003,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 5, 'retained': 1, 'rate': 2000}"
+],
+[
+3004,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 42, 'rate': 2100}"
+],
+[
+3005,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 138, 'rate': 6900}"
+],
+[
+3006,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 5, 'retained': 3, 'rate': 6000}"
+],
+[
+3007,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 35, 'retained': 5, 'rate': 1428}"
+],
+[
+3008,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 37, 'rate': 1850}"
+],
+[
+3009,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 32, 'retained': 0, 'rate': 0}"
+],
+[
+3010,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 10, 'retained': 9, 'rate': 9000}"
+],
+[
+3011,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 16, 'retained': 11, 'rate': 6875}"
+],
+[
+3012,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 5, 'retained': 2, 'rate': 4000}"
+],
+[
+3013,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 14, 'retained': 7, 'rate': 5000}"
+],
+[
+3014,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 139, 'rate': 6950}"
+],
+[
+3015,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 25, 'rate': 2000}"
+],
+[
+3016,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 41, 'rate': 3280}"
+],
+[
+3017,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 200, 'retained': 53, 'rate': 2650}"
+],
+[
+3018,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 100, 'retained': 16, 'rate': 1600}"
+],
+[
+3019,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 83, 'rate': 6640}"
+],
+[
+3020,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 8, 'retained': 3, 'rate': 3750}"
+],
+[
+3021,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 16, 'retained': 14, 'rate': 8750}"
+],
+[
+3022,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 8, 'retained': 7, 'rate': 8750}"
+],
+[
+3023,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 145, 'retained': 0, 'rate': 0}"
+],
+[
+3024,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 120, 'retained': 0, 'rate': 0}"
+],
+[
+3025,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 25, 'retained': 22, 'rate': 8800}"
+],
+[
+3026,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 36, 'rate': 1800}"
+],
+[
+3027,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 120, 'retained': 3, 'rate': 250}"
+],
+[
+3028,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 46, 'rate': 3680}"
+],
+[
+3029,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 13, 'retained': 6, 'rate': 4615}"
+],
+[
+3030,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 125, 'retained': 92, 'rate': 7360}"
+],
+[
+3031,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 29, 'rate': 2320}"
+],
+[
+3032,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 128, 'retained': 0, 'rate': 0}"
+],
+[
+3033,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 80, 'retained': 38, 'rate': 4750}"
+],
+[
+3034,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 45, 'retained': 3, 'rate': 666}"
+],
+[
+3035,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 80, 'retained': 23, 'rate': 2875}"
+],
+[
+3036,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 0, 'rate': 0}"
+],
+[
+3037,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 100, 'retained': 57, 'rate': 5700}"
+],
+[
+3038,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 40, 'retained': 23, 'rate': 5750}"
+],
+[
+3039,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 25, 'rate': 2000}"
+],
+[
+3040,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 97, 'rate': 7760}"
+],
+[
+3041,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 120, 'retained': 76, 'rate': 6333}"
+],
+[
+3042,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 128, 'retained': 0, 'rate': 0}"
+],
+[
+3043,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 160, 'retained': 46, 'rate': 2875}"
+],
+[
+3044,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 32, 'retained': 12, 'rate': 3750}"
+],
+[
+3045,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 20, 'retained': 18, 'rate': 9000}"
+],
+[
+3046,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 33, 'retained': 24, 'rate': 7272}"
+],
+[
+3047,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 24, 'retained': 19, 'rate': 7916}"
+],
+[
+3048,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 15, 'retained': 3, 'rate': 2000}"
+],
+[
+3049,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 35, 'retained': 7, 'rate': 2000}"
+],
+[
+3050,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 28, 'retained': 7, 'rate': 2500}"
+],
+[
+3051,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 25, 'retained': 8, 'rate': 3200}"
+],
+[
+3052,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 28, 'retained': 4, 'rate': 1428}"
+],
+[
+3053,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 125, 'retained': 87, 'rate': 6960}"
+],
+[
+3054,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 20, 'retained': 3, 'rate': 1500}"
+],
+[
+3055,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 103, 'retained': 0, 'rate': 0}"
+],
+[
+3056,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 125, 'retained': 92, 'rate': 7360}"
+],
+[
+3057,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3058,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 5, 'retained': 4, 'rate': 8000}"
+],
+[
+3059,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 100, 'retained': 27, 'rate': 2700}"
+],
+[
+3060,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 52, 'retained': 13, 'rate': 2500}"
+],
+[
+3061,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 0, 'rate': 0}"
+],
+[
+3062,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 125, 'retained': 82, 'rate': 6560}"
+],
+[
+3063,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3064,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 80, 'retained': 18, 'rate': 2250}"
+],
+[
+3065,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 23, 'retained': 16, 'rate': 6956}"
+],
+[
+3066,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 50, 'retained': 0, 'rate': 0}"
+],
+[
+3067,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 100, 'retained': 0, 'rate': 0}"
+],
+[
+3068,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3069,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 23, 'retained': 0, 'rate': 0}"
+],
+[
+3070,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 20, 'retained': 15, 'rate': 7500}"
+],
+[
+3071,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 20, 'retained': 0, 'rate': 0}"
+],
+[
+3072,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 25, 'retained': 11, 'rate': 4400}"
+],
+[
+3073,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 52, 'retained': 39, 'rate': 7500}"
+],
+[
+3074,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 18, 'retained': 12, 'rate': 6666}"
+],
+[
+3075,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 8, 'retained': 3, 'rate': 3750}"
+],
+[
+3076,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 6, 'retained': 3, 'rate': 5000}"
+],
+[
+3077,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 92, 'rate': 7360}"
+],
+[
+3078,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 100, 'retained': 11, 'rate': 1100}"
+],
+[
+3079,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 200, 'retained': 139, 'rate': 6950}"
+],
+[
+3080,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 20, 'retained': 17, 'rate': 8500}"
+],
+[
+3081,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 16, 'retained': 0, 'rate': 0}"
+],
+[
+3082,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 80, 'retained': 51, 'rate': 6375}"
+],
+[
+3083,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 102, 'rate': 8160}"
+],
+[
+3084,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 20, 'retained': 6, 'rate': 3000}"
+],
+[
+3085,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 102, 'rate': 8160}"
+],
+[
+3086,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 200, 'retained': 57, 'rate': 2850}"
+],
+[
+3087,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 24, 'retained': 9, 'rate': 3750}"
+],
+[
+3088,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 25, 'retained': 15, 'rate': 6000}"
+],
+[
+3089,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 24, 'rate': 1920}"
+],
+[
+3090,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 60, 'retained': 9, 'rate': 1500}"
+],
+[
+3091,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 5, 'retained': 4, 'rate': 8000}"
+],
+[
+3092,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 128, 'retained': 85, 'rate': 6640}"
+],
+[
+3093,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 20, 'retained': 0, 'rate': 0}"
+],
+[
+3094,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 160, 'retained': 123, 'rate': 7687}"
+],
+[
+3095,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 128, 'retained': 26, 'rate': 2031}"
+],
+[
+3096,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 200, 'retained': 57, 'rate': 2850}"
+],
+[
+3097,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 145, 'retained': 84, 'rate': 5793}"
+],
+[
+3098,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 46, 'rate': 3680}"
+],
+[
+3099,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 125, 'retained': 102, 'rate': 8160}"
+],
+[
+3100,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 97, 'rate': 7760}"
+],
+[
+3101,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 15, 'rate': 9375}"
+],
+[
+3102,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 80, 'retained': 51, 'rate': 6375}"
+],
+[
+3103,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 150, 'retained': 87, 'rate': 5800}"
+],
+[
+3104,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3105,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 6, 'retained': 3, 'rate': 5000}"
+],
+[
+3106,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 71, 'rate': 5680}"
+],
+[
+3107,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 70, 'retained': 37, 'rate': 5285}"
+],
+[
+3108,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 46, 'rate': 3680}"
+],
+[
+3109,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 8, 'retained': 7, 'rate': 8750}"
+],
+[
+3110,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 19, 'retained': 0, 'rate': 0}"
+],
+[
+3111,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 100, 'retained': 0, 'rate': 0}"
+],
+[
+3112,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 35, 'retained': 28, 'rate': 8000}"
+],
+[
+3113,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 8, 'retained': 4, 'rate': 5000}"
+],
+[
+3114,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 16, 'retained': 6, 'rate': 3750}"
+],
+[
+3115,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 200, 'retained': 113, 'rate': 5650}"
+],
+[
+3116,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 16, 'retained': 9, 'rate': 5625}"
+],
+[
+3117,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 200, 'retained': 0, 'rate': 0}"
+],
+[
+3118,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 60, 'retained': 51, 'rate': 8500}"
+],
+[
+3119,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 125, 'retained': 71, 'rate': 5680}"
+],
+[
+3120,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3121,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 60, 'retained': 0, 'rate': 0}"
+],
+[
+3122,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 8, 'retained': 6, 'rate': 7500}"
+],
+[
+3123,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 163, 'retained': 115, 'rate': 7055}"
+],
+[
+3124,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 49, 'rate': 2450}"
+],
+[
+3125,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3126,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 16, 'retained': 16, 'rate': 10000}"
+],
+[
+3127,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 0, 'rate': 0}"
+],
+[
+3128,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 104, 'retained': 65, 'rate': 6250}"
+],
+[
+3129,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 34, 'retained': 17, 'rate': 5000}"
+],
+[
+3130,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 43, 'retained': 8, 'rate': 1860}"
+],
+[
+3131,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 84, 'rate': 6720}"
+],
+[
+3132,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 16, 'retained': 0, 'rate': 0}"
+],
+[
+3133,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 52, 'retained': 0, 'rate': 0}"
+],
+[
+3134,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 60, 'retained': 0, 'rate': 0}"
+],
+[
+3135,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 200, 'retained': 163, 'rate': 8150}"
+],
+[
+3136,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 120, 'retained': 0, 'rate': 0}"
+],
+[
+3137,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 160, 'retained': 92, 'rate': 5750}"
+],
+[
+3138,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 100, 'retained': 69, 'rate': 6900}"
+],
+[
+3139,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 24, 'retained': 6, 'rate': 2500}"
+],
+[
+3140,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 5, 'rate': 3125}"
+],
+[
+3141,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 5, 'retained': 4, 'rate': 8000}"
+],
+[
+3142,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 145, 'retained': 0, 'rate': 0}"
+],
+[
+3143,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 18, 'rate': 1440}"
+],
+[
+3144,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 0, 'rate': 0}"
+],
+[
+3145,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 153, 'rate': 7650}"
+],
+[
+3146,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 10, 'retained': 8, 'rate': 8000}"
+],
+[
+3147,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 5, 'retained': 1, 'rate': 2000}"
+],
+[
+3148,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 40, 'retained': 23, 'rate': 5750}"
+],
+[
+3149,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 120, 'retained': 69, 'rate': 5750}"
 ]
 ],
 "not_run": 0
@@ -23171,6 +24579,542 @@
 [
 2998,
 "cohort 0: the entry for day 0 is not {'day': 0, 'observed': 3, 'retained': 0, 'rate': 0}"
+],
+[
+3000,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 24, 'retained': 18, 'rate': 7500}"
+],
+[
+3001,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 82, 'rate': 6560}"
+],
+[
+3002,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 75, 'retained': 51, 'rate': 6800}"
+],
+[
+3003,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 5, 'retained': 1, 'rate': 2000}"
+],
+[
+3004,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 42, 'rate': 2100}"
+],
+[
+3005,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 138, 'rate': 6900}"
+],
+[
+3006,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 5, 'retained': 3, 'rate': 6000}"
+],
+[
+3007,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 35, 'retained': 5, 'rate': 1428}"
+],
+[
+3008,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 37, 'rate': 1850}"
+],
+[
+3009,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 32, 'retained': 30, 'rate': 9375}"
+],
+[
+3012,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 5, 'retained': 2, 'rate': 4000}"
+],
+[
+3013,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 14, 'retained': 7, 'rate': 5000}"
+],
+[
+3014,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 139, 'rate': 6950}"
+],
+[
+3015,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 25, 'rate': 2000}"
+],
+[
+3016,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 41, 'rate': 3280}"
+],
+[
+3017,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 200, 'retained': 53, 'rate': 2650}"
+],
+[
+3018,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 100, 'retained': 16, 'rate': 1600}"
+],
+[
+3019,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 83, 'rate': 6640}"
+],
+[
+3020,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 8, 'retained': 3, 'rate': 3750}"
+],
+[
+3021,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 16, 'retained': 14, 'rate': 8750}"
+],
+[
+3023,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 145, 'retained': 0, 'rate': 0}"
+],
+[
+3024,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 100, 'retained': 57, 'rate': 5700}"
+],
+[
+3025,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 25, 'retained': 22, 'rate': 8800}"
+],
+[
+3026,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 36, 'rate': 1800}"
+],
+[
+3027,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 120, 'retained': 3, 'rate': 250}"
+],
+[
+3028,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 46, 'rate': 3680}"
+],
+[
+3029,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 13, 'retained': 6, 'rate': 4615}"
+],
+[
+3030,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 125, 'retained': 92, 'rate': 7360}"
+],
+[
+3031,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 29, 'rate': 2320}"
+],
+[
+3032,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 125, 'retained': 36, 'rate': 2880}"
+],
+[
+3033,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 80, 'retained': 38, 'rate': 4750}"
+],
+[
+3034,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 45, 'retained': 3, 'rate': 666}"
+],
+[
+3035,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 80, 'retained': 23, 'rate': 2875}"
+],
+[
+3036,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3037,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 100, 'retained': 57, 'rate': 5700}"
+],
+[
+3038,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 40, 'retained': 23, 'rate': 5750}"
+],
+[
+3039,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 25, 'rate': 2000}"
+],
+[
+3040,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 97, 'rate': 7760}"
+],
+[
+3041,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 120, 'retained': 76, 'rate': 6333}"
+],
+[
+3042,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 125, 'retained': 82, 'rate': 6560}"
+],
+[
+3045,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 20, 'retained': 18, 'rate': 9000}"
+],
+[
+3046,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 33, 'retained': 24, 'rate': 7272}"
+],
+[
+3047,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 24, 'retained': 19, 'rate': 7916}"
+],
+[
+3048,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 15, 'retained': 3, 'rate': 2000}"
+],
+[
+3049,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 35, 'retained': 7, 'rate': 2000}"
+],
+[
+3050,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 28, 'retained': 7, 'rate': 2500}"
+],
+[
+3051,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 25, 'retained': 8, 'rate': 3200}"
+],
+[
+3052,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 28, 'retained': 4, 'rate': 1428}"
+],
+[
+3053,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 125, 'retained': 87, 'rate': 6960}"
+],
+[
+3054,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 20, 'retained': 3, 'rate': 1500}"
+],
+[
+3055,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 100, 'retained': 57, 'rate': 5700}"
+],
+[
+3056,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 125, 'retained': 92, 'rate': 7360}"
+],
+[
+3057,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3058,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 5, 'retained': 4, 'rate': 8000}"
+],
+[
+3059,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 100, 'retained': 27, 'rate': 2700}"
+],
+[
+3060,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 52, 'retained': 13, 'rate': 2500}"
+],
+[
+3061,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 125, 'retained': 102, 'rate': 8160}"
+],
+[
+3062,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 125, 'retained': 82, 'rate': 6560}"
+],
+[
+3064,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 80, 'retained': 18, 'rate': 2250}"
+],
+[
+3065,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 23, 'retained': 16, 'rate': 6956}"
+],
+[
+3066,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 50, 'retained': 29, 'rate': 5800}"
+],
+[
+3067,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 100, 'retained': 0, 'rate': 0}"
+],
+[
+3068,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3069,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 20, 'retained': 19, 'rate': 9500}"
+],
+[
+3070,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 20, 'retained': 15, 'rate': 7500}"
+],
+[
+3071,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 20, 'retained': 1, 'rate': 500}"
+],
+[
+3072,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 25, 'retained': 11, 'rate': 4400}"
+],
+[
+3073,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 52, 'retained': 39, 'rate': 7500}"
+],
+[
+3074,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 18, 'retained': 12, 'rate': 6666}"
+],
+[
+3075,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 8, 'retained': 3, 'rate': 3750}"
+],
+[
+3076,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 6, 'retained': 3, 'rate': 5000}"
+],
+[
+3078,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 100, 'retained': 11, 'rate': 1100}"
+],
+[
+3079,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 200, 'retained': 139, 'rate': 6950}"
+],
+[
+3080,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 20, 'retained': 17, 'rate': 8500}"
+],
+[
+3081,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 16, 'retained': 0, 'rate': 0}"
+],
+[
+3082,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 80, 'retained': 51, 'rate': 6375}"
+],
+[
+3083,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 102, 'rate': 8160}"
+],
+[
+3084,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 20, 'retained': 6, 'rate': 3000}"
+],
+[
+3086,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 200, 'retained': 57, 'rate': 2850}"
+],
+[
+3087,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 24, 'retained': 9, 'rate': 3750}"
+],
+[
+3088,
+"cohort 2: the entry for day 0 is not {'day': 0, 'observed': 10, 'retained': 4, 'rate': 4000}"
+],
+[
+3089,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 24, 'rate': 1920}"
+],
+[
+3090,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 60, 'retained': 9, 'rate': 1500}"
+],
+[
+3092,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 128, 'retained': 85, 'rate': 6640}"
+],
+[
+3093,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 20, 'retained': 2, 'rate': 1000}"
+],
+[
+3094,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 160, 'retained': 123, 'rate': 7687}"
+],
+[
+3095,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 128, 'retained': 26, 'rate': 2031}"
+],
+[
+3096,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 200, 'retained': 57, 'rate': 2850}"
+],
+[
+3097,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 145, 'retained': 84, 'rate': 5793}"
+],
+[
+3098,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 46, 'rate': 3680}"
+],
+[
+3099,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 125, 'retained': 102, 'rate': 8160}"
+],
+[
+3100,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 97, 'rate': 7760}"
+],
+[
+3101,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 15, 'rate': 9375}"
+],
+[
+3102,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 80, 'retained': 51, 'rate': 6375}"
+],
+[
+3104,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3105,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 6, 'retained': 3, 'rate': 5000}"
+],
+[
+3107,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 70, 'retained': 37, 'rate': 5285}"
+],
+[
+3108,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 46, 'rate': 3680}"
+],
+[
+3110,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 8, 'rate': 5000}"
+],
+[
+3111,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 100, 'retained': 0, 'rate': 0}"
+],
+[
+3113,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 8, 'retained': 4, 'rate': 5000}"
+],
+[
+3114,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 16, 'retained': 6, 'rate': 3750}"
+],
+[
+3115,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 200, 'retained': 113, 'rate': 5650}"
+],
+[
+3116,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 16, 'retained': 9, 'rate': 5625}"
+],
+[
+3117,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 200, 'retained': 115, 'rate': 5750}"
+],
+[
+3118,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 60, 'retained': 51, 'rate': 8500}"
+],
+[
+3119,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 125, 'retained': 71, 'rate': 5680}"
+],
+[
+3120,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3121,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 40, 'retained': 23, 'rate': 5750}"
+],
+[
+3123,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 163, 'retained': 115, 'rate': 7055}"
+],
+[
+3124,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 200, 'retained': 49, 'rate': 2450}"
+],
+[
+3125,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 125, 'retained': 23, 'rate': 1840}"
+],
+[
+3126,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 16, 'retained': 16, 'rate': 10000}"
+],
+[
+3127,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 125, 'retained': 86, 'rate': 6880}"
+],
+[
+3128,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 104, 'retained': 65, 'rate': 6250}"
+],
+[
+3129,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 34, 'retained': 17, 'rate': 5000}"
+],
+[
+3130,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 40, 'retained': 23, 'rate': 5750}"
+],
+[
+3131,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 125, 'retained': 84, 'rate': 6720}"
+],
+[
+3132,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 11, 'rate': 6875}"
+],
+[
+3133,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 52, 'retained': 0, 'rate': 0}"
+],
+[
+3134,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 60, 'retained': 0, 'rate': 0}"
+],
+[
+3135,
+"cohort 0: the entry for day 14 is not {'day': 14, 'observed': 200, 'retained': 163, 'rate': 8150}"
+],
+[
+3136,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 120, 'retained': 0, 'rate': 0}"
+],
+[
+3137,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 160, 'retained': 92, 'rate': 5750}"
+],
+[
+3138,
+"cohort 0: the entry for day 30 is not {'day': 30, 'observed': 100, 'retained': 69, 'rate': 6900}"
+],
+[
+3139,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 24, 'retained': 6, 'rate': 2500}"
+],
+[
+3140,
+"cohort 0: the entry for day 7 is not {'day': 7, 'observed': 16, 'retained': 5, 'rate': 3125}"
+],
+[
+3142,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 145, 'retained': 0, 'rate': 0}"
+],
+[
+3143,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 125, 'retained': 18, 'rate': 1440}"
+],
+[
+3144,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 0, 'rate': 0}"
+],
+[
+3145,
+"cohort 0: the entry for day 0 is not {'day': 0, 'observed': 200, 'retained': 153, 'rate': 7650}"
+],
+[
+3146,
+"cohort 0: the entry for day 3 is not {'day': 3, 'observed': 10, 'retained': 8, 'rate': 8000}"
+],
+[
+3148,
+"cohort 0: the entry for day 2 is not {'day': 2, 'observed': 40, 'retained': 23, 'rate': 5750}"
+],
+[
+3149,
+"cohort 0: the entry for day 1 is not {'day': 1, 'observed': 120, 'retained': 69, 'rate': 5750}"
 ]
 ],
 "not_run": 0

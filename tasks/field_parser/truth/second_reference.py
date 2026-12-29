@@ -1,17 +1,19 @@
 """A second reference and check, written from spec.md alone. Shares no code or method with check.py.
 
 The grammar is one set of patterns. The result is read off the full list of settings, last ones first, per key.
+Each part of a list of items takes all it can and never gives any back (`*+`, `?+`): what may follow an item can't belong to it,
+so there is one way to read a line, and a long line with an error fails at once.
 """
 import json
 import re
 
 NAME = r"[A-Za-z0-9._-]+"
-QUOTED = r'"(?:[^"]|"")*"'
+QUOTED = r'"(?:[^"]|"")*+"'
 PLAIN = r'[^", ](?:[^",]*[^", ])?'
-ITEM = rf" *(?:{QUOTED}|{PLAIN})? *"
+ITEM = rf" *+(?:{QUOTED}|{PLAIN})?+ *+"
 BEFORE_COMMENT = re.compile(r'(?:"[^"]*"|(?<! )(?<!^)#|[^#])*')
 HEADER = re.compile(rf"\[ *({NAME}) *\]")
-FIELD = re.compile(rf"({NAME}) *(\+?)=((?:{ITEM},)*{ITEM})")
+FIELD = re.compile(rf"({NAME}) *(\+?)=((?:{ITEM},)*+{ITEM})")
 FILLED = re.compile(rf"{QUOTED}|{PLAIN}")
 
 

@@ -15,6 +15,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [how-many-tasks.md](how-many-tasks.md) | how many new tasks would settle that? A planning estimate |
 | [mistakes-per-solution.md](mistakes-per-solution.md) | how many mistakes a newer model's wrong solutions hold, and whether that is why more of them pass |
 | [second-answer.md](second-answer.md) | can a second AI answer check the first, and is a different model a better checker? |
+| [answer-key.md](answer-key.md) | how often our own answer key called a wrong answer right |
 | [related-work.md](related-work.md) | earlier papers, and how closely each was read |
 | [next-steps.md](next-steps.md) | questions this study leaves open, and what an answer would show |
 
@@ -32,6 +33,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [stronger-models-plan.md](stronger-models-plan.md) | the plan of the comparison with newer models |
 | [count-plan.md](count-plan.md) | the plan for counting the newer models' mistakes |
 | [second-answer-plan.md](second-answer-plan.md) | the plan for checking one AI answer with another |
+| [answer-key-plan.md](answer-key-plan.md) | the plan for asking how often our own answer key was wrong |
 | [sealed.md](sealed.md) | fingerprints of scores that stayed unopened until a person had checked the labels |
 
 ## The working record
@@ -39,9 +41,10 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | Folder or file | What it holds |
 |---|---|
 | `briefs/` | what each AI author and reviewer was told, and their reports |
-| `counting/` | the mistakes in the newer models' wrong solutions, found by five AI labellers, and seven added later |
+| `counting/` | the mistakes in the newer models' wrong solutions, found by five AI labellers, and those added later |
 | `kinds/` | the kinds of mistake each task invites, and which went to set A or set B |
 | `labelling/` | the proposed labels for the model's mistakes, and their reviews |
 | `hardening/`, `hardening-2/`, `hardening-3/` | first graders and the two follow-up sets: rounds, reviews, and fingerprints of the frozen files |
-| `website/` | the first version of the web post, and an earlier draft of it; `write-up.md` is newer |
+| `truth-gaps.md` | which tasks' truth inputs miss something the spec allows, found from the specs alone; closed on 2026-12-29 |
+| `website/` | the first version of the web post, and an earlier draft of it (`write-up.md` is newer); the follow-up post, and a proposed correction to it |
 | `progress.md` | the current stage, read by a dashboard |

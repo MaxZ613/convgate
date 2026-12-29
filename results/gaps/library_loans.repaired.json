@@ -1,0 +1,204 @@
+{
+"c/01": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only overlapping_suspensions_merged": {
+"after_today": {
+"fails": 24,
+"not_run": 0
+}
+},
+"only still_out_counted_past_today": {
+"after_today": {
+"fails": 22,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only due_not_turned_into_text": {
+"after_today": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only still_out_never_overdue": {
+"after_today": {
+"fails": 30,
+"not_run": 0
+}
+},
+"only suspension_always_after_earlier_one": {
+"after_today": {
+"fails": 12,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only overlapping_suspensions_merged": {
+"after_today": {
+"fails": 24,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only minus_sign_on_a_date": {
+"after_today": {
+"fails": 74,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only suspension_always_after_earlier_one": {
+"after_today": {
+"fails": 12,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only suspension_from_first_open_day_after_return": {
+"after_today": {
+"fails": 71,
+"not_run": 0
+}
+},
+"only suspensions_in_input_order": {
+"after_today": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only suspension_from_first_open_day_after_return": {
+"after_today": {
+"fails": 71,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/02": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only loan_period_starts_day_after": {
+"after_today": {
+"fails": 99,
+"not_run": 0
+}
+},
+"only renewal_period_starts_day_after": {
+"after_today": {
+"fails": 26,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/03": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only loan_period_starts_day_after": {
+"after_today": {
+"fails": 99,
+"not_run": 0
+}
+},
+"only renewal_period_starts_day_after": {
+"after_today": {
+"fails": 26,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/04": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only loan_period_starts_day_after": {
+"after_today": {
+"fails": 99,
+"not_run": 0
+}
+},
+"only renewal_period_starts_day_after": {
+"after_today": {
+"fails": 26,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/05": {
+"all repaired": {
+"after_today": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only loan_period_starts_day_after": {
+"after_today": {
+"fails": 99,
+"not_run": 0
+}
+},
+"only renewal_period_starts_day_after": {
+"after_today": {
+"fails": 26,
+"not_run": 0
+}
+}
+}
+}

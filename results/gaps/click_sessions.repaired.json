@@ -1,0 +1,238 @@
+{
+"c/01": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+},
+"only user_from_event_before": {
+"same_start": {
+"fails": 90,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only half_rounded_to_even": {
+"same_start": {
+"fails": 5,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+},
+"only repeat_checked_per_page": {
+"same_start": {
+"fails": 9,
+"not_run": 0
+}
+}
+},
+"c/03": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only average_cut_off": {
+"same_start": {
+"fails": 31,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+},
+"only repeat_checked_per_page": {
+"same_start": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only user_from_last_event_on_device": {
+"same_start": {
+"fails": 52,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only half_rounded_to_even": {
+"same_start": {
+"fails": 5,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+},
+"only repeat_checked_per_page": {
+"same_start": {
+"fails": 9,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only average_cut_off": {
+"same_start": {
+"fails": 31,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+},
+"only pings_and_leaves_dropped": {
+"same_start": {
+"fails": 138,
+"not_run": 0
+}
+},
+"only user_from_event_before": {
+"same_start": {
+"fails": 90,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 36,
+"not_run": 0
+}
+},
+"only same_time_not_next_event": {
+"same_start": {
+"fails": 96,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+},
+"only repeat_checked_per_page": {
+"same_start": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only user_from_event_before": {
+"same_start": {
+"fails": 90,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only half_rounded_to_even": {
+"same_start": {
+"fails": 5,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 36,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"same_start": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only ping_or_leave_counts_after_session_ended": {
+"same_start": {
+"fails": 32,
+"not_run": 0
+}
+},
+"only source_only_from_first_click": {
+"same_start": {
+"fails": 26,
+"not_run": 0
+}
+}
+}
+}

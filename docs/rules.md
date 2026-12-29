@@ -158,7 +158,7 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
 - 2026-12-25, open deviation: section 4 says that the truth inputs are extended and rerun if they missed something. The labellers named
   mistakes the inputs can't show (tax classes in invoice_run 05 and 08, 28-digit decimals in grade_book, build 999 in version_pick 03, and a
   few more in `docs/labelling/`). All are in solutions that already count as wrong, so no verdict changes, but these mistakes are in
-  no table. The extension has not been made.
+  no table. The extension has not been made. *(2026-12-29: it has since been made in part, see the last entries. The decimals in grade_book now show; the tax classes and build 999 still don't.)*
 - 2026-12-28, open deviation, found while comparing answers with each other: the truth inputs miss a mistake in `room_bookings`. They never move a booking
   into the period from more than about 5 days after it, so `claude-haiku-5-5/09` and `claude-sonnet-5/09` count as right though they lose such bookings.
   `second-answer.md` gives its main result with both labels. The truth inputs have not been extended, and the results on the newer models not recomputed.
@@ -176,3 +176,23 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   - **Haiku 4.5's ten repaired solutions on the new inputs:** eight came out right, 07 and 08 still failed on 123 and 110. That evidence is in the commit "Extend the room_bookings truth inputs"; `labels/` holds the first study's.
   - **Left as it was:** the first study's labels, evidence and tables (665 mistakes, 668 with these). Four of its versions with a single mistake, made from 07 and 08, hold a hidden one as well.
   - **How far the new inputs reach.** Moves go up to 450 days, the spec allows 1,000. The answers that still count as right were read: each works out dates for at least 1,000 days past the end of the period, or for 2,000 steps.
+- 2026-12-28, before any answer was run on new inputs: the user approved closing the 19 gaps in `truth-gaps.md`. What will be asked of the results, and how it is counted, is fixed in `answer-key-plan.md`.
+  The run on the 14 tasks must record what that page needs: each gap's inputs marked by gap, every answer's failures per gap, and a repair for each slip.
+- 2026-12-29, approved by the user, written before any new input existed and before any answer was run: how the 19 gaps are closed.
+  - **Inputs.** `truth/inputs.py` of each of the 14 tasks gets a list `GAPS`: for each gap its name, how many inputs, and what makes them. 150 inputs per gap; 20 for the two gaps about time
+    or memory (`field_parser`'s long lines with an error, `uptime_report`'s reports decades apart), which come last. They follow the old 3,000, which stay as they were, with their numbers.
+  - **Who makes them.** Builders who see the specs and the gap notes, and no answer, result or label. Each gap gets at least one made-up program with the slip; each must fail at least 10 of its 150
+    inputs. Both references must agree on every input. Once an answer has been run, an input changes only if it breaks the spec or the references are wrong, and that is listed here.
+  - **`field_parser`'s second reference** is rewritten where it is slow; it must give the same answers as before on the old inputs.
+  - **Rerun:** the hand-written solutions of the 14 tasks, then all 30 answers per task. A right hand-written solution that fails is looked at first: it may be the input, the references, or the solution.
+  - **Verdicts.** An answer that fails any input is wrong, whichever model wrote it. A solution once called wrong stays wrong.
+  - **Mistakes.** Every labelled wrong answer, with its known mistakes repaired, is run on the new inputs; what still fails is labelled, with a repair as proof, for all three models alike. The first study's
+    labels, evidence and tables in `labels/` stay as they are; what is found in Haiku 4.5's answers goes to `docs/counting/found_later/`. New labels are made by Claude, which knows the models.
+  - **Scores.** Answers that turn wrong are scored with the frozen graders on the same seeds as the others. No grader changes.
+  - **Reports** that rest on these verdicts or counts are recomputed with the same scripts and give the numbers before and after. The first study's results are not rewritten; what would change is stated beside them.
+  - **What came of it.** One verdict changed, `loan_schedule` claude-sonnet-4-6/01, from right to wrong; none of Haiku 4.5, Haiku 5.5 or Sonnet 5, so no wrong solution had to be scored. All 56 right hand-written solutions stay right.
+    Eight labelled solutions, repaired, still failed and got one more label each: Haiku 4.5's `grade_book` 01, 03, 04, 06, 07 and 08 and `uptime_report` 01, and Sonnet 5's `uptime_report` 02. All come out right with it repaired. Two of them had been
+    counted twice, and got it in both counts. No conclusion changed; the numbers are in `answer-key.md`.
+  - **Only the new inputs were run on the answers,** as the old ones and their results are the same. Each gap was a run of its own, so the limits on time and dead processes apply per gap.
+  - **Slip by two builders:** listing folders printed file or folder names below `attempts/`. They report that they opened none of the files. No input was changed after an answer had run on it.
+  - **Left as it was:** the labels and tables of the first study. Ten mistakes found since then are in `docs/counting/found_later/`.

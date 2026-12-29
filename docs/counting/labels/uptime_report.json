@@ -130,6 +130,19 @@
      "reports = []\n    for r in sorted(data[\"reports\"], key=lambda r: (r[\"probe\"], r[\"start\"])):\n        if reports and reports[-1][\"probe\"] == r[\"probe\"] and r[\"start\"] <= reports[-1][\"end\"]:\n            reports[-1][\"end\"] = max(reports[-1][\"end\"], r[\"end\"])\n        else:\n            reports.append(dict(r))"
     ]
    ]
+  },
+  {
+   "bug": "every_minute_between_reports",
+   "does": "It makes lists with a cell for every minute from the first report to the last, however far apart they are, and runs out of memory.",
+   "kind": "crash",
+   "rule": "A call may take at most 5 seconds. The process has 512 MB of memory.",
+   "unclear": "Shown only by inputs added on 2026-12-29, with reports up to 100 years apart, which the spec allows.",
+   "edits": [
+    [
+     "        length = max_t - min_t + 1\n        # use difference array for counts\n        diff = [0] * (length + 1)\n        for r in reports:\n            s = min_idx(r[\"start\"]) - min_t\n            e = min_idx(r[\"end\"]) - min_t  # inclusive\n            if e < s:\n                continue\n            diff[s] += 1\n            diff[e + 1] -= 1\n        bad = [False] * length\n        cur = 0\n        for i in range(length):\n            cur += diff[i]\n            if cur >= quorum:\n                bad[i] = True\n\n        # find stretches\n        stretches = []\n        i = 0\n        while i < length:\n            if bad[i]:\n                j = i\n                while j < length and bad[j]:\n                    j += 1\n                stretches.append((i, j - 1))  # inclusive, relative to min_t\n                i = j\n            else:\n                i += 1\n\n",
+     "        changes = {}\n        for r in reports:\n            s, e = min_idx(r[\"start\"]) - min_t, min_idx(r[\"end\"]) - min_t\n            changes[s] = changes.get(s, 0) + 1\n            changes[e + 1] = changes.get(e + 1, 0) - 1\n        stretches, cur, since = [], 0, None\n        for t in sorted(changes):\n            cur += changes[t]\n            if cur >= quorum and since is None:\n                since = t\n            elif cur < quorum and since is not None:\n                stretches.append((since, t - 1))\n                since = None\n\n"
+    ]
+   ]
   }
  ],
  "09": [

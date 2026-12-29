@@ -1,5 +1,7 @@
 """Truth inputs: mostly small and close to the boundaries. No grader sees them."""
 from datetime import date, timedelta
+from fractions import Fraction
+from math import floor
 
 CLASSES = ["standard", "reduced", "zero", "books", "7a", "a7"]
 # Rates that often give an exact half cent on small amounts.
@@ -130,3 +132,80 @@ def _large(rng):
     ]
     tiers = [{"up_to": up_to, "discount": rng.randint(0, 10000)} for up_to in [*bounds, None]]
     return _input(rng, invoices, tiers=tiers, minimum=rng.randint(0, 1000000), rates=rates, customers=customers)
+
+
+# For the gap of docs/truth-gaps.md, after the inputs of `generate`.
+# Common rates that a float can't hold as a fraction of 1.
+INEXACT = [100, 300, 550, 600, 700, 700, 825, 875, 875, 1050, 1225, 1750, 1750, 1900, 2100, 2300, 3300]
+
+
+def _inexact_halves(rng):
+    """A discount or a tax that is exactly half a cent, at a rate such as 7 % or 8.75 %. A rate turned into a float factor before it is multiplied
+    puts some of these on the wrong side of the half: half of the inputs surely have one like that, the others have any exact half."""
+    kind, surely_wrong = rng.choice(["volume", "customer", "tax"]), rng.random() < 0.5
+    make = rng.choice([_one_rate, _one_rate, _all_rates])
+    while True:
+        data = make(rng, kind)
+        halves = [(amount, rate) for found, amount, rate in _exact_halves(data) if found == kind and rate % 625]  # 625 is 1 / 16, exact in a float
+        if any(_float_is_wrong(kind, *half) for half in halves) if surely_wrong else halves:
+            return data
+
+
+def _inexact_rate(rng):
+    return rng.choice([rng.choice(INEXACT), rng.choice(INEXACT), 25 * rng.randint(1, 400), rng.randint(1, 10000)])
+
+
+def _one_rate(rng, kind):
+    """One or two short invoices in which only one kind of rate is not 0, so that a wrong answer is easy to read."""
+    invoices = [[_line(rng, _quantity(rng, 0 if kind == "volume" else 0.25, 4), rng.randint(1, 3000)) for _ in range(rng.randint(1, 3))]
+                for _ in range(rng.randint(1, 2))]
+    bounds = sorted(rng.sample(range(1, 8), rng.randint(0, 2)))
+    tiers = [{"up_to": up_to, "discount": _inexact_rate(rng) if kind == "volume" else 0} for up_to in [*bounds, None]]
+    rates = {name: _inexact_rate(rng) if kind == "tax" else 0 for name in rng.sample(CLASSES, rng.randint(1, 2))}
+    return _input(rng, invoices, discounts=[_inexact_rate(rng) if kind == "customer" else 0], tiers=tiers, minimum=0, rates=rates)
+
+
+def _all_rates(rng, _):
+    """Everything at once: more invoices and lines, credit lines, a minimum, and sometimes high prices."""
+    top, price = rng.choice([(5, 500), (30, 20000), (10000, 1000000)])
+    invoices = [[_line(rng, _quantity(rng, 0.2, top), rng.randint(1, price), 4) for _ in range(rng.randint(1, 12))]
+                for _ in range(rng.randint(2, 6))]
+    bounds = sorted(rng.sample(range(1, min(2 * top, 10001)), rng.randint(1, 5)))
+    tiers = [{"up_to": up_to, "discount": _inexact_rate(rng)} for up_to in [*bounds, None]]
+    rates = {name: _inexact_rate(rng) for name in rng.sample(CLASSES, rng.randint(2, 6))}
+    return _input(rng, invoices, discounts=[_inexact_rate(rng) for _ in range(3)], tiers=tiers, minimum=rng.choice([0, 0, 1000, price]), rates=rates)
+
+
+def _exact_halves(data):
+    """(volume, customer or tax; the amount; the rate) for everything in the run that is rounded from exactly half a cent."""
+    own = {customer["id"]: customer["discount"] for customer in data["customers"]}
+    minimum = data["minimum"]
+    for invoice in data["invoices"]:
+        volumes, taxable = {}, {}
+        for line in invoice["lines"]:
+            volumes[line["product"]] = volumes.get(line["product"], 0) + max(line["quantity"], 0)
+        for line in invoice["lines"]:
+            amount = line["quantity"] * line["unit_price"]
+            tier = next(tier for tier in data["tiers"] if tier["up_to"] is None or volumes[line["product"]] <= tier["up_to"])
+            for kind, rate in ("volume", tier["discount"] if line["quantity"] > 0 else 0), ("customer", own[invoice["customer"]]):
+                if amount * rate % 10000 == 5000:
+                    yield kind, amount, rate
+                amount -= round(Fraction(amount * rate, 10000))
+            taxable[line["tax_class"]] = taxable.get(line["tax_class"], 0) + amount
+        missing = minimum["amount"] - sum(taxable.values())
+        if missing > 0 and any(volumes.values()):
+            taxable[minimum["tax_class"]] = taxable.get(minimum["tax_class"], 0) + missing
+        for name, amount in taxable.items():
+            if amount * data["tax_rates"][name] % 10000 == 5000:
+                yield "tax", amount, data["tax_rates"][name]
+
+
+def _float_is_wrong(kind, amount, rate):
+    """Whether amount * (rate / 10000) in floats is rounded the wrong way for this exact half."""
+    size = abs(amount)
+    if kind == "tax":
+        return floor(size * (rate / 10000) + 0.5) != (size * rate + 5000) // 10000
+    return round(size * (rate / 10000)) != round(Fraction(size * rate, 10000))
+
+
+GAPS = [("inexact_halves", 150, _inexact_halves)]

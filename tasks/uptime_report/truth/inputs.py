@@ -1,5 +1,6 @@
 """Truth inputs: mostly a few hours of reports close to a limit or a month's end. No grader sees them."""
 from datetime import datetime, timedelta
+from math import gcd
 
 FIRST, LAST = datetime(2000, 1, 1), datetime(2099, 12, 31, 23, 59)  # the times an input may hold
 WEEK = 7 * 1440
@@ -140,3 +141,147 @@ def _extreme(rng):
     windows = [_window(rng, first + timedelta(minutes=rng.randint(0, 4000)), rng.randint(1, 600), 0) for _ in range(30)]
     return _input(rng, first, reports, windows, months=1, quorum=10, join_gap=rng.choice([0, 1440]),
                   min_length=rng.choice([0, 1440]), notice=0)
+
+
+def _whole_share(rng):
+    """The availability of a month or of the whole report is a whole number of thousandths of a percent before any rounding, with some
+    down time. For half of the inputs a common float formula lands just below that number."""
+    slips = rng.random() < 0.5
+    while True:
+        first, months = _month(rng), rng.choice([1, 1, 1, 2, 3])
+        borders = _borders(first, months)  # all times here are minutes since `first`
+        planned = []  # at most one window in a month
+        for low, high in zip(borders, borders[1:]):
+            if rng.random() < 0.4:
+                size = rng.choice([30, 60, 240, 480, 1440, 2880])
+                begin = rng.randrange(low, high - size, 30)
+                planned.append((begin, begin + size))
+        month = rng.randrange(months)
+        low, high = (0, borders[-1]) if rng.random() < 0.5 else borders[month : month + 2]
+        excused = [(a, b) for a, b in planned if low <= a < high]
+        service = high - low - sum(b - a for a, b in excused)
+        step = service // gcd(service, 100_000)
+        most = min(service - 1, rng.choice([3000, 20_000, 45_000]))
+        downs = [down for down in range(step, most + 1, step) if not slips or _floats_wrong(service, down)]
+        if downs:
+            break
+
+    down = rng.choice(downs)
+    parts = min(rng.choice([1, 1, 2, 4]), down)
+    cuts = [0, *sorted(rng.sample(range(1, down), parts - 1)), down]
+    before = sorted(rng.randint(0, service - down) for _ in range(parts))  # the service time without an outage before each part
+    gap = rng.choice([0, 1, 10, 60])
+    if any(0 < b - a <= gap for a, b in zip(before, before[1:])):  # two parts would be joined, which adds down time
+        gap = 0
+    quorum, reports = rng.choice([1, 1, 2]), []
+    for n in range(parts):
+        begin, end = low + before[n] + cuts[n], low + before[n] + cuts[n + 1]
+        for a, b in excused:  # excused minutes are not down, so what lies after them moves on
+            begin += b - a if begin >= a else 0
+            end += b - a if end > a else 0
+        reports += _outage(rng, first + timedelta(minutes=begin), first + timedelta(minutes=end), quorum, gap)
+    if high - low < borders[-1] and rng.random() < 0.7:  # another month has an outage too
+        other = borders[rng.choice([n for n in range(months) if n != month])]
+        reports += _outage(rng, *_span(first, other + rng.randint(5000, 20_000), rng.randint(1, 3000)), quorum, gap)
+    if quorum == 2 and rng.random() < 0.5:  # one probe alone
+        reports.append(_report("c", first + timedelta(minutes=rng.randint(0, 30_000)), rng.randint(1, 600)))
+    windows = [_planned(rng, *_span(first, a, b - a), 24) for a, b in planned]
+    if rng.random() < 0.3:  # announced a minute too late
+        begin, end = _span(first, rng.randint(2000, 30_000), 600)
+        windows.append({"start": _text(begin), "end": _text(end), "announced": _text(begin - timedelta(minutes=1439))})
+    shortest = min(b - a for a, b in zip(cuts, cuts[1:]))
+    return _input(rng, first, reports, windows, months=months, quorum=quorum, join_gap=gap,
+                  min_length=rng.choice([0, min(shortest, 30)]), allowance=rng.choice([2880, 50_000]))
+
+
+def _floats_wrong(service, down):
+    """Does one of three common formulas fall below the result, which is a whole number?"""
+    up = service - down
+    return min(int(up / service * 100_000), int((1 - down / service) * 100_000), int(up / service * 100 * 1000)) < up * 100_000 // service
+
+
+def _borders(first, months):
+    """Where each month begins and the last one ends, in minutes since `first`."""
+    begins = [first]
+    for _ in range(months):
+        begins.append(_next(begins[-1]))
+    return [(begin - first) // timedelta(minutes=1) for begin in begins]
+
+
+def _span(first, begin, minutes):
+    return first + timedelta(minutes=begin), first + timedelta(minutes=begin + minutes)
+
+
+def _planned(rng, start, end, notice):
+    """A window that was announced in time, now and then at the last moment."""
+    early = notice * 60 + rng.choice([0, 1, 60, rng.randint(0, 20_000)])
+    return {"start": _text(start), "end": _text(end), "announced": _text(start - timedelta(minutes=early))}
+
+
+def _outage(rng, start, end, quorum, gap):
+    """Reports of `quorum` probes that make one incident from `start` up to but not including `end`."""
+    reports, time = [], start
+    while time < end:
+        left = (end - time) // timedelta(minutes=1)
+        size, skip = rng.choice([WEEK, rng.randint(1000, WEEK)]), rng.choice([0, rng.randint(0, gap)])  # join_gap closes `skip`
+        if size + skip >= left:
+            size, skip = min(left, WEEK), 0
+        reports += [_report("abc"[probe], time, size) for probe in range(quorum)]
+        time += timedelta(minutes=size + skip)
+    return reports
+
+
+def _planned_month(rng):
+    """One month of the report, or two, is maintenance from beginning to end and so has no service time. The others have some."""
+    first, months = _month(rng), rng.choice([2, 2, 3, 4, 6, 12])
+    borders, notice = _borders(first, months), rng.choice([0, 24, 72])
+    full = rng.sample(range(months), 2 if months > 3 and rng.random() < 0.4 else 1)
+    windows, reports, quorum = [], [], rng.choice([1, 1, 2])
+    for month in full:
+        time = borders[month] - rng.choice([0, 0, 0, 600])
+        while time < borders[month + 1]:
+            size = rng.choice([WEEK, WEEK, rng.randint(5 * 1440, WEEK)])
+            if rng.random() < 0.7:  # often exactly to the end of the month
+                size = min(size, borders[month + 1] - time)
+            windows.append(_planned(rng, *_span(first, time, size), notice))
+            time += size
+            if time < borders[month + 1]:  # sometimes the next one overlaps
+                time -= rng.choice([0, 0, 60])
+        if rng.random() < 0.6:  # down at one of its ends, or inside
+            place = rng.choice([borders[month], borders[month + 1], borders[month] + rng.randint(1, 40_000)])
+            reports += _outage(rng, *_span(first, place - rng.randint(0, 300), rng.randint(301, 900)), quorum, 0)
+    for _ in range(rng.choice([0, 1, 1, 2, 5])):
+        place, size = rng.randrange(borders[-1]), rng.choice([1, 60, 447, 3000, rng.randint(1, 20_000)])
+        reports += _outage(rng, *_span(first, place, size), quorum, 0)
+    for _ in range(rng.choice([0, 0, 1, 4])):
+        windows.append(_window(rng, first + timedelta(minutes=rng.randrange(borders[-1])), rng.randint(1, 1500), notice))
+    longest = max(borders[month + 1] - borders[month] for month in full)
+    return _input(rng, first, reports, windows, months=months, quorum=quorum, notice=notice, allowance=rng.choice([longest, 44_640, 50_000]))
+
+
+def _decades(rng):
+    """Reports from the first years of the calendar and from the last, so that a list with a cell for every minute between them is
+    too big. The months of the report are anywhere, and some windows are far away too."""
+    quorum, notice = rng.choice([1, 1, 2, 3]), rng.choice([0, 24])
+    first = rng.choice([FIRST, datetime(2099, 12, 1), datetime(rng.randint(2000, 2098), rng.randint(1, 12), 1)])
+    months = 1 if first.year == 2099 else rng.choice([1, 2, 12])
+    early = rng.choice([FIRST, FIRST + timedelta(minutes=rng.randint(0, 4 * 365 * 1440))])
+    late = rng.choice([LAST, LAST - timedelta(minutes=rng.randint(0, 4 * 365 * 1440))])
+    most = rng.choice([10, 1440, WEEK])
+    size = rng.randint(1, most)
+    places = [(early, size), (late - timedelta(minutes=size - 1), size)]
+    for _ in range(rng.choice([0, 1, 3, 60 // quorum - 2])):
+        begin = rng.choice([first + timedelta(minutes=rng.randint(-1000, 40_000 * months)), early, late])
+        size = rng.randint(1, most)
+        begin += timedelta(minutes=rng.choice([0, rng.randint(-20_000, 20_000)]))
+        places.append((min(max(begin, FIRST), LAST - timedelta(minutes=size)), size))
+    reports = [_report("abc"[probe], begin, size) for begin, size in places for probe in range(quorum)]
+    windows = []
+    for _ in range(rng.choice([0, 1, 3, 30])):
+        begin = rng.choice([first, first, early, late]) + timedelta(minutes=rng.randint(-1000, 40_000))
+        size = rng.randint(1, most)
+        windows.append(_window(rng, min(max(begin, FIRST), LAST - timedelta(minutes=size)), size, notice))
+    return _input(rng, first, reports, windows, months=months, quorum=quorum, notice=notice)
+
+
+GAPS = [("whole_share", 150, _whole_share), ("planned_month", 150, _planned_month), ("decades", 20, _decades)]

@@ -90,3 +90,42 @@ def _extreme(rng):
     off = rng.choice([-LIMIT, 0, LIMIT])
     return _input(rng, readings, start, width, count, max_fill=rng.choice([0, 1, 100]),
                   alarm_on=rng.choice([off, LIMIT]), alarm_off=off)
+
+
+def _whole_position(rng):
+    """The summary's position is a whole number before any rounding, so it must not move up. For half of the inputs a common float
+    formula lands just above that number, which takes 25 or more measured intervals (or 7, at percentile 100)."""
+    slips = rng.random() < 0.5
+    most = rng.choice([12, 30, 100])
+    while True:
+        percentile, measured = rng.randint(1, 100), rng.randint(2, 100 if slips else most)
+        exact = percentile * measured // 100
+        floats = percentile / 100 * measured, measured / 100 * percentile
+        if percentile * measured % 100 == 0 and (not slips or max(floats) > exact):
+            break
+    count = min(100, measured + rng.choice([0, 0, 1, 5, rng.randint(0, 60)]))
+    start, width = rng.choice([0, 100, rng.randint(0, 10**9)]), rng.choice([1, 2, 10, 60, 3600, 86400])
+    size = rng.choice([100, 1000, LIMIT])
+    full, readings = set(rng.sample(range(count), measured)), []
+    spare = 200 - measured  # how many more readings the input may hold
+    busy = rng.choice([0, 0.2, 0.6])
+    for place in range(count):
+        first = start + place * width + 1
+        times = rng.sample(range(first, first + width), min(width, 3))
+        if place in full:  # one reading that is sure to remain
+            readings.append(_reading(rng, times[0], rng.randint(-size, size), 0))
+        if spare < 2 or rng.random() >= busy:
+            continue
+        if place in full and rng.random() < 0.5:  # sent before with another value
+            sure = readings[-1]
+            sure["received"] += 1
+            readings.append(sure | {"received": rng.randint(sure["time"], sure["received"] - 1), "value": rng.randint(-size, size)})
+            spare -= 1
+        if len(times) > 1 or place not in full:  # another one, which leaves an interval that should be empty empty
+            readings.append(_reading(rng, times[-1], rng.randint(-size, size), 0.4 if place in full else 1))
+            spare -= 1
+    off = rng.randint(-size, size)
+    return _input(rng, readings, start, width, count, percentile=percentile, alarm_on=rng.randint(off, size), alarm_off=off)
+
+
+GAPS = [("whole_position", 150, _whole_position)]

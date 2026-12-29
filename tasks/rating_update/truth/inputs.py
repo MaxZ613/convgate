@@ -95,3 +95,43 @@ def _large(rng):
     return _input(rng, players, periods, min_games=rng.choice([1, 20]), pair_limit=rng.choice([1, 20]),
                   new_until=rng.choice([0, 100]), top=rng.choice([0, 4000]), grace=rng.choice([0, 24]),
                   decay=rng.choice([0, 200]), floor=rng.choice([0, 4000]))
+
+
+# Added on 2026-12-29 for the gap in docs/truth-gaps.md. Nothing above uses it.
+
+def _below_zero(rng):
+    """A newcomer who mostly loses to low-rated players: the first rating is below 0 and its average is not whole."""
+    while True:
+        newcomer, *others = rng.sample(NAMES, rng.randint(2, 7))
+        count = rng.randint(1, len(others))
+        ratings = {name: rng.choice([0, 1, 100, rng.randint(0, 390), rng.randint(0, 390)]) if i < count else None
+                   for i, name in enumerate(others)}
+        pair_limit, last = rng.randint(1, 4), rng.choice([1, 1, 2, 3])  # the rating comes at the end of period `last`
+        periods = [[_game(rng, newcomer, rng.choice(others)) for _ in range(rng.randint(1, 6))] for _ in range(last)]
+        for game in sum(periods, []):
+            if game["winner"] is None or rng.random() < 0.6:
+                game["winner"] = game["b"] if game["a"] == newcomer else game["a"]
+        worth = [_worth(games, newcomer, ratings, pair_limit) for games in periods]
+        total, number = sum(sum(part) for part in worth), sum(len(part) for part in worth)
+        if worth[-1] and total < 0 and total % number:
+            break
+    if len(others) > 1:  # not earlier: these games change ratings, and `_worth` counts on the ones of the input
+        periods[-1] += _games(rng, others, rng.randint(0, 3))
+    periods += [_games(rng, [newcomer, *others], rng.randint(0, 5)) for _ in range(rng.choice([0, 0, 1, 3]))]
+    players = [_player(rng, name, rating) for name, rating in [(newcomer, None), *ratings.items()]]
+    return _input(rng, players, periods, pair_limit=pair_limit, min_games=rng.randint(number - len(worth[-1]) + 1, min(number, 20)),
+                  grace=rng.randint(last, last + 2) if last > 1 else rng.randint(0, 2), floor=rng.choice([0, 100, 1480]))
+
+
+def _worth(games, newcomer, ratings, pair_limit):
+    """What the newcomer's rated games of a period are worth."""
+    met, worth = [], []
+    for game in games:
+        other = game["b"] if game["a"] == newcomer else game["a"]
+        if not game["forfeit"] and ratings[other] is not None and met.count(other) < pair_limit:
+            met.append(other)
+            worth.append(ratings[other] + (400 if game["winner"] == newcomer else -400))
+    return worth
+
+
+GAPS = [("first_below_zero", 150, _below_zero)]

@@ -121,7 +121,8 @@ made-up bugs adds. Hardened against targeted shows what it costs not to know the
 
 ### What the model got wrong
 
-193 of 240 solutions are wrong, with 665 mistakes (three more, found in `room_bookings` on 2026-12-28 with added truth inputs, are in none of the tables here; four versions with a "single" mistake hold one of them as well). Those are 261 different bugs: 192 break a stated convention, 32 are slips in logic, and
+193 of 240 solutions are wrong, with 665 mistakes. (Truth inputs added on 2026-12-28 and 29 changed none of these 240 verdicts, but showed ten more mistakes: three in `room_bookings`, six in `grade_book`, one in `uptime_report`. They are in
+none of the tables here, and 24 versions with a "single" mistake hold one of them as well; see [answer-key.md](answer-key.md).) Those are 261 different bugs: 192 break a stated convention, 32 are slips in logic, and
 37 are crashes or answers of the wrong type. There are fewer bugs than mistakes because several solutions can make the same one.
 
 ### How often a mistake gets past each grader at 20 inputs
@@ -267,7 +268,7 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
   short descriptions and with Claude's proposals in view, and changed one (`labels/checked-by-user.md`).
 - **"Wrong" means wrong on 3,000 inputs** (the labels of `room_bookings` use the first 300, as its solutions are slow). The labellers
   named some mistakes that these inputs can't show, all in solutions that count as wrong anyway. They are in no table. Our rules say
-  the inputs should have been extended. That was done only for `room_bookings`, on 2026-12-28, and no verdict on these solutions changed.
+  the inputs should have been extended. That was done later, for `room_bookings` on 2026-12-28 and for 14 other tasks on 2026-12-29. No verdict on these solutions changed. A few of the named mistakes still show on no input.
 - **Hardening went differently than planned, twice.** The first hardeners also tuned on bugs of their own, so all 24 tasks were
   done again. In the second pass, 15 tasks got one or two rounds more than the stopping rule allows. In all, 8 tasks took one
   round, 11 took two and 5 took three (`docs/hardening/rounds.jsonl`).
