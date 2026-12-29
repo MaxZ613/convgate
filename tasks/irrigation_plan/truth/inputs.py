@@ -1,4 +1,5 @@
 """Truth inputs: mostly small and close to the boundaries. No grader sees them."""
+from math import ceil
 
 
 def generate(rng):
@@ -78,3 +79,34 @@ def _extreme(rng):
                   max_zones=rng.choice([1, 20]), max_flow=1000, percent=rng.choice([1, 100, 200]),
                   minutes_per_mm=rng.choice([0, 20]), min_run=rng.choice([1, 60]), rain_limit=rng.choice([1, 100]),
                   rain_delay=rng.choice([0, 10]))
+
+
+# Added on 2026-12-29 for the gap in docs/truth-gaps.md. Nothing above uses it.
+
+# (minutes, percent) for which the percentage is a whole number of minutes, and those of them where floats land just above it
+_WHOLE = [(minutes, percent) for percent in range(1, 200) if percent != 100
+          for minutes in range(1, 601) if minutes * percent % 100 == 0]
+_MISSED = [(minutes, percent) for minutes, percent in _WHOLE
+           if ceil(minutes * (percent / 100)) > minutes * percent // 100]
+
+
+def _whole_minutes(rng):
+    """Percentages that give whole minutes, so nothing is rounded up. Some runs end at `close` or are a minute too short."""
+    pairs = rng.choice([_WHOLE, _MISSED])
+    percent = rng.choice(pairs)[1]
+    fitting = [minutes for minutes, other in pairs if other == percent]
+    zones = _zones(rng, rng.choice([1, 1, 2, 3, 6]), fitting)
+    for zone in zones[1:]:
+        if rng.random() < 0.3:
+            zone["minutes"] = rng.randint(1, 100)
+    zones[0]["first_due"] = 1
+    run = zones[0]["minutes"] * percent // 100
+    rng.shuffle(zones)
+    opens = rng.choice([0, 300, 360])
+    length = rng.choice([run, run, run + 1, 2 * run, 600, 1000])
+    rain = _rain(rng, rng.choice([1, 2, 5, 10]), [1, 2, 3, 9], rng.choice([0, 0.3]))
+    min_run = run + 1 if run < 60 and rng.random() < 0.2 else rng.choice([1, 5, 10])
+    return _input(rng, rain, zones, percent=percent, open=opens, close=min(1440, opens + length), min_run=min_run)
+
+
+GAPS = [("whole_minutes", 150, _whole_minutes)]
