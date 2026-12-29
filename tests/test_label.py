@@ -63,6 +63,6 @@ def test_versions_are_run_as_untrusted_code(tmp_path, monkeypatch):
             assert untrusted(path)
             return [type("F", (), {"index": n}) for n, data in enumerate(self.inputs) if data == "r"], 1
 
-    monkeypatch.setattr(label, "Truth", lambda task: FakeTruth())
+    monkeypatch.setattr(label, "Truth", lambda task, n: FakeTruth())
     runs = label.Runs("window_top", tmp_path)
     assert runs.failing("code", [1, 2, 3]) == ({2}, {3})

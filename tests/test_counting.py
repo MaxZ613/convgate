@@ -46,6 +46,32 @@ def test_an_unlabelled_solution_stops_the_count(tmp_path):
         c.new_counts(tmp_path)
 
 
+def test_what_was_found_later_replaces_the_first_labels_and_needs_proof(tmp_path):
+    first, later = tmp_path / "first", tmp_path / "later"
+    for folder in (first, later):
+        folder.mkdir()
+    (first / "t.json").write_text(json.dumps({"01": label("a"), "02": label("a", "b")}), encoding="utf-8")
+    (first / "t.evidence.json").write_text("{}", encoding="utf-8")
+    assert c.first_counts(first, later) == {("t", "01"): 1, ("t", "02"): 2}
+    (later / "t.json").write_text(json.dumps({"01": label("a", "z")}), encoding="utf-8")
+    (later / "t.evidence.json").write_text(json.dumps({"01": proof(a=(1, 1), z=(0, 0))}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="no proof of z"):
+        c.first_counts(first, later)
+    (later / "t.evidence.json").write_text(json.dumps({"01": proof(a=(1, 1), z=(0, 4))}), encoding="utf-8")
+    assert c.first_counts(first, later) == {("t", "01"): 2, ("t", "02"): 2} and c.first_counts(first, None)["t", "01"] == 1
+    (later / "t.json").write_text(json.dumps({"03": label("a")}), encoding="utf-8")
+    (later / "t.evidence.json").write_text(json.dumps({"03": proof(a=(1, 1))}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="03.*no labels in the first study"):
+        c.first_counts(first, later)
+
+
+def test_a_missing_folder_of_later_finds_stops_the_count_and_the_real_one_adds_three(tmp_path):
+    with pytest.raises(SystemExit, match="is missing"):
+        c.first_counts(later=tmp_path / "none")
+    first, now = c.first_counts(later=None), c.first_counts()
+    assert (sum(first.values()), sum(now.values())) == (665, 668) and first.keys() == now.keys()
+
+
 def test_every_task_counts_once():
     assert c.per_task({("t", "1"): 1, ("t", "2"): 3, ("u", "1"): 5}) == {"t": 2, "u": 5}
 
@@ -89,4 +115,4 @@ def test_bugs_are_counted_per_model_without_the_solutions_counted_again(tmp_path
     first.mkdir()
     (first / "t.json").write_text(json.dumps({"03": label("a"), "04": label("a", "z")}), encoding="utf-8")
     (first / "t.evidence.json").write_text("{}", encoding="utf-8")
-    assert c.bugs(tmp_path, first) == {"claude-haiku-5-5": {}, "claude-sonnet-5": {"t": {"a": 1, "b": 1}}, c.OLD: {"t": {"a": 2, "z": 1}}}
+    assert c.bugs(tmp_path, first, None) == {"claude-haiku-5-5": {}, "claude-sonnet-5": {"t": {"a": 1, "b": 1}}, c.OLD: {"t": {"a": 2, "z": 1}}}

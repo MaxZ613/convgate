@@ -24,3 +24,6 @@ dist/
 .idea/
 .claude/settings.local.json
 .claude/worktrees/
+
+# kept packed, as .jsonl.xz
+results/second_answer/*.jsonl

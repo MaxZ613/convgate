@@ -38,6 +38,9 @@ def test_truth_inputs_are_allowed_by_the_spec(name):
     generate, rng = load_module(TASKS / name / "truth" / "inputs.py").generate, random.Random(truth.SEED)
     for index in range(truth.N):
         assert problem(generate(rng)) is None, f"truth input {index}"
+    if more := getattr(load_module(TASKS / name / "truth" / "inputs.py"), "generate_more", None):
+        for index in range(2000):
+            assert problem(more(rng)) is None, f"added truth input {index}"
 
 
 @pytest.mark.parametrize("name", NAMES)

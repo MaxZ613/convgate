@@ -3,7 +3,7 @@
 python -m convgate.counting        the tables, from docs/counting/ (labels by neutral number, the key, the reviewer's corrections)
 
 A solution's count is its number of labelled mistakes that a repair shows (`alone` or `only` above 0), plus what the blind reviewer corrected.
-Haiku 4.5's counts are those of the first study, labels/. A few of its solutions were counted again, to see whether both rounds count alike.
+Haiku 4.5's counts are those of the first study, labels/, plus what inputs added since then show (docs/counting/found_later/). A few of its solutions were counted again, to see whether both rounds count alike.
 """
 import json
 from collections import Counter
@@ -18,6 +18,7 @@ from convgate.task import TASKS
 
 ROOT = TASKS.parent
 FOLDER, FIRST = ROOT / "docs" / "counting", ROOT / "labels"
+LATER = FOLDER / "found_later"  # solutions of the first study in which the inputs added on 2026-12-28 show more: all their mistakes, old and new
 OLD = "claude-haiku-4-5"
 MOST_APART = 0.5  # mistakes per solution between the two rounds, before the main result has to hold without that difference too
 LEANED_ON = ("shift_pay", "room_bookings")
@@ -36,10 +37,24 @@ def shown(labels, evidence):
     return {attempt: len(mistakes) for attempt, mistakes in labels.items()}
 
 
-def first_counts(folder=FIRST):
-    """{(task, solution): mistakes} of Haiku 4.5's wrong solutions, as counted in the first study."""
-    return {(path.stem, attempt): len(mistakes) for path in sorted(folder.glob("*.json")) if "." not in path.stem
-            for attempt, mistakes in read(path).items()}
+def first_labels(folder=FIRST, later=LATER):
+    """{task: {attempt: its mistakes}} of Haiku 4.5's wrong solutions, as labelled in the first study, with what was found later."""
+    found = {path.stem: read(path) for path in sorted(folder.glob("*.json")) if "." not in path.stem}
+    if later and not later.is_dir():
+        raise SystemExit(f"{later} is missing, so mistakes found later would not count")
+    for path in sorted(later.glob("*.json")) if later else []:
+        if "." not in path.stem:
+            more = read(path)
+            shown(more, read(path.with_suffix(".evidence.json")))
+            if not more.keys() <= found[path.stem].keys():
+                raise SystemExit(f"{path.stem}: {sorted(more.keys() - found[path.stem].keys())} have no labels in the first study")
+            found[path.stem] |= more
+    return found
+
+
+def first_counts(folder=FIRST, later=LATER):
+    """{(task, solution): mistakes} of Haiku 4.5's wrong solutions."""
+    return {(task, attempt): len(mistakes) for task, attempts in first_labels(folder, later).items() for attempt, mistakes in attempts.items()}
 
 
 def new_counts(folder=FOLDER, corrected=True):
@@ -140,12 +155,11 @@ def against_single_mistakes(rows, singles):
             f"{contrast(mine, theirs)}")
 
 
-def bugs(folder=FOLDER, first=FIRST):
+def bugs(folder=FOLDER, first=FIRST, later=LATER):
     """{model: {task: Counter of how many of its solutions have each bug}}, before the reviewer's corrections; without the solutions counted again."""
     found = {model: {} for model in (*GO_ON, OLD)}
-    for path in sorted(first.glob("*.json")):
-        if "." not in path.stem:
-            found[OLD][path.stem] = Counter(one["bug"] for mistakes in read(path).values() for one in mistakes)
+    for task, attempts in first_labels(first, later).items():
+        found[OLD][task] = Counter(one["bug"] for mistakes in attempts.values() for one in mistakes)
     for task, numbers in read(folder / "key.json").items():
         labels = read(folder / "labels" / f"{task}.json")
         for number, place in numbers.items():

@@ -12,7 +12,9 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [hardening-test-second-set.md](hardening-test-second-set.md) | the same test with 48 more authors, and both sets together |
 | [gauge.md](gauge.md) | exploratory: can made-up bugs measure a grader, and how much easier are several mistakes to catch than one? |
 | [stronger-models.md](stronger-models.md) | do the same tests miss more of a newer model's wrong solutions? |
+| [how-many-tasks.md](how-many-tasks.md) | how many new tasks would settle that? A planning estimate |
 | [mistakes-per-solution.md](mistakes-per-solution.md) | how many mistakes a newer model's wrong solutions hold, and whether that is why more of them pass |
+| [second-answer.md](second-answer.md) | can a second AI answer check the first, and is a different model a better checker? |
 | [related-work.md](related-work.md) | earlier papers, and how closely each was read |
 | [next-steps.md](next-steps.md) | questions this study leaves open, and what an answer would show |
 
@@ -29,6 +31,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [gauge-plan.md](gauge-plan.md) | the method of that exploration |
 | [stronger-models-plan.md](stronger-models-plan.md) | the plan of the comparison with newer models |
 | [count-plan.md](count-plan.md) | the plan for counting the newer models' mistakes |
+| [second-answer-plan.md](second-answer-plan.md) | the plan for checking one AI answer with another |
 | [sealed.md](sealed.md) | fingerprints of scores that stayed unopened until a person had checked the labels |
 
 ## The working record
@@ -36,7 +39,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | Folder or file | What it holds |
 |---|---|
 | `briefs/` | what each AI author and reviewer was told, and their reports |
-| `counting/` | the mistakes in the newer models' wrong solutions, found by five AI labellers |
+| `counting/` | the mistakes in the newer models' wrong solutions, found by five AI labellers, and seven added later |
 | `kinds/` | the kinds of mistake each task invites, and which went to set A or set B |
 | `labelling/` | the proposed labels for the model's mistakes, and their reviews |
 | `hardening/`, `hardening-2/`, `hardening-3/` | first graders and the two follow-up sets: rounds, reviews, and fingerprints of the frozen files |

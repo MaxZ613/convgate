@@ -6,7 +6,7 @@ import pytest
 
 from convgate.graders import grade
 from convgate.task import TASKS, Task, load_module
-from convgate.truth import Truth
+from convgate.truth import MORE, SEED, Truth
 
 FOLDER = TASKS / "room_bookings"
 first = load_module(FOLDER / "check.py")
@@ -60,6 +60,11 @@ RULES = {
     "one series: by the day after the move": [("place, original)", "place, day, start)")],
     "refused bookings block too": [("        if not blockers:\n", "        if True:\n")],
     "blocked_by: the one granted first": [('min(blockers, key=lambda other: other["begin"])', "blockers[0]")],
+    "dates: worked out only up to the end of the period": [("last = date.fromisoformat(max(everything))", 'last = date.fromisoformat(data["to"])')],
+    "dates: worked out only up to 65 days after the period": [
+        ("last = date.fromisoformat(max(everything))", 'last = min(date.fromisoformat(max(everything)), date.fromisoformat(data["to"]) + timedelta(days=65))')],
+    "dates: before the period left out, also when moved in": [
+        ("            move = moves.get(original)\n", '            move = moves.get(original) if original >= data["from"] else None\n')],
     "output: equal entries by id": [('row["start"], row["room"])', 'row["start"], row["room"], row["series"])')],
     "output: room not compared": [('row["start"], row["room"])', 'row["start"])')],
 }
@@ -281,6 +286,14 @@ def test_every_pair_of_rules_meets_in_at_least_60_truth_inputs(truth, pair):
     met = sum(PAIRS[pair](data) for data in truth.inputs)
     print(f"{pair}: {met} of {len(truth.inputs)}")
     assert met >= 60
+
+
+def test_the_added_inputs_come_last_and_change_none_of_the_first():
+    source, rng = load_module(FOLDER / "truth" / "inputs.py"), random.Random(SEED)
+    first_ones = [source.generate(rng) for _ in range(300)]
+    inputs = Truth(Task(FOLDER), n=300).inputs
+    assert inputs[:300] == first_ones and len(inputs) == 300 + MORE
+    assert inputs[300:] == Truth(Task(FOLDER), n=5).inputs[5:]
 
 
 def test_the_right_solution_passes_truth_and_the_graders(truth):

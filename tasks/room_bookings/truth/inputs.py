@@ -7,6 +7,41 @@ def generate(rng):
     return rng.choice([_mixed, _mixed, _weeks, _months, _crowded, _crowded, _moves, _moves, _together, _extreme])(rng)
 
 
+def generate_more(rng):
+    """Inputs added on 2026-12-28: moves from and to anywhere the spec allows, not only near the period (docs/rules.md)."""
+    begin, days, rooms = date(2020, 1, 1) + timedelta(days=rng.randint(0, 2500)), rng.randint(1, 31), _rooms(rng)
+    series = []
+    for n in range(rng.randint(1, 4)):
+        one = _series(rng, begin, days, n, rooms, first=_day(begin, rng.choice([rng.randint(-450, 4), rng.randint(-60, 4), rng.randint(0, 200)])),
+                      every=rng.randint(1, 12), times=rng.choice([None, None, rng.randint(1, 200)]),
+                      stop=rng.choice([None, None, _day(begin, rng.randint(0, 450))]), skip=[])
+        real = _real_dates(one, begin + timedelta(days=450))
+        chosen = rng.sample(real, min(len(real), rng.randint(1, 6)))
+        chosen += [day for day in {_day(begin, rng.randint(-450, 450)) for _ in range(2)} if day not in chosen and rng.random() < 0.3]
+        one["moves"] = [{"date": day, "to_date": _day(begin, rng.choice([rng.randint(0, days - 1)] * 4 + [rng.randint(-450, 450)])),
+                         "to_start": rng.choice([one["start"], _time(30 * rng.randint(16, 24))])} for day in sorted(chosen)]
+        one["skip"] = sorted(day for day in chosen if rng.random() < 0.1)
+        series.append(one)
+    return _input(rng, begin, days, rooms, series)
+
+
+def _real_dates(series, last):
+    """Days that fit a series' weekdays or day of the month and its step, up to `last`. `times` and `stop` may still rule them out."""
+    first = date.fromisoformat(series["first"])
+    monday = first - timedelta(days=first.weekday())
+    found = []
+    for offset in range((last - first).days + 1):
+        day = first + timedelta(days=offset)
+        months = (day.year - first.year) * 12 + day.month - first.month
+        if series["repeat"] == "weekly":
+            fits = day.isoweekday() in series["weekdays"] and (day - monday).days // 7 % series["every"] == 0
+        else:
+            fits = day.day == first.day and months % series["every"] == 0
+        if fits:
+            found.append(day.isoformat())
+    return found
+
+
 def _day(begin, offset):
     return (begin + timedelta(days=offset)).isoformat()
 

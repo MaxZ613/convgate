@@ -159,3 +159,20 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   mistakes the inputs can't show (tax classes in invoice_run 05 and 08, 28-digit decimals in grade_book, build 999 in version_pick 03, and a
   few more in `docs/labelling/`). All are in solutions that already count as wrong, so no verdict changes, but these mistakes are in
   no table. The extension has not been made.
+- 2026-12-28, open deviation, found while comparing answers with each other: the truth inputs miss a mistake in `room_bookings`. They never move a booking
+  into the period from more than about 5 days after it, so `claude-haiku-5-5/09` and `claude-sonnet-5/09` count as right though they lose such bookings.
+  `second-answer.md` gives its main result with both labels. The truth inputs have not been extended, and the results on the newer models not recomputed.
+- 2026-12-28, approved by the user, written before any new verdict was seen: the `room_bookings` deviation above is closed as section 4 asks.
+  - **Inputs.** `truth/inputs.py` gets `generate_more`: 300 inputs whose moves go from and to anywhere within 450 days of the period, with steps of up to 12.
+    They come after the old inputs, which stay as they were. Only the truth check, the labels and their evidence use them; no grader changes.
+  - **Fewer inputs.** This task used only the first 300 of its 3,000 inputs, as some solutions are slow. A solution that passes those now has to pass all 3,000 as well.
+  - **Rerun on every solution of the task:** the correct ones, sets A and B, set C, and all three newer models. A solution once called wrong stays wrong, as the old inputs are still there.
+  - **Mistakes.** Every labelled solution of the task, repaired, is run on the new inputs. What still fails has a mistake the old inputs couldn't show, and it is labelled. This holds for
+    Haiku 4.5's solutions too, so that no model is counted more strictly than another. New labels are made by Claude, who knows which model wrote what this time.
+  - **Results.** The comparison of what passes, the count of mistakes, the simulation and the second-answer results are recomputed with the same scripts, and each report gives the numbers before
+    and after. The live posts are not touched without the user.
+  - **What came of it.** Two verdicts changed, `claude-haiku-5-5/09` and `claude-sonnet-5/09`, both from right to wrong; none in the other direction and none among the correct solutions, sets A, B and C.
+    Repaired solutions that still failed: `claude-haiku-5-5/03`, `claude-sonnet-5/03`, and Haiku 4.5's 07 and 08. No conclusion changed.
+  - **Haiku 4.5's ten repaired solutions on the new inputs:** eight came out right, 07 and 08 still failed on 123 and 110. That evidence is in the commit "Extend the room_bookings truth inputs"; `labels/` holds the first study's.
+  - **Left as it was:** the first study's labels, evidence and tables (665 mistakes, 668 with these). Four of its versions with a single mistake, made from 07 and 08, hold a hidden one as well.
+  - **How far the new inputs reach.** Moves go up to 450 days, the spec allows 1,000. The answers that still count as right were read: each works out dates for at least 1,000 days past the end of the period, or for 2,000 steps.
