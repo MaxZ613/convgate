@@ -32,6 +32,7 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | [stronger-models-plan.md](stronger-models-plan.md) | the plan of the comparison with newer models |
 | [count-plan.md](count-plan.md) | the plan for counting the newer models' mistakes |
 | [second-answer-plan.md](second-answer-plan.md) | the plan for checking one AI answer with another |
+| [answer-key-plan.md](answer-key-plan.md) | the plan for asking how often our own answer key was wrong |
 | [sealed.md](sealed.md) | fingerprints of scores that stayed unopened until a person had checked the labels |
 
 ## The working record

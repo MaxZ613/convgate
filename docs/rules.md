@@ -176,3 +176,5 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   - **Haiku 4.5's ten repaired solutions on the new inputs:** eight came out right, 07 and 08 still failed on 123 and 110. That evidence is in the commit "Extend the room_bookings truth inputs"; `labels/` holds the first study's.
   - **Left as it was:** the first study's labels, evidence and tables (665 mistakes, 668 with these). Four of its versions with a single mistake, made from 07 and 08, hold a hidden one as well.
   - **How far the new inputs reach.** Moves go up to 450 days, the spec allows 1,000. The answers that still count as right were read: each works out dates for at least 1,000 days past the end of the period, or for 2,000 steps.
+- 2026-12-28, before any answer was run on new inputs: the user approved closing the 19 gaps in `truth-gaps.md`. What will be asked of the results, and how it is counted, is fixed in `answer-key-plan.md`.
+  The run on the 14 tasks must record what that page needs: each gap's inputs marked by gap, every answer's failures per gap, and a repair for each slip.

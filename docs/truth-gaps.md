@@ -43,6 +43,8 @@ been changed yet: this is the list to decide on.*
 - `room_bookings` was not gone through again after its own fix.
 - Time and memory at the largest allowed sizes were mostly not tried.
 
+*What we will ask of the results is fixed in [answer-key-plan.md](answer-key-plan.md).*
+
 ## If we extend the inputs
 
 The same steps as for `room_bookings`, with the rule written down before any answer is run:
