@@ -1,0 +1,151 @@
+{
+ "07": [
+  {
+   "bug": "returns_text_instead_of_a_list",
+   "kind": "crash",
+   "rule": "[The output is] a list with one entry for each booking that was considered.",
+   "does": "returns the list written out as one piece of JSON text, not the list itself, so every input fails",
+   "unclear": "Called crash because the answer has the wrong shape. Text is a JSON value too, but the spec asks for a list.",
+   "edits": [
+    [
+     "return json.dumps(result)",
+     "return result"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "weekly_every_ignored",
+   "kind": "convention",
+   "rule": "A weekly series has a date ... in the calendar week that holds `first` and in every `every`-th calendar week after that one.",
+   "does": "gives a weekly series dates in every week, whatever `every` says",
+   "unclear": "Could be called a convention. Called logic, as the code works out the week of `first` for it, but never uses it.",
+   "edits": [
+    [
+     "if weekday in weekdays:",
+     "if weekday in weekdays and (current_date - first + timedelta(days=first.weekday())).days // 7 % every == 0:"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "missing_day_becomes_an_earlier_day",
+   "kind": "convention",
+   "rule": "In a month that has no such day, the series has no date.",
+   "does": "in a month that doesn't have the day, takes the last day of that month, and keeps that lower day for the months after it",
+   "unclear": "",
+   "edits": [
+    [
+     "                        day -= 1\n",
+     "                        month += every\n                        while month > 12:\n                            month -= 12\n                            year += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "clash_only_on_the_same_day",
+   "kind": "convention",
+   "rule": "A booking can run on into the next day. / Two bookings of the same room clash if they overlap or if there are fewer than `gap` minutes between [them].",
+   "does": "compares only bookings that start on the same day, so one that runs past midnight, or ends close to it, never clashes with one of the next day",
+   "unclear": "",
+   "edits": [
+    [
+     "            if r != room or d != date:\n                continue\n",
+     "            if r != room:\n                continue\n            s += (d - date).days * 1440\n            e += (d - date).days * 1440\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "dates_after_period_ignored",
+   "does": "Series dates are worked out only up to the end of the period or a little past it, so a booking that is moved from a later date back into the period is missing.",
+   "edits": [
+    [
+     "                # Optimization: don't go too far\n                if current_date > to_date + timedelta(days=365):",
+     "                if current_date > first + timedelta(days=1000):"
+    ],
+    [
+     "                if current_date > to_date + timedelta(days=365):",
+     "                if current_date > first + timedelta(days=1000):"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": "It goes on for 365 days after the period, so only bookings moved by more than that are lost. The spec allows moves of up to 1000 days."
+  }
+ ],
+ "08": [
+  {
+   "bug": "returns_text_instead_of_a_list",
+   "kind": "crash",
+   "rule": "[The output is] a list with one entry for each booking that was considered.",
+   "does": "returns the list written out as one piece of JSON text, not the list itself, so every input fails",
+   "unclear": "Called crash because the answer has the wrong shape. Text is a JSON value too, but the spec asks for a list.",
+   "edits": [
+    [
+     "return json.dumps(results)",
+     "return results"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "monthly_every_ignored",
+   "kind": "convention",
+   "rule": "A monthly series has a date ... in the month of `first` and in every `every`-th month after that one.",
+   "does": "gives a monthly series a date in every month, whatever `every` says",
+   "unclear": "Could be called a convention. Called logic, as the code uses `every` for weekly series and just leaves it out for monthly ones.",
+   "edits": [
+    [
+     "if check_date.day == first.day:",
+     "if check_date.day == first.day and ((check_date.year - first.year) * 12 + check_date.month - first.month) % every == 0:"
+    ]
+   ],
+   "agreed": false
+  },
+  {
+   "bug": "crash_on_month_without_the_day",
+   "kind": "crash",
+   "rule": "In a month that has no such day, the series has no date.",
+   "does": "stepping to a month that doesn't have the day (such as from 31 January to February) ends in an exception",
+   "unclear": "",
+   "edits": [
+    [
+     "                if check_date.month == 12:\n                    check_date = check_date.replace(year=check_date.year + 1, month=1)\n                else:\n                    check_date = check_date.replace(month=check_date.month + 1)\n",
+     "                month_number = check_date.year * 12 + check_date.month  # the next month, counted from 0\n                while True:\n                    try:\n                        check_date = first.replace(year=month_number // 12, month=month_number % 12 + 1)\n                        break\n                    except ValueError:\n                        if month_number >= 120000:\n                            raise\n                        month_number += 1\n"
+    ]
+   ],
+   "agreed": true
+  },
+  {
+   "bug": "dates_after_period_ignored",
+   "does": "Series dates are worked out only up to the end of the period or a little past it, so a booking that is moved from a later date back into the period is missing.",
+   "edits": [
+    [
+     "                check_date += timedelta(days=1)\n                if check_date > to_date + timedelta(days=400):",
+     "                check_date += timedelta(days=1)\n                if check_date > first + timedelta(days=1000):"
+    ],
+    [
+     "                if check_date > to_date + timedelta(days=400):",
+     "                if check_date > first + timedelta(days=1000):"
+    ]
+   ],
+   "kind": "convention",
+   "rule": "The day of a booking is the day on which it starts, after any move. Bookings whose day is ... outside the period are dropped.",
+   "unclear": "It goes on for 400 days after the period, so only bookings moved by more than that are lost. The spec allows moves of up to 1000 days."
+  },
+  {
+   "bug": "every_year_has_52_weeks",
+   "kind": "logic",
+   "rule": "A weekly series has a date ... in the calendar week that holds `first` and in every `every`-th calendar week after that one.",
+   "does": "The weeks since the start are counted as if every year had 52 of them. After a year with 53 weeks the wrong weeks are picked.",
+   "unclear": "The first study's labeller saw it in the code, but its inputs didn't show it.",
+   "edits": [
+    [
+     "weeks_since_first = (current_iso[0] - first_year) * 52 + (current_iso[1] - first_week)",
+     "weeks_since_first = (check_date - first + timedelta(days=first.weekday())).days // 7"
+    ]
+   ]
+  }
+ ]
+}

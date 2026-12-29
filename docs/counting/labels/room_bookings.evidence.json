@@ -14,21 +14,21 @@
   "not_run": 0
  },
  "02": {
-  "first_left": [
-   307,
-   309,
-   311,
-   314,
-   323
-  ],
-  "left": 54,
-  "made_from": "89d808b3e96b0f8bcf7c4299b3b9cf48f196349ca755540edda27eccc752360d",
+  "first_left": [],
+  "left": 0,
+  "made_from": "b44e526af2f6b4d1faea2a09861b1ad206f42988d1f660464924a7ffc619b728",
   "mistakes": [
    {
     "alone": 55,
     "breaks": 0,
     "bug": "monthly_ends_after_second_month",
-    "only": 55
+    "only": 67
+   },
+   {
+    "alone": 41,
+    "breaks": 0,
+    "bug": "dates_after_period_lost",
+    "only": 53
    }
   ],
   "not_run": 0
@@ -82,27 +82,27 @@
   "not_run": 0
  },
  "06": {
-  "first_left": [
-   300,
-   303,
-   304,
-   305,
-   306
-  ],
-  "left": 255,
-  "made_from": "e168919a5bf39471e3e7842bf67530dfec2532231b36c936275f39b4d366dfd3",
+  "first_left": [],
+  "left": 0,
+  "made_from": "256326ed5fdcc76bb9712666c3450e0d78c283f57c4b0fc853f0d80b2a9aa37c",
   "mistakes": [
    {
-    "alone": 11,
+    "alone": 10,
     "breaks": 0,
     "bug": "rooms_in_order_of_input",
-    "only": 12
+    "only": 14
    },
    {
-    "alone": 38,
+    "alone": 37,
     "breaks": 0,
     "bug": "ties_in_order_of_series",
-    "only": 39
+    "only": 56
+   },
+   {
+    "alone": 133,
+    "breaks": 0,
+    "bug": "dates_after_period_lost",
+    "only": 151
    }
   ],
   "not_run": 0
@@ -224,7 +224,7 @@
     "alone": 143,
     "breaks": 0,
     "bug": "returns_text_of_the_list",
-    "only": 300
+    "only": 352
    },
    {
     "alone": 0,
@@ -234,7 +234,7 @@
    },
    {
     "alone": 0,
-    "breaks": 148,
+    "breaks": 448,
     "bug": "endless_series_never_cut_off",
     "only": 5
    }

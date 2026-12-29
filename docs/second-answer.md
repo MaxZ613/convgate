@@ -30,7 +30,7 @@ checked by every other answer to its task. An answer passes if it gets the three
 |---|---|---|
 | Same model again | 17.2% (6.5% to 29.1%) | 15.6% (10.2% to 22.0%) |
 | A different model | 6.7% (1.9% to 13.1%) | 27.5% (16.9% to 39.7%) |
-| Hardened tests | 13.1% (4.0% to 25.0%) | none |
+| Hardened tests | 13.1% (4.0% to 25.0%) | 0 (at most 12% of tasks) |
 | Same model and hardened tests | 7.8% (2.1% to 16.0%) | 15.6% (10.2% to 22.0%) |
 | A different model and hardened tests | 6.5% (1.8% to 12.8%) | 27.5% (16.9% to 39.7%) |
 
@@ -70,7 +70,7 @@ difference in false alarms isn't detected: +4.1 points for Haiku 5.5 (-10.8 to +
 ## Two answers we had marked right were wrong
 
 The comparison showed a gap in our truth check. Two `room_bookings` answers, one from each model (number 09 of both), stop working out a series' dates too soon after the period. They lose bookings that were
-moved back into it from a later date. The spec is clear that these count, and all four of our correct solutions keep them. The truth inputs never move a date from that far away.
+moved back into it from a later date. The spec is clear that these count, and all four of our correct solutions keep them. The truth inputs never moved a date from that far away.
 
 The truth check has since been [extended](rules.md) and run again on every answer to that task, and these two now count as wrong, here and in [stronger-models.md](stronger-models.md) and
 [mistakes-per-solution.md](mistakes-per-solution.md).

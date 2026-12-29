@@ -1,0 +1,78 @@
+{
+ "07": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "bc51d07a5f15907687b914e6434794ce47bd080dd9533c881bebe249a85ae963",
+  "mistakes": [
+   {
+    "alone": 134,
+    "breaks": 0,
+    "bug": "returns_text_instead_of_a_list",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "weekly_every_ignored",
+    "only": 50
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "missing_day_becomes_an_earlier_day",
+    "only": 11
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "clash_only_on_the_same_day",
+    "only": 9
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "dates_after_period_ignored",
+    "only": 125
+   }
+  ],
+  "not_run": 0
+ },
+ "08": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "8abcac3b9ee152b3b3271d0be563ccbcfed2fe06ea6e65b1d4322e5cbbf29fe3",
+  "mistakes": [
+   {
+    "alone": 178,
+    "breaks": 0,
+    "bug": "returns_text_instead_of_a_list",
+    "only": 200
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "monthly_every_ignored",
+    "only": 15
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "crash_on_month_without_the_day",
+    "only": 16
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "dates_after_period_ignored",
+    "only": 72
+   },
+   {
+    "alone": 0,
+    "breaks": 0,
+    "bug": "every_year_has_52_weeks",
+    "only": 58
+   }
+  ],
+  "not_run": 0
+ }
+}

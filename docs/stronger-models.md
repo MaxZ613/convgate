@@ -62,7 +62,7 @@ and the same older model to compare with.
   off because decimals were rounded along the way (8 of Sonnet 5's 9 wrong solutions), and a wrong choice between night and holiday pay (Haiku 5.5's only one).
 - **`room_bookings`: a gap in all our inputs.** Two wrong solutions of each model are never caught by any grader, even with 200 inputs. They crash on a booking
   series without an end that repeats, for instance, every 12 weeks. The spec allows steps of up to 12. In the graders' 24,000 inputs the
-  longest step of such a series is 4. One more solution of each model, found later, passes nearly always (37 of 40 seeds): it loses bookings that are moved into the period from
+  longest step of such a series is 4. One more solution of each model, found later, passes the hardened grader nearly always (39 of 40 seeds at 20 inputs): it loses bookings that are moved into the period from
   a date well after it.
 
 Both are real breaches of rules the spec states. The reviewer rebuilt both `shift_pay` mistakes from the spec and found them at fault on the recorded inputs.

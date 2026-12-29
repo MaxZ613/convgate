@@ -1,4 +1,5 @@
 """python tools/count_evidence.py <task> [number ...]: tests the labels in docs/counting/labels/ again, in Docker, as convgate.label does for set C.
+python tools/count_evidence.py later <task>       the same for Haiku 4.5's solutions in docs/counting/found_later/
 
 For when a task's truth inputs have changed. Run `convgate.stronger check <task>` and `convgate.set_c check <task>` first.
 """
@@ -9,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from convgate import label  # noqa: E402
-from convgate.counting import FOLDER, read  # noqa: E402
+from convgate.counting import FOLDER, LATER, read  # noqa: E402
 from convgate.stronger_score import OLD_TRUTH, TRUTH  # noqa: E402
 from convgate.task import TASKS  # noqa: E402
 
@@ -25,6 +26,8 @@ def places_and_verdicts(task, numbers, tasks=TASKS, truths=None):
 
 if __name__ == "__main__":
     key = read(FOLDER / "key.json")
+    if sys.argv[1:2] == ["later"] and len(sys.argv) == 3 and (LATER / f"{sys.argv[2]}.json").exists():
+        sys.exit(label.main(sys.argv[2], sorted(read(LATER / f"{sys.argv[2]}.json")), LATER))
     if len(sys.argv) < 2 or sys.argv[1] not in key or not set(sys.argv[2:]) <= set(key[sys.argv[1]]):
         sys.exit(__doc__)
     label.main(sys.argv[1], sys.argv[2:], FOLDER / "labels", *places_and_verdicts(sys.argv[1], key[sys.argv[1]]))

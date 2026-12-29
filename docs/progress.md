@@ -2,7 +2,7 @@
 
 ```progress
 stage: 5
-step: Can a second AI answer check the first?
+step: Fix the labels of room_bookings and recompute
 state: done
 updated: 2026-12-28
 ```

@@ -455,7 +455,8 @@ def test_a_changed_hardened_result_stops_the_table_unless_time_ran_out():
 def test_the_real_answers_are_all_there_and_only_in_a_container():
     """Reads verdicts and file names only."""
     answers = s.real_answers()
-    assert len(answers) == 720 and sum(wrong for key, (_, wrong) in answers.items() if key[1] in s.MAIN) == 114
+    assert len(answers) == 720 and sum(wrong for key, (_, wrong) in answers.items() if key[1] in s.MAIN) == 116
+    assert all(answers[key][1] for key in s.RELABELLED)  # right by the first truth inputs, wrong by the extended ones
     assert len({path for path, _ in answers.values()}) == 720
     assert all(path.exists() and runner.command_for(path) == runner.DOCKER for path, _ in answers.values())
     assert {key for key, (_, wrong) in answers.items() if wrong} <= s.saved_scores(False).keys()
