@@ -169,3 +169,43 @@ def _large(rng):
             plan.append(("closed", sunday + _seconds(rng.randrange(start, length * DAY))))
         plans.append((rng.choice(OFFSETS), plan))
     return _build(rng, plans, sunday + _seconds(rng.randint(length // 2 * DAY, length * DAY)), days)
+
+
+def _whole_rate(rng):
+    """One day's rate in one cohort is a whole number of basis points before any rounding, mostly with 40 or more observed users. For
+    half of the inputs a common float formula lands just below that number."""
+    slips, formula, most = rng.random() < 0.5, rng.randrange(3), rng.choice([39, 100, 190])
+    while True:
+        observed = rng.randint(5, 200 if slips else most)
+        if slips and rng.random() < 0.8:
+            observed = rng.choice([40, 50, 80, 100, 100, 120, 125, 150, 160, 200, 200])
+        retained = rng.randint(1, observed - 1)
+        rate = retained * 10000 // observed
+        floats = retained / observed * 10000, retained / observed * 100 * 100, 100 * retained / observed * 100
+        if retained * 10000 % observed == 0 and (not slips or int(floats[formula]) < rate):
+            break
+    sunday, days = _sunday(rng), rng.sample([0, 1, 2, 3, 7, 14, 30], rng.randint(1, 3))
+    day, others = days[0], rng.choice([0, 0.2, 0.7])
+    plans = []
+    for n in range(observed):
+        offset = rng.choice(OFFSETS)
+        start = sunday + _seconds(rng.randrange(7 * DAY) - offset * 60)
+        plan = [(rng.choice(ACTIVITY), start)]
+        for other in days:
+            if n < retained if other == day else rng.random() < others:
+                plan.append((rng.choice(ACTIVITY), start + _seconds(other * DAY + rng.choice([0, DAY - 1, rng.randrange(DAY)]))))
+        plans.append((offset, plan))
+    spare = 200 - observed
+    for _ in range(min(spare, rng.choice([0, 0, 3, 20]))):  # the same cohort, but not observed on the whole of the day
+        offset = rng.choice(OFFSETS)
+        start = sunday + _seconds(rng.randrange(7 * DAY) - offset * 60)
+        end = start + _seconds(day * DAY + rng.randint(1, DAY - 1))
+        plans.append((offset, [("open", start), ("open", start + _seconds(day * DAY)), (rng.choice(CLOSING), end)]))
+    for _ in range(min(200 - len(plans), rng.choice([0, 0, 2, 10]))):  # a later cohort
+        start = sunday + _seconds(rng.randint(15 * DAY, 20 * DAY))
+        plans.append((rng.choice(OFFSETS), [("open", start), *_returns(rng, start, days)]))
+    rng.shuffle(plans)
+    return _build(rng, plans, sunday + _seconds((max(days) + 9) * DAY + rng.randrange(20 * DAY)), days)
+
+
+GAPS = [("whole_rate", 150, _whole_rate)]
