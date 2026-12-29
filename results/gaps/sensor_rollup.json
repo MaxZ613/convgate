@@ -1,0 +1,212 @@
+{
+"c/01": {
+"whole_position": {
+"fails": 17,
+"not_run": 0
+}
+},
+"c/02": {
+"whole_position": {
+"fails": 35,
+"not_run": 0
+}
+},
+"c/03": {
+"whole_position": {
+"fails": 15,
+"not_run": 0
+}
+},
+"c/04": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"c/05": {
+"whole_position": {
+"fails": 15,
+"not_run": 0
+}
+},
+"c/06": {
+"whole_position": {
+"fails": 15,
+"not_run": 0
+}
+},
+"c/07": {
+"whole_position": {
+"fails": 15,
+"not_run": 0
+}
+},
+"c/08": {
+"whole_position": {
+"fails": 35,
+"not_run": 0
+}
+},
+"c/09": {
+"whole_position": {
+"fails": 15,
+"not_run": 0
+}
+},
+"c/10": {
+"whole_position": {
+"fails": 150,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/01": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/02": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/03": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/04": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/06": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/07": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/08": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/09": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/10": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/01": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/02": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/03": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/04": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/05": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/01": {
+"whole_position": {
+"fails": 88,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/02": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/03": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/04": {
+"whole_position": {
+"fails": 88,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/05": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/06": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/07": {
+"whole_position": {
+"fails": 88,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/08": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/09": {
+"whole_position": {
+"fails": 88,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/10": {
+"whole_position": {
+"fails": 0,
+"not_run": 0
+}
+}
+}

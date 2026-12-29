@@ -6740,6 +6740,358 @@
 [
 2999,
 "interval 0: readings is not 0"
+],
+[
+3000,
+"interval 15: readings is not 1"
+],
+[
+3001,
+"interval 0: readings is not 1"
+],
+[
+3002,
+"interval 0: readings is not 1"
+],
+[
+3003,
+"interval 0: readings is not 1"
+],
+[
+3004,
+"interval 23: readings is not 2"
+],
+[
+3006,
+"interval 1: readings is not 1"
+],
+[
+3009,
+"interval 0: readings is not 1"
+],
+[
+3012,
+"interval 0: readings is not 1"
+],
+[
+3013,
+"interval 2: readings is not 1"
+],
+[
+3014,
+"interval 20: readings is not 1"
+],
+[
+3015,
+"interval 11: readings is not 1"
+],
+[
+3017,
+"interval 0: readings is not 2"
+],
+[
+3018,
+"interval 0: readings is not 1"
+],
+[
+3020,
+"interval 0: readings is not 1"
+],
+[
+3022,
+"interval 0: readings is not 1"
+],
+[
+3024,
+"interval 0: readings is not 1"
+],
+[
+3027,
+"interval 0: readings is not 1"
+],
+[
+3028,
+"interval 31: readings is not 1"
+],
+[
+3032,
+"interval 0: readings is not 1"
+],
+[
+3033,
+"interval 0: readings is not 2"
+],
+[
+3034,
+"interval 12: readings is not 1"
+],
+[
+3036,
+"interval 9: readings is not 2"
+],
+[
+3039,
+"interval 0: readings is not 1"
+],
+[
+3040,
+"interval 0: readings is not 2"
+],
+[
+3041,
+"interval 0: readings is not 1"
+],
+[
+3042,
+"interval 0: readings is not 1"
+],
+[
+3043,
+"interval 0: readings is not 1"
+],
+[
+3045,
+"interval 0: readings is not 1"
+],
+[
+3046,
+"interval 0: readings is not 1"
+],
+[
+3049,
+"interval 0: readings is not 1"
+],
+[
+3050,
+"interval 3: readings is not 1"
+],
+[
+3052,
+"interval 0: readings is not 2"
+],
+[
+3054,
+"interval 45: readings is not 1"
+],
+[
+3059,
+"interval 0: readings is not 1"
+],
+[
+3061,
+"interval 7: readings is not 1"
+],
+[
+3062,
+"interval 0: readings is not 1"
+],
+[
+3063,
+"interval 3: readings is not 1"
+],
+[
+3064,
+"interval 1: readings is not 1"
+],
+[
+3066,
+"interval 2: readings is not 2"
+],
+[
+3067,
+"interval 0: readings is not 1"
+],
+[
+3068,
+"interval 12: readings is not 1"
+],
+[
+3070,
+"interval 0: readings is not 1"
+],
+[
+3071,
+"interval 0: readings is not 1"
+],
+[
+3072,
+"interval 8: readings is not 1"
+],
+[
+3073,
+"interval 3: readings is not 1"
+],
+[
+3074,
+"interval 0: readings is not 1"
+],
+[
+3075,
+"interval 0: readings is not 1"
+],
+[
+3076,
+"interval 0: readings is not 1"
+],
+[
+3079,
+"interval 1: readings is not 1"
+],
+[
+3080,
+"interval 0: readings is not 1"
+],
+[
+3081,
+"interval 3: readings is not 1"
+],
+[
+3088,
+"interval 0: readings is not 1"
+],
+[
+3089,
+"interval 0: readings is not 1"
+],
+[
+3090,
+"interval 1: readings is not 1"
+],
+[
+3091,
+"interval 20: readings is not 1"
+],
+[
+3092,
+"interval 1: readings is not 1"
+],
+[
+3093,
+"interval 3: readings is not 1"
+],
+[
+3099,
+"interval 0: readings is not 1"
+],
+[
+3100,
+"interval 20: readings is not 1"
+],
+[
+3101,
+"interval 12: readings is not 1"
+],
+[
+3104,
+"interval 38: readings is not 1"
+],
+[
+3107,
+"interval 0: readings is not 1"
+],
+[
+3109,
+"interval 21: readings is not 1"
+],
+[
+3110,
+"interval 16: readings is not 1"
+],
+[
+3111,
+"interval 3: readings is not 1"
+],
+[
+3112,
+"interval 0: readings is not 1"
+],
+[
+3113,
+"interval 2: readings is not 2"
+],
+[
+3114,
+"interval 0: readings is not 1"
+],
+[
+3116,
+"interval 19: readings is not 1"
+],
+[
+3118,
+"interval 0: readings is not 2"
+],
+[
+3119,
+"interval 21: readings is not 1"
+],
+[
+3120,
+"interval 3: readings is not 2"
+],
+[
+3121,
+"interval 0: readings is not 2"
+],
+[
+3123,
+"interval 0: readings is not 1"
+],
+[
+3124,
+"interval 0: readings is not 1"
+],
+[
+3126,
+"interval 13: readings is not 2"
+],
+[
+3127,
+"interval 1: readings is not 2"
+],
+[
+3129,
+"interval 0: readings is not 1"
+],
+[
+3130,
+"interval 0: readings is not 1"
+],
+[
+3131,
+"interval 2: readings is not 1"
+],
+[
+3133,
+"interval 0: readings is not 1"
+],
+[
+3134,
+"interval 0: readings is not 1"
+],
+[
+3135,
+"interval 3: readings is not 1"
+],
+[
+3139,
+"interval 0: readings is not 1"
+],
+[
+3143,
+"interval 0: readings is not 1"
+],
+[
+3144,
+"interval 0: readings is not 2"
+],
+[
+3146,
+"interval 1: readings is not 1"
+],
+[
+3147,
+"interval 0: readings is not 1"
 ]
 ],
 "not_run": 0
@@ -13420,6 +13772,358 @@
 [
 2999,
 "interval 0: readings is not 0"
+],
+[
+3000,
+"interval 15: readings is not 1"
+],
+[
+3001,
+"interval 0: readings is not 1"
+],
+[
+3002,
+"interval 0: readings is not 1"
+],
+[
+3003,
+"interval 0: readings is not 1"
+],
+[
+3004,
+"interval 23: readings is not 2"
+],
+[
+3006,
+"interval 1: readings is not 1"
+],
+[
+3009,
+"interval 0: readings is not 1"
+],
+[
+3012,
+"interval 0: readings is not 1"
+],
+[
+3013,
+"interval 2: readings is not 1"
+],
+[
+3014,
+"interval 20: readings is not 1"
+],
+[
+3015,
+"interval 11: readings is not 1"
+],
+[
+3017,
+"interval 0: readings is not 2"
+],
+[
+3018,
+"interval 0: readings is not 1"
+],
+[
+3020,
+"interval 0: readings is not 1"
+],
+[
+3022,
+"interval 0: readings is not 1"
+],
+[
+3024,
+"interval 0: readings is not 1"
+],
+[
+3027,
+"interval 0: readings is not 1"
+],
+[
+3028,
+"interval 31: readings is not 1"
+],
+[
+3032,
+"interval 0: readings is not 1"
+],
+[
+3033,
+"interval 0: readings is not 2"
+],
+[
+3034,
+"interval 12: readings is not 1"
+],
+[
+3036,
+"interval 9: readings is not 2"
+],
+[
+3039,
+"interval 0: readings is not 1"
+],
+[
+3040,
+"interval 0: readings is not 2"
+],
+[
+3041,
+"interval 0: readings is not 1"
+],
+[
+3042,
+"interval 0: readings is not 1"
+],
+[
+3043,
+"interval 0: readings is not 1"
+],
+[
+3045,
+"interval 0: readings is not 1"
+],
+[
+3046,
+"interval 0: readings is not 1"
+],
+[
+3049,
+"interval 0: readings is not 1"
+],
+[
+3050,
+"interval 3: readings is not 1"
+],
+[
+3052,
+"interval 0: readings is not 2"
+],
+[
+3054,
+"interval 45: readings is not 1"
+],
+[
+3059,
+"interval 0: readings is not 1"
+],
+[
+3061,
+"interval 7: readings is not 1"
+],
+[
+3062,
+"interval 0: readings is not 1"
+],
+[
+3063,
+"interval 3: readings is not 1"
+],
+[
+3064,
+"interval 1: readings is not 1"
+],
+[
+3066,
+"interval 2: readings is not 2"
+],
+[
+3067,
+"interval 0: readings is not 1"
+],
+[
+3068,
+"interval 12: readings is not 1"
+],
+[
+3070,
+"interval 0: readings is not 1"
+],
+[
+3071,
+"interval 0: readings is not 1"
+],
+[
+3072,
+"interval 8: readings is not 1"
+],
+[
+3073,
+"interval 3: readings is not 1"
+],
+[
+3074,
+"interval 0: readings is not 1"
+],
+[
+3075,
+"interval 0: readings is not 1"
+],
+[
+3076,
+"interval 0: readings is not 1"
+],
+[
+3079,
+"interval 1: readings is not 1"
+],
+[
+3080,
+"interval 0: readings is not 1"
+],
+[
+3081,
+"interval 3: readings is not 1"
+],
+[
+3088,
+"interval 0: readings is not 1"
+],
+[
+3089,
+"interval 0: readings is not 1"
+],
+[
+3090,
+"interval 1: readings is not 1"
+],
+[
+3091,
+"interval 20: readings is not 1"
+],
+[
+3092,
+"interval 1: readings is not 1"
+],
+[
+3093,
+"interval 3: readings is not 1"
+],
+[
+3099,
+"interval 0: readings is not 1"
+],
+[
+3100,
+"interval 20: readings is not 1"
+],
+[
+3101,
+"interval 12: readings is not 1"
+],
+[
+3104,
+"interval 38: readings is not 1"
+],
+[
+3107,
+"interval 0: readings is not 1"
+],
+[
+3109,
+"interval 21: readings is not 1"
+],
+[
+3110,
+"interval 16: readings is not 1"
+],
+[
+3111,
+"interval 3: readings is not 1"
+],
+[
+3112,
+"interval 0: readings is not 1"
+],
+[
+3113,
+"interval 2: readings is not 2"
+],
+[
+3114,
+"interval 0: readings is not 1"
+],
+[
+3116,
+"interval 19: readings is not 1"
+],
+[
+3118,
+"interval 0: readings is not 2"
+],
+[
+3119,
+"interval 21: readings is not 1"
+],
+[
+3120,
+"interval 3: readings is not 2"
+],
+[
+3121,
+"interval 0: readings is not 2"
+],
+[
+3123,
+"interval 0: readings is not 1"
+],
+[
+3124,
+"interval 0: readings is not 1"
+],
+[
+3126,
+"interval 13: readings is not 2"
+],
+[
+3127,
+"interval 1: readings is not 2"
+],
+[
+3129,
+"interval 0: readings is not 1"
+],
+[
+3130,
+"interval 0: readings is not 1"
+],
+[
+3131,
+"interval 2: readings is not 1"
+],
+[
+3133,
+"interval 0: readings is not 1"
+],
+[
+3134,
+"interval 0: readings is not 1"
+],
+[
+3135,
+"interval 3: readings is not 1"
+],
+[
+3139,
+"interval 0: readings is not 1"
+],
+[
+3143,
+"interval 0: readings is not 1"
+],
+[
+3144,
+"interval 0: readings is not 2"
+],
+[
+3146,
+"interval 1: readings is not 1"
+],
+[
+3147,
+"interval 0: readings is not 1"
 ]
 ],
 "not_run": 0
@@ -20100,6 +20804,358 @@
 [
 2999,
 "interval 0: readings is not 0"
+],
+[
+3000,
+"interval 15: readings is not 1"
+],
+[
+3001,
+"interval 0: readings is not 1"
+],
+[
+3002,
+"interval 0: readings is not 1"
+],
+[
+3003,
+"interval 0: readings is not 1"
+],
+[
+3004,
+"interval 23: readings is not 2"
+],
+[
+3006,
+"interval 1: readings is not 1"
+],
+[
+3009,
+"interval 0: readings is not 1"
+],
+[
+3012,
+"interval 0: readings is not 1"
+],
+[
+3013,
+"interval 2: readings is not 1"
+],
+[
+3014,
+"interval 20: readings is not 1"
+],
+[
+3015,
+"interval 11: readings is not 1"
+],
+[
+3017,
+"interval 0: readings is not 2"
+],
+[
+3018,
+"interval 0: readings is not 1"
+],
+[
+3020,
+"interval 0: readings is not 1"
+],
+[
+3022,
+"interval 0: readings is not 1"
+],
+[
+3024,
+"interval 0: readings is not 1"
+],
+[
+3027,
+"interval 0: readings is not 1"
+],
+[
+3028,
+"interval 31: readings is not 1"
+],
+[
+3032,
+"interval 0: readings is not 1"
+],
+[
+3033,
+"interval 0: readings is not 2"
+],
+[
+3034,
+"interval 12: readings is not 1"
+],
+[
+3036,
+"interval 9: readings is not 2"
+],
+[
+3039,
+"interval 0: readings is not 1"
+],
+[
+3040,
+"interval 0: readings is not 2"
+],
+[
+3041,
+"interval 0: readings is not 1"
+],
+[
+3042,
+"interval 0: readings is not 1"
+],
+[
+3043,
+"interval 0: readings is not 1"
+],
+[
+3045,
+"interval 0: readings is not 1"
+],
+[
+3046,
+"interval 0: readings is not 1"
+],
+[
+3049,
+"interval 0: readings is not 1"
+],
+[
+3050,
+"interval 3: readings is not 1"
+],
+[
+3052,
+"interval 0: readings is not 2"
+],
+[
+3054,
+"interval 45: readings is not 1"
+],
+[
+3059,
+"interval 0: readings is not 1"
+],
+[
+3061,
+"interval 7: readings is not 1"
+],
+[
+3062,
+"interval 0: readings is not 1"
+],
+[
+3063,
+"interval 3: readings is not 1"
+],
+[
+3064,
+"interval 1: readings is not 1"
+],
+[
+3066,
+"interval 2: readings is not 2"
+],
+[
+3067,
+"interval 0: readings is not 1"
+],
+[
+3068,
+"interval 12: readings is not 1"
+],
+[
+3070,
+"interval 0: readings is not 1"
+],
+[
+3071,
+"interval 0: readings is not 1"
+],
+[
+3072,
+"interval 8: readings is not 1"
+],
+[
+3073,
+"interval 3: readings is not 1"
+],
+[
+3074,
+"interval 0: readings is not 1"
+],
+[
+3075,
+"interval 0: readings is not 1"
+],
+[
+3076,
+"interval 0: readings is not 1"
+],
+[
+3079,
+"interval 1: readings is not 1"
+],
+[
+3080,
+"interval 0: readings is not 1"
+],
+[
+3081,
+"interval 3: readings is not 1"
+],
+[
+3088,
+"interval 0: readings is not 1"
+],
+[
+3089,
+"interval 0: readings is not 1"
+],
+[
+3090,
+"interval 1: readings is not 1"
+],
+[
+3091,
+"interval 20: readings is not 1"
+],
+[
+3092,
+"interval 1: readings is not 1"
+],
+[
+3093,
+"interval 3: readings is not 1"
+],
+[
+3099,
+"interval 0: readings is not 1"
+],
+[
+3100,
+"interval 20: readings is not 1"
+],
+[
+3101,
+"interval 12: readings is not 1"
+],
+[
+3104,
+"interval 38: readings is not 1"
+],
+[
+3107,
+"interval 0: readings is not 1"
+],
+[
+3109,
+"interval 21: readings is not 1"
+],
+[
+3110,
+"interval 16: readings is not 1"
+],
+[
+3111,
+"interval 3: readings is not 1"
+],
+[
+3112,
+"interval 0: readings is not 1"
+],
+[
+3113,
+"interval 2: readings is not 2"
+],
+[
+3114,
+"interval 0: readings is not 1"
+],
+[
+3116,
+"interval 19: readings is not 1"
+],
+[
+3118,
+"interval 0: readings is not 2"
+],
+[
+3119,
+"interval 21: readings is not 1"
+],
+[
+3120,
+"interval 3: readings is not 2"
+],
+[
+3121,
+"interval 0: readings is not 2"
+],
+[
+3123,
+"interval 0: readings is not 1"
+],
+[
+3124,
+"interval 0: readings is not 1"
+],
+[
+3126,
+"interval 13: readings is not 2"
+],
+[
+3127,
+"interval 1: readings is not 2"
+],
+[
+3129,
+"interval 0: readings is not 1"
+],
+[
+3130,
+"interval 0: readings is not 1"
+],
+[
+3131,
+"interval 2: readings is not 1"
+],
+[
+3133,
+"interval 0: readings is not 1"
+],
+[
+3134,
+"interval 0: readings is not 1"
+],
+[
+3135,
+"interval 3: readings is not 1"
+],
+[
+3139,
+"interval 0: readings is not 1"
+],
+[
+3143,
+"interval 0: readings is not 1"
+],
+[
+3144,
+"interval 0: readings is not 2"
+],
+[
+3146,
+"interval 1: readings is not 1"
+],
+[
+3147,
+"interval 0: readings is not 1"
 ]
 ],
 "not_run": 0
@@ -26003,6 +27059,358 @@
 [
 2998,
 "interval 3: readings is not 2"
+],
+[
+3000,
+"interval 15: readings is not 1"
+],
+[
+3001,
+"interval 0: readings is not 1"
+],
+[
+3002,
+"interval 0: readings is not 1"
+],
+[
+3003,
+"interval 0: readings is not 1"
+],
+[
+3004,
+"interval 23: readings is not 2"
+],
+[
+3006,
+"interval 1: readings is not 1"
+],
+[
+3009,
+"interval 0: readings is not 1"
+],
+[
+3012,
+"interval 0: readings is not 1"
+],
+[
+3013,
+"interval 2: readings is not 1"
+],
+[
+3014,
+"interval 20: readings is not 1"
+],
+[
+3015,
+"interval 11: readings is not 1"
+],
+[
+3017,
+"interval 0: readings is not 2"
+],
+[
+3018,
+"interval 0: readings is not 1"
+],
+[
+3020,
+"interval 0: readings is not 1"
+],
+[
+3022,
+"interval 0: readings is not 1"
+],
+[
+3024,
+"interval 0: readings is not 1"
+],
+[
+3027,
+"interval 0: readings is not 1"
+],
+[
+3028,
+"interval 31: readings is not 1"
+],
+[
+3032,
+"interval 0: readings is not 1"
+],
+[
+3033,
+"interval 0: readings is not 2"
+],
+[
+3034,
+"interval 12: readings is not 1"
+],
+[
+3036,
+"interval 9: readings is not 2"
+],
+[
+3039,
+"interval 0: readings is not 1"
+],
+[
+3040,
+"interval 0: readings is not 2"
+],
+[
+3041,
+"interval 0: readings is not 1"
+],
+[
+3042,
+"interval 0: readings is not 1"
+],
+[
+3043,
+"interval 0: readings is not 1"
+],
+[
+3045,
+"interval 0: readings is not 1"
+],
+[
+3046,
+"interval 0: readings is not 1"
+],
+[
+3049,
+"interval 0: readings is not 1"
+],
+[
+3050,
+"interval 3: readings is not 1"
+],
+[
+3052,
+"interval 0: readings is not 2"
+],
+[
+3054,
+"interval 45: readings is not 1"
+],
+[
+3059,
+"interval 0: readings is not 1"
+],
+[
+3061,
+"interval 7: readings is not 1"
+],
+[
+3062,
+"interval 0: readings is not 1"
+],
+[
+3063,
+"interval 3: readings is not 1"
+],
+[
+3064,
+"interval 1: readings is not 1"
+],
+[
+3066,
+"interval 2: readings is not 2"
+],
+[
+3067,
+"interval 0: readings is not 1"
+],
+[
+3068,
+"interval 12: readings is not 1"
+],
+[
+3070,
+"interval 0: readings is not 1"
+],
+[
+3071,
+"interval 0: readings is not 1"
+],
+[
+3072,
+"interval 8: readings is not 1"
+],
+[
+3073,
+"interval 3: readings is not 1"
+],
+[
+3074,
+"interval 0: readings is not 1"
+],
+[
+3075,
+"interval 0: readings is not 1"
+],
+[
+3076,
+"interval 0: readings is not 1"
+],
+[
+3079,
+"interval 1: readings is not 1"
+],
+[
+3080,
+"interval 0: readings is not 1"
+],
+[
+3081,
+"interval 3: readings is not 1"
+],
+[
+3088,
+"interval 0: readings is not 1"
+],
+[
+3089,
+"interval 0: readings is not 1"
+],
+[
+3090,
+"interval 1: readings is not 1"
+],
+[
+3091,
+"interval 20: readings is not 1"
+],
+[
+3092,
+"interval 1: readings is not 1"
+],
+[
+3093,
+"interval 3: readings is not 1"
+],
+[
+3099,
+"interval 0: readings is not 1"
+],
+[
+3100,
+"interval 20: readings is not 1"
+],
+[
+3101,
+"interval 12: readings is not 1"
+],
+[
+3104,
+"interval 38: readings is not 1"
+],
+[
+3107,
+"interval 0: readings is not 1"
+],
+[
+3109,
+"interval 21: readings is not 1"
+],
+[
+3110,
+"interval 16: readings is not 1"
+],
+[
+3111,
+"interval 3: readings is not 1"
+],
+[
+3112,
+"interval 0: readings is not 1"
+],
+[
+3113,
+"interval 2: readings is not 2"
+],
+[
+3114,
+"interval 0: readings is not 1"
+],
+[
+3116,
+"interval 19: readings is not 1"
+],
+[
+3118,
+"interval 0: readings is not 2"
+],
+[
+3119,
+"interval 21: readings is not 1"
+],
+[
+3120,
+"interval 3: readings is not 2"
+],
+[
+3121,
+"interval 0: readings is not 2"
+],
+[
+3123,
+"interval 0: readings is not 1"
+],
+[
+3124,
+"interval 0: readings is not 1"
+],
+[
+3126,
+"interval 13: readings is not 2"
+],
+[
+3127,
+"interval 1: readings is not 2"
+],
+[
+3129,
+"interval 0: readings is not 1"
+],
+[
+3130,
+"interval 0: readings is not 1"
+],
+[
+3131,
+"interval 2: readings is not 1"
+],
+[
+3133,
+"interval 0: readings is not 1"
+],
+[
+3134,
+"interval 0: readings is not 1"
+],
+[
+3135,
+"interval 3: readings is not 1"
+],
+[
+3139,
+"interval 0: readings is not 1"
+],
+[
+3143,
+"interval 0: readings is not 1"
+],
+[
+3144,
+"interval 0: readings is not 2"
+],
+[
+3146,
+"interval 1: readings is not 1"
+],
+[
+3147,
+"interval 0: readings is not 1"
 ]
 ],
 "not_run": 0
