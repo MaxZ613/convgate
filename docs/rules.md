@@ -178,3 +178,15 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
   - **How far the new inputs reach.** Moves go up to 450 days, the spec allows 1,000. The answers that still count as right were read: each works out dates for at least 1,000 days past the end of the period, or for 2,000 steps.
 - 2026-12-28, before any answer was run on new inputs: the user approved closing the 19 gaps in `truth-gaps.md`. What will be asked of the results, and how it is counted, is fixed in `answer-key-plan.md`.
   The run on the 14 tasks must record what that page needs: each gap's inputs marked by gap, every answer's failures per gap, and a repair for each slip.
+- 2026-12-29, approved by the user, written before any new input existed and before any answer was run: how the 19 gaps are closed.
+  - **Inputs.** `truth/inputs.py` of each of the 14 tasks gets a list `GAPS`: for each gap its name, how many inputs, and what makes them. 150 inputs per gap; 20 for the two gaps about time
+    or memory (`field_parser`'s long lines with an error, `uptime_report`'s reports decades apart), which come last. They follow the old 3,000, which stay as they were, with their numbers.
+  - **Who makes them.** Builders who see the specs and the gap notes, and no answer, result or label. Each gap gets at least one made-up program with the slip; each must fail at least 10 of its 150
+    inputs. Both references must agree on every input. Once an answer has been run, an input changes only if it breaks the spec or the references are wrong, and that is listed here.
+  - **`field_parser`'s second reference** is rewritten where it is slow; it must give the same answers as before on the old inputs.
+  - **Rerun:** the hand-written solutions of the 14 tasks, then all 30 answers per task. A right hand-written solution that fails is looked at first: it may be the input, the references, or the solution.
+  - **Verdicts.** An answer that fails any input is wrong, whichever model wrote it. A solution once called wrong stays wrong.
+  - **Mistakes.** Every labelled wrong answer, with its known mistakes repaired, is run on the new inputs; what still fails is labelled, with a repair as proof, for all three models alike. The first study's
+    labels, evidence and tables in `labels/` stay as they are; what is found in Haiku 4.5's answers goes to `docs/counting/found_later/`. New labels are made by Claude, which knows the models.
+  - **Scores.** Answers that turn wrong are scored with the frozen graders on the same seeds as the others. No grader changes.
+  - **Reports** that rest on these verdicts or counts are recomputed with the same scripts and give the numbers before and after. The first study's results are not rewritten; what would change is stated beside them.

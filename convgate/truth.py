@@ -34,6 +34,11 @@ class Truth:
         if hasattr(source, "generate_more"):  # after the others, so that those and their numbers stay as they were
             rng = random.Random(seed + 1)
             self.inputs += [source.generate_more(rng) for _ in range(MORE)]
+        self.gaps = {}  # {number of an added input: the gap of docs/truth-gaps.md it was made for}
+        for n, (gap, count, make) in enumerate(getattr(source, "GAPS", ())):  # also after the others
+            rng = random.Random(seed + 2 + n)
+            self.gaps |= dict.fromkeys(range(len(self.inputs), len(self.inputs) + count), gap)
+            self.inputs += [make(rng) for _ in range(count)]
         for index, data in enumerate(self.inputs):
             for reference in (self.first.reference, self.second.reference):
                 reason = self._judge(index, data, reference(data))
