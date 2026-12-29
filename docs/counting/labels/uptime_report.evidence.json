@@ -106,13 +106,19 @@
  "08": {
   "first_left": [],
   "left": 0,
-  "made_from": "0a0a7d6144df1f7f2b26bb1a70a49bf8ac2d9cd15446501bf097906b8424b2a7",
+  "made_from": "9c29a64d8020233a439d1ec12c63c80e038c371eb6bae518cc9862c3e9470893",
   "mistakes": [
    {
     "alone": 200,
     "breaks": 0,
     "bug": "reports_counted_not_probes",
     "only": 200
+   },
+   {
+    "alone": 20,
+    "breaks": 0,
+    "bug": "every_minute_between_reports",
+    "only": 20
    }
   ],
   "not_run": 0

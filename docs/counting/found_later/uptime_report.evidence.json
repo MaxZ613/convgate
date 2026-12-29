@@ -1,0 +1,28 @@
+{
+ "01": {
+  "first_left": [],
+  "left": 0,
+  "made_from": "237ca82cb616f802e5084d278449d5dbf6253e09e46b76b17401b6bbc1f35ad5",
+  "mistakes": [
+   {
+    "alone": 136,
+    "breaks": 0,
+    "bug": "gap_one_short",
+    "only": 154
+   },
+   {
+    "alone": 46,
+    "breaks": 0,
+    "bug": "next_month_first_minute",
+    "only": 64
+   },
+   {
+    "alone": 4,
+    "breaks": 5,
+    "bug": "every_minute_between_reports",
+    "only": 5
+   }
+  ],
+  "not_run": 0
+ }
+}
