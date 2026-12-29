@@ -1,0 +1,794 @@
+{
+"c/01": {
+"all repaired": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 21,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 9,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only deduction_cut_to_whole": {
+"exact_half": {
+"fails": 44,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 41,
+"not_run": 0
+},
+"late_tie": {
+"fails": 124,
+"not_run": 0
+}
+},
+"only grade_from_rounded_total": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only half_rounded_to_even": {
+"exact_half": {
+"fails": 62,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 1,
+"not_run": 0
+},
+"late_tie": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 8,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+},
+"only result_capped_at_10_percent": {
+"exact_half": {
+"fails": 149,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only result_cut_off": {
+"exact_half": {
+"fails": 114,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 49,
+"not_run": 0
+},
+"late_tie": {
+"fails": 63,
+"not_run": 0
+}
+},
+"only total_and_minimum_from_rounded_results": {
+"exact_half": {
+"fails": 33,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 12,
+"not_run": 0
+},
+"late_tie": {
+"fails": 12,
+"not_run": 0
+}
+}
+},
+"c/03": {
+"all repaired": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 21,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 9,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+},
+"only points_cut_to_whole": {
+"exact_half": {
+"fails": 45,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 42,
+"not_run": 0
+},
+"late_tie": {
+"fails": 124,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 21,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only grade_from_rounded_total": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 9,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+},
+"only points_cut_to_whole": {
+"exact_half": {
+"fails": 45,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 42,
+"not_run": 0
+},
+"late_tie": {
+"fails": 124,
+"not_run": 0
+}
+},
+"only total_and_minimum_from_rounded_results": {
+"exact_half": {
+"fails": 33,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 12,
+"not_run": 0
+},
+"late_tie": {
+"fails": 12,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 20,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only half_rounded_to_even": {
+"exact_half": {
+"fails": 91,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 7,
+"not_run": 0
+},
+"late_tie": {
+"fails": 2,
+"not_run": 0
+}
+},
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 44,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 56,
+"not_run": 0
+},
+"late_tie": {
+"fails": 34,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 8,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+},
+"only returned_as_json_text": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only tie_drops_last_assignment_first": {
+"exact_half": {
+"fails": 2,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 2,
+"not_run": 0
+},
+"late_tie": {
+"fails": 10,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 21,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 9,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 21,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 9,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+},
+"only points_cut_to_whole": {
+"exact_half": {
+"fails": 45,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 42,
+"not_run": 0
+},
+"late_tie": {
+"fails": 124,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only category_record_used_as_name": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only deduction_limit_half_of_max": {
+"exact_half": {
+"fails": 57,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 46,
+"not_run": 0
+},
+"late_tie": {
+"fails": 51,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 21,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 9,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 20,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only half_rounded_to_even": {
+"exact_half": {
+"fails": 91,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 7,
+"not_run": 0
+},
+"late_tie": {
+"fails": 2,
+"not_run": 0
+}
+},
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 44,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 56,
+"not_run": 0
+},
+"late_tie": {
+"fails": 34,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 8,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+},
+"only returned_as_json_text": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only total_and_minimum_from_rounded_results": {
+"exact_half": {
+"fails": 33,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 12,
+"not_run": 0
+},
+"late_tie": {
+"fails": 12,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only dropped_in_order_of_dropping": {
+"exact_half": {
+"fails": 20,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 21,
+"not_run": 0
+},
+"late_tie": {
+"fails": 86,
+"not_run": 0
+}
+},
+"only half_rounded_to_even": {
+"exact_half": {
+"fails": 91,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 7,
+"not_run": 0
+},
+"late_tie": {
+"fails": 2,
+"not_run": 0
+}
+},
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 44,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 56,
+"not_run": 0
+},
+"late_tie": {
+"fails": 34,
+"not_run": 0
+}
+},
+"only missing_due_today_counts_as_0": {
+"exact_half": {
+"fails": 8,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 17,
+"not_run": 0
+},
+"late_tie": {
+"fails": 19,
+"not_run": 0
+}
+},
+"only returned_as_json_text": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/10": {
+"all repaired": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only lowered_by_one_step_at_most": {
+"exact_half": {
+"fails": 20,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 12,
+"not_run": 0
+},
+"late_tie": {
+"fails": 4,
+"not_run": 0
+}
+}
+}
+}

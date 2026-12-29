@@ -1,0 +1,404 @@
+{
+"c/01": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only opponent_rating_already_updated": {
+"first_below_zero": {
+"fails": 56,
+"not_run": 0
+}
+},
+"only worth_from_updated_rating": {
+"first_below_zero": {
+"fails": 59,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only current_period_away_not_counted": {
+"first_below_zero": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only first_absence_counted_from_second_period": {
+"first_below_zero": {
+"fails": 5,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+}
+},
+"c/03": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only collected_games_not_reported": {
+"first_below_zero": {
+"fails": 31,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only only_rated_games_count_as_play": {
+"first_below_zero": {
+"fails": 7,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only absence_count_starts_below_zero": {
+"first_below_zero": {
+"fails": 6,
+"not_run": 0
+}
+},
+"only collected_games_not_reported": {
+"first_below_zero": {
+"fails": 31,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only equal_games_share_first_place": {
+"first_below_zero": {
+"fails": 41,
+"not_run": 0
+}
+},
+"only forfeits_use_up_pair_limit": {
+"first_below_zero": {
+"fails": 7,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only pair_limit_not_for_collected_games": {
+"first_below_zero": {
+"fails": 50,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only draw_worth_like_loss": {
+"first_below_zero": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only games_of_two_unrated_players_used": {
+"first_below_zero": {
+"fails": 57,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only change_cut_not_rounded": {
+"first_below_zero": {
+"fails": 84,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only draw_worth_like_loss": {
+"first_below_zero": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only win_and_loss_swapped_in_worth": {
+"first_below_zero": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only worth_from_own_missing_rating": {
+"first_below_zero": {
+"fails": 148,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 8,
+"not_run": 0
+}
+},
+"only first_absence_counted_from_second_period": {
+"first_below_zero": {
+"fails": 5,
+"not_run": 0
+}
+},
+"only forfeits_use_up_pair_limit": {
+"first_below_zero": {
+"fails": 7,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only average_worth_cut_towards_zero": {
+"first_below_zero": {
+"fails": 149,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only grace_used_up_before_first_period": {
+"first_below_zero": {
+"fails": 26,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only opponent_rating_already_updated": {
+"first_below_zero": {
+"fails": 56,
+"not_run": 0
+}
+},
+"only pair_limit_not_for_collected_games": {
+"first_below_zero": {
+"fails": 50,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only decay_grows_with_absence": {
+"first_below_zero": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only equal_games_all_counted_at_once": {
+"first_below_zero": {
+"fails": 38,
+"not_run": 0
+}
+},
+"only low_rating_raised_to_floor": {
+"first_below_zero": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only win_and_loss_swapped_in_worth": {
+"first_below_zero": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/02": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only top_player_by_rating_not_peak": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/04": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only top_player_by_rating_not_peak": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only top_player_by_rating_not_peak": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/10": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only draw_worth_as_a_loss": {
+"first_below_zero": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/05": {
+"all repaired": {
+"first_below_zero": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only collected_games_not_reported": {
+"first_below_zero": {
+"fails": 31,
+"not_run": 0
+}
+}
+}
+}

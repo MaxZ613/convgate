@@ -1,0 +1,206 @@
+{
+"c/01": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only minus_sign_on_a_date_text": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only output_in_hundredths_of_a_cent": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only output_in_hundredths_of_a_cent": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only output_in_hundredths_of_a_cent": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only discounts_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 89,
+"not_run": 0
+}
+},
+"only output_in_hundredths_of_a_cent": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only tax_rounded_to_hundredth_of_a_cent": {
+"inexact_halves": {
+"fails": 85,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only same_day_invoices_reversed": {
+"inexact_halves": {
+"fails": 38,
+"not_run": 0
+}
+}
+}
+}

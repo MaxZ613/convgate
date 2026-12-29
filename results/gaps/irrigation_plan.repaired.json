@@ -1,0 +1,584 @@
+{
+"c/01": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only skipped_in_placing_order": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only skip_does_not_restart_rain": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"c/03": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only due_since_leaves_out_interval": {
+"whole_minutes": {
+"fails": 29,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only returns_text_not_list": {
+"whole_minutes": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only skipped_in_placing_order": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only first_due_taken_as_today": {
+"whole_minutes": {
+"fails": 23,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only returns_text_not_list": {
+"whole_minutes": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only least_overdue_first": {
+"whole_minutes": {
+"fails": 33,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only returns_text_not_list": {
+"whole_minutes": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only starts_before_earlier_placed_zone": {
+"whole_minutes": {
+"fails": 3,
+"not_run": 0
+}
+},
+"only undefined_name_in_flow_sum": {
+"whole_minutes": {
+"fails": 54,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only end_and_flow_read_as_start_and_end": {
+"whole_minutes": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_during_delay_ignored": {
+"whole_minutes": {
+"fails": 2,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only returns_text_not_list": {
+"whole_minutes": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only runs_with_same_start_overwritten": {
+"whole_minutes": {
+"fails": 10,
+"not_run": 0
+}
+},
+"only skip_not_counted_as_watering": {
+"whole_minutes": {
+"fails": 10,
+"not_run": 0
+}
+},
+"only skipped_in_placing_order": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only due_since_leaves_out_interval": {
+"whole_minutes": {
+"fails": 29,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only jumps_past_first_free_minute": {
+"whole_minutes": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only longest_unwatered_first": {
+"whole_minutes": {
+"fails": 33,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_during_delay_ignored": {
+"whole_minutes": {
+"fails": 2,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only returns_text_not_list": {
+"whole_minutes": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_days_use_up_delay": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only rain_on_off_day_ignored": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only returns_text_not_list": {
+"whole_minutes": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only skip_not_counted_as_watering": {
+"whole_minutes": {
+"fails": 10,
+"not_run": 0
+}
+},
+"only starts_after_earlier_runs_end": {
+"whole_minutes": {
+"fails": 34,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/01": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/02": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/03": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/04": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/06": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only skipped_in_placing_order": {
+"whole_minutes": {
+"fails": 1,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/07": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/08": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/09": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/10": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only off_day_rain_starts_no_delay": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/01": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only due_day_deleted_after_watering": {
+"whole_minutes": {
+"fails": 87,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/02": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only due_since_stays_first_due": {
+"whole_minutes": {
+"fails": 27,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/03": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only due_since_stays_first_due": {
+"whole_minutes": {
+"fails": 27,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/06": {
+"all repaired": {
+"whole_minutes": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only due_since_stays_first_due": {
+"whole_minutes": {
+"fails": 27,
+"not_run": 0
+}
+}
+}
+}

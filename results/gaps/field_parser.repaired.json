@@ -1,0 +1,912 @@
+{
+"c/01": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only empty_quoted_item_left_out": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 14,
+"not_run": 0
+}
+},
+"only quote_inside_unquoted_item_accepted": {
+"long_error": {
+"fails": 2,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only set_without_items_leaves_an_empty_key": {
+"long_error": {
+"fails": 2,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only spaces_in_quotes_removed": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 39,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 8,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only unclosed_quote_accepted": {
+"long_error": {
+"fails": 12,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only empty_quoted_item_left_out": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only quote_inside_unquoted_item_accepted": {
+"long_error": {
+"fails": 2,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only spaces_in_quotes_removed": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 39,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 8,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only unclosed_quote_accepted": {
+"long_error": {
+"fails": 12,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"c/03": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only empty_quoted_item_left_out": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only key_made_by_append_not_shown": {
+"long_error": {
+"fails": 10,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 81,
+"not_run": 0
+}
+},
+"only quote_inside_unquoted_item_accepted": {
+"long_error": {
+"fails": 2,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only section_without_keys_kept": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 2,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only spaces_in_quotes_removed": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 39,
+"not_run": 0
+}
+},
+"only start_of_a_line_joined_twice_lost": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 8,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only unclosed_quote_accepted": {
+"long_error": {
+"fails": 12,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only quote_mistake_taken_for_no_items": {
+"long_error": {
+"fails": 15,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 18,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only space_before_quoted_item_makes_quote_misplaced": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 78,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 5,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 7,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only blank_item_kept": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 15,
+"not_run": 0
+}
+},
+"only doubled_quote_taken_for_a_mistake": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 16,
+"not_run": 0
+}
+},
+"only empty_quoted_item_left_out": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only space_before_quoted_item_makes_quote_misplaced": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 78,
+"not_run": 0
+}
+},
+"only spaces_in_quotes_removed": {
+"long_error": {
+"fails": 7,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 33,
+"not_run": 0
+}
+},
+"only start_of_a_line_joined_twice_lost": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 5,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 7,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only empty_quoted_item_before_a_space_left_out": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only first_character_after_append_sign_lost": {
+"long_error": {
+"fails": 7,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 51,
+"not_run": 0
+}
+},
+"only quote_inside_unquoted_item_accepted": {
+"long_error": {
+"fails": 2,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only spaces_in_quotes_removed": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 39,
+"not_run": 0
+}
+},
+"only start_of_a_line_joined_twice_lost": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 8,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only unclosed_quote_accepted": {
+"long_error": {
+"fails": 12,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only doubled_quote_taken_for_a_mistake": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 30,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only space_before_quoted_item_makes_quote_misplaced": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 78,
+"not_run": 0
+}
+},
+"only start_of_a_line_joined_twice_lost": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 8,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 8,
+"not_run": 0
+}
+},
+"only unclosed_quote_accepted": {
+"long_error": {
+"fails": 11,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 7,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only doubled_quote_taken_for_a_mistake": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 27,
+"not_run": 0
+}
+},
+"only empty_quoted_item_left_out": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only quote_inside_unquoted_item_accepted": {
+"long_error": {
+"fails": 2,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 4,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only spaces_in_quotes_removed": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 39,
+"not_run": 0
+}
+},
+"only start_of_a_line_joined_twice_lost": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 8,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 9,
+"not_run": 0
+}
+},
+"only unclosed_quote_accepted": {
+"long_error": {
+"fails": 12,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_an_empty_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only empty_quoted_item_left_out": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 17,
+"not_run": 0
+}
+},
+"only set_key_keeps_its_place": {
+"long_error": {
+"fails": 1,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 37,
+"not_run": 0
+}
+},
+"only spaces_in_quotes_removed": {
+"long_error": {
+"fails": 9,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 39,
+"not_run": 0
+}
+},
+"only text_after_closing_quote_accepted": {
+"long_error": {
+"fails": 5,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 7,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/09": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only append_without_items_makes_key": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/10": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only comment_after_header_not_removed": {
+"long_error": {
+"fails": 3,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 6,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/03": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only quote_never_closed_in_value": {
+"long_error": {
+"fails": 6,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 83,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/04": {
+"all repaired": {
+"long_error": {
+"fails": 0,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only section_reset_each_time": {
+"long_error": {
+"fails": 20,
+"not_run": 0
+},
+"plus_in_value": {
+"fails": 149,
+"not_run": 0
+}
+}
+}
+}

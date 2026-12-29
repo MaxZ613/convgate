@@ -1,0 +1,356 @@
+{
+"c/01": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only inexact_mean_stops_the_code": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only people_by_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+},
+"only variance_n_times_too_big": {
+"half_score": {
+"fails": 78,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only inexact_mean_stops_the_code": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only people_by_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only exact_score_shown": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only inexact_mean_of_answers": {
+"half_score": {
+"fails": 95,
+"not_run": 0
+}
+},
+"only null_in_flat_check": {
+"half_score": {
+"fails": 146,
+"not_run": 0
+}
+},
+"only scales_missing_without_sheets": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only statistics_to_nine_decimals": {
+"half_score": {
+"fails": 47,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only inexact_mean_stops_the_code": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only people_by_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+},
+"only variance_n_times_too_big": {
+"half_score": {
+"fails": 78,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only inexact_mean_stops_the_code": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only people_by_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+},
+"only tie_keeps_first_sheet": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only inexact_mean_stops_the_code": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only half_to_even": {
+"half_score": {
+"fails": 79,
+"not_run": 0
+}
+},
+"only inexact_mean_stops_the_code": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only half_to_even": {
+"half_score": {
+"fails": 79,
+"not_run": 0
+}
+},
+"only inexact_mean_stops_the_code": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only numerator_cut_to_whole": {
+"half_score": {
+"fails": 78,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only inexact_mean_of_answers": {
+"half_score": {
+"fails": 53,
+"not_run": 0
+}
+},
+"only numerator_cut_to_whole": {
+"half_score": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only place_among_all_sheets": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+},
+"only tie_keeps_first_sheet": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/02": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/03": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/04": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/06": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/07": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/08": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/09": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/10": {
+"all repaired": {
+"half_score": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only people_in_order_of_first_sheet": {
+"half_score": {
+"fails": 13,
+"not_run": 0
+}
+}
+}
+}

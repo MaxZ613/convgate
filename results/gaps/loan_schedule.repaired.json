@@ -1,0 +1,304 @@
+{
+"c/01": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_from_payment_date": {
+"inexact_halves": {
+"fails": 50,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_added_to_balance": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/03": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_added_to_balance": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only interest_from_payment_date": {
+"inexact_halves": {
+"fails": 50,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only paid_off_payment_not_listed": {
+"inexact_halves": {
+"fails": 2,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_added_to_balance": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+},
+"only search_back_never_runs": {
+"inexact_halves": {
+"fails": 51,
+"not_run": 0
+}
+}
+},
+"c/05": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only earlier_extras_taken_off_again": {
+"inexact_halves": {
+"fails": 1,
+"not_run": 0
+}
+},
+"only interest_added_to_balance": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only interest_from_payment_date": {
+"inexact_halves": {
+"fails": 50,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_from_payment_date": {
+"inexact_halves": {
+"fails": 50,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_from_payment_date": {
+"inexact_halves": {
+"fails": 50,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only first_period_has_no_days": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_added_to_balance": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only interest_from_payment_date": {
+"inexact_halves": {
+"fails": 50,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"inexact_halves": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only interest_added_to_balance": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+},
+"only interest_not_whole_cent": {
+"inexact_halves": {
+"fails": 105,
+"not_run": 0
+}
+},
+"only regular_part_not_whole_cent": {
+"inexact_halves": {
+"fails": 29,
+"not_run": 0
+}
+},
+"only uses_missing_package": {
+"inexact_halves": {
+"fails": 150,
+"not_run": 0
+}
+}
+}
+}
