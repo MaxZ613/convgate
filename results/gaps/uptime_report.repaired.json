@@ -1,0 +1,700 @@
+{
+"c/01": {
+"all repaired": {
+"decades": {
+"fails": 5,
+"not_run": 15
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 5,
+"not_run": 15
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+},
+"only next_month_first_minute": {
+"decades": {
+"fails": 5,
+"not_run": 15
+},
+"planned_month": {
+"fails": 78,
+"not_run": 0
+},
+"whole_share": {
+"fails": 11,
+"not_run": 0
+}
+}
+},
+"c/02": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+}
+},
+"c/03": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only down_only_in_first_month": {
+"decades": {
+"fails": 1,
+"not_run": 0
+},
+"planned_month": {
+"fails": 30,
+"not_run": 0
+},
+"whole_share": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+}
+},
+"c/04": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+},
+"only incident_in_every_month": {
+"decades": {
+"fails": 1,
+"not_run": 0
+},
+"planned_month": {
+"fails": 71,
+"not_run": 0
+},
+"whole_share": {
+"fails": 11,
+"not_run": 0
+}
+},
+"only quorum_after_joining": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 53,
+"not_run": 0
+}
+}
+},
+"c/06": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+},
+"only module_not_available": {
+"decades": {
+"fails": 20,
+"not_run": 0
+},
+"planned_month": {
+"fails": 150,
+"not_run": 0
+},
+"whole_share": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"c/07": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+},
+"only leftover_lines_fail": {
+"decades": {
+"fails": 20,
+"not_run": 0
+},
+"planned_month": {
+"fails": 150,
+"not_run": 0
+},
+"whole_share": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"c/08": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+}
+},
+"c/09": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+}
+},
+"c/10": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only gap_one_short": {
+"decades": {
+"fails": 4,
+"not_run": 0
+},
+"planned_month": {
+"fails": 20,
+"not_run": 0
+},
+"whole_share": {
+"fails": 52,
+"not_run": 0
+}
+}
+},
+"stronger/claude-haiku-5-5/06": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only stretch_ends_at_the_next_change": {
+"decades": {
+"fails": 16,
+"not_run": 0
+},
+"planned_month": {
+"fails": 139,
+"not_run": 0
+},
+"whole_share": {
+"fails": 150,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/01": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/02": {
+"all repaired": {
+"decades": {
+"fails": 20,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 20,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/03": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/04": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/05": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/06": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/07": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/08": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only excused_minutes_count_as_down": {
+"decades": {
+"fails": 2,
+"not_run": 0
+},
+"planned_month": {
+"fails": 119,
+"not_run": 0
+},
+"whole_share": {
+"fails": 25,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/09": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+},
+"stronger/claude-sonnet-5/10": {
+"all repaired": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only reports_counted_not_probes": {
+"decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+}
+}
+}

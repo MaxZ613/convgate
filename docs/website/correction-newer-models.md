@@ -1,6 +1,6 @@
 # Correction to the live post: newer models
 
-*Proposed 2026-12-28. Nothing here is on the website yet. The page: https://maxzhou.net/notes/newer-models-fewer-mistakes. The full corrected text is [post-newer-models.md](post-newer-models.md).*
+*Proposed 2026-12-29. It replaces the version of 2026-12-28, which was never put on the site. Nothing here is on the website yet. The page: https://maxzhou.net/notes/newer-models-fewer-mistakes. The full corrected text is [post-newer-models.md](post-newer-models.md).*
 
 12 changes, in the order of the page. Everything else stays. The first post needs none.
 
@@ -31,7 +31,7 @@ Now:
 New:
 
 > | Wrong answers, of 240 | 193 | 50 | 66 |
-> | Mistakes in them | 668 | 55 | 76 |
+> | Mistakes in them | 675 | 55 | 77 |
 
 ## 4. Chart, first pair of bars
 
@@ -51,7 +51,7 @@ Now:
 
 New:
 
-> Sonnet 5 (15 tasks),3.53,1.12
+> Sonnet 5 (15 tasks),3.58,1.13
 
 ## 6. Chart caption
 
@@ -61,7 +61,7 @@ Now:
 
 New:
 
-> "The differences are -2.43 (95% interval -3.22 to -1.66) and -2.41 (-3.30 to -1.54)."
+> "The differences are -2.43 (95% interval -3.23 to -1.68) and -2.45 (-3.35 to -1.57)."
 
 ## 7. What gets past the tests: table
 
@@ -105,7 +105,7 @@ Add:
 
 Add:
 
-> Claude added seven more in the correction, knowing which model wrote what.
+> Claude added seventeen more in the correction, knowing which model wrote what.
 
 ## 12. A new section, just before Earlier work
 
@@ -118,12 +118,16 @@ Add:
 > looked right.
 >
 > We added inputs with such moves and checked all answers to that task again. One answer from Haiku 5.5 and one from Sonnet 5 went from right to wrong. In four answers that were already wrong, we also found
-> five more mistakes: three in Haiku 4.5's answers, and one in each newer model's. The first post's count of 665 for Haiku 4.5 is from before we found those three.
+> five more mistakes.
+>
+> Then we went through the rules of the other 23 tasks and found 19 more places, in 14 tasks, where our inputs could miss a plausible slip. Most were about rounding: ordinary computer arithmetic gets an exact
+> half slightly wrong. We added inputs for all of them and ran every answer to those tasks again. None of these three models' answers changed from right to wrong. Eight that were already wrong held one more mistake each: seven of Haiku
+> 4.5's and one of Sonnet 5's. The first post's count of 665 for Haiku 4.5 is from before these corrections; it is now 675.
 >
 > | | Before | After |
 > |---|---|---|
 > | Wrong answers, Haiku 5.5 and Sonnet 5 | 49 and 65 | 50 and 66 |
-> | Mistakes per wrong answer | 1.05 and 1.12 | 1.06 and 1.12 |
+> | Mistakes per wrong answer | 1.05 and 1.12 | 1.06 and 1.13 |
 > | Wrong answers that pass the hardened tests | 17.2% and 13.3% | 17.3% and 13.7% |
 >
-> The other tasks' inputs may have gaps like this too. We haven't extended those.
+> There may still be gaps that nobody has thought of.

@@ -43,3 +43,17 @@ def test_each_gap_is_run_on_its_own_and_keeps_its_numbers(monkeypatch):
 def test_labels_of_all_three_models_are_found():
     places = gaps.labelled("shift_pay").keys()
     assert {place.split("/")[0] for place in places} == {"c", "stronger"}
+
+
+def test_a_slip_counts_if_it_fails_alone_and_its_repair_ends_that():
+    def versions(only, repaired):
+        return {"only pay_not_added_up_exactly": {"half_from_pieces": {"fails": only}}, "all repaired": {"half_from_pieces": {"fails": repaired}}}
+
+    details = {task: {} for task, _ in gaps.SLIPS} | {"shift_pay": {"c/01": versions(5, 0), "c/02": versions(0, 0), "c/03": versions(5, 5)}}
+    assert gaps.slips(details) == {("shift_pay", "half_from_pieces"): ["c/01"]}
+
+
+def test_the_saved_results_say_what_the_note_says():
+    found = gaps.verdicts()
+    changed = [(model, *key) for model, answers in found.items() for key, (old, now) in answers.items() if old and not now]
+    assert changed == [("claude-sonnet-4-6", "loan_schedule", "claude-sonnet-4-6/01")]

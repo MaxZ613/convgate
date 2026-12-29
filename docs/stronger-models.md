@@ -106,8 +106,8 @@ count as right. All 25 solutions of the newer models, Haiku 4.5's 10 and our 18 
 | Without the two largest tasks | +3.9 (-1.0 to 10.6) | the same | +3.7 (-1.4 to 9.2) | the same |
 | Wrong and passing, of all attempts | 3.9% | 4.3% | 5.9% | 6.3% |
 
-One detail did change: leaving out `cohort_retention` no longer undoes Sonnet 5's result. The truth inputs of the other tasks may have gaps too. We only know that no other task has two answers
-marked right that disagree on the graders' inputs.
+One detail did change: leaving out `cohort_retention` no longer undoes Sonnet 5's result. Since 2026-12-29 the truth inputs of 14 other tasks
+have been extended too, for 19 gaps. No verdict of these three models changed, so all numbers here stay; one of Sonnet 4.6's did (19 wrong, still too few). See [answer-key.md](answer-key.md).
 
 ## See the numbers
 

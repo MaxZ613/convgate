@@ -2,7 +2,7 @@
 "c/01": {
 "all repaired": {
 "exact_half": {
-"fails": 1,
+"fails": 0,
 "not_run": 0
 },
 "exact_limit": {
@@ -16,7 +16,7 @@
 },
 "only dropped_in_order_of_dropping": {
 "exact_half": {
-"fails": 21,
+"fails": 20,
 "not_run": 0
 },
 "exact_limit": {
@@ -28,9 +28,23 @@
 "not_run": 0
 }
 },
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
 "only missing_due_today_counts_as_0": {
 "exact_half": {
-"fails": 9,
+"fails": 8,
 "not_run": 0
 },
 "exact_limit": {
@@ -160,7 +174,7 @@
 "c/03": {
 "all repaired": {
 "exact_half": {
-"fails": 1,
+"fails": 0,
 "not_run": 0
 },
 "exact_limit": {
@@ -174,7 +188,7 @@
 },
 "only dropped_in_order_of_dropping": {
 "exact_half": {
-"fails": 21,
+"fails": 20,
 "not_run": 0
 },
 "exact_limit": {
@@ -186,9 +200,23 @@
 "not_run": 0
 }
 },
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
 "only missing_due_today_counts_as_0": {
 "exact_half": {
-"fails": 9,
+"fails": 8,
 "not_run": 0
 },
 "exact_limit": {
@@ -202,7 +230,7 @@
 },
 "only points_cut_to_whole": {
 "exact_half": {
-"fails": 45,
+"fails": 44,
 "not_run": 0
 },
 "exact_limit": {
@@ -218,7 +246,7 @@
 "c/04": {
 "all repaired": {
 "exact_half": {
-"fails": 1,
+"fails": 0,
 "not_run": 0
 },
 "exact_limit": {
@@ -232,7 +260,7 @@
 },
 "only dropped_in_order_of_dropping": {
 "exact_half": {
-"fails": 21,
+"fails": 20,
 "not_run": 0
 },
 "exact_limit": {
@@ -245,6 +273,20 @@
 }
 },
 "only grade_from_rounded_total": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only inexact_arithmetic": {
 "exact_half": {
 "fails": 1,
 "not_run": 0
@@ -260,7 +302,7 @@
 },
 "only missing_due_today_counts_as_0": {
 "exact_half": {
-"fails": 9,
+"fails": 8,
 "not_run": 0
 },
 "exact_limit": {
@@ -274,7 +316,7 @@
 },
 "only points_cut_to_whole": {
 "exact_half": {
-"fails": 45,
+"fails": 44,
 "not_run": 0
 },
 "exact_limit": {
@@ -404,7 +446,7 @@
 "c/06": {
 "all repaired": {
 "exact_half": {
-"fails": 1,
+"fails": 0,
 "not_run": 0
 },
 "exact_limit": {
@@ -418,7 +460,7 @@
 },
 "only dropped_in_order_of_dropping": {
 "exact_half": {
-"fails": 21,
+"fails": 20,
 "not_run": 0
 },
 "exact_limit": {
@@ -430,9 +472,23 @@
 "not_run": 0
 }
 },
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
 "only missing_due_today_counts_as_0": {
 "exact_half": {
-"fails": 9,
+"fails": 8,
 "not_run": 0
 },
 "exact_limit": {
@@ -448,7 +504,7 @@
 "c/07": {
 "all repaired": {
 "exact_half": {
-"fails": 1,
+"fails": 0,
 "not_run": 0
 },
 "exact_limit": {
@@ -462,7 +518,7 @@
 },
 "only dropped_in_order_of_dropping": {
 "exact_half": {
-"fails": 21,
+"fails": 20,
 "not_run": 0
 },
 "exact_limit": {
@@ -474,9 +530,23 @@
 "not_run": 0
 }
 },
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
 "only missing_due_today_counts_as_0": {
 "exact_half": {
-"fails": 9,
+"fails": 8,
 "not_run": 0
 },
 "exact_limit": {
@@ -490,7 +560,7 @@
 },
 "only points_cut_to_whole": {
 "exact_half": {
-"fails": 45,
+"fails": 44,
 "not_run": 0
 },
 "exact_limit": {
@@ -506,7 +576,7 @@
 "c/08": {
 "all repaired": {
 "exact_half": {
-"fails": 1,
+"fails": 0,
 "not_run": 0
 },
 "exact_limit": {
@@ -534,7 +604,7 @@
 },
 "only deduction_limit_half_of_max": {
 "exact_half": {
-"fails": 57,
+"fails": 56,
 "not_run": 0
 },
 "exact_limit": {
@@ -548,7 +618,7 @@
 },
 "only dropped_in_order_of_dropping": {
 "exact_half": {
-"fails": 21,
+"fails": 20,
 "not_run": 0
 },
 "exact_limit": {
@@ -560,9 +630,23 @@
 "not_run": 0
 }
 },
+"only inexact_arithmetic": {
+"exact_half": {
+"fails": 1,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
 "only missing_due_today_counts_as_0": {
 "exact_half": {
-"fails": 9,
+"fails": 8,
 "not_run": 0
 },
 "exact_limit": {

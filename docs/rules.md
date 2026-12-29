@@ -190,3 +190,9 @@ Made from the code, the spec and the failing inputs, with grader verdicts hidden
     labels, evidence and tables in `labels/` stay as they are; what is found in Haiku 4.5's answers goes to `docs/counting/found_later/`. New labels are made by Claude, which knows the models.
   - **Scores.** Answers that turn wrong are scored with the frozen graders on the same seeds as the others. No grader changes.
   - **Reports** that rest on these verdicts or counts are recomputed with the same scripts and give the numbers before and after. The first study's results are not rewritten; what would change is stated beside them.
+  - **What came of it.** One verdict changed, `loan_schedule` claude-sonnet-4-6/01, from right to wrong; none of Haiku 4.5, Haiku 5.5 or Sonnet 5, so no wrong solution had to be scored. All 56 right hand-written solutions stay right.
+    Eight labelled solutions, repaired, still failed and got one more label each: Haiku 4.5's `grade_book` 01, 03, 04, 06, 07 and 08 and `uptime_report` 01, and Sonnet 5's `uptime_report` 02. All come out right with it repaired. Two of them had been
+    counted twice, and got it in both counts. No conclusion changed; the numbers are in `answer-key.md`.
+  - **Only the new inputs were run on the answers,** as the old ones and their results are the same. Each gap was a run of its own, so the limits on time and dead processes apply per gap.
+  - **Slip by two builders:** listing folders printed file or folder names below `attempts/`. They report that they opened none of the files. No input was changed after an answer had run on it.
+  - **Left as it was:** the labels and tables of the first study. Ten mistakes found since then are in `docs/counting/found_later/`.

@@ -121,7 +121,8 @@ made-up bugs adds. Hardened against targeted shows what it costs not to know the
 
 ### What the model got wrong
 
-193 of 240 solutions are wrong, with 665 mistakes (three more, found in `room_bookings` on 2026-12-28 with added truth inputs, are in none of the tables here; four versions with a "single" mistake hold one of them as well). Those are 261 different bugs: 192 break a stated convention, 32 are slips in logic, and
+193 of 240 solutions are wrong, with 665 mistakes. (Truth inputs added on 2026-12-28 and 29 changed none of these 240 verdicts, but showed ten more mistakes: three in `room_bookings`, six in `grade_book`, one in `uptime_report`. They are in
+none of the tables here, and 24 versions with a "single" mistake hold one of them as well; see [answer-key.md](answer-key.md).) Those are 261 different bugs: 192 break a stated convention, 32 are slips in logic, and
 37 are crashes or answers of the wrong type. There are fewer bugs than mistakes because several solutions can make the same one.
 
 ### How often a mistake gets past each grader at 20 inputs

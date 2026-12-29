@@ -65,11 +65,11 @@ def test_what_was_found_later_replaces_the_first_labels_and_needs_proof(tmp_path
         c.first_counts(first, later)
 
 
-def test_a_missing_folder_of_later_finds_stops_the_count_and_the_real_one_adds_three(tmp_path):
+def test_a_missing_folder_of_later_finds_stops_the_count_and_the_real_one_adds_ten(tmp_path):
     with pytest.raises(SystemExit, match="is missing"):
         c.first_counts(later=tmp_path / "none")
     first, now = c.first_counts(later=None), c.first_counts()
-    assert (sum(first.values()), sum(now.values())) == (665, 668) and first.keys() == now.keys()
+    assert (sum(first.values()), sum(now.values())) == (665, 675) and first.keys() == now.keys()
 
 
 def test_every_task_counts_once():

@@ -4,11 +4,11 @@
 found and repaired the mistakes. A fresh AI reviewer recomputed the main numbers with its own code and got the same.*
 
 *Corrected 2026-12-28: two more solutions count as wrong, and five hidden mistakes in four others were found. The numbers below are the corrected ones; no conclusion
-changed. See [before and after](#before-and-after-the-correction).*
+changed. Updated again on 2026-12-29, when eight answers turned out to hold one more mistake each. See [before and after](#before-and-after-the-correction).*
 
 ## In short
 
-1. **When the newer models get a task wrong, it is usually by one mistake.** Haiku 5.5's wrong solutions hold 1.06 mistakes on average and Sonnet 5's 1.12, against
+1. **When the newer models get a task wrong, it is usually by one mistake.** Haiku 5.5's wrong solutions hold 1.06 mistakes on average and Sonnet 5's 1.13, against
    about 3.5 for Haiku 4.5 on the same tasks. Unlike the [earlier result](stronger-models.md), this one is not fragile.
 2. **That is about what to expect from a model that makes fewer mistakes.** If each mistake is rare, two seldom meet in one solution.
 3. **It is a likely reason why more of their wrong solutions get past the tests:** nothing else gives the mistake away. In `shift_pay` we can see it
@@ -23,21 +23,21 @@ Mistakes per wrong solution, averaged over a task's solutions and then over the 
 
 | | Haiku 5.5 | Sonnet 5 |
 |---|---|---|
-| Wrong solutions, mistakes in them | 50, 55 | 66, 76 |
-| Mistakes per wrong solution | 1.06 | 1.12 |
-| Haiku 4.5, same tasks | 3.49 | 3.53 |
-| **Difference (main result)** | **-2.43 (-3.22 to -1.66)** | **-2.41 (-3.30 to -1.54)** |
+| Wrong solutions, mistakes in them | 50, 55 | 66, 77 |
+| Mistakes per wrong solution | 1.06 | 1.13 |
+| Haiku 4.5, same tasks | 3.49 | 3.58 |
+| **Difference (main result)** | **-2.43 (-3.23 to -1.68)** | **-2.45 (-3.35 to -1.57)** |
 | Tasks where it is lower | 13 of 14 | 14 of 15 |
-| Without `shift_pay` and `room_bookings` | -2.27 (-3.17 to -1.44) | -2.25 (-3.25 to -1.31) |
-| Wrong solutions with exactly one mistake | 92.0% (Haiku 4.5: 10.5%) | 84.8% (Haiku 4.5: 16.1%) |
+| Without `shift_pay` and `room_bookings` | -2.28 (-3.17 to -1.46) | -2.30 (-3.31 to -1.33) |
+| Wrong solutions with exactly one mistake | 92.0% (Haiku 4.5: 10.5%) | 83.3% (Haiku 4.5: 16.1%) |
 
 Both count as detected, and leaving out any one task doesn't change that. The two models are not independent confirmations: they share 10 tasks and the same older model.
 
 **Did we count the same way as in the first study?** 37 of Haiku 4.5's solutions were mixed in and counted again. 34 got the same number, and on average the
-new count is 0.08 lower (-0.16 to 0.00). Against only those 37, counted in the same round by the same labellers, the differences are -2.15 and -2.11.
+new count is 0.08 lower (-0.16 to 0.00). Against only those 37, counted in the same round by the same labellers, the differences are -2.15 and -2.17.
 
 **Is it just that they make fewer mistakes?** Largely, yes. Over all attempts, right ones included, the newer models make 0.23 and 0.32 mistakes each and Haiku 4.5
-makes 2.78. If every mistake came up independently at the rate we saw, a wrong solution would hold 1.07 and 1.11, against 3.43 and 3.51. That is close to what we
+makes 2.81. If every mistake came up independently at the rate we saw, a wrong solution would hold 1.07 and 1.12, against 3.43 and 3.56. That is close to what we
 counted. (In a task with only one kind of mistake the match is automatic.) So the newer models' mistakes aren't of a specially lonely kind. There are just fewer.
 
 ## Does it explain why more of them pass?
@@ -60,8 +60,8 @@ against 13.2%, and 5.8% against 16.8%. So which mistake is left matters too, and
 | Share passing, by number of mistakes | 1 | 2 | 3 or more |
 |---|---|---|---|
 | Haiku 5.5 | 17.4% of 46 | 44.2% of 3 | 90.0% of 1 |
-| Sonnet 5 | 26.6% of 56 | 3.2% of 10 | none |
-| Haiku 4.5 | 6.6% of 27 | 0.9% of 43 | 0.0% of 123 |
+| Sonnet 5 | 27.0% of 55 | 3.0% of 11 | none |
+| Haiku 4.5 | 6.6% of 27 | 1.0% of 40 | 0.0% of 126 |
 
 These come from different tasks, so read them loosely. Three of Haiku 5.5's four solutions with two or more mistakes are in `room_bookings`, where our inputs miss a whole kind of booking.
 
@@ -75,7 +75,7 @@ checked that mistakes were split and merged by one rule, and made one correction
 
 - **Only mistakes our inputs can show are counted,** for every model. The labellers saw a few more in the code. The reviewer read 10 one-mistake solutions and found no second mistake.
 - **Not perfectly blind.** Nobody was told which model wrote what, but all five labellers said that style let them guess which solutions belong together.
-- **Seven labels were added later,** by Claude, who knew which model wrote what; see below.
+- **Seventeen labels were added later,** by Claude, who knew which model wrote what; see below.
 - **No person has checked these labels.** In the first study the user checked a sample.
 - **Repeated attempts often share one mistake,** so the evidence is the 14 and 15 tasks, not the 116 solutions.
 - **The comparisons with repaired copies, and the calculation with independent mistakes, were thought of after the counts were known.** The copies hold convention mistakes only.
@@ -94,8 +94,14 @@ The truth inputs for `room_bookings` missed a kind of mistake: a solution that w
 |---|---|---|
 | Before | -2.41 (-3.21 to -1.65) | -2.40 (-3.28 to -1.54) |
 | After | -2.43 (-3.22 to -1.66) | -2.41 (-3.30 to -1.54) |
+| After the other tasks, 2026-12-29 | -2.43 (-3.23 to -1.68) | -2.45 (-3.35 to -1.57) |
 
-The three finds in Haiku 4.5's solutions are in `counting/found_later/`. The first study's own labels and tables stay as the user checked them. Four of the copies "repaired down to
+**2026-12-29: the other tasks.** Inputs for 19 more gaps in 14 tasks changed no verdict of these three models ([answer-key.md](answer-key.md)). All labelled wrong solutions of those tasks, repaired, ran on
+them, and eight still failed: six of Haiku 4.5's in `grade_book` (decimals of 28 digits aren't exact), one of its in `uptime_report` and one of Sonnet 5's there (they go through every minute between reports
+decades apart). Haiku 4.5's total went from 668 to 675 and Sonnet 5's from 76 to 77. Two of the six were also among the 37 counted twice, and got the mistake in both counts. Twenty more of the copies
+"repaired down to one mistake" hold one of these too.
+
+The first three finds in Haiku 4.5's solutions are in `counting/found_later/`. The first study's own labels and tables stay as the user checked them. Four of the copies "repaired down to
 one mistake" above were made from 07 and 08 and hold a hidden mistake too.
 
 ## See the numbers

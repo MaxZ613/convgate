@@ -38,6 +38,27 @@
      "for m in sorted(dropped_marks, key=lambda m: m[\"index\"])]"
     ]
    ]
+  },
+  {
+   "bug": "inexact_arithmetic",
+   "kind": "convention",
+   "rule": "All results are worked out exactly.",
+   "does": "Works with decimals of 28 digits, so sums of repeating fractions can land just below an exact half.",
+   "unclear": "Shown only by an input added on 2026-12-29. Could be called logic, or a limit of the number type.",
+   "edits": [
+    [
+     "from decimal import Decimal, ROUND_HALF_UP",
+     "from fractions import Fraction as Decimal"
+    ],
+    [
+     "int((total * Decimal(10)).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))",
+     "int(total * 10 + Decimal(1, 2))"
+    ],
+    [
+     "int((cat_result * Decimal(10)).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))",
+     "int(cat_result * 10 + Decimal(1, 2))"
+    ]
+   ]
   }
  ],
  "02": [
@@ -113,6 +134,23 @@
     [
      "dropped_ids = [m[\"id\"] for m in regular_marks_sorted[:drop_count]]",
      "dropped_ids = [m[\"id\"] for m in sorted(regular_marks_sorted[:drop_count], key=lambda m: m[\"asg_index\"])]"
+    ]
+   ]
+  },
+  {
+   "bug": "inexact_arithmetic",
+   "kind": "convention",
+   "rule": "All results are worked out exactly.",
+   "does": "Works with decimals of 28 digits, so sums of repeating fractions can land just below an exact half.",
+   "unclear": "Shown only by an input added on 2026-12-29. Could be called logic, or a limit of the number type.",
+   "edits": [
+    [
+     "from decimal import Decimal, ROUND_HALF_UP",
+     "from fractions import Fraction as Decimal"
+    ],
+    [
+     "d = Decimal(str(value))\n    return int(d.quantize(Decimal('1'), rounding=ROUND_HALF_UP))",
+     "return int(Decimal(value) + Decimal(1, 2))"
     ]
    ]
   }

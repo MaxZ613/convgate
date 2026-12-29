@@ -77,7 +77,8 @@ The truth check has since been [extended](rules.md) and run again on every answe
 
 - **It changes nothing that matters.** With the first labels (114 wrong, 366 right) the main result was the same to the decimal: -10.5 points (-20.4 to -2.3). The false alarms were 16.0% and 28.0%, and the
   hardened tests missed 12.8% and had under 0.1% of false alarms. Those false alarms were the two answers: the tests had been right to reject them.
-- No other task has two answers marked right that disagree, but a mistake that all of them share wouldn't show.
+- No other task has two answers marked right that disagree, but a mistake that all of them share wouldn't show. *Added 2026-12-29:* we have since looked for such gaps in the specs and closed 19 in 14 tasks. No
+  verdict of these models changed, so the numbers here stay ([answer-key.md](answer-key.md)).
 
 ## See the numbers
 

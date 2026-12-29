@@ -3,6 +3,7 @@
 python -m convgate.gaps hand <task ...>       the hand-written solutions; saves nothing
 python -m convgate.gaps answers <task ...>    every saved answer of every model, in Docker. Adds the failures to results/c_truth and results/stronger_truth
 python -m convgate.gaps repaired <task ...>   the labelled wrong answers with their known mistakes repaired: all of them, and all but one
+python -m convgate.gaps report                the numbers of docs/answer-key.md, from the saved results
 
 Only the added inputs are run: the old ones haven't changed, so neither have their results. Each gap is a run of its own, so that an answer that
 hangs on one gap is still tried on the others. Details per gap go to results/gaps/.
@@ -11,11 +12,12 @@ import copy
 import json
 import sys
 import tempfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from convgate import pilot
-from convgate.counting import FIRST, FOLDER, LATER, read
+from convgate.counting import FIRST, FOLDER, LATER, OLD, read
 from convgate.label import repaired
 from convgate.stronger_score import OLD_TRUTH, TRUTH
 from convgate.score import RESULTS
@@ -23,6 +25,12 @@ from convgate.task import TASKS, Task
 from convgate.truth import N, Truth
 
 OUT = RESULTS / "gaps"
+# The labelled mistakes that are the slip a gap was listed for, sorted by reading the labels. The other mistakes fail a gap's inputs for reasons of their own.
+SLIPS = {
+    ("grade_book", "exact_limit"): ["inexact_arithmetic"], ("grade_book", "exact_half"): ["inexact_arithmetic"], ("grade_book", "late_tie"): ["inexact_arithmetic"],
+    ("rating_update", "first_below_zero"): ["average_worth_cut_towards_zero"], ("shift_pay", "half_from_pieces"): ["pay_not_added_up_exactly"],
+    ("survey_scale", "half_score"): ["inexact_mean_of_answers", "inexact_mean_stops_the_code"], ("uptime_report", "decades"): ["every_minute_between_reports"],
+}
 CONTAINERS = 4
 
 
@@ -120,9 +128,53 @@ def repairs(name, pool):
     print(f"{name}: {len(found)} versions run", flush=True)
 
 
+def verdicts():
+    """{model: {(task, solution): (right on the old inputs, right on all)}}, unusable replies left out."""
+    found = {}
+    for folder in (OLD_TRUTH, TRUTH):
+        for path in sorted(folder.glob("*.json")):
+            for solution, one in read(path).items():
+                if one["verdict"] != "unusable":
+                    model = solution.split("/")[0] if "/" in solution else OLD
+                    found.setdefault(model, {})[path.stem, solution] = all(number >= N for number, _ in one["failures"]), one["verdict"] == "right"
+    return found
+
+
+def slips(details):
+    """{(task, gap): answers that make its slip}: with only that mistake left they fail the gap's inputs, with all repaired they don't."""
+    found = {}
+    for (task, gap), bugs in SLIPS.items():
+        for place, versions in details[task].items():
+            left = [versions[f"only {bug}"][gap]["fails"] for bug in bugs if f"only {bug}" in versions]
+            if any(left) and not versions["all repaired"][gap]["fails"]:
+                found.setdefault((task, gap), []).append(place)
+    return found
+
+
+def report():
+    tasks = sorted(path.stem for path in OUT.glob("*.json") if "." not in path.stem)
+    everything = verdicts()
+    lines = [f"{len(tasks)} tasks with added inputs", "", "| Model | called right in these tasks | of them wrong now | called right in all 24 tasks | of them wrong now, room_bookings included |", "|---|---|---|---|---|"]
+    for model, answers in everything.items():
+        cells = []
+        for chosen in (tasks, None):
+            before = {key: now for key, (old, now) in answers.items() if old and (chosen is None or key[0] in chosen)}
+            cells += [str(len(before)), ", ".join(" ".join(key) for key, now in before.items() if not now) or "0"]
+        lines.append(f"| {model} | " + " | ".join(cells) + " |")
+    details = {task: read(OUT / f"{task}.repaired.json") for task in tasks}
+    left = [f"{task} {place}" for task in tasks for place, versions in details[task].items() if any(one["fails"] for one in versions["all repaired"].values())]
+    lines += ["", f"labelled wrong answers that still fail an added input with all mistakes repaired: {', '.join(left) or 'none'} of {sum(map(len, details.values()))}", ""]
+    for (task, gap), places in slips(details).items():
+        kinds = Counter(OLD if place.startswith("c/") else place.split("/")[1] for place in places)
+        lines.append(f"- {task} {gap}: {', '.join(f'{model} {count}' for model, count in kinds.items())}")
+    return "\n".join(lines)
+
+
 ACTIONS = {"hand": hand, "answers": answers, "repaired": repairs}
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["report"]:
+        sys.exit(print(report()))
     if len(sys.argv) < 3 or sys.argv[1] not in ACTIONS:
         sys.exit(__doc__)
     with ThreadPoolExecutor(CONTAINERS) as workers:

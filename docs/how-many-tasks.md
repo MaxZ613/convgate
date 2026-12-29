@@ -1,7 +1,8 @@
 # How many new tasks would settle the newer-models question?
 
 2026-12-27. A planning estimate, simulated by `python -m convgate.how_many` from the results in [stronger-models.md](stronger-models.md). It uses no new data
-and no model calls. Nothing here is approved to be built. *Run again on 2026-12-28, after two solutions were relabelled; one number moved, by one point.*
+and no model calls. Nothing here is approved to be built. *Run again on 2026-12-28, after two solutions were relabelled; one number moved, by one point.
+The truth inputs added on 2026-12-29 changed none of the results it uses.*
 
 **The question.** Newer models' wrong solutions passed the hardened grader more often than Haiku 4.5's (+16.6 and +12.0 points), but two tasks carry most of
 that. How many new tasks would show, on their own, whether it is real?

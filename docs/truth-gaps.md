@@ -1,7 +1,7 @@
 # Do the other tasks' truth inputs have gaps too?
 
-*2026-12-28. Found by four AI agents, each with 5 or 6 tasks, who read the spec, the input generator and the references, and no model's answer. Claude rechecked the main examples. Nothing has
-been changed yet: this is the list to decide on.*
+*2026-12-28. Found by four AI agents, each with 5 or 6 tasks, who read the spec, the input generator and the references, and no model's answer. Claude rechecked the main examples. This is the list as it was before
+anything changed. All 19 gaps were closed on 2026-12-29; what came of it is in [answer-key.md](answer-key.md).*
 
 ## In short
 
