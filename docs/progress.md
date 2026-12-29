@@ -3,7 +3,7 @@
 ```progress
 stage: 5
 step: Fix the 19 gaps in the truth inputs and rerun the answers
-state: review
+state: done
 updated: 2026-12-29
 ```
 
