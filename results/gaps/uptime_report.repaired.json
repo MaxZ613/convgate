@@ -2,6 +2,20 @@
 "c/01": {
 "all repaired": {
 "decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only every_minute_between_reports": {
+"decades": {
 "fails": 5,
 "not_run": 15
 },
@@ -16,8 +30,8 @@
 },
 "only gap_one_short": {
 "decades": {
-"fails": 5,
-"not_run": 15
+"fails": 4,
+"not_run": 0
 },
 "planned_month": {
 "fails": 20,
@@ -30,8 +44,8 @@
 },
 "only next_month_first_minute": {
 "decades": {
-"fails": 5,
-"not_run": 15
+"fails": 2,
+"not_run": 0
 },
 "planned_month": {
 "fails": 78,
@@ -416,6 +430,20 @@
 "stronger/claude-sonnet-5/02": {
 "all repaired": {
 "decades": {
+"fails": 0,
+"not_run": 0
+},
+"planned_month": {
+"fails": 0,
+"not_run": 0
+},
+"whole_share": {
+"fails": 0,
+"not_run": 0
+}
+},
+"only every_minute_between_reports": {
+"decades": {
 "fails": 20,
 "not_run": 0
 },
@@ -430,7 +458,7 @@
 },
 "only reports_counted_not_probes": {
 "decades": {
-"fails": 20,
+"fails": 0,
 "not_run": 0
 },
 "planned_month": {
