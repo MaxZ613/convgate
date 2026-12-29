@@ -3457,6 +3457,158 @@
 [
 2994,
 "invoice 1: wrong id, should be i23"
+],
+[
+3004,
+"invoice 0: wrong id, should be i5"
+],
+[
+3006,
+"invoice 0: wrong id, should be i88"
+],
+[
+3011,
+"invoice 4: wrong id, should be i88"
+],
+[
+3015,
+"invoice 3: wrong id, should be i65"
+],
+[
+3021,
+"invoice 0: wrong id, should be i44"
+],
+[
+3023,
+"invoice 0: wrong id, should be i4"
+],
+[
+3026,
+"invoice 0: wrong id, should be i45"
+],
+[
+3030,
+"invoice 0: wrong id, should be i51"
+],
+[
+3033,
+"invoice 1: wrong id, should be i26"
+],
+[
+3041,
+"invoice 2: wrong id, should be i20"
+],
+[
+3042,
+"invoice 2: wrong id, should be i8"
+],
+[
+3044,
+"invoice 0: wrong id, should be i22"
+],
+[
+3052,
+"invoice 1: wrong id, should be i83"
+],
+[
+3057,
+"invoice 0: wrong id, should be i95"
+],
+[
+3058,
+"invoice 0: wrong id, should be i25"
+],
+[
+3059,
+"invoice 1: wrong id, should be i20"
+],
+[
+3061,
+"invoice 0: wrong id, should be i58"
+],
+[
+3064,
+"invoice 0: wrong id, should be i35"
+],
+[
+3069,
+"invoice 1: wrong id, should be i17"
+],
+[
+3070,
+"invoice 3: wrong id, should be i54"
+],
+[
+3074,
+"invoice 2: wrong id, should be i59"
+],
+[
+3075,
+"invoice 0: wrong id, should be i56"
+],
+[
+3083,
+"invoice 0: wrong id, should be i41"
+],
+[
+3094,
+"invoice 2: wrong id, should be i96"
+],
+[
+3095,
+"invoice 1: wrong id, should be i37"
+],
+[
+3104,
+"invoice 0: wrong id, should be i70"
+],
+[
+3105,
+"invoice 0: wrong id, should be i62"
+],
+[
+3108,
+"invoice 0: wrong id, should be i9"
+],
+[
+3109,
+"invoice 0: wrong id, should be i42"
+],
+[
+3116,
+"invoice 0: wrong id, should be i31"
+],
+[
+3124,
+"invoice 0: wrong id, should be i85"
+],
+[
+3133,
+"invoice 0: wrong id, should be i13"
+],
+[
+3137,
+"invoice 0: wrong id, should be i2"
+],
+[
+3140,
+"invoice 0: wrong id, should be i35"
+],
+[
+3142,
+"invoice 1: wrong id, should be i71"
+],
+[
+3143,
+"invoice 0: wrong id, should be i18"
+],
+[
+3147,
+"invoice 0: wrong id, should be i82"
+],
+[
+3149,
+"invoice 0: wrong id, should be i12"
 ]
 ],
 "not_run": 0
@@ -5180,6 +5332,54 @@
 [
 2997,
 "invoice 1: wrong taxes, should be [['reduced', -3], ['standard', 20]]"
+],
+[
+3004,
+"invoice 0: wrong taxes, should be [['a7', -29]]"
+],
+[
+3017,
+"invoice 3: wrong taxes, should be [['7a', -57929], ['a7', 46676], ['books', 5809], ['standard', 275], ['zero', 7603]]"
+],
+[
+3036,
+"invoice 0: wrong taxes, should be [['a7', -452], ['reduced', 1735]]"
+],
+[
+3048,
+"invoice 0: wrong taxes, should be [['a7', 179], ['books', -144]]"
+],
+[
+3080,
+"invoice 0: wrong taxes, should be [['7a', -2660], ['a7', 1622], ['books', 107890], ['reduced', 17228], ['standard', 29853], ['zero', 48438]]"
+],
+[
+3086,
+"invoice 0: wrong taxes, should be [['books', -655], ['zero', 11609]]"
+],
+[
+3097,
+"invoice 1: wrong taxes, should be [['books', -80], ['reduced', 6557]]"
+],
+[
+3118,
+"invoice 0: wrong taxes, should be [['7a', 349760217], ['a7', 1433812578], ['zero', -213174378]]"
+],
+[
+3130,
+"invoice 0: wrong taxes, should be [['7a', 5163], ['zero', -480]]"
+],
+[
+3131,
+"invoice 1: wrong taxes, should be [['standard', -2271]]"
+],
+[
+3143,
+"invoice 2: wrong taxes, should be [['7a', -968300962], ['books', 99685672], ['reduced', -325480715], ['standard', 146440699]]"
+],
+[
+3146,
+"invoice 0: wrong taxes, should be [['a7', 4257], ['reduced', -7475]]"
 ]
 ],
 "not_run": 0
@@ -6883,6 +7083,54 @@
 [
 2997,
 "invoice 1: wrong taxes, should be [['reduced', -3], ['standard', 20]]"
+],
+[
+3004,
+"invoice 0: wrong taxes, should be [['a7', -29]]"
+],
+[
+3017,
+"invoice 3: wrong taxes, should be [['7a', -57929], ['a7', 46676], ['books', 5809], ['standard', 275], ['zero', 7603]]"
+],
+[
+3036,
+"invoice 0: wrong taxes, should be [['a7', -452], ['reduced', 1735]]"
+],
+[
+3048,
+"invoice 0: wrong taxes, should be [['a7', 179], ['books', -144]]"
+],
+[
+3080,
+"invoice 0: wrong taxes, should be [['7a', -2660], ['a7', 1622], ['books', 107890], ['reduced', 17228], ['standard', 29853], ['zero', 48438]]"
+],
+[
+3086,
+"invoice 0: wrong taxes, should be [['books', -655], ['zero', 11609]]"
+],
+[
+3097,
+"invoice 1: wrong taxes, should be [['books', -80], ['reduced', 6557]]"
+],
+[
+3118,
+"invoice 0: wrong taxes, should be [['7a', 349760217], ['a7', 1433812578], ['zero', -213174378]]"
+],
+[
+3130,
+"invoice 0: wrong taxes, should be [['7a', 5163], ['zero', -480]]"
+],
+[
+3131,
+"invoice 1: wrong taxes, should be [['standard', -2271]]"
+],
+[
+3143,
+"invoice 2: wrong taxes, should be [['7a', -968300962], ['books', 99685672], ['reduced', -325480715], ['standard', 146440699]]"
+],
+[
+3146,
+"invoice 0: wrong taxes, should be [['a7', 4257], ['reduced', -7475]]"
 ]
 ],
 "not_run": 0
@@ -8581,6 +8829,54 @@
 [
 2997,
 "invoice 1: wrong taxes, should be [['reduced', -3], ['standard', 20]]"
+],
+[
+3004,
+"invoice 0: wrong taxes, should be [['a7', -29]]"
+],
+[
+3017,
+"invoice 3: wrong taxes, should be [['7a', -57929], ['a7', 46676], ['books', 5809], ['standard', 275], ['zero', 7603]]"
+],
+[
+3036,
+"invoice 0: wrong taxes, should be [['a7', -452], ['reduced', 1735]]"
+],
+[
+3048,
+"invoice 0: wrong taxes, should be [['a7', 179], ['books', -144]]"
+],
+[
+3080,
+"invoice 0: wrong taxes, should be [['7a', -2660], ['a7', 1622], ['books', 107890], ['reduced', 17228], ['standard', 29853], ['zero', 48438]]"
+],
+[
+3086,
+"invoice 0: wrong taxes, should be [['books', -655], ['zero', 11609]]"
+],
+[
+3097,
+"invoice 1: wrong taxes, should be [['books', -80], ['reduced', 6557]]"
+],
+[
+3118,
+"invoice 0: wrong taxes, should be [['7a', 349760217], ['a7', 1433812578], ['zero', -213174378]]"
+],
+[
+3130,
+"invoice 0: wrong taxes, should be [['7a', 5163], ['zero', -480]]"
+],
+[
+3131,
+"invoice 1: wrong taxes, should be [['standard', -2271]]"
+],
+[
+3143,
+"invoice 2: wrong taxes, should be [['7a', -968300962], ['books', 99685672], ['reduced', -325480715], ['standard', 146440699]]"
+],
+[
+3146,
+"invoice 0: wrong taxes, should be [['a7', 4257], ['reduced', -7475]]"
 ]
 ],
 "not_run": 0

@@ -50,8 +50,21 @@
 "not_run": 0
 },
 "claude-sonnet-4-6/01": {
-"verdict": "right",
-"failures": [],
+"verdict": "wrong",
+"failures": [
+[
+3042,
+"payment 0: wrong interest, should be 9369860"
+],
+[
+3096,
+"payment 0: wrong interest, should be 10381706"
+],
+[
+3101,
+"payment 0: wrong interest, should be 11667698"
+]
+],
 "not_run": 0
 },
 "claude-sonnet-4-6/02": {
