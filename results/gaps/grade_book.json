@@ -1,0 +1,492 @@
+{
+"c/01": {
+"exact_half": {
+"fails": 24,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 30,
+"not_run": 0
+},
+"late_tie": {
+"fails": 92,
+"not_run": 0
+}
+},
+"c/02": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"c/03": {
+"exact_half": {
+"fails": 59,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 63,
+"not_run": 0
+},
+"late_tie": {
+"fails": 134,
+"not_run": 0
+}
+},
+"c/04": {
+"exact_half": {
+"fails": 75,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 65,
+"not_run": 0
+},
+"late_tie": {
+"fails": 134,
+"not_run": 0
+}
+},
+"c/05": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"c/06": {
+"exact_half": {
+"fails": 24,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 30,
+"not_run": 0
+},
+"late_tie": {
+"fails": 92,
+"not_run": 0
+}
+},
+"c/07": {
+"exact_half": {
+"fails": 59,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 63,
+"not_run": 0
+},
+"late_tie": {
+"fails": 134,
+"not_run": 0
+}
+},
+"c/08": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"c/09": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"c/10": {
+"exact_half": {
+"fails": 150,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 150,
+"not_run": 0
+},
+"late_tie": {
+"fails": 150,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/01": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/02": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/03": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/04": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/05": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/06": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/07": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/08": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/09": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-haiku-5-5/10": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/01": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/02": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/03": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/04": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-4-6/05": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/01": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/02": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/03": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/04": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/05": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/06": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/07": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/08": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/09": {
+"exact_half": {
+"fails": 0,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 0,
+"not_run": 0
+},
+"late_tie": {
+"fails": 0,
+"not_run": 0
+}
+},
+"stronger/claude-sonnet-5/10": {
+"exact_half": {
+"fails": 20,
+"not_run": 0
+},
+"exact_limit": {
+"fails": 12,
+"not_run": 0
+},
+"late_tie": {
+"fails": 4,
+"not_run": 0
+}
+}
+}

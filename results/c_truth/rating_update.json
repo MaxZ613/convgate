@@ -5461,6 +5461,342 @@
 [
 2998,
 "player 0: rating is not 2048"
+],
+[
+3002,
+"player 4: rating is not -270"
+],
+[
+3003,
+"player 0: rating is not 351"
+],
+[
+3005,
+"player 2: rating is not -16"
+],
+[
+3006,
+"player 3: rating is not 13"
+],
+[
+3007,
+"player 2: rating is not -122"
+],
+[
+3008,
+"player 3: rating is not -15"
+],
+[
+3012,
+"player 5: rating is not -138"
+],
+[
+3014,
+"player 0: rating is not 337"
+],
+[
+3015,
+"player 1: rating is not 30"
+],
+[
+3016,
+"player 1: rating is not 148"
+],
+[
+3019,
+"player 5: rating is not -195"
+],
+[
+3021,
+"player 2: rating is not -400"
+],
+[
+3023,
+"player 1: rating is not 44"
+],
+[
+3025,
+"player 1: rating is not 83"
+],
+[
+3026,
+"player 1: rating is not 115"
+],
+[
+3027,
+"player 0: rating is not -16"
+],
+[
+3028,
+"player 0: rating is not 83"
+],
+[
+3030,
+"player 1: rating is not -14"
+],
+[
+3031,
+"player 2: rating is not -358"
+],
+[
+3034,
+"player 4: rating is not -86"
+],
+[
+3035,
+"player 6: rating is not -235"
+],
+[
+3036,
+"player 1: rating is not 70"
+],
+[
+3037,
+"player 1: rating is not 89"
+],
+[
+3040,
+"player 1: rating is not 47"
+],
+[
+3043,
+"player 0: rating is not 18"
+],
+[
+3046,
+"player 5: rating is not -70"
+],
+[
+3048,
+"player 3: rating is not 22"
+],
+[
+3049,
+"player 1: rating is not -19"
+],
+[
+3050,
+"player 1: rating is not 248"
+],
+[
+3051,
+"player 0: rating is not 33"
+],
+[
+3054,
+"player 0: rating is not 119"
+],
+[
+3057,
+"player 1: rating is not 220"
+],
+[
+3059,
+"player 3: rating is not -25"
+],
+[
+3060,
+"player 1: rating is not -4"
+],
+[
+3061,
+"player 0: rating is not 21"
+],
+[
+3062,
+"player 0: rating is not 98"
+],
+[
+3063,
+"player 1: rating is not 13"
+],
+[
+3064,
+"player 5: rating is not -265"
+],
+[
+3065,
+"player 5: rating is not -400"
+],
+[
+3067,
+"player 0: rating is not 112"
+],
+[
+3068,
+"player 2: rating is not -4"
+],
+[
+3073,
+"player 2: rating is not 54"
+],
+[
+3074,
+"player 2: rating is not 26"
+],
+[
+3075,
+"player 2: rating is not -205"
+],
+[
+3077,
+"player 4: rating is not -25"
+],
+[
+3081,
+"player 3: rating is not -287"
+],
+[
+3087,
+"player 0: rating is not 459"
+],
+[
+3088,
+"player 0: rating is not 155"
+],
+[
+3089,
+"player 4: rating is not 87"
+],
+[
+3090,
+"player 2: rating is not -280"
+],
+[
+3091,
+"player 2: rating is not -134"
+],
+[
+3095,
+"player 3: rating is not -334"
+],
+[
+3099,
+"player 6: rating is not -286"
+],
+[
+3100,
+"player 0: rating is not 104"
+],
+[
+3101,
+"player 1: rating is not -129"
+],
+[
+3102,
+"player 5: rating is not -70"
+],
+[
+3106,
+"player 0: rating is not 119"
+],
+[
+3113,
+"player 2: rating is not 28"
+],
+[
+3114,
+"player 3: rating is not 118"
+],
+[
+3117,
+"player 0: rating is not 417"
+],
+[
+3120,
+"player 1: rating is not -84"
+],
+[
+3122,
+"player 1: rating is not 20"
+],
+[
+3123,
+"player 3: rating is not -244"
+],
+[
+3124,
+"player 1: rating is not 97"
+],
+[
+3125,
+"player 4: rating is not -27"
+],
+[
+3126,
+"player 0: rating is not 155"
+],
+[
+3127,
+"player 1: rating is not 17"
+],
+[
+3129,
+"player 1: rating is not -259"
+],
+[
+3130,
+"player 2: rating is not -133"
+],
+[
+3131,
+"player 1: rating is not 18"
+],
+[
+3132,
+"player 3: rating is not -200"
+],
+[
+3133,
+"player 2: rating is not -224"
+],
+[
+3134,
+"player 2: rating is not 16"
+],
+[
+3137,
+"player 2: rating is not -186"
+],
+[
+3139,
+"player 0: rating is not 152"
+],
+[
+3140,
+"player 4: rating is not -101"
+],
+[
+3141,
+"player 5: rating is not -400"
+],
+[
+3142,
+"player 0: rating is not 238"
+],
+[
+3143,
+"player 0: rating is not 131"
+],
+[
+3144,
+"player 4: rating is not -360"
+],
+[
+3145,
+"player 2: rating is not -39"
+],
+[
+3146,
+"player 0: rating is not 326"
+],
+[
+3148,
+"player 1: rating is not 35"
+],
+[
+3149,
+"player 3: rating is not -106"
 ]
 ],
 "not_run": 0
@@ -8147,6 +8483,62 @@
 [
 2996,
 "player 3: rating is not 990"
+],
+[
+3003,
+"player 0: name is not e"
+],
+[
+3008,
+"player 1: rating is not 144"
+],
+[
+3053,
+"player 0: rating is not 246"
+],
+[
+3061,
+"player 0: rating is not 21"
+],
+[
+3069,
+"player 0: rating is not 251"
+],
+[
+3073,
+"player 0: rating is not 100"
+],
+[
+3074,
+"player 0: name is not c"
+],
+[
+3077,
+"player 0: rating is not 256"
+],
+[
+3080,
+"player 2: rating is not 231"
+],
+[
+3089,
+"player 2: rating is not 261"
+],
+[
+3117,
+"player 4: name is not e"
+],
+[
+3125,
+"player 1: rating is not 75"
+],
+[
+3128,
+"player 0: rating is not 70"
+],
+[
+3139,
+"player 0: name is not ab"
 ]
 ],
 "not_run": 0
@@ -13057,6 +13449,246 @@
 [
 2999,
 "player 2: games is not 1"
+],
+[
+3003,
+"player 1: rating is not 329"
+],
+[
+3006,
+"player 6: games is not 2"
+],
+[
+3007,
+"player 2: name is not ba"
+],
+[
+3008,
+"player 1: rating is not 144"
+],
+[
+3013,
+"player 0: name is not a"
+],
+[
+3018,
+"player 0: name is not ba"
+],
+[
+3023,
+"player 0: rating is not 174"
+],
+[
+3033,
+"player 4: games is not 1"
+],
+[
+3034,
+"player 5: games is not 1"
+],
+[
+3041,
+"player 6: games is not 1"
+],
+[
+3043,
+"player 4: games is not 4"
+],
+[
+3044,
+"player 5: games is not 1"
+],
+[
+3046,
+"player 0: rating is not 106"
+],
+[
+3047,
+"player 2: games is not 1"
+],
+[
+3048,
+"player 6: games is not 1"
+],
+[
+3049,
+"player 3: games is not 1"
+],
+[
+3053,
+"player 0: rating is not 246"
+],
+[
+3057,
+"player 6: rating is not -88"
+],
+[
+3060,
+"player 5: games is not 1"
+],
+[
+3061,
+"player 0: name is not zz"
+],
+[
+3062,
+"player 0: name is not zz"
+],
+[
+3069,
+"player 0: rating is not 251"
+],
+[
+3072,
+"player 0: name is not c"
+],
+[
+3073,
+"player 6: games is not 2"
+],
+[
+3074,
+"player 0: name is not c"
+],
+[
+3076,
+"player 3: games is not 1"
+],
+[
+3077,
+"player 0: rating is not 256"
+],
+[
+3080,
+"player 0: name is not zz"
+],
+[
+3081,
+"player 1: rating is not 100"
+],
+[
+3083,
+"player 0: rating is not 1"
+],
+[
+3084,
+"player 3: games is not 1"
+],
+[
+3087,
+"player 0: name is not c"
+],
+[
+3089,
+"player 3: rating is not 100"
+],
+[
+3090,
+"player 3: games is not 1"
+],
+[
+3093,
+"player 0: rating is not 329"
+],
+[
+3094,
+"player 4: games is not 1"
+],
+[
+3101,
+"player 3: games is not 1"
+],
+[
+3102,
+"player 1: name is not c"
+],
+[
+3104,
+"player 0: name is not c"
+],
+[
+3108,
+"player 4: games is not 1"
+],
+[
+3109,
+"player 4: games is not 5"
+],
+[
+3110,
+"player 0: rating is not 78"
+],
+[
+3111,
+"player 4: games is not 1"
+],
+[
+3114,
+"player 0: name is not a"
+],
+[
+3115,
+"player 0: rating is not 337"
+],
+[
+3116,
+"player 1: rating is not 52"
+],
+[
+3117,
+"player 4: name is not e"
+],
+[
+3118,
+"player 3: games is not 2"
+],
+[
+3119,
+"player 6: games is not 2"
+],
+[
+3121,
+"player 0: rating is not 0"
+],
+[
+3122,
+"player 0: name is not e"
+],
+[
+3128,
+"player 0: rating is not 70"
+],
+[
+3130,
+"player 3: games is not 1"
+],
+[
+3133,
+"player 3: games is not 1"
+],
+[
+3134,
+"player 5: games is not 5"
+],
+[
+3135,
+"player 0: name is not zz"
+],
+[
+3139,
+"player 0: name is not ab"
+],
+[
+3141,
+"player 0: name is not zz"
+],
+[
+3146,
+"player 6: games is not 1"
+],
+[
+3147,
+"player 3: games is not 2"
 ]
 ],
 "not_run": 0
@@ -19827,6 +20459,322 @@
 [
 2999,
 "player 2: games is not 1"
+],
+[
+3003,
+"player 0: name is not e"
+],
+[
+3006,
+"player 3: rating is not 13"
+],
+[
+3007,
+"player 1: rating is not 2"
+],
+[
+3008,
+"player 2: name is not e"
+],
+[
+3011,
+"player 3: rating is not -183"
+],
+[
+3013,
+"player 3: rating is not -233"
+],
+[
+3018,
+"player 5: games is not 3"
+],
+[
+3021,
+"player 0: rating is not 11"
+],
+[
+3022,
+"player 0: rating is not 1"
+],
+[
+3023,
+"player 4: games is not 2"
+],
+[
+3024,
+"player 3: rating is not -205"
+],
+[
+3027,
+"player 0: rating is not -16"
+],
+[
+3028,
+"player 0: rating is not 83"
+],
+[
+3029,
+"player 1: rating is not -25"
+],
+[
+3031,
+"player 0: games is not 10"
+],
+[
+3033,
+"player 4: games is not 1"
+],
+[
+3034,
+"player 4: rating is not -86"
+],
+[
+3039,
+"player 0: rating is not 0"
+],
+[
+3040,
+"player 0: rating is not 155"
+],
+[
+3041,
+"player 5: rating is not -187"
+],
+[
+3043,
+"player 4: games is not 4"
+],
+[
+3044,
+"player 0: rating is not 386"
+],
+[
+3046,
+"player 0: rating is not 106"
+],
+[
+3047,
+"player 1: rating is not -134"
+],
+[
+3048,
+"player 6: games is not 1"
+],
+[
+3049,
+"player 3: games is not 1"
+],
+[
+3050,
+"player 0: rating is not 346"
+],
+[
+3051,
+"player 0: rating is not 33"
+],
+[
+3053,
+"player 0: rating is not 246"
+],
+[
+3054,
+"player 1: rating is not 67"
+],
+[
+3055,
+"player 6: rating is not -300"
+],
+[
+3058,
+"player 0: rating is not 34"
+],
+[
+3060,
+"player 5: games is not 1"
+],
+[
+3061,
+"player 0: rating is not 21"
+],
+[
+3066,
+"player 2: rating is not -268"
+],
+[
+3070,
+"player 5: rating is not -267"
+],
+[
+3071,
+"player 0: rating is not 1"
+],
+[
+3073,
+"player 6: games is not 2"
+],
+[
+3074,
+"player 0: name is not c"
+],
+[
+3076,
+"player 0: rating is not 108"
+],
+[
+3077,
+"player 0: rating is not 256"
+],
+[
+3079,
+"player 0: rating is not -4"
+],
+[
+3080,
+"player 2: rating is not 231"
+],
+[
+3084,
+"player 2: rating is not -34"
+],
+[
+3089,
+"player 2: rating is not 261"
+],
+[
+3090,
+"player 3: games is not 1"
+],
+[
+3091,
+"player 2: rating is not -134"
+],
+[
+3092,
+"player 0: rating is not 262"
+],
+[
+3094,
+"player 4: games is not 1"
+],
+[
+3097,
+"player 1: rating is not -223"
+],
+[
+3101,
+"player 3: games is not 1"
+],
+[
+3102,
+"player 1: rating is not 104"
+],
+[
+3103,
+"player 2: rating is not -347"
+],
+[
+3107,
+"player 0: rating is not 100"
+],
+[
+3108,
+"player 4: games is not 1"
+],
+[
+3109,
+"player 4: games is not 5"
+],
+[
+3110,
+"player 1: rating is not -56"
+],
+[
+3111,
+"player 4: games is not 1"
+],
+[
+3115,
+"player 1: rating is not 184"
+],
+[
+3117,
+"player 4: name is not e"
+],
+[
+3118,
+"player 3: games is not 2"
+],
+[
+3119,
+"player 6: games is not 2"
+],
+[
+3120,
+"player 0: rating is not -50"
+],
+[
+3121,
+"player 1: rating is not -134"
+],
+[
+3123,
+"player 1: rating is not 168"
+],
+[
+3125,
+"player 1: rating is not 75"
+],
+[
+3126,
+"player 3: rating is not -275"
+],
+[
+3127,
+"player 1: rating is not 17"
+],
+[
+3128,
+"player 0: rating is not 70"
+],
+[
+3129,
+"player 0: rating is not -25"
+],
+[
+3130,
+"player 3: games is not 1"
+],
+[
+3132,
+"player 1: rating is not 74"
+],
+[
+3133,
+"player 2: rating is not -224"
+],
+[
+3134,
+"player 0: rating is not 120"
+],
+[
+3138,
+"player 4: rating is not -115"
+],
+[
+3139,
+"player 0: rating is not 152"
+],
+[
+3146,
+"player 6: games is not 1"
+],
+[
+3147,
+"player 3: games is not 2"
+],
+[
+3149,
+"player 1: rating is not 118"
 ]
 ],
 "not_run": 0
@@ -23909,6 +24857,110 @@
 [
 2998,
 "player 0: rating is not 2048"
+],
+[
+3003,
+"player 1: rating is not 329"
+],
+[
+3007,
+"player 2: name is not ba"
+],
+[
+3008,
+"player 1: rating is not 144"
+],
+[
+3013,
+"player 0: name is not a"
+],
+[
+3023,
+"player 2: name is not ba"
+],
+[
+3024,
+"player 0: rating is not 162"
+],
+[
+3030,
+"player 0: name is not e"
+],
+[
+3048,
+"player 3: name is not ab"
+],
+[
+3053,
+"player 0: rating is not 246"
+],
+[
+3057,
+"player 6: rating is not -88"
+],
+[
+3061,
+"player 0: name is not zz"
+],
+[
+3062,
+"player 0: name is not zz"
+],
+[
+3067,
+"player 2: rating is not -109"
+],
+[
+3069,
+"player 1: name is not b"
+],
+[
+3072,
+"player 0: rating is not 100"
+],
+[
+3074,
+"player 0: name is not c"
+],
+[
+3077,
+"player 0: rating is not 256"
+],
+[
+3080,
+"player 1: name is not e"
+],
+[
+3102,
+"player 1: rating is not 104"
+],
+[
+3104,
+"player 0: name is not c"
+],
+[
+3114,
+"player 0: name is not a"
+],
+[
+3117,
+"player 4: name is not e"
+],
+[
+3122,
+"player 0: name is not e"
+],
+[
+3128,
+"player 0: rating is not 70"
+],
+[
+3139,
+"player 0: rating is not 152"
+],
+[
+3141,
+"player 0: name is not zz"
 ]
 ],
 "not_run": 0
@@ -27459,6 +28511,270 @@
 [
 2999,
 "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3004,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3006,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3007,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3008,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3013,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3017,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3018,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3023,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3024,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3030,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3032,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3033,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3034,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3041,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3043,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3044,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3047,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3048,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3050,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3052,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3057,
+"player 6: rating is not -88"
+],
+[
+3060,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3061,
+"player 0: name is not zz"
+],
+[
+3062,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3067,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3069,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3072,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3073,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3074,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3076,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3077,
+"player 0: rating is not 256"
+],
+[
+3080,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3084,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3085,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3086,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3088,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3090,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3094,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3095,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3100,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3101,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3102,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3104,
+"player 0: name is not c"
+],
+[
+3108,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3109,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3111,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3114,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3115,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3116,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3117,
+"player 4: name is not e"
+],
+[
+3118,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3122,
+"player 0: name is not e"
+],
+[
+3125,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3128,
+"player 0: rating is not 70"
+],
+[
+3130,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3132,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3133,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3134,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3135,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3136,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3137,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3139,
+"player 0: rating is not 152"
+],
+[
+3141,
+"player 0: name is not zz"
+],
+[
+3144,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3146,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3147,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
 ]
 ],
 "not_run": 0
@@ -36917,6 +38233,606 @@
 [
 2998,
 "TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3000,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3001,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3002,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3003,
+"player 0: name is not e"
+],
+[
+3004,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3005,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3006,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3007,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3008,
+"player 0: name is not b"
+],
+[
+3009,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3010,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3011,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3012,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3013,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3014,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3015,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3016,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3017,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3018,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3019,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3020,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3021,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3022,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3023,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3024,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3025,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3026,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3027,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3028,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3029,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3030,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3031,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3032,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3033,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3034,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3035,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3036,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3037,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3038,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3039,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3040,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3041,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3042,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3043,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3044,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3045,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3046,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3047,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3048,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3049,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3050,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3051,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3052,
+"player 0: name is not ba"
+],
+[
+3053,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3054,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3055,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3056,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3057,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3058,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3059,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3060,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3061,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3062,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3063,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3064,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3065,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3066,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3067,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3068,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3069,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3070,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3071,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3072,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3073,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3074,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3075,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3076,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3077,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3078,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3079,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3080,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3081,
+"player 0: name is not ab"
+],
+[
+3082,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3083,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3084,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3085,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3086,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3087,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3088,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3089,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3090,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3091,
+"player 0: name is not a"
+],
+[
+3092,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3093,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3094,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3095,
+"player 0: name is not ab"
+],
+[
+3096,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3097,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3098,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3099,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3100,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3101,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3102,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3103,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3104,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3105,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3106,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3107,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3108,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3109,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3110,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3111,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3112,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3113,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3114,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3115,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3116,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3117,
+"player 0: name is not c"
+],
+[
+3118,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3119,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3120,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3121,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3122,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3123,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3124,
+"player 0: name is not ab"
+],
+[
+3125,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3126,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3127,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3128,
+"player 0: name is not e"
+],
+[
+3129,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3130,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3131,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3132,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3133,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3134,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3135,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3136,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3137,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3138,
+"TypeError: unsupported operand type(s) for -: 'NoneType' and 'int'"
+],
+[
+3139,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3140,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3141,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3142,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3143,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3144,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3145,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3146,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3147,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3148,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
+],
+[
+3149,
+"TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'"
 ]
 ],
 "not_run": 0
@@ -41099,6 +43015,118 @@
 [
 2996,
 "player 3: rating is not 990"
+],
+[
+3003,
+"player 0: name is not e"
+],
+[
+3007,
+"player 2: name is not ba"
+],
+[
+3008,
+"player 1: rating is not 144"
+],
+[
+3013,
+"player 0: name is not a"
+],
+[
+3015,
+"player 3: rating is not -32"
+],
+[
+3025,
+"player 3: rating is not -133"
+],
+[
+3028,
+"player 0: rating is not 83"
+],
+[
+3039,
+"player 1: rating is not -312"
+],
+[
+3053,
+"player 0: rating is not 246"
+],
+[
+3057,
+"player 6: rating is not -88"
+],
+[
+3061,
+"player 0: name is not zz"
+],
+[
+3069,
+"player 0: rating is not 251"
+],
+[
+3073,
+"player 0: rating is not 100"
+],
+[
+3074,
+"player 0: name is not c"
+],
+[
+3077,
+"player 0: rating is not 256"
+],
+[
+3080,
+"player 2: rating is not 231"
+],
+[
+3089,
+"player 2: rating is not 261"
+],
+[
+3094,
+"player 3: name is not ab"
+],
+[
+3102,
+"player 1: rating is not 104"
+],
+[
+3104,
+"player 0: name is not c"
+],
+[
+3114,
+"player 0: name is not a"
+],
+[
+3117,
+"player 4: name is not e"
+],
+[
+3125,
+"player 1: rating is not 75"
+],
+[
+3127,
+"player 1: rating is not 17"
+],
+[
+3128,
+"player 0: rating is not 70"
+],
+[
+3139,
+"player 0: rating is not 152"
+],
+[
+3141,
+"player 0: name is not zz"
+],
+[
+3149,
+"player 0: rating is not 276"
 ]
 ],
 "not_run": 0
@@ -49161,6 +51189,602 @@
 [
 2999,
 "player 0: rating is not 2100"
+],
+[
+3000,
+"player 2: rating is not -172"
+],
+[
+3001,
+"player 1: rating is not 11"
+],
+[
+3002,
+"player 4: rating is not -270"
+],
+[
+3003,
+"player 0: rating is not 351"
+],
+[
+3004,
+"player 1: rating is not 1"
+],
+[
+3005,
+"player 0: name is not c"
+],
+[
+3006,
+"player 1: name is not e"
+],
+[
+3007,
+"player 0: rating is not 283"
+],
+[
+3008,
+"player 1: name is not c"
+],
+[
+3009,
+"player 0: name is not c"
+],
+[
+3010,
+"player 3: rating is not -274"
+],
+[
+3011,
+"player 3: rating is not -183"
+],
+[
+3012,
+"player 1: rating is not 253"
+],
+[
+3013,
+"player 0: name is not a"
+],
+[
+3014,
+"player 0: name is not ab"
+],
+[
+3015,
+"player 0: rating is not 197"
+],
+[
+3016,
+"player 1: rating is not 148"
+],
+[
+3017,
+"player 2: rating is not -373"
+],
+[
+3018,
+"player 0: name is not ba"
+],
+[
+3019,
+"player 2: name is not b"
+],
+[
+3020,
+"player 1: rating is not 195"
+],
+[
+3021,
+"player 0: rating is not 11"
+],
+[
+3022,
+"player 0: rating is not 1"
+],
+[
+3023,
+"player 0: name is not ab"
+],
+[
+3024,
+"player 3: rating is not -205"
+],
+[
+3025,
+"player 0: name is not b"
+],
+[
+3026,
+"player 0: name is not ba"
+],
+[
+3027,
+"player 0: rating is not -16"
+],
+[
+3028,
+"player 0: rating is not 83"
+],
+[
+3029,
+"player 1: rating is not -25"
+],
+[
+3030,
+"player 1: rating is not -14"
+],
+[
+3031,
+"player 0: games is not 10"
+],
+[
+3032,
+"player 2: rating is not -329"
+],
+[
+3033,
+"player 3: rating is not -219"
+],
+[
+3034,
+"player 2: rating is not 100"
+],
+[
+3035,
+"player 0: rating is not 213"
+],
+[
+3036,
+"player 0: name is not e"
+],
+[
+3037,
+"player 0: rating is not 201"
+],
+[
+3038,
+"player 0: name is not ba"
+],
+[
+3039,
+"player 0: rating is not 0"
+],
+[
+3040,
+"player 0: rating is not 155"
+],
+[
+3041,
+"player 5: rating is not -187"
+],
+[
+3042,
+"player 4: rating is not -141"
+],
+[
+3043,
+"player 0: rating is not 18"
+],
+[
+3044,
+"player 0: rating is not 386"
+],
+[
+3045,
+"player 1: rating is not 129"
+],
+[
+3046,
+"player 0: rating is not 106"
+],
+[
+3047,
+"player 1: rating is not -134"
+],
+[
+3048,
+"player 0: name is not b"
+],
+[
+3049,
+"player 1: rating is not -19"
+],
+[
+3050,
+"player 0: rating is not 346"
+],
+[
+3051,
+"player 0: rating is not 33"
+],
+[
+3052,
+"player 2: rating is not -361"
+],
+[
+3053,
+"player 0: rating is not 246"
+],
+[
+3054,
+"player 0: rating is not 119"
+],
+[
+3055,
+"player 0: rating is not 221"
+],
+[
+3056,
+"player 2: rating is not -266"
+],
+[
+3057,
+"player 0: name is not zz"
+],
+[
+3058,
+"player 0: rating is not 34"
+],
+[
+3059,
+"player 3: rating is not -25"
+],
+[
+3060,
+"player 1: name is not d"
+],
+[
+3061,
+"player 0: name is not zz"
+],
+[
+3062,
+"player 0: name is not zz"
+],
+[
+3063,
+"player 1: rating is not 13"
+],
+[
+3064,
+"player 0: name is not ab"
+],
+[
+3065,
+"player 5: rating is not -400"
+],
+[
+3066,
+"player 2: rating is not -268"
+],
+[
+3067,
+"player 0: rating is not 112"
+],
+[
+3068,
+"player 2: rating is not -4"
+],
+[
+3069,
+"player 1: rating is not 114"
+],
+[
+3070,
+"player 0: name is not a"
+],
+[
+3071,
+"player 0: rating is not 1"
+],
+[
+3072,
+"player 0: rating is not 100"
+],
+[
+3073,
+"player 2: rating is not 54"
+],
+[
+3074,
+"player 0: name is not c"
+],
+[
+3075,
+"player 2: rating is not -205"
+],
+[
+3076,
+"player 0: rating is not 108"
+],
+[
+3077,
+"player 0: rating is not 256"
+],
+[
+3078,
+"player 0: rating is not 100"
+],
+[
+3079,
+"player 0: rating is not -4"
+],
+[
+3080,
+"player 0: rating is not 300"
+],
+[
+3081,
+"player 3: rating is not -287"
+],
+[
+3082,
+"player 2: rating is not -150"
+],
+[
+3083,
+"player 2: rating is not -400"
+],
+[
+3084,
+"player 0: name is not c"
+],
+[
+3085,
+"player 0: rating is not 1"
+],
+[
+3086,
+"player 2: rating is not -318"
+],
+[
+3087,
+"player 4: rating is not -350"
+],
+[
+3088,
+"player 0: rating is not 155"
+],
+[
+3089,
+"player 4: rating is not 87"
+],
+[
+3091,
+"player 0: name is not a"
+],
+[
+3092,
+"player 0: rating is not 262"
+],
+[
+3093,
+"player 0: rating is not 329"
+],
+[
+3094,
+"player 2: rating is not 1"
+],
+[
+3095,
+"player 3: rating is not -334"
+],
+[
+3096,
+"player 6: rating is not -106"
+],
+[
+3097,
+"player 1: rating is not -223"
+],
+[
+3098,
+"player 0: rating is not 362"
+],
+[
+3099,
+"player 0: rating is not 316"
+],
+[
+3100,
+"player 0: rating is not 104"
+],
+[
+3101,
+"player 2: rating is not -454"
+],
+[
+3102,
+"player 1: name is not c"
+],
+[
+3103,
+"player 2: rating is not -347"
+],
+[
+3104,
+"player 0: name is not c"
+],
+[
+3105,
+"player 5: rating is not -99"
+],
+[
+3106,
+"player 0: rating is not 119"
+],
+[
+3107,
+"player 0: rating is not 100"
+],
+[
+3108,
+"player 0: name is not a"
+],
+[
+3109,
+"player 0: name is not zz"
+],
+[
+3110,
+"player 1: rating is not -56"
+],
+[
+3111,
+"player 0: name is not ab"
+],
+[
+3112,
+"player 1: name is not b"
+],
+[
+3113,
+"player 0: rating is not 361"
+],
+[
+3114,
+"player 0: name is not a"
+],
+[
+3115,
+"player 1: rating is not 184"
+],
+[
+3116,
+"player 2: rating is not -81"
+],
+[
+3117,
+"player 0: rating is not 417"
+],
+[
+3118,
+"player 2: rating is not -200"
+],
+[
+3119,
+"player 5: rating is not -360"
+],
+[
+3120,
+"player 0: rating is not -50"
+],
+[
+3121,
+"player 1: rating is not -134"
+],
+[
+3122,
+"player 0: rating is not 106"
+],
+[
+3123,
+"player 1: rating is not 168"
+],
+[
+3124,
+"player 1: rating is not 97"
+],
+[
+3125,
+"player 1: name is not d"
+],
+[
+3126,
+"player 0: rating is not 155"
+],
+[
+3127,
+"player 1: rating is not 17"
+],
+[
+3128,
+"player 0: rating is not 70"
+],
+[
+3129,
+"player 0: rating is not -25"
+],
+[
+3130,
+"player 0: rating is not 98"
+],
+[
+3131,
+"player 0: name is not d"
+],
+[
+3132,
+"player 1: rating is not 74"
+],
+[
+3133,
+"player 0: name is not ab"
+],
+[
+3134,
+"player 0: rating is not 120"
+],
+[
+3135,
+"player 0: name is not zz"
+],
+[
+3136,
+"player 0: rating is not 699"
+],
+[
+3137,
+"player 0: name is not ba"
+],
+[
+3138,
+"player 2: rating is not 1"
+],
+[
+3139,
+"player 0: rating is not 152"
+],
+[
+3140,
+"player 4: rating is not -101"
+],
+[
+3141,
+"player 0: name is not zz"
+],
+[
+3142,
+"player 0: rating is not 238"
+],
+[
+3143,
+"player 0: rating is not 131"
+],
+[
+3144,
+"player 4: rating is not -360"
+],
+[
+3145,
+"player 0: name is not b"
+],
+[
+3146,
+"player 0: name is not c"
+],
+[
+3147,
+"player 2: rating is not -288"
+],
+[
+3148,
+"player 0: rating is not 58"
+],
+[
+3149,
+"player 0: name is not zz"
 ]
 ],
 "not_run": 0
@@ -54747,6 +57371,606 @@
 [
 2997,
 "player 0: rating is not 2092"
+],
+[
+3000,
+"player 0: name is not ba"
+],
+[
+3001,
+"player 0: name is not ba"
+],
+[
+3002,
+"player 0: name is not zz"
+],
+[
+3003,
+"player 0: name is not e"
+],
+[
+3004,
+"player 0: name is not a"
+],
+[
+3005,
+"player 0: name is not c"
+],
+[
+3006,
+"player 0: name is not ab"
+],
+[
+3007,
+"player 0: rating is not 283"
+],
+[
+3008,
+"player 0: name is not b"
+],
+[
+3009,
+"player 0: name is not c"
+],
+[
+3010,
+"player 0: name is not zz"
+],
+[
+3011,
+"player 3: rating is not -183"
+],
+[
+3012,
+"player 0: name is not d"
+],
+[
+3013,
+"player 3: rating is not -233"
+],
+[
+3014,
+"player 0: name is not ab"
+],
+[
+3015,
+"player 0: name is not ab"
+],
+[
+3016,
+"player 0: name is not a"
+],
+[
+3017,
+"player 0: name is not ab"
+],
+[
+3018,
+"player 0: name is not ba"
+],
+[
+3019,
+"player 0: name is not ba"
+],
+[
+3020,
+"player 0: name is not c"
+],
+[
+3021,
+"player 2: rating is not -400"
+],
+[
+3022,
+"player 0: name is not ba"
+],
+[
+3023,
+"player 0: name is not ab"
+],
+[
+3024,
+"player 0: name is not c"
+],
+[
+3025,
+"player 0: name is not b"
+],
+[
+3026,
+"player 0: name is not ba"
+],
+[
+3027,
+"player 0: rating is not -16"
+],
+[
+3028,
+"player 0: name is not ba"
+],
+[
+3029,
+"player 1: rating is not -25"
+],
+[
+3030,
+"player 0: name is not e"
+],
+[
+3031,
+"player 0: name is not d"
+],
+[
+3032,
+"player 0: name is not ab"
+],
+[
+3033,
+"player 0: name is not ba"
+],
+[
+3034,
+"player 0: name is not a"
+],
+[
+3035,
+"player 0: name is not zz"
+],
+[
+3036,
+"player 0: name is not e"
+],
+[
+3037,
+"player 1: name is not c"
+],
+[
+3038,
+"player 0: name is not ba"
+],
+[
+3039,
+"player 1: rating is not -312"
+],
+[
+3040,
+"player 0: rating is not 155"
+],
+[
+3041,
+"player 0: name is not a"
+],
+[
+3042,
+"player 0: name is not ba"
+],
+[
+3043,
+"player 0: name is not a"
+],
+[
+3044,
+"player 4: name is not c"
+],
+[
+3045,
+"player 0: name is not c"
+],
+[
+3046,
+"player 0: name is not ab"
+],
+[
+3047,
+"player 0: name is not a"
+],
+[
+3048,
+"player 0: name is not b"
+],
+[
+3049,
+"player 0: name is not ab"
+],
+[
+3050,
+"player 4: rating is not -169"
+],
+[
+3051,
+"player 0: name is not e"
+],
+[
+3052,
+"player 0: name is not ba"
+],
+[
+3053,
+"player 0: name is not d"
+],
+[
+3054,
+"player 0: name is not b"
+],
+[
+3055,
+"player 0: name is not a"
+],
+[
+3056,
+"player 0: name is not zz"
+],
+[
+3057,
+"player 4: name is not a"
+],
+[
+3058,
+"player 0: games is not 12"
+],
+[
+3059,
+"player 0: name is not zz"
+],
+[
+3060,
+"player 0: name is not zz"
+],
+[
+3061,
+"player 0: name is not zz"
+],
+[
+3062,
+"player 0: name is not zz"
+],
+[
+3063,
+"player 0: name is not ab"
+],
+[
+3064,
+"player 0: name is not ab"
+],
+[
+3065,
+"player 0: name is not ab"
+],
+[
+3066,
+"player 2: rating is not -268"
+],
+[
+3067,
+"player 0: name is not e"
+],
+[
+3068,
+"player 1: name is not d"
+],
+[
+3069,
+"player 0: name is not e"
+],
+[
+3070,
+"player 5: rating is not -267"
+],
+[
+3071,
+"player 1: rating is not -266"
+],
+[
+3072,
+"player 0: rating is not 100"
+],
+[
+3073,
+"player 0: name is not ab"
+],
+[
+3074,
+"player 0: name is not c"
+],
+[
+3075,
+"player 0: name is not c"
+],
+[
+3076,
+"player 2: name is not zz"
+],
+[
+3077,
+"player 0: name is not ba"
+],
+[
+3078,
+"player 0: name is not d"
+],
+[
+3079,
+"player 0: name is not b"
+],
+[
+3080,
+"player 0: name is not zz"
+],
+[
+3081,
+"player 0: name is not ab"
+],
+[
+3082,
+"player 0: name is not zz"
+],
+[
+3083,
+"player 0: name is not d"
+],
+[
+3084,
+"player 2: name is not d"
+],
+[
+3085,
+"player 0: name is not e"
+],
+[
+3086,
+"player 0: name is not c"
+],
+[
+3087,
+"player 0: name is not c"
+],
+[
+3088,
+"player 0: name is not b"
+],
+[
+3089,
+"player 0: name is not c"
+],
+[
+3090,
+"player 0: name is not d"
+],
+[
+3091,
+"player 2: rating is not -134"
+],
+[
+3092,
+"player 0: name is not d"
+],
+[
+3093,
+"player 1: name is not c"
+],
+[
+3094,
+"player 0: name is not e"
+],
+[
+3095,
+"player 0: name is not ab"
+],
+[
+3096,
+"player 0: name is not a"
+],
+[
+3097,
+"player 1: rating is not -223"
+],
+[
+3098,
+"player 1: name is not a"
+],
+[
+3099,
+"player 0: name is not e"
+],
+[
+3100,
+"player 0: name is not e"
+],
+[
+3101,
+"player 0: name is not b"
+],
+[
+3102,
+"player 0: rating is not 322"
+],
+[
+3103,
+"player 0: name is not c"
+],
+[
+3104,
+"player 0: name is not c"
+],
+[
+3105,
+"player 0: name is not a"
+],
+[
+3106,
+"player 0: name is not ab"
+],
+[
+3107,
+"player 1: rating is not -34"
+],
+[
+3108,
+"player 0: name is not a"
+],
+[
+3109,
+"player 0: name is not zz"
+],
+[
+3110,
+"player 0: name is not a"
+],
+[
+3111,
+"player 0: name is not ab"
+],
+[
+3112,
+"player 0: name is not ab"
+],
+[
+3113,
+"player 0: name is not a"
+],
+[
+3114,
+"player 0: name is not a"
+],
+[
+3115,
+"player 0: name is not zz"
+],
+[
+3116,
+"player 0: name is not ab"
+],
+[
+3117,
+"player 0: name is not c"
+],
+[
+3118,
+"player 0: name is not a"
+],
+[
+3119,
+"player 0: name is not ab"
+],
+[
+3120,
+"player 0: rating is not -50"
+],
+[
+3121,
+"player 0: name is not c"
+],
+[
+3122,
+"player 0: name is not e"
+],
+[
+3123,
+"player 3: rating is not -244"
+],
+[
+3124,
+"player 0: name is not ab"
+],
+[
+3125,
+"player 0: name is not zz"
+],
+[
+3126,
+"player 0: name is not c"
+],
+[
+3127,
+"player 0: name is not e"
+],
+[
+3128,
+"player 0: name is not e"
+],
+[
+3129,
+"player 0: name is not c"
+],
+[
+3130,
+"player 0: name is not zz"
+],
+[
+3131,
+"player 0: name is not d"
+],
+[
+3132,
+"player 3: name is not zz"
+],
+[
+3133,
+"player 0: name is not ab"
+],
+[
+3134,
+"player 0: name is not c"
+],
+[
+3135,
+"player 0: name is not zz"
+],
+[
+3136,
+"player 0: name is not a"
+],
+[
+3137,
+"player 0: name is not ba"
+],
+[
+3138,
+"player 4: rating is not -115"
+],
+[
+3139,
+"player 0: rating is not 152"
+],
+[
+3140,
+"player 0: name is not b"
+],
+[
+3141,
+"player 0: name is not zz"
+],
+[
+3142,
+"player 0: name is not zz"
+],
+[
+3143,
+"player 0: name is not e"
+],
+[
+3144,
+"player 0: name is not e"
+],
+[
+3145,
+"player 0: name is not b"
+],
+[
+3146,
+"player 0: name is not c"
+],
+[
+3147,
+"player 0: name is not a"
+],
+[
+3148,
+"player 0: name is not zz"
+],
+[
+3149,
+"player 0: name is not zz"
 ]
 ],
 "not_run": 0
