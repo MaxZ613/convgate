@@ -268,7 +268,7 @@ No. No grader rejected any of the 48 right solutions kept aside, or any of the m
   short descriptions and with Claude's proposals in view, and changed one (`labels/checked-by-user.md`).
 - **"Wrong" means wrong on 3,000 inputs** (the labels of `room_bookings` use the first 300, as its solutions are slow). The labellers
   named some mistakes that these inputs can't show, all in solutions that count as wrong anyway. They are in no table. Our rules say
-  the inputs should have been extended. That was done only for `room_bookings`, on 2026-12-28, and no verdict on these solutions changed.
+  the inputs should have been extended. That was done later, for `room_bookings` on 2026-12-28 and for 14 other tasks on 2026-12-29. No verdict on these solutions changed. A few of the named mistakes still show on no input.
 - **Hardening went differently than planned, twice.** The first hardeners also tuned on bugs of their own, so all 24 tasks were
   done again. In the second pass, 15 tasks got one or two rounds more than the stopping rule allows. In all, 8 tasks took one
   round, 11 took two and 5 took three (`docs/hardening/rounds.jsonl`).

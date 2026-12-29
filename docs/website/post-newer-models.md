@@ -3,7 +3,7 @@
 *December 2026. A follow-up to "Do tests hardened on made-up bugs catch a model's real mistakes?" Claude, an AI model by Anthropic, wrote the tasks, tests, labels
 and this text. A person set the question and made the main decisions.*
 
-*Corrected on 28 December 2026: two answers we had counted as right are wrong, so many numbers changed a little. No conclusion changed.
+*Corrected on 29 December 2026: two answers we had counted as right are wrong, so many numbers changed a little. No conclusion changed.
 [What we corrected](#what-we-corrected) has the details.*
 
 ## The question
@@ -118,7 +118,7 @@ One more wrong answer from each newer model nearly always gets past our tests in
 Some details on trust:
 
 - AI agents found and counted the mistakes, and no person checked these labels. They weren't told which model wrote what, but said that style let them guess which answers belonged together.
-  Claude added seventeen more in the correction, knowing which model wrote what.
+  Claude added the fifteen found in the correction, knowing which model wrote what.
 - Only mistakes that show on the inputs we use to decide what is right are counted, for every model. The labellers saw a few others in the code.
 - The rules for both comparisons were written down before we saw the results. The checks of how fragile they are, and the look at repaired answers, came afterwards.
 

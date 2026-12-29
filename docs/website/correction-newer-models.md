@@ -2,13 +2,13 @@
 
 *Proposed 2026-12-29. It replaces the version of 2026-12-28, which was never put on the site. Nothing here is on the website yet. The page: https://maxzhou.net/notes/newer-models-fewer-mistakes. The full corrected text is [post-newer-models.md](post-newer-models.md).*
 
-12 changes, in the order of the page. Everything else stays. The first post needs none.
+12 changes, in the order of the page, and one in the first post (at the end). Everything else stays.
 
 ## 1. Under the introduction, a new line
 
 Add:
 
-> *Corrected on 28 December 2026: two answers we had counted as right are wrong, so many numbers changed a little. No conclusion changed.
+> *Corrected on 29 December 2026: two answers we had counted as right are wrong, so many numbers changed a little. No conclusion changed.
 > [What we corrected](#what-we-corrected) has the details.*
 
 ## 2. In short, point 2
@@ -105,7 +105,7 @@ Add:
 
 Add:
 
-> Claude added seventeen more in the correction, knowing which model wrote what.
+> Claude added the fifteen found in the correction, knowing which model wrote what.
 
 ## 12. A new section, just before Earlier work
 
@@ -131,3 +131,13 @@ Add:
 > | Wrong answers that pass the hardened tests | 17.2% and 13.3% | 17.3% and 13.7% |
 >
 > There may still be gaps that nobody has thought of.
+
+## 13. In the first post, under how far to trust the numbers
+
+Now:
+
+> Our own rules asked for more inputs in that case, and we haven't added them.
+
+New:
+
+> Our own rules asked for more inputs in that case. We added them later, in December 2026, for 15 of the 24 tasks: no solution of this model changed from right to wrong, and a few of the known mistakes still don't show.
