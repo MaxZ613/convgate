@@ -48,5 +48,5 @@ Start with [write-up.md](write-up.md). The rest is the record behind it, kept as
 | `labelling/` | the proposed labels for the model's mistakes, and their reviews |
 | `hardening/`, `hardening-2/`, `hardening-3/` | first graders and the two follow-up sets: rounds, reviews, and fingerprints of the frozen files |
 | `truth-gaps.md` | which tasks' truth inputs miss something the spec allows, found from the specs alone; closed on 2026-12-29 |
-| `website/` | the first version of the web post, and an earlier draft of it (`write-up.md` is newer); the follow-up post and a correction to it; a draft about second answers |
+| `website/` | the first version of the web post, and an earlier draft of it (`write-up.md` is newer); the follow-up post and a correction to it; the post about second answers |
 | `progress.md` | the current stage, read by a dashboard |

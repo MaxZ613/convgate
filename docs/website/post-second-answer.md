@@ -3,7 +3,7 @@ title: Can a second AI answer check the first?
 summary: If you check an AI by asking again, ask a different model: two wrong answers from the same one often share a mistake. When two disagree, a third settles most cases, but tests of the rules do it better.
 tags: evaluation
 date: 2027-01
-DRAFT, not sent.
+status: approved by the user on 2027-01-01
 -->
 
 # Can a second AI answer check the first?
