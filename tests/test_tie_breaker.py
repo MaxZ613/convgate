@@ -112,3 +112,34 @@ def test_the_verdict_names_what_a_difference_rests_on():
     assert t.verdict(small | {"0": 0.9}, small).startswith("not detected")
     few = t.verdict(small | {"0": 0.9, "1": 0.9, "2": 0.9, "3": 0.9}, small)
     assert few.startswith("detected, fragile")
+
+
+def test_without_comparing_the_first_that_passes_the_tests_is_kept():
+    one = votes({(A, "0"): (True, line("a", hardened=(None, 3))), (A, "1"): (False, line("b", hardened=(None, None))), (A, "2"): (False, line("b", rejects=True)),
+                 (B, "0"): (False, line("b"))})
+    found = one.until_passed("same pair", models=(A,))  # six ordered pairs, two seeds: 0 is kept on the first seed only, 1 always, 2 never
+    assert found["right"]["x"] == pytest.approx((1 + 2 + 2 + 2) / 12)  # 0 then 1 (second seed), 1 then 0, 1 then 2, 2 then 1
+    assert found["wrong"]["x"] == pytest.approx((1 + 1 + 1) / 12)  # 0 then 1, 0 then 2, 2 then 0, on the first seed
+    assert found["nothing"]["x"] == pytest.approx(2 / 12)
+    assert found["asked"]["x"] == pytest.approx((3 + 3 + 2 + 2 + 4 + 4) / 12)
+
+
+def test_a_difference_that_shows_only_without_one_task_is_called_fragile():
+    other = {str(n): 0.0 for n in range(12)}
+    found = t.verdict(dict.fromkeys(other, 0.1) | {"3": -0.9}, other)
+    assert found.startswith("not detected, fragile") and "detected without 3" in found
+
+
+def test_pooled_counts_every_disagreement_once():
+    """Task x: they differ in half the draws and a third always settles it rightly. Task y: in a tenth, always wrongly."""
+    before = {"right": {"x": 0.5, "y": 0.9}, "wrong": {"x": 0.0, "y": 0.0}, "nothing": {"x": 0.5, "y": 0.1}}
+    after = {"right": {"x": 1.0, "y": 0.9}, "wrong": {"x": 0.0, "y": 0.1}, "nothing": {"x": 0.0, "y": 0.0}}
+    found = t.pooled(after, before)
+    assert [found[name][0] for name in t.RESULTS] == pytest.approx([5 / 6, 1 / 6, 0])
+    assert found["right"][1:] == pytest.approx((0, 1))
+
+
+def test_only_answers_that_pass_the_examples_and_tasks_with_enough_of_them():
+    rows = {(task, model, str(n)): line("a", rejects=n == 0 or (task, model, n) == ("y", B, 1)) for task in "xy" for model in (A, B, OLD) for n in range(4)}
+    found = t.passing(t.Votes(rows, dict.fromkeys(rows, False)))
+    assert found.tasks == ["x"] and sorted(key[1:] for key in found.lines) == sorted((model, str(n)) for model in (A, B) for n in (1, 2, 3))

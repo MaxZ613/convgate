@@ -64,3 +64,12 @@ Voting over programs is well known, and so is the finding that mixing models hel
 We found nobody who asks for a third answer only when two differ, counts "nothing kept" separately, or compares that with tests of the spec's rules.
 
 ## Changes
+
+*2027-01-01, after the first results were seen.* The plan's procedure and main comparison are unchanged. Added, and marked "not in the plan" in the report:
+
+- Question 1 also with every disagreement counted once, now given first. The plan didn't fix the weighting, and with every task counted once the third answer looked better. A reviewer pointed this out.
+- Question 1 split by whether one or none of the two is right. *(Written before the results were seen.)*
+- Mixed against three from Haiku 5.5, against stopping at two different models, and against one model at other numbers of inputs.
+- Keeping the first answer that passes the tests, without comparing.
+- Everything without the answers that fail the worked examples.
+- "Fragile" is also said of a difference that is *not* detected but would be without a single task.
