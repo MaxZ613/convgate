@@ -2,9 +2,9 @@
 
 ```progress
 stage: 5
-step: Fix the 19 gaps in the truth inputs and rerun the answers
+step: Tie-breaker test and the post about second answers
 state: done
-updated: 2026-12-29
+updated: 2027-01-01
 ```
 
 Stage 0 (setup and planning) is done. The stages are in `build-plan.md`.
